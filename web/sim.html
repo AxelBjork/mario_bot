@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Kart simulation</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">HARDWARE-FREE CONTROL DEMO</p>
+        <h1>Kart simulation</h1>
+        <p class="intro">Scrub through a simulated drive, reshape the closed track, and recalculate the controller path.</p>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Loading course and simulation…</div>
+    </header>
+
+    <section class="map-card" aria-label="Simulation map">
+      <div class="map-toolbar">
+        <div>
+          <h2>Top-down map</h2>
+          <p>Drag numbered markers to edit the track. Drag the map to pan; Shift-drag to move the whole path. Scroll to zoom.</p>
+        </div>
+        <button id="recalculate" class="primary" disabled>Recalculate trajectory</button>
+      </div>
+      <svg id="map" viewBox="0 0 900 600" role="img" aria-label="Top-down track and simulated kart position">
+        <g id="scene"></g>
+      </svg>
+      <div class="legend" aria-label="Map legend">
+        <span><i class="swatch track"></i>Track</span>
+        <span><i class="swatch trail"></i>Driven path</span>
+        <span><i class="swatch detections"></i>Pose detections</span>
+        <span><i class="swatch kart"></i>Kart</span>
+        <span><i class="swatch marker"></i>Editable track point</span>
+      </div>
+    </section>
+
+    <section class="timeline-card" aria-label="Command timeline">
+      <div class="timeline-heading">
+        <div>
+          <h2>Lap timeline</h2>
+          <p id="frame-label">Waiting for simulation</p>
+        </div>
+        <div class="command-readout">
+          <span>Speed <strong id="speed">—</strong></span>
+          <span>Steering <strong id="steering">—</strong></span>
+        </div>
+      </div>
+      <label class="sr-only" for="timeline">Scrub through simulated commands</label>
+      <input id="timeline" type="range" min="0" max="0" value="0" disabled>
+      <div class="timeline-ends"><span>Start</span><span id="timeline-end">End</span></div>
+    </section>
+
+    <section class="metrics" aria-label="Simulation metrics">
+      <div><span>Run status</span><strong id="run-status">—</strong></div>
+      <div><span>Lap progress</span><strong id="lap-progress">—</strong></div>
+      <div><span>Cross-track RMS</span><strong id="cross-track">—</strong></div>
+      <div><span>Commands</span><strong id="command-count">—</strong></div>
+    </section>
+    <footer>Track edits and path translation recalculate the same deterministic three-lap simulation. This model does not use camera or hardware input.</footer>
+  </main>
+</body>
+</html>

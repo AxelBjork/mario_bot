@@ -1,0 +1,168 @@
+//! Geometry is in metres and radians. The kart frame is centred on the rear axle,
+//! with x forwards, y left and z up. Image coordinates are unmirrored source pixels.
+pub mod buwizz;
+pub mod control;
+pub mod vision;
+use nalgebra::{Isometry3, Translation3, UnitQuaternion, Vector3};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+pub type Pixel = [f64; 2];
+pub type Point = [f64; 3];
+#[derive(Clone, Copy, Default, Debug, Serialize, Deserialize)]
+pub struct Pose {
+    pub x: f64,
+    pub y: f64,
+    pub yaw: f64,
+}
+impl Pose {
+    pub fn iso(self) -> Isometry3<f64> {
+        Isometry3::from_parts(
+            Translation3::new(self.x, self.y, 0.),
+            UnitQuaternion::from_axis_angle(&Vector3::z_axis(), self.yaw),
+        )
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Camera {
+    pub width: u32,
+    pub height: u32,
+    pub fx: f64,
+    pub fy: f64,
+    pub cx: f64,
+    pub cy: f64,
+    pub distortion: [f64; 5],
+}
+impl Camera {
+    pub fn valid(&self) -> bool {
+        self.width > 0
+            && self.height > 0
+            && self.fx > 0.
+            && self.fy > 0.
+            && self.params().iter().all(|x| x.is_finite())
+    }
+    pub fn params(&self) -> [f64; 9] {
+        let [k1, k2, p1, p2, k3] = self.distortion;
+        [self.fx, self.fy, self.cx, self.cy, k1, k2, p1, p2, k3]
+    }
+    pub fn project(&self, p: Point) -> Option<Pixel> {
+        if p[2] <= 1e-6 {
+            return None;
+        }
+        let x = p[0] / p[2];
+        let y = p[1] / p[2];
+        let r2 = x * x + y * y;
+        let [k1, k2, p1, p2, k3] = self.distortion;
+        let scale = 1. + r2 * (k1 + r2 * (k2 + r2 * k3));
+        Some([
+            self.fx * (x * scale + 2. * p1 * x * y + p2 * (r2 + 2. * x * x)) + self.cx,
+            self.fy * (y * scale + p1 * (r2 + 2. * y * y) + 2. * p2 * x * y) + self.cy,
+        ])
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Tag {
+    pub id: u16,
+    pub corners: [Pixel; 4],
+}
+pub fn square(size: f64) -> [Point; 4] {
+    let h = size / 2.;
+    [[-h, h, 0.], [h, h, 0.], [h, -h, 0.], [-h, -h, 0.]]
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Scan {
+    pub camera: Camera,
+    pub tag_size: f64,
+    pub views: Vec<Vec<Tag>>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, Default)]
+pub struct FloorMap {
+    pub tag_size: f64,
+    pub tags: BTreeMap<u16, Pose>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Rig {
+    /// Survey corners in decoded clockwise order, in the rear-axle frame.
+    pub markers: BTreeMap<u16, [Point; 4]>,
+    pub wheelbase: f64,
+    pub kart_width: f64,
+    pub metres_per_tick: f64,
+    pub steering_rad_per_tick: f64,
+    pub speed_ref_per_mps: f64,
+    pub speed: f64,
+    pub max_steer: f64,
+    pub lookahead: f64,
+    pub max_blind_distance: f64,
+}
+impl Rig {
+    pub fn valid(&self) -> bool {
+        [
+            self.wheelbase,
+            self.kart_width,
+            self.speed,
+            self.lookahead,
+            self.max_steer,
+        ]
+        .into_iter()
+        .all(|x| x.is_finite() && x > 0.)
+            && self.max_steer < 1.5
+            && [
+                self.metres_per_tick,
+                self.steering_rad_per_tick,
+                self.speed_ref_per_mps,
+            ]
+            .into_iter()
+            .all(|x| x.is_finite() && x != 0.)
+            && self.max_blind_distance.is_finite()
+            && self.max_blind_distance >= 0.
+            && !self.markers.is_empty()
+            && self
+                .markers
+                .values()
+                .flatten()
+                .flatten()
+                .all(|x| x.is_finite())
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Course {
+    pub camera: Camera,
+    pub floor: FloorMap,
+    pub rig: Rig,
+    pub path: Vec<Pixel>,
+    pub lane_width: f64,
+}
+impl Course {
+    pub fn validate(&self) -> Result<(), &'static str> {
+        if !self.camera.valid() || !self.rig.valid() {
+            return Err("Invalid camera or kart calibration");
+        }
+        if self.floor.tags.is_empty()
+            || !(self.floor.tag_size > 0.)
+            || self
+                .floor
+                .tags
+                .keys()
+                .any(|id| self.rig.markers.contains_key(id))
+        {
+            return Err("Use distinct floor and kart tag IDs");
+        }
+        if self.path.len() < 3
+            || self.path.len() > 4096
+            || self.path.iter().flatten().any(|x| !x.is_finite())
+            || !self.lane_width.is_finite()
+            || self.lane_width <= self.rig.kart_width
+        {
+            return Err("Draw a closed path with at least three points and enough clearance");
+        }
+        if self
+            .path
+            .iter()
+            .zip(self.path.iter().cycle().skip(1))
+            .any(|(a, b)| (a[0] - b[0]).hypot(a[1] - b[1]) < 0.001)
+        {
+            return Err("Path contains coincident points");
+        }
+        Ok(())
+    }
+}

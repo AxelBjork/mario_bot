@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Bot</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module">
+  import init, { start } from '/pkg/kart_phone.js';
+  init().then(start).catch(error => {
+    document.querySelector('#status').textContent = String(error);
+  });
+</script>
+</head>
+<body>
+<main>
+  <header><h1>Mario Bot</h1><p id="status" role="status">Loading control app…</p></header>
+  <div class="layout">
+    <section aria-label="Live camera">
+      <div class="preview"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+      <p id="tracking">Waiting for camera</p>
+      <button id="camera">Start camera</button>
+    </section>
+    <section aria-label="Driving">
+      <h2>Drive</h2>
+      <p id="ble">BuWizz disconnected</p>
+      <button id="connect">Connect BuWizz</button>
+      <button id="centre">Set steering centre</button>
+      <button id="arm">Arm automatic</button>
+      <button id="stop" class="stop">Stop</button>
+      <h3>Manual bench control</h3>
+      <p>Raise the wheels. Hold a button to move. Release to stop.</p>
+      <div class="manual">
+        <button id="left">Steer left</button><button id="forward">Drive forward</button><button id="right">Steer right</button>
+      </div>
+      <button id="record">Start recording</button>
+    </section>
+  </div>
+  <details open>
+    <summary>Course setup</summary>
+    <div class="layout">
+      <section>
+        <h3>Camera calibration</h3>
+        <p><a href="/board.html">Print the calibration board and course tags</a></p>
+        <label>Board tag size (m) <input id="board-size" type="number" step="0.001" value="0.045"></label>
+        <label>Board pitch (m) <input id="board-pitch" type="number" step="0.001" value="0.059"></label>
+        <button id="cal-view">Add calibration view</button><button id="calibrate">Calibrate</button><button id="clear-cal">Clear views</button>
+        <h3>Floor scan</h3>
+        <label>Floor tag size (m) <input id="tag-size" type="number" step="0.001" value="0.045"></label>
+        <button id="scan-view">Add scan view</button><button id="map">Build map</button><button id="clear-scan">Clear views</button>
+        <h3>Kart settings</h3>
+        <label for="rig">Measured rig and motor calibration (JSON)</label>
+        <textarea id="rig" rows="8" spellcheck="false"></textarea>
+        <button id="save-rig">Apply rig</button>
+      </section>
+      <section>
+        <h3>Virtual track</h3>
+        <p>Click the map in driving order to draw a closed path.</p>
+        <canvas id="map-view" width="560" height="360"></canvas>
+        <label>Lane width (m) <input id="lane" type="number" step="0.01" value="0.55"></label>
+        <button id="undo">Undo point</button><button id="clear-path">Clear path</button><button id="save-course">Use and save course</button>
+        <label for="course">Saved course JSON</label>
+        <textarea id="course" rows="3" spellcheck="false"></textarea>
+        <button id="load-course">Load course JSON</button>
+      </section>
+    </div>
+  </details>
+</main>
+</body>
+</html>
