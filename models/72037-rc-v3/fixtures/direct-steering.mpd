@@ -1,0 +1,180 @@
+0 FILE direct-steering.ldr
+0 V3 stand-alone direct steering module
+0 BFC CERTIFY CCW
+0 // longitudinal rail -1
+1 0 -100 20 320 1 0 0 0 1 0 0 0 1 32278.dat
+0 // longitudinal rail 1
+1 0 100 20 320 1 0 0 0 1 0 0 0 1 32278.dat
+0 // lower kingpin crossbeam
+1 72 0 40 520 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // upper kingpin crossbeam
+1 72 0 0 520 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // front lower rail -1
+1 0 -100 40 460 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front rail extension -1
+1 0 -100 20 500 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail -1
+1 0 -80 20 560 1 0 0 0 1 0 0 0 1 32316.dat
+0 // narrow nose kingpin splice -1
+1 1 -80 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front rail overlay -1
+1 15 -100 0 460 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front splice pin -1
+1 0 -100 10 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin -1/440
+1 1 -100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin -1/460
+1 1 -100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front extension splice -1
+1 0 -100 10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear motor support side pin -1
+1 0 -100 30 500 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // kingpin bridge through-pin -1
+1 1 -100 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front lower rail 1
+1 0 100 40 460 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front rail extension 1
+1 0 100 20 500 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail 1
+1 0 80 20 560 1 0 0 0 1 0 0 0 1 32316.dat
+0 // narrow nose kingpin splice 1
+1 1 80 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front rail overlay 1
+1 15 100 0 460 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front splice pin 1
+1 0 100 10 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin 1/440
+1 1 100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin 1/460
+1 1 100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front extension splice 1
+1 0 100 10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear motor support side pin 1
+1 0 100 30 500 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // kingpin bridge through-pin 1
+1 1 100 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // rear motor support bottom crossbeam
+1 72 0 40 500 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // motor bridge
+1 72 0 -60 520 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // positive steering stop crossbar
+1 72 0 0 540 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // motor bridge wing -1/-40
+1 72 -60 -40 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge wing -1/-20
+1 72 -60 -20 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge through-pin -1
+1 1 -60 -20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor bridge upper pin -1/40
+1 0 -40 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge upper pin -1/80
+1 0 -80 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop beam anchoring pin -1
+1 0 -80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge wing 1/-40
+1 72 60 -40 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge wing 1/-20
+1 72 60 -20 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge through-pin 1
+1 1 60 -20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor bridge upper pin 1/40
+1 0 40 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge upper pin 1/80
+1 0 80 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop beam anchoring pin 1
+1 0 80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // removable nose mount beam
+1 72 0 0 580 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // nose mount beam pin -1
+1 0 -80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose mount beam pin 1
+1 0 80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // left steering knuckle
+1 72 -140 20 540 0 0 1 1 0 0 0 1 0 42003.dat
+0 // left short kingpin
+1 0 -140 10.5 520 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // left lower kingpin collar
+1 71 -140 55 520 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left upper kingpin collar
+1 71 -140 -35 520 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left steering arm -25
+1 0 -140 -25 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // left steering arm -15
+1 0 -140 -15 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // left tie outer pin
+1 71 -140 -30 560 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // left tie axle collar -55
+1 71 -140 -55 560 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left tie axle collar -5
+1 71 -140 -5 560 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left spindle
+1 14 -194.5 20 540 1 0 0 0 1 0 0 0 1 44294.dat
+0 // left spindle inner collar
+1 71 -125 20 540 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle inner spacer
+1 71 -160 20 540 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left front rim
+1 0 -190 20 540 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left front tyre
+1 256 -190 20 540 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left front cap thrust collar
+1 71 -220 20 540 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left front hubcap adapter
+1 72 -254 20 540 0 1 0 1 0 0 0 0 -1 6143.dat
+0 // left stock front hubcap (plain CAD geometry)
+1 14 -270 20 540 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // right steering knuckle
+1 72 140 20 540 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right short kingpin
+1 0 140 10.5 520 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // right lower kingpin collar
+1 71 140 55 520 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right upper kingpin collar
+1 71 140 -35 520 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right steering arm -25
+1 0 140 -25 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // right steering arm -15
+1 0 140 -15 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // right tie outer pin
+1 71 140 -30 560 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // right tie axle collar -55
+1 71 140 -55 560 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right tie axle collar -5
+1 71 140 -5 560 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right spindle
+1 14 194.5 20 540 1 0 0 0 1 0 0 0 1 44294.dat
+0 // right spindle inner collar
+1 71 125 20 540 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle inner spacer
+1 71 160 20 540 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right front rim
+1 0 190 20 540 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right front tyre
+1 256 190 20 540 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right front cap thrust collar
+1 71 220 20 540 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right front hubcap adapter
+1 72 254 20 540 0 -1 0 1 0 0 0 0 1 6143.dat
+0 // right stock front hubcap (plain CAD geometry)
+1 14 270 20 540 0 -1 0 1 0 0 0 0 1 35394.dat
+0 // Powered Up steering motor
+1 72 0 -80 520 1 0 0 0 0 -1 0 1 0 22169.dat
+0 // steering motor mount pin -20
+1 0 -20 -70 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor mount pin 20
+1 0 20 -70 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor shaft
+1 0 0 -30 520 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // steering shaft lower retainer
+1 71 0 15 520 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // central crank -25
+1 0 0 -25 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // central crank -15
+1 0 0 -15 520 1 0 0 0 1 0 0 0 1 6632.dat
+0 // central follower and stop axle
+1 71 0 -30 560 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // central follower collar
+1 71 0 -55 560 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // continuous steering tie bar
+1 0 0 -40 560 0 0 1 0 1 0 -1 0 0 32278.dat
+0 NOFILE

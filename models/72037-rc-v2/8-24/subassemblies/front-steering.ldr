@@ -1,0 +1,110 @@
+0 72037 RC front steering
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/revision.py. All positions are in LDraw units.
+0 // left steering knuckle
+1 72 -140 20 520 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right steering knuckle
+1 72 140 20 520 0 0 1 1 0 0 0 1 0 42003.dat
+0 STEP
+0 // left short kingpin
+1 0 -140 10.5 500 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // left lower kingpin collar
+1 71 -140 55 500 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left upper kingpin collar
+1 71 -140 -35 500 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right short kingpin
+1 0 140 10.5 500 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // right lower kingpin collar
+1 71 140 55 500 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right upper kingpin collar
+1 71 140 -35 500 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // left steering arm -25
+1 0 -140 -25 500 1 0 0 0 1 0 0 0 1 6632.dat
+0 // left steering arm -15
+1 0 -140 -15 500 1 0 0 0 1 0 0 0 1 6632.dat
+0 // right steering arm -25
+1 0 140 -25 500 1 0 0 0 1 0 0 0 1 6632.dat
+0 // right steering arm -15
+1 0 140 -15 500 1 0 0 0 1 0 0 0 1 6632.dat
+0 STEP
+0 // left tie outer pin
+1 71 -140 -30 540 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // left tie axle collar -55
+1 71 -140 -55 540 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left tie axle collar -5
+1 71 -140 -5 540 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left tie inner pin
+1 0 -60 -30 540 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // left tie rod
+1 0 -100 -40 540 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // right tie outer pin
+1 71 140 -30 540 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // right tie axle collar -55
+1 71 140 -55 540 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right tie axle collar -5
+1 71 140 -5 540 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right tie inner pin
+1 0 60 -30 540 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // right tie rod
+1 0 100 -40 540 0 0 1 0 1 0 -1 0 0 32316.dat
+0 STEP
+0 // rack drive pinion
+1 1 0 -40 540 1 0 0 0 1 0 0 0 1 69778.dat
+0 // rack drive axle
+1 0 0 -40 550 0 0 -1 0 1 0 1 0 0 3706.dat
+0 // rack pinion front bearing
+1 72 0 -40 560 0 0 1 1 0 0 0 1 0 32523.dat
+0 // rack pinion front retainer
+1 71 0 -40 575 1 0 0 0 1 0 0 0 1 32123b.dat
+0 // rack cross slide
+1 0 0 -20 540 1 0 0 0 1 0 0 0 1 87761.dat
+0 STEP
+0 // left spindle
+1 0 -194.5 20 520 1 0 0 0 1 0 0 0 1 44294.dat
+0 // left spindle inner collar
+1 71 -125 20 520 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle inner spacer
+1 71 -160 20 520 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // right spindle
+1 0 194.5 20 520 1 0 0 0 1 0 0 0 1 44294.dat
+0 // right spindle inner collar
+1 71 125 20 520 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle inner spacer
+1 71 160 20 520 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+0 // Powered Up steering motor
+1 72 0 -40 500 -1 0 0 0 1 0 0 0 -1 22169.dat
+0 // pinion bearing right-angle support -1
+1 72 -20 -40 580 0 0 1 0 1 0 -1 0 0 15100.dat
+0 // pinion bearing support spacer -1
+1 72 -20 -20 580 1 0 0 0 1 0 0 0 1 18654.dat
+0 // pinion bearing support pin -1
+1 1 -20 -20 580 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // pinion bearing right-angle support 1
+1 72 20 -40 580 0 0 1 0 1 0 -1 0 0 15100.dat
+0 // pinion bearing support spacer 1
+1 72 20 -20 580 1 0 0 0 1 0 0 0 1 18654.dat
+0 // pinion bearing support pin 1
+1 1 20 -20 580 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left front rim
+1 0 -190 20 520 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left front tyre
+1 256 -190 20 520 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left front cap thrust collar
+1 71 -220 20 520 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left front hubcap adapter
+1 72 -254 20 520 0 1 0 1 0 0 0 0 -1 6143.dat
+0 // left stock front hubcap (plain CAD geometry)
+1 14 -270 20 520 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // right front rim
+1 0 190 20 520 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right front tyre
+1 256 190 20 520 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right front cap thrust collar
+1 71 220 20 520 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right front hubcap adapter
+1 72 254 20 520 0 -1 0 1 0 0 0 0 1 6143.dat
+0 // right stock front hubcap (plain CAD geometry)
+1 14 270 20 520 0 -1 0 1 0 0 0 0 1 35394.dat

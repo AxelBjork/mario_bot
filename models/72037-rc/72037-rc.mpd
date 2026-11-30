@@ -1,0 +1,593 @@
+0 FILE 72037-rc.ldr
+0 72037 Mario & Standard Kart RC chassis
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // +Z forward, +Y down. CAD prototype. See validation.json.
+0 // Reuse the stock Mario assembly, including the bottom plate shown here.
+0 // Full stock Mario geometry and the flexible cables are outside this CAD model.
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 floor.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 drive-left.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 drive-right.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 hub-and-seat.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 steering-frame.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 steering-linkage.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 trim.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 stock-mario-interface.ldr
+0 NOFILE
+0 FILE floor.ldr
+0 72037 RC floor
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // underbrace -20
+1 0 0 62 -20 1 0 0 0 1 0 0 0 1 92438.dat
+0 // underbrace 140
+1 0 0 62 140 1 0 0 0 1 0 0 0 1 92438.dat
+0 STEP
+0 // rear floor left
+1 72 -160 54 20 0 0 -1 0 1 0 1 0 0 3029.dat
+0 // rear floor right
+1 72 160 54 20 0 0 -1 0 1 0 1 0 0 3029.dat
+0 // rear floor -60
+1 72 0 54 -60 1 0 0 0 1 0 0 0 1 3029.dat
+0 // rear floor 20
+1 72 0 54 20 1 0 0 0 1 0 0 0 1 3029.dat
+0 // rear floor 100
+1 72 0 54 100 1 0 0 0 1 0 0 0 1 3029.dat
+0 // front floor 200
+1 72 0 54 200 1 0 0 0 1 0 0 0 1 3036.dat
+0 // front floor 320
+1 72 0 54 320 1 0 0 0 1 0 0 0 1 3036.dat
+0 // nose floor
+1 72 0 54 440 0 0 -1 0 1 0 1 0 0 3032.dat
+0 // front floor outrigger -80
+1 0 -80 62 360 1 0 0 0 1 0 0 0 1 3031.dat
+0 // front floor edge -80
+1 72 -90 54 360 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // front floor fill -80
+1 72 -70 54 390 1 0 0 0 1 0 0 0 1 3024.dat
+0 // front floor outrigger 80
+1 0 80 62 360 1 0 0 0 1 0 0 0 1 3031.dat
+0 // front floor edge 80
+1 72 90 54 360 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // front floor fill 80
+1 72 70 54 390 1 0 0 0 1 0 0 0 1 3024.dat
+0 STEP
+0 // front reinforcing plate
+1 0 0 62 340 0 0 -1 0 1 0 1 0 0 3029.dat
+0 NOFILE
+0 FILE drive-left.ldr
+0 72037 RC drive left
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // drive-left bearing tower 150.0/46
+1 72 -150 46 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-left bearing tower 150.0/38
+1 72 -150 38 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-left bearing tower 150.0/14
+1 72 -150 14 -60 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // drive-left bearing tower 150.0/-10
+1 72 -150 -10 -60 0 0 -1 0 1 0 1 0 0 3701.dat
+0 // drive-left bearing tower 190.0/46
+1 72 -190 46 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-left bearing tower 190.0/38
+1 72 -190 38 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-left bearing tower 190.0/14
+1 72 -190 14 -60 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // drive-left bearing tower 190.0/-10
+1 72 -190 -10 -60 0 0 -1 0 1 0 1 0 0 3701.dat
+0 STEP
+0 // drive-left floor anchor
+1 0 -170 30 60 0 0 -1 0 1 0 1 0 0 3894.dat
+0 STEP
+0 // drive-left motor
+1 71 -70 0 0 0 0 -1 0 1 0 1 0 0 t1190c01.dat
+0 // drive-left motor rail -40
+1 0 -130 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-left motor pin -40/1
+1 0 -120 -40 0 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin -40/2
+1 0 -120 -40 20 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin -40/3
+1 0 -120 -40 100 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin -40/4
+1 0 -120 -40 120 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor rail 40
+1 0 -130 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-left motor pin 40/1
+1 0 -120 40 0 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin 40/2
+1 0 -120 40 20 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin 40/3
+1 0 -120 40 100 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left motor pin 40/4
+1 0 -120 40 120 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // drive-left rail brace 40
+1 72 -150 0 40 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-left upper brace pin 40
+1 0 -140 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left lower triple brace pin 40
+1 1 -150 40 40 -1 0 0 0 1 0 0 0 -1 42924.dat
+0 // drive-left rail brace 80
+1 72 -150 0 80 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-left upper brace pin 80
+1 0 -140 -40 80 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left lower triple brace pin 80
+1 1 -150 40 80 -1 0 0 0 1 0 0 0 -1 42924.dat
+0 STEP
+0 // drive-left input axle
+1 0 -160 0 -40 1 0 0 0 1 0 0 0 1 3706.dat
+0 // drive-left input inner collar
+1 71 -135 0 -40 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // drive-left input outer collar
+1 71 -210 0 -40 0 0 -1 0 1 0 1 0 0 3713.dat
+0 STEP
+0 // drive-left wheel axle
+1 0 -198.5 0 -80 1 0 0 0 0.9914449 -0.1305262 0 0.1305262 0.9914449 3707.dat
+0 STEP
+0 // drive-left gear bridge pedestal 150.0/-90.0
+1 72 -150 -34 -90 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-left gear bridge pedestal 190.0/-90.0
+1 72 -190 -34 -90 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-left gear bridge -90.0
+1 72 -170 -42 -90 1 0 0 0 1 0 0 0 1 3623.dat
+0 // drive-left gear bridge pedestal 150.0/-30.0
+1 72 -150 -34 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-left gear bridge pedestal 190.0/-30.0
+1 72 -190 -34 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-left gear bridge -30.0
+1 72 -170 -42 -30 1 0 0 0 1 0 0 0 1 3623.dat
+0 // drive-left 24 tooth gear
+1 71 -170 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 3648b.dat
+0 STEP
+0 // drive-left 8 tooth pinion
+1 72 -170 0 -40 0 0 -1 0 1 0 1 0 0 10928.dat
+0 // drive-left wheel inboard collar
+1 71 -135 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 32123b.dat
+0 // drive-left wheel outer spacer
+1 71 -210 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 3713.dat
+0 // drive-left wheel spacer half
+1 71 -225 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 32123b.dat
+0 // drive-left wheel hubcap spacer
+1 71 -260 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 3713.dat
+0 // drive-left rim
+1 0 -253 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 15038.dat
+0 // drive-left tyre
+1 256 -250 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 44771.dat
+0 // drive-left rear hubcap adapter
+1 71 -278 0 -80 0 1 0 0.9914449 0 0.1305262 0.1305262 0 -0.9914449 4032b.dat
+0 // drive-left stock rear hubcap (plain CAD geometry)
+1 14 -286 0 -80 0 1 0 0.9914449 0 0.1305262 0.1305262 0 -0.9914449 44375b.dat
+0 NOFILE
+0 FILE drive-right.ldr
+0 72037 RC drive right
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // drive-right bearing tower 150.0/46
+1 72 150 46 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-right bearing tower 150.0/38
+1 72 150 38 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-right bearing tower 150.0/14
+1 72 150 14 -60 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // drive-right bearing tower 150.0/-10
+1 72 150 -10 -60 0 0 -1 0 1 0 1 0 0 3701.dat
+0 // drive-right bearing tower 190.0/46
+1 72 190 46 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-right bearing tower 190.0/38
+1 72 190 38 -60 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // drive-right bearing tower 190.0/14
+1 72 190 14 -60 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // drive-right bearing tower 190.0/-10
+1 72 190 -10 -60 0 0 -1 0 1 0 1 0 0 3701.dat
+0 STEP
+0 // drive-right floor anchor
+1 0 170 30 60 0 0 -1 0 1 0 1 0 0 3894.dat
+0 STEP
+0 // drive-right motor
+1 71 70 0 0 0 0 1 0 -1 0 1 0 0 t1190c01.dat
+0 // drive-right motor rail -40
+1 0 130 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right motor pin -40/1
+1 0 120 -40 0 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin -40/2
+1 0 120 -40 20 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin -40/3
+1 0 120 -40 100 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin -40/4
+1 0 120 -40 120 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor rail 40
+1 0 130 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right motor pin 40/1
+1 0 120 40 0 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin 40/2
+1 0 120 40 20 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin 40/3
+1 0 120 40 100 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right motor pin 40/4
+1 0 120 40 120 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // drive-right rail brace 40
+1 72 150 0 40 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right upper brace pin 40
+1 0 140 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right lower triple brace pin 40
+1 1 150 40 40 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right rail brace 80
+1 72 150 0 80 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right upper brace pin 80
+1 0 140 -40 80 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right lower triple brace pin 80
+1 1 150 40 80 1 0 0 0 1 0 0 0 1 42924.dat
+0 STEP
+0 // drive-right input axle
+1 0 160 0 -40 1 0 0 0 1 0 0 0 1 3706.dat
+0 // drive-right input inner collar
+1 71 135 0 -40 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // drive-right input outer collar
+1 71 210 0 -40 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+0 // drive-right wheel axle
+1 0 198.5 0 -80 1 0 0 0 0.9914449 -0.1305262 0 0.1305262 0.9914449 3707.dat
+0 STEP
+0 // drive-right gear bridge pedestal 150.0/-90.0
+1 72 150 -34 -90 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-right gear bridge pedestal 190.0/-90.0
+1 72 190 -34 -90 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-right gear bridge -90.0
+1 72 170 -42 -90 1 0 0 0 1 0 0 0 1 3623.dat
+0 // drive-right gear bridge pedestal 150.0/-30.0
+1 72 150 -34 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-right gear bridge pedestal 190.0/-30.0
+1 72 190 -34 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 // drive-right gear bridge -30.0
+1 72 170 -42 -30 1 0 0 0 1 0 0 0 1 3623.dat
+0 // drive-right 24 tooth gear
+1 71 170 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3648b.dat
+0 STEP
+0 // drive-right 8 tooth pinion
+1 72 170 0 -40 0 0 1 0 1 0 -1 0 0 10928.dat
+0 // drive-right wheel inboard collar
+1 71 135 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right wheel outer spacer
+1 71 210 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3713.dat
+0 // drive-right wheel spacer half
+1 71 225 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right wheel hubcap spacer
+1 71 260 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3713.dat
+0 // drive-right rim
+1 0 253 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 15038.dat
+0 // drive-right tyre
+1 256 250 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 44771.dat
+0 // drive-right rear hubcap adapter
+1 71 278 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 4032b.dat
+0 // drive-right stock rear hubcap (plain CAD geometry)
+1 14 286 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 44375b.dat
+0 NOFILE
+0 FILE hub-and-seat.ldr
+0 72037 RC hub and seat
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // hub-side -1 30/180
+1 72 -50 30 180 0 0 -1 0 1 0 1 0 0 3004.dat
+0 // hub-side -1 6/180
+1 72 -50 6 180 0 0 -1 0 1 0 1 0 0 3700.dat
+0 // hub-side -1 30/340
+1 72 -50 30 340 0 0 -1 0 1 0 1 0 0 3004.dat
+0 // hub-side -1 6/340
+1 72 -50 6 340 0 0 -1 0 1 0 1 0 0 3700.dat
+0 // hub-side -1 30/240
+1 72 -50 30 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side -1 6/240
+1 72 -50 6 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side -1 -18/240
+1 72 -50 -18 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side -1 -42/240
+1 72 -50 -42 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side -1 -50/240
+1 72 -50 -50 240 0 0 -1 0 1 0 1 0 0 3710.dat
+0 // hub-side 1 30/180
+1 72 50 30 180 0 0 -1 0 1 0 1 0 0 3004.dat
+0 // hub-side 1 6/180
+1 72 50 6 180 0 0 -1 0 1 0 1 0 0 3700.dat
+0 // hub-side 1 30/340
+1 72 50 30 340 0 0 -1 0 1 0 1 0 0 3004.dat
+0 // hub-side 1 6/340
+1 72 50 6 340 0 0 -1 0 1 0 1 0 0 3700.dat
+0 // hub-side 1 30/240
+1 72 50 30 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side 1 6/240
+1 72 50 6 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side 1 -18/240
+1 72 50 -18 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side 1 -42/240
+1 72 50 -42 240 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // hub-side 1 -50/240
+1 72 50 -50 240 0 0 -1 0 1 0 1 0 0 3710.dat
+0 STEP
+0 // hub pin -1/340.0
+1 0 -40 16 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub pin -1/180.0
+1 0 -40 16 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub pin 1/340.0
+1 0 40 16 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub pin 1/180.0
+1 0 40 16 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // BuWizz hub
+1 0 0 -26 260 1 0 0 0 1 0 0 0 1 t1116c01.dat
+0 STEP
+0 // removable 6x4 seat deck
+1 0 0 -58 240 1 0 0 0 1 0 0 0 1 3032.dat
+0 NOFILE
+0 FILE steering-frame.ldr
+0 72037 RC steering frame
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // steering anchor -80
+1 14 -80 30 360 0 0 -1 0 1 0 1 0 0 39789.dat
+0 // fore-aft anchor beam -80
+1 0 -80 10 380 1 0 0 0 1 0 0 0 1 32316.dat
+0 // anchor tile -80/-80
+1 0 -80 22 340 1 0 0 0 1 0 0 0 1 15535.dat
+0 // anchor axle -80/-80
+1 71 -80 20 340 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // anchor half bush -80/-80
+1 71 -80 -5 340 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // anchor tile -80/-40
+1 0 -80 22 380 1 0 0 0 1 0 0 0 1 15535.dat
+0 // anchor axle -80/-40
+1 71 -80 20 380 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // anchor half bush -80/-40
+1 71 -80 -5 380 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge and anchor axle -80
+1 0 -80 -15 420 0 -1 0 1 0 0 0 0 1 3707.dat
+0 // anchor column spacer -80/25
+1 71 -80 25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // anchor column spacer -80/55
+1 71 -80 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // steering anchor 80
+1 14 80 30 360 0 0 -1 0 1 0 1 0 0 39789.dat
+0 // fore-aft anchor beam 80
+1 0 80 10 380 1 0 0 0 1 0 0 0 1 32316.dat
+0 // anchor tile 80/-80
+1 0 80 22 340 1 0 0 0 1 0 0 0 1 15535.dat
+0 // anchor axle 80/-80
+1 71 80 20 340 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // anchor half bush 80/-80
+1 71 80 -5 340 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // anchor tile 80/-40
+1 0 80 22 380 1 0 0 0 1 0 0 0 1 15535.dat
+0 // anchor axle 80/-40
+1 71 80 20 380 0 -1 0 1 0 0 0 0 1 4519.dat
+0 // anchor half bush 80/-40
+1 71 80 -5 380 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge and anchor axle 80
+1 0 80 -15 420 0 -1 0 1 0 0 0 0 1 3707.dat
+0 // anchor column spacer 80/25
+1 71 80 25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // anchor column spacer 80/55
+1 71 80 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // bottom front crossbeam
+1 72 0 40 420 0 0 1 0 1 0 -1 0 0 41239.dat
+0 STEP
+0 // crossbeam column axle -60
+1 0 -60 15 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // crossbeam column axle 60
+1 0 60 15 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 STEP
+0 // top front crossbeam
+1 72 0 -10 420 0 0 1 0 1 0 -1 0 0 41239.dat
+0 STEP
+0 // steering stop brace
+1 0 0 30 380 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // steering stop brace pin -20
+1 0 -20 20 380 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering stop arm -20
+1 72 -20 10 400 1 0 0 0 1 0 0 0 1 32523.dat
+0 // stop arm fixing pin -20
+1 0 -20 0 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop post -20
+1 71 -20 0 400 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // steering stop brace pin 20
+1 0 20 20 380 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering stop arm 20
+1 72 20 10 400 1 0 0 0 1 0 0 0 1 32523.dat
+0 // stop arm fixing pin 20
+1 0 20 0 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop post 20
+1 71 20 0 400 0 -1 0 1 0 0 0 0 1 3673.dat
+0 STEP
+0 // motor front crossbeam
+1 72 0 -70 420 0 0 1 0 1 0 -1 0 0 41239.dat
+0 // motor bridge spacer -80/-85
+1 71 -80 -85 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer -80/-50
+1 71 -80 -50 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge spacer -80/-30
+1 71 -80 -30 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge axle -40
+1 0 -40 -40 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // motor bridge spacer -40/5
+1 71 -40 5 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer -40/-85
+1 71 -40 -85 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer -40/-50
+1 71 -40 -50 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge spacer -40/-30
+1 71 -40 -30 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge axle 40
+1 0 40 -40 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 // motor bridge spacer 40/5
+1 71 40 5 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer 40/-85
+1 71 40 -85 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer 40/-50
+1 71 40 -50 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge spacer 40/-30
+1 71 40 -30 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge spacer 80/-85
+1 71 80 -85 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // motor bridge spacer 80/-50
+1 71 80 -50 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // motor bridge spacer 80/-30
+1 71 80 -30 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 STEP
+0 // crossbeam spacer -60/-25
+1 71 -60 -25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // crossbeam spacer -60/10
+1 71 -60 10 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // crossbeam spacer -60/25
+1 71 -60 25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // crossbeam spacer -60/55
+1 71 -60 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // crossbeam spacer 60/-25
+1 71 60 -25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // crossbeam spacer 60/10
+1 71 60 10 420 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // crossbeam spacer 60/25
+1 71 60 25 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // crossbeam spacer 60/55
+1 71 60 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 NOFILE
+0 FILE steering-linkage.ldr
+0 72037 RC steering linkage
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // left knuckle
+1 72 -120 16 440 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right knuckle
+1 72 120 16 440 0 0 1 1 0 0 0 1 0 42003.dat
+0 STEP
+0 // left kingpin
+1 0 -120 10 420 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // left kingpin upper collar
+1 71 -120 -45 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left kingpin collar
+1 71 -120 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right kingpin
+1 0 120 10 420 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // right kingpin upper collar
+1 71 120 -45 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right kingpin collar
+1 71 120 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // left front spindle
+1 0 -160 16 440 1 0 0 0 1 0 0 0 1 3706.dat
+0 // left spindle inner collar
+1 71 -105 16 440 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle spacer inboard
+1 71 -140 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left spindle spacer outboard
+1 71 -160 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // right front spindle
+1 0 160 16 440 1 0 0 0 1 0 0 0 1 3706.dat
+0 // right spindle inner collar
+1 71 105 16 440 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle spacer inboard
+1 71 140 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right spindle spacer outboard
+1 71 160 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+0 // steering crank and stop lever
+1 0 0 -30 420 1 0 0 0 1 0 0 0 1 7229.dat
+0 // left steering crank
+1 72 -120 -30 420 1 0 0 0 1 0 0 0 1 60483.dat
+0 // right steering crank
+1 72 120 -30 420 1 0 0 0 1 0 0 0 1 60483.dat
+0 STEP
+0 // continuous tie bar
+1 72 0 -50 440 0 0 1 0 1 0 -1 0 0 41239.dat
+0 // tie bar pin -120
+1 71 -120 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // tie bar pin 0
+1 71 0 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // tie bar pin 120
+1 71 120 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 STEP
+0 // moving stop pin
+1 71 0 -20 400 0 -1 0 1 0 0 0 0 1 3673.dat
+0 STEP
+0 // Powered Up steering motor
+1 72 0 -90 420 1 0 0 0 0 -1 0 1 0 22169.dat
+0 // steering motor pin -20.0
+1 0 -20 -80 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor pin 20.0
+1 0 20 -80 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor transfer axle
+1 0 0 -50 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 STEP
+0 // left front hubcap spacer
+1 71 -200 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left front rim
+1 0 -190 16 440 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left front tyre
+1 256 -190 16 440 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left front hubcap adapter
+1 71 -218 16 440 0 1 0 1 0 0 0 0 -1 4032b.dat
+0 // left stock front hubcap (plain CAD geometry)
+1 14 -234 16 440 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // right front hubcap spacer
+1 71 200 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right front rim
+1 0 190 16 440 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right front tyre
+1 256 190 16 440 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right front hubcap adapter
+1 71 218 16 440 0 -1 0 1 0 0 0 0 1 4032b.dat
+0 // right stock front hubcap (plain CAD geometry)
+1 14 234 16 440 0 -1 0 1 0 0 0 0 1 35394.dat
+0 NOFILE
+0 FILE trim.ldr
+0 72037 RC trim
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // blue sill -1
+1 1 -70 30 240 0 0 -1 0 1 0 1 0 0 3009.dat
+0 // white sill trim -1
+1 15 -70 22 240 0 0 -1 0 1 0 1 0 0 3666.dat
+0 // red sill cover -1
+1 4 -70 14 240 0 0 -1 0 1 0 1 0 0 6636.dat
+0 // blue sill 1
+1 1 70 30 240 0 0 -1 0 1 0 1 0 0 3009.dat
+0 // white sill trim 1
+1 15 70 22 240 0 0 -1 0 1 0 1 0 0 3666.dat
+0 // red sill cover 1
+1 4 70 14 240 0 0 -1 0 1 0 1 0 0 6636.dat
+0 STEP
+0 // red front bumper
+1 4 0 30 460 1 0 0 0 1 0 0 0 1 2456.dat
+0 // red front bumper cap
+1 4 0 22 460 1 0 0 0 1 0 0 0 1 3795.dat
+0 // red rear bumper
+1 4 0 30 -80 1 0 0 0 1 0 0 0 1 3007.dat
+0 STEP
+0 // red nose badge plate
+1 4 0 14 500 1 0 0 0 1 0 0 0 1 3958.dat
+0 // stock printed Mario nose badge
+1 15 0 6 500 1 0 0 0 1 0 0 0 1 7212p01.dat
+0 NOFILE
+0 FILE stock-mario-interface.ldr
+0 72037 RC stock mario interface
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // This is the stock figure bottom plate at its installed pose. Build or retain the rest as LEGO steps 419-700.
+0 // Mario bottom plate (stock step 419)
+1 72 0 -66 240 1 0 0 0 1 0 0 0 1 3032.dat
+0 NOFILE

@@ -1,0 +1,38 @@
+{
+  "v2_reported": {
+    "donor_reused": 869,
+    "donor_utilization_percent": 44.06693711967546,
+    "additional_lego_pieces": 213,
+    "distinct_additional_part_ids": 34,
+    "bricklink_purchase_lines": 37,
+    "donor_by_assembly": {
+      "mario": 795,
+      "chassis": 21,
+      "rear_drivetrain": 30,
+      "stock_wheels": 12,
+      "steering_electronics_and_seat": 11
+    },
+    "assembly_allocation_method": "Assign archived donor counts in V2 section order."
+  },
+  "v3": {
+    "donor_reused": 890,
+    "donor_utilization_percent": 45.131845841784994,
+    "donor_by_assembly": {
+      "stock_wheels": 12,
+      "retained_bodywork": 8,
+      "chassis": 21,
+      "rear_drivetrain": 34,
+      "steering_electronics_and_seat": 20,
+      "mario": 795
+    },
+    "donor_remaining": 1082,
+    "additional_lego_pieces": 170,
+    "mechanical_lego_pieces": 169,
+    "distinct_additional_part_ids": 23,
+    "bricklink_purchase_lines": 23,
+    "electronics_units": 4
+  },
+  "procurement_cost_estimate": null,
+  "v2_electronics_88013_in_reported_lego_totals": true,
+  "v3_electronics_88013_in_lego_piece_metric": true
+}

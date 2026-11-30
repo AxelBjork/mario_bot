@@ -1,13 +1,25 @@
 # Mario Bot
 
-Mario Bot is a LEGO kart controlled from Android Chrome. The phone uses its camera to localize the kart on a virtual course and sends commands directly to a BuWizz 3.0 over BLE. A desktop serves the app over HTTPS, calibrates the camera, and builds a floor map from overlapping views of printed tags.
+Mario Bot is a hardware-free Rust simulator for testing a LEGO kart controller on a virtual track. The simulation runs the shared pose filter and trajectory planner with synthetic pose detections and encoder feedback. The hardware design targets Android Chrome and a BuWizz 3.0.
 
-The [technology stack and environment guide](TECH_STACK.md) records the selected architecture, toolchain versions, build instructions, and current validation status. [The original design draft](DESIGN.md) records earlier experiments and hardware assumptions.
+## Run the simulator
 
-The project is still an early scaffold. Run `scripts/smoke-toolchains.sh` to check native Rust/OpenCV, Rust-to-WASM, and Emscripten/OpenCV without hardware. The phone camera, tracking, and BuWizz controls are placeholders.
+Use the repository's Rust toolchain and a native C compiler. The simulator's CLI and HTTPS UI work without OpenCV, Emscripten, camera access, or Bluetooth.
 
-Run `cargo run --locked -p kart-sim` to simulate the cart around a seeded oval course. It reads one initial pose detection, generates later noisy detections and disturbances, and writes driving commands to `runs/demo/result.json` with a matching `runs/demo/result.svg` plot. See [DESIGN.md](DESIGN.md) for no-hardware vision data options.
+```sh
+cargo run --locked
+```
 
-The same binary can serve an interactive HTTPS simulation page. Create a local certificate, then run `cargo run --locked -p kart-sim -- serve`. Open `https://localhost:8444/`, scrub the command timeline, drag numbered course points to reshape the track, drag the map to pan, or Shift-drag to translate the whole path. Track edits recalculate the full trajectory through the Rust controller. See [TECH_STACK.md](TECH_STACK.md) for certificate and server options.
+The bundled oval and initial pose produce a deterministic three-lap run. The CLI saves a command trace and SVG report under `runs/demo/`. Use `--course`, `--pose`, `--output-dir`, `--laps`, and `--seed` to change the scenario.
 
-The shared core now uses an extended Kalman pose filter for encoder odometry and camera pose updates, plus a bounded-curvature planner that can stop and reverse for local recovery. Track edits update the planner's course input; they do not change the estimated kart pose. See [TECH_STACK.md](TECH_STACK.md) for its assumptions and validation limits.
+For the interactive UI, create a local certificate as described in the [technology stack guide](TECH_STACK.md) and run `cargo run --locked -- serve`. Open `https://localhost:8444/` to edit the closed track and play the resulting one-lap simulation.
+
+Run `cargo test --locked` for simulation tests. Run `cargo build --locked && python3 scripts/smoke-sim.py target/debug/kart-sim` for CLI and HTTPS checks using Python 3 and OpenSSL. [DESIGN.md](DESIGN.md) describes the model and validation limits.
+
+## Hardware development
+
+The OpenCV calibration and mapping server, replay tools, and placeholder phone WASM build have their own toolchain checks in `scripts/smoke-toolchains.sh`. See the [technology stack guide](TECH_STACK.md) for setup.
+
+The active [72037 V3 RC conversion](models/72037-rc-v3/README.md) uses fixed 3:1 independent rear drives, a direct steering linkage and donor-first procurement. Start with the [illustrated assembly](models/72037-rc-v3/construction.html), [validation report](models/72037-rc-v3/validation.json) and [commissioning checklist](models/72037-rc-v3/commissioning.md). The geometry review and inventory checks do not replace physical fit and driving tests.
+
+The historical [V2 Technic chassis revision](models/72037-rc-v2/REVIEW.md) uses pinned beams, swappable rear reductions and a horizontal steering motor. The revised CAD package marks rack mesh and physical fit as open. The accepted prototype remains in `models/72037-rc/`.

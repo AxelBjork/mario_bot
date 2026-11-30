@@ -78,11 +78,32 @@ The current software prototype uses a kinematic model and bounded-curvature rece
 
 | Item | Status |
 | --- | --- |
-| LEGO Mario Kart 72037 and BuWizz 3.0 Ultimate Bundle | Proposed purchases |
-| Powered Up steering motor with encoder | Proposed purchase. Check fit, feedback, and steering travel. |
+| LEGO Mario & Standard Kart 72037 | Donor for the original Mario figure, wheels, hubcaps and printed nose badge. |
+| BuWizz 3.0 Pro (`t1116c01.dat`) and two BuWizz Motors (`t1190c01.dat`) | One motor per Power Functions port and rear wheel. These motors provide no drive encoder feedback. |
+| Powered Up Technic L motor 88013 (`22169.dat`) | One vertical position-controlled output drives the single front tie bar. Center Steer calibration is open. |
 | Technic construction parts | Available |
 | Android phone, desktop, and Wi-Fi | Available |
 | ArUco track anchors and kart marker | To print |
+
+### 72037 rolling chassis
+
+The [RC assembly](models/72037-rc/72037-rc.mpd) uses two independent 8:24 spur reductions, each between two bearing towers. The low central BuWizz hub sits under a removable 6×4 deck matching the bottom plate of the stock Mario assembly. The front axle uses two kingpins and a parallel-steering tie bar powered by the 88013. The conversion retains the original wheel, tire, hubcap and nose badge parts and uses a replacement floor, seat mount, and body trim. Manual operation uses the BuWizz app. The simulator and odometry still rely on drive encoder data.
+
+On 2026-11-30, the Python checks used official LDraw meshes to test pin and axle seats, keyed phase, fitted spur gears and distinct drive shafts. Both gear pairs completed a 181-sample sweep through one tooth period at a 40 LDU center distance. The steering sweep sampled 66 poses between modeled hard stops at approximately ±16.13°. The initial command limit is ±13°. The 208 mm wheelbase and 68.8 mm nominal rear tire imply a loaded motor speed of about 1,157–2,313 rpm for the 5–10 km/h target. No loaded speed, steering torque, or stopping distance has been measured. [Validation report](models/72037-rc/validation.json)
+
+Physical work starts with clamping and play checks on the raised chassis. Verify Mario’s fit and retention, forward and reverse axle and hubcap retention, cable routing, connector and charging access, center calibration and remote stop behavior. Then record vehicle mass, wheel loads, steering range, port current, motor temperature and speed on a level surface. The report records the modeled Mario mounting surface and the pending whole-figure clearance check. [Construction sequence](models/72037-rc/construction.html)
+
+### Pinned Technic chassis revision
+
+V2 retains the two independent drives and puts the gears in pinned cages at 16 mm centre distance. The three rear bearing stations span 24 mm, with 16 mm from the outer support to the stock tyre centre. The chassis uses longitudinal rails and pinned transverse members. The original steering and both rear transmissions can be reviewed in the [prototype comparison](models/72037-rc-v2/CHANGELOG.md).
+
+The horizontal 88013 drives a short rack and two equal tie rods. The equivalent angle is approximately ±25° at the command limits. The nominal mounting position shows modeled tooth contact between the steering rack and pinion. The two rear ratios completed full-rotation CAD checks. Mario foot clearance remains open because the figure is represented by padded estimates around the original base. The charging and power-button approaches clear the modeled chassis with the removable seat top lifted. Verified CAD measurements, mass and bearing-load estimates, and the unresolved bench checks are in the [8:24 validation report](models/72037-rc-v2/8-24/validation.json) and [12:20 validation report](models/72037-rc-v2/12-20/validation.json).
+
+### Active V3 donor-first conversion
+
+V3 retains V2's reinforced rear cages and uses a fixed 8T/24T reduction on the rear drives. The front uses three equal 40 LDU arms and one translating tie bar. The direct linkage removes the V2 steering gear intersection. Omitting the two skids also clears both front kingpin splice collisions without shortening the structural pins. The model extends the wheelbase to 248 mm and adds a detachable donor nose.
+
+V3 allocates all 795 Mario pieces and all twelve original wheel components before the remaining donor inventory. The CAD model includes partial lower-figure references and separate pose envelopes. The final parts list is pending exact figure clearance and confirmation of the selected rearward motor sockets on actual hardware. Bench commissioning starts with low PWM, independent motor direction and hand-tested steering stops. The [V3 decision report](models/72037-rc-v3/engineering-decisions.md) records the historical alternatives and the [commissioning checklist](models/72037-rc-v3/commissioning.md) records the test sequence.
 
 ## Open decisions
 
@@ -106,8 +127,10 @@ The in-repository smoke check renders one AprilTag 36h11 marker, validates its I
 
 For the next software-only vision milestone, use the synthetic corpus for detector regression and a small selected MILUV experiment for realistic video replay. Keep the smoke test's generated marker as the fast offline check. Do not treat processed tutorial videos with detector overlays as ground truth.
 
-## Cart simulation demo
+## Hardware-free simulation baseline
 
-The `kart-sim` CLI consumes a validated course and one initial map-frame pose. It reuses the core pure-pursuit controller and tracker, while a simple bicycle model produces encoder feedback and ground-truth motion. Steering has a rate limit; two deterministic lateral/yaw disturbances are injected per three-lap run, and periodic noisy pose detections correct the estimate. Commands, poses, detections, and cross-track metrics are written to JSON; an SVG plots the cart and command traces. This exercises the control loop without claiming camera or hardware validation.
+`kart-sim` uses one scenario runner for batch and HTTPS runs. A scenario contains a closed path, lane width, vehicle dimensions and limits, simulated encoder scales, an initial map-frame pose, lap count, and noise seed. The shared controller and pose filter consume the same motion model and odometry types in simulation and replay.
 
-The same binary can serve an HTTPS simulation page. The page receives the bulk command sequence and scrubs it locally while showing the map, driven trail, pose detections, and selected kart pose. Track points can be dragged to reshape the course; Shift-drag translates the complete path, and either edit posts the new course to the Rust simulator for a full trajectory recalculation. Empty-map dragging pans the viewport and the wheel zooms. The page uses the synthetic pose seed and deterministic simulator only; it does not call the camera, BLE, or phone app.
+The simulator uses a 20 ms kinematic bicycle step, ideal speed response, and rate-limited steering. Encoders are quantized, pose observations arrive every 100 ms with seeded noise, and two repeatable lateral and heading disturbances exercise recovery. The planner can reverse during local recovery. Progress projects the simulated rear axle onto the closest path segment, so courses should have a clear, unambiguous loop. Command frames report the pose at the start of each step. The final pose and elapsed time include the last applied command.
+
+The HTTPS UI receives the bundled scenario and complete one-lap trace in one response. Course edits submit a new path and lane width using the configured vehicle model, lap count, and seed. The initial pose moves with the start segment so the kart can start an edited loop even if the whole track moved. The page shows each trace with the track that produced it. Runs terminate on lap completion, five seconds without movement, or their time budget. The model assumes idealized measurements and omits camera image formation, communications delay, and drivetrain dynamics.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72037 RC Technic revision construction preview</title>
+<style>
+body{font:1rem/1.58 system-ui,sans-serif;color:#192538;background:#f3f5f8;margin:0;padding:2rem 1rem}
+main{max-width:59rem;margin:auto;background:white;padding:clamp(1rem,4vw,3rem);border:1px solid #cbd4de}
+img{display:block;max-width:100%;margin:.8rem 0;border:1px solid #cbd4de}
+li{margin:.75rem 0}h1,h2{line-height:1.2}a{color:#075399}aside{background:#fff1d9;padding:1rem}
+</style>
+</head>
+<body><main>
+<h1>72037 RC Technic revision</h1>
+<aside>CAD construction preview. Both ratios have <code>build_ready=false</code>. Read the validation report before using the list for procurement or a powered build.</aside>
+<p>The images show the 8:24 model. The 12:20 variant uses the same mechanical order and a different matching gear pair. Use the named parts in the MPD and the relevant individual assemblies for exact orientations.</p>
+<h2>Chassis and gear drives</h2>
+<ol>
+<li>Prebuild each rear inner cage from the 40490 motor rails, outer cage rails and the front vertical webs. Use the corresponding three-section friction pins across motor, rail and cage. Keep the right and left keyed outputs separate.</li>
+<li>Add the inner bearing rail and preload the two matching gears. Use the 10928/3648 pair for 8:24 or the 69778/69779 pair for 12:20. Both use z stations 40 LDU apart. Thread the input shaft into the motor socket and check cross alignment. Fit the inboard half bushes before enclosing the box.</li>
+<li>Fit the middle bearing and rear cross ties, then pin the outer T-shaped bearing through its middle and upper brace. Insert both axles while the retaining collars are accessible. Fit the outer collars and rotate both gears by hand through repeat cycles. The insertion rows in the JSON identify the side plates that obstruct replacement from outside.</li>
+<li>Pin the two rear cages to the 90-degree connectors and to the left and right main rails. Fit the pinned transverse members, upper strips and front splice plates. Check that each motor-side brace and each transverse pin is fully seated.</li>
+<li>Fit the stock rear rim and tyre on each axle with the unloaded shoulder against its inner spacer. Seat the external collar against the molded rim shoulder. Slide on the keyed round-brick adapter and attach the original rear printed cap following stock step 389.</li>
+</ol>
+<img src="8-24/renders/exploded-drivetrain.png" alt="Exploded view of the 8:24 rear gearbox and wheel stack">
+<h2>Front axle, rack and stops</h2>
+<ol start="6">
+<li>Assemble the front box around its 15L top and bottom beams. Insert the two 42003 cross blocks between them. Feed the kingpins through all vertically aligned bores and fit the lower collars. Fit two thin arms per kingpin over the same cross phase, with the arm ends forward, and add the upper collars.</li>
+<li>Insert each front spindle through its knuckle. Fit the inner half bush and outer spacer, the original rim and tyre, the outer thrust collar and the keyed cap adapter. Attach the original printed front dish to its adapter.</li>
+<li>Fit the horizontal motor on both lateral rails, add its shaft and 12T pinion, and fit the front outboard shaft bearing. Place the rack on its tray before fitting the round side guides and the two stop blocks and their pins. Keep the rack centered. Pin the steering links to the rack. At each pair of stacked arms, use the short axle and two half bushes to capture the outer tie joint.</li>
+<li>Turn the steering shaft by hand through the nominal range and part of the reserve. Investigate the named rack contact and any other interference in the report. Check the stop contact order before running low-power motor calibration.</li>
+</ol>
+<img src="8-24/renders/exploded-steering.png" alt="Exploded view of the horizontal motor, rack, spindle and front box">
+<h2>Hub, seat and figure</h2>
+<ol start="10">
+<li>Pin the BuWizz into its four side mounting seats and join the fork brackets to the transverse rails. Plug one rear motor into each PF port and the 88013 into a Powered Up port. Keep the lead wraps accessible above the cage and away from all shafts. Verify their real reach, outlet and bend radius with the seat off.</li>
+<li>Mount the seat support studs on the Technic rails. Stack the 1×1 bricks, fit the transverse plate and add the removable 6×4 deck. Engage the stock Mario base with all its studs, then inspect feet and hands while sweeping the steering by hand. Remove the figure and the seat top plates for USB-C and power-button access. Confirm access with the actual plug and installed leads.</li>
+<li>With the wheels raised, check low-power steering, motor reversals and emergency stop. Record wheel and axle play, temperature, current and calibration values on both reductions. Follow with progressive light-load and level-floor tests only after the pin seating, figure retention and routing are resolved.</li>
+</ol>
+<p><a href="8-24/validation.json">8:24 validation</a> · <a href="12-20/validation.json">12:20 validation</a> · <a href="REVIEW.md">Package and regeneration commands</a> · <a href="https://www.lego.com/en-us/service/building-instructions/72037">Stock LEGO instructions</a></p>
+</main></body>
+</html>

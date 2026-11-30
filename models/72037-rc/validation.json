@@ -1,0 +1,4839 @@
+{
+  "status": "CAD prototype",
+  "build_ready": false,
+  "cad_checks_passed": true,
+  "physical_test_performed": false,
+  "coordinates": {
+    "positive_x": "right",
+    "positive_y": "down",
+    "positive_z": "front",
+    "unit": "LDraw unit",
+    "nominal_mm_per_ldu": 0.4
+  },
+  "conditions": {
+    "mesh_source": "Official LDraw complete library",
+    "part_sha256": {
+      "10928.dat": "9c2af4f7128bbf5012f458a6cc63626ba65df2549c17f1445c66c17eeb2bc697",
+      "15038.dat": "f1a975a336a9141a8ab24104b816e4a1a856ca8f1ef313e6bde1aae9701b5aa0",
+      "15535.dat": "b4866080c6c7e9b2e525c4b8ae17a589a98f6c320afa64f605974ef914cd091d",
+      "22169.dat": "28aab174b89f9eacdbfb66f43f1768c7a049e1601e8045312d8f65c560c6d907",
+      "2456.dat": "59137cf0481aef7fffd3635459813bae50f67869612f64c88e7fcf6f3fd8d384",
+      "3004.dat": "6e1f7ab7617ba6dd10423ffe5d44dd41d2a8ac3d4faab194310b1c5c5e3c99a1",
+      "3005.dat": "6be5043d0c10b94fc88dabc593e1f8b8f6229a8f06ef287fd546ff859724bec2",
+      "3007.dat": "d23317e10c5a3a5ee95b1a18e06fcfaa39a8c3971f2fe8228bea4ad49bec0183",
+      "3009.dat": "4037ede2ca873cfcbf57a5914b6059986a56af8927e4045c3164249df47762aa",
+      "3010.dat": "7d35e96ae02686571fa59fe3a3ccc8fe7fb2fe79cbc127c736f1751f8468a13f",
+      "3024.dat": "98c1369a1e9f4011a1f96d0d92084550f4061553bd42ef8df669cb2f5074c74e",
+      "3029.dat": "047edcefe9187c6797bad83885713362719d328d8479e6fedcd1e6e9f7edd67a",
+      "3031.dat": "d6fc73e3b142b6323d76ce52adb3b6442c8a1e34d8fdfc53df924c518da7cde7",
+      "3032.dat": "6a334fca1e4dec7d2b2b586d9fbec9440656318ee74a920d28452cc8a1536741",
+      "3036.dat": "3074a0b2952f5d9903ac2fe2196a8110e1553fd245a1d8bc7ccb43f99c654d38",
+      "32073.dat": "2d4c66bf2cbfcb3aca89ddb2fd8ecc50631093f6e3d693ffd6d9ccbd63beadbf",
+      "32123b.dat": "d94f7a46be0ca7dc45e586fc904024ac4ee89011b923ccdcc65a2ea4a3d1a9af",
+      "32316.dat": "321a837bbef296bdff22a2619dc2832eb8f241e9444c753e3a32b466706f42e1",
+      "32523.dat": "37d90eaee5ba21c0c20b25af1b299ae9a17ff945fdbcd3c3fe1d02039c22f3f7",
+      "35394.dat": "6e90a2e4524c5a4f007375ebb0043330330ecd31ddfd0308903cd98e9b961a7b",
+      "3623.dat": "08f74845fceb4b39976d8ba56c0d59970483b8956cc59eb08e9f01ca579467e2",
+      "3648b.dat": "1bad5cfb5cd1a9dee77ad5d0d0aa93fcdaa221419492059980430d4f16dabb98",
+      "3666.dat": "f4fc83d8c3fc1df32c1a217dc09775a99fad1ced348cffc5167f9c6a69aa9bca",
+      "3673.dat": "d846c8c80ecd254b61378e7a40b5b75b243be75de63b2458ac834de988c05b7b",
+      "3700.dat": "6cb6522c580754cf970dad0fae688bb78cb3253a7237038dad83965fe47cfec6",
+      "3701.dat": "8b720a50ed946757a9e7c33f2bf9f67c956ec24da48416c87610ff0048575bcf",
+      "3706.dat": "a45710ed426e853ec856c7a13339ff0e1821d67ffc792b2d931ff57dafb01443",
+      "3707.dat": "e7843fe0f96ce7c6c99cd79bff5ee5d5493e438bfb822f00a739f900bf3374ae",
+      "3710.dat": "1a2d17e3e35750ccf02a54c7aee0cf7485c1c8596492746fc798d341399a3a6e",
+      "3713.dat": "2b813f30e7a6843cbd330035763f6ef904eafc8e7b5395c98332d07e8dfa1c43",
+      "3795.dat": "3a18cdb8f18fe9dba6fae79b525aee17be8bee71ea75fce3a794724d2a9b672f",
+      "3894.dat": "e2f102595716465283cc116bd3ac293fe1c88bca78a6549a3b5b959a0dd85b21",
+      "3958.dat": "9f64b46369f84ca4b172fd1a9e239cfd9bc17801d0999c38ef8847bf683e1dac",
+      "39789.dat": "34a385fdb4d332220edd5021f99c8a136c090db2a07e8c99d4d0708d7121f7be",
+      "4032b.dat": "414bf147c6a7abae12487409f4bc8b4d1fd0acd3aa548baced1ca1cf2bf3bfd1",
+      "40490.dat": "5cc58209caa93e0662d8920293cf62eb23640e5314397c20a80fea2f036bdfca",
+      "41239.dat": "bbcef25c514c9939f5ce641e0015606ae514d715e3a89d2fef0e4bfef1c73fa5",
+      "41897.dat": "e57786e94ce00de265572fae3b2ec07545a2960003697ebc5223db103f2a768b",
+      "42003.dat": "900aabdc44901fc69043f2929704692693cc02f6e1cdc77fb85206db5f21d900",
+      "42924.dat": "fc4235b6958bc6bc23e6e4b93031c4618a4b4edd5827f625da794843ce32cb58",
+      "44375b.dat": "5004c6455d864ecf43efaabe021f4a5b6345fdca517f38723294f334a89f4d60",
+      "44771.dat": "8039b0d8e772d4244540afb5fd7115e4c74a1a1cbd104e0cbe9136b9aa1383f5",
+      "4519.dat": "ecec609013e9d7af63c352cb61d990077c005c4c5453e121b3d192914ab55ff0",
+      "56908.dat": "eae65fc29336fd1071cbe6bc24ed95facd9874b7279e75969070d19851affdd1",
+      "60483.dat": "e9642b7d24f816f62a37ef798e2a7a21377febec2e857ce0ecc4eceb907ca47c",
+      "61332.dat": "aad5098dbfdd4399e30568fba684a7d851b07676e9a709e4f33f483ebab34d67",
+      "6636.dat": "e4bd77135a542e0953fd9d6e08e050911ce920582f0e1020f02bedcd9cbee84d",
+      "7212p01.dat": "18c5fead56b6dbe56d9bc45fc34d106d52a8e9004255d5d83c3c30f8dabc8746",
+      "7229.dat": "f90bae837027a1ba575086b2f2c8588ce647585d96a5a9a444d091f5f50c9d88",
+      "92438.dat": "d180860e2598fa2576ef9d7af7084179c04bf5f5092662c491ee1b90576657e4",
+      "t1116c01.dat": "0b9f98d26a723be6aa25637027878fea3ab1e0a4f1a37f565735e0c3f3416f54",
+      "t1190c01.dat": "1345e4ba85efd4f776133704df9f61d2f8fa7c60f70208f663b77d3559bef14e"
+    },
+    "collision_method": "FCL triangle surface intersections with a 0.02 LDU crossing tolerance and explicit mating features",
+    "geometry_limitations": [
+      "Surface test does not detect every contained solid. Open, simplified and internal LDraw faces limit clearance accuracy.",
+      "Steering is sampled quasi-statically. Part deflection, axle play, tolerances, tire compression and inertial loads are outside this test.",
+      "The original Mario bottom plate is included. The remainder is a retained assembly with a separate stock inventory and without placed geometry.",
+      "Coiled placeholder cables and aftermarket plug envelopes are outside the mesh.",
+      "Original printed yellow hubcaps use the corresponding official plain mold geometry."
+    ]
+  },
+  "required_parts": [
+    {
+      "name": "t1116c01.dat",
+      "expected_count": 1,
+      "actual_count": 1
+    },
+    {
+      "name": "t1190c01.dat",
+      "expected_count": 2,
+      "actual_count": 2
+    },
+    {
+      "name": "22169.dat",
+      "expected_count": 1,
+      "actual_count": 1
+    },
+    {
+      "name": "15038.dat",
+      "expected_count": 2,
+      "actual_count": 2
+    },
+    {
+      "name": "44771.dat",
+      "expected_count": 2,
+      "actual_count": 2
+    },
+    {
+      "name": "56908.dat",
+      "expected_count": 2,
+      "actual_count": 2
+    },
+    {
+      "name": "41897.dat",
+      "expected_count": 2,
+      "actual_count": 2
+    }
+  ],
+  "hardware_geometry": {
+    "rear_drive_holes": [
+      {
+        "origin_ldu": [
+          0.0,
+          -40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          20.0,
+          -40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          100.0,
+          -40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          120.0,
+          -40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          120.0,
+          -40.0,
+          -40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          100.0,
+          -40.0,
+          -40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          0.0,
+          40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          20.0,
+          40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          100.0,
+          40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          120.0,
+          40.0,
+          40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          120.0,
+          40.0,
+          -40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          100.0,
+          40.0,
+          -40.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "t1190c02.dat",
+          "t1190.dat",
+          "s/t1190s02.dat",
+          "s/t1190s01.dat",
+          "connhol3.dat"
+        ]
+      }
+    ],
+    "rear_keyed_outputs": [
+      {
+        "origin_ldu": [
+          0.0,
+          0.0,
+          60.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -40.0
+        ],
+        "files": [
+          "991.dat",
+          "axlehole.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          -40.0,
+          0.0,
+          60.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          -40.0
+        ],
+        "files": [
+          "991.dat",
+          "axlehole.dat"
+        ]
+      }
+    ],
+    "selected_rear_output": {
+      "origin_ldu": [
+        -40.0,
+        0.0,
+        60.0
+      ],
+      "axis_or_scaled_axis": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "files": [
+        "991.dat",
+        "axlehole.dat"
+      ]
+    },
+    "hub_side_holes": [
+      {
+        "origin_ldu": [
+          30.0,
+          42.0,
+          80.0
+        ],
+        "axis_or_scaled_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "files": [
+          "t1119.dat",
+          "s/t1119s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          -30.0,
+          42.0,
+          80.0
+        ],
+        "axis_or_scaled_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "files": [
+          "t1119.dat",
+          "s/t1119s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          30.0,
+          42.0,
+          -80.0
+        ],
+        "axis_or_scaled_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "files": [
+          "t1119.dat",
+          "s/t1119s01.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          -30.0,
+          42.0,
+          -80.0
+        ],
+        "axis_or_scaled_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "files": [
+          "t1119.dat",
+          "s/t1119s01.dat",
+          "connhol3.dat"
+        ]
+      }
+    ],
+    "steering_face_holes": [
+      {
+        "origin_ldu": [
+          -20.0,
+          0.0,
+          0.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "u9479c01.dat",
+          "u9479.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          0.0,
+          20.0,
+          0.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "u9479c01.dat",
+          "u9479.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          20.0,
+          0.0,
+          0.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "u9479c01.dat",
+          "u9479.dat",
+          "connhol3.dat"
+        ]
+      },
+      {
+        "origin_ldu": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "files": [
+          "u9479c01.dat",
+          "u9479.dat",
+          "connhol3.dat"
+        ]
+      }
+    ],
+    "steering_output": [
+      {
+        "origin_ldu": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "axis_or_scaled_axis": [
+          0.0,
+          0.0,
+          20.0
+        ],
+        "files": [
+          "40940.dat",
+          "47157.dat",
+          "axlehole.dat"
+        ]
+      }
+    ],
+    "rear_motor_rail_faces": [
+      {
+        "motor": "drive-left motor",
+        "rail": "drive-left motor rail -40",
+        "maximum_intrusion_ldu": 0.0,
+        "method": "clip housing triangles to rail Y and Z slabs"
+      },
+      {
+        "motor": "drive-left motor",
+        "rail": "drive-left motor rail 40",
+        "maximum_intrusion_ldu": 0.0,
+        "method": "clip housing triangles to rail Y and Z slabs"
+      },
+      {
+        "motor": "drive-right motor",
+        "rail": "drive-right motor rail -40",
+        "maximum_intrusion_ldu": 0.0,
+        "method": "clip housing triangles to rail Y and Z slabs"
+      },
+      {
+        "motor": "drive-right motor",
+        "rail": "drive-right motor rail 40",
+        "maximum_intrusion_ldu": 0.0,
+        "method": "clip housing triangles to rail Y and Z slabs"
+      }
+    ]
+  },
+  "dimensions": {
+    "wheelbase_ldu": 520.0,
+    "front_track_center_ldu": 380.0,
+    "rear_track_center_ldu": 500.0,
+    "rear_tire_nominal_diameter_mm": 68.8,
+    "nominal_ground_plane_ldu": 86.0,
+    "minimum_static_ground_clearance_ldu": 15.999300000000005,
+    "motor_output_rpm_for_5_to_10_kmh": [
+      1157,
+      2313
+    ],
+    "wheel_rpm_for_5_to_10_kmh": [
+      386,
+      771
+    ],
+    "nominal_steering_radius_mm": 901
+  },
+  "stud_mates": [
+    {
+      "lower": "underbrace -20",
+      "upper": "rear floor left",
+      "studs": 16
+    },
+    {
+      "lower": "underbrace 140",
+      "upper": "rear floor left",
+      "studs": 8
+    },
+    {
+      "lower": "rear floor left",
+      "upper": "drive-left floor anchor",
+      "studs": 6
+    },
+    {
+      "lower": "rear floor left",
+      "upper": "drive-left bearing tower 150.0/46",
+      "studs": 4
+    },
+    {
+      "lower": "rear floor left",
+      "upper": "drive-left bearing tower 190.0/46",
+      "studs": 4
+    },
+    {
+      "lower": "underbrace -20",
+      "upper": "rear floor right",
+      "studs": 16
+    },
+    {
+      "lower": "underbrace 140",
+      "upper": "rear floor right",
+      "studs": 8
+    },
+    {
+      "lower": "rear floor right",
+      "upper": "drive-right floor anchor",
+      "studs": 6
+    },
+    {
+      "lower": "rear floor right",
+      "upper": "drive-right bearing tower 150.0/46",
+      "studs": 4
+    },
+    {
+      "lower": "rear floor right",
+      "upper": "drive-right bearing tower 190.0/46",
+      "studs": 4
+    },
+    {
+      "lower": "underbrace -20",
+      "upper": "rear floor -60",
+      "studs": 48
+    },
+    {
+      "lower": "rear floor -60",
+      "upper": "red rear bumper",
+      "studs": 16
+    },
+    {
+      "lower": "underbrace -20",
+      "upper": "rear floor 20",
+      "studs": 48
+    },
+    {
+      "lower": "underbrace 140",
+      "upper": "rear floor 100",
+      "studs": 48
+    },
+    {
+      "lower": "underbrace 140",
+      "upper": "front floor 200",
+      "studs": 32
+    },
+    {
+      "lower": "front reinforcing plate",
+      "upper": "front floor 200",
+      "studs": 8
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "hub-side -1 30/180",
+      "studs": 2
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "hub-side -1 30/240",
+      "studs": 3
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "hub-side 1 30/180",
+      "studs": 2
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "hub-side 1 30/240",
+      "studs": 3
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "blue sill -1",
+      "studs": 4
+    },
+    {
+      "lower": "front floor 200",
+      "upper": "blue sill 1",
+      "studs": 4
+    },
+    {
+      "lower": "front reinforcing plate",
+      "upper": "front floor 320",
+      "studs": 24
+    },
+    {
+      "lower": "front floor outrigger -80",
+      "upper": "front floor 320",
+      "studs": 6
+    },
+    {
+      "lower": "front floor outrigger 80",
+      "upper": "front floor 320",
+      "studs": 6
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "hub-side -1 30/340",
+      "studs": 2
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "hub-side -1 30/240",
+      "studs": 1
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "hub-side 1 30/340",
+      "studs": 2
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "hub-side 1 30/240",
+      "studs": 1
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "steering anchor -80",
+      "studs": 3
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "steering anchor 80",
+      "studs": 3
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "blue sill -1",
+      "studs": 2
+    },
+    {
+      "lower": "front floor 320",
+      "upper": "blue sill 1",
+      "studs": 2
+    },
+    {
+      "lower": "front reinforcing plate",
+      "upper": "nose floor",
+      "studs": 16
+    },
+    {
+      "lower": "nose floor",
+      "upper": "red front bumper",
+      "studs": 8
+    },
+    {
+      "lower": "front floor outrigger -80",
+      "upper": "front floor edge -80",
+      "studs": 4
+    },
+    {
+      "lower": "front floor outrigger -80",
+      "upper": "front floor fill -80",
+      "studs": 1
+    },
+    {
+      "lower": "front floor edge -80",
+      "upper": "steering anchor -80",
+      "studs": 4
+    },
+    {
+      "lower": "front floor fill -80",
+      "upper": "steering anchor -80",
+      "studs": 1
+    },
+    {
+      "lower": "front floor outrigger 80",
+      "upper": "front floor edge 80",
+      "studs": 4
+    },
+    {
+      "lower": "front floor outrigger 80",
+      "upper": "front floor fill 80",
+      "studs": 1
+    },
+    {
+      "lower": "front floor edge 80",
+      "upper": "steering anchor 80",
+      "studs": 4
+    },
+    {
+      "lower": "front floor fill 80",
+      "upper": "steering anchor 80",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left bearing tower 150.0/46",
+      "upper": "drive-left bearing tower 150.0/38",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 150.0/38",
+      "upper": "drive-left bearing tower 150.0/14",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 150.0/14",
+      "upper": "drive-left bearing tower 150.0/-10",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 150.0/-10",
+      "upper": "drive-left gear bridge pedestal 150.0/-90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left bearing tower 150.0/-10",
+      "upper": "drive-left gear bridge pedestal 150.0/-30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left bearing tower 190.0/46",
+      "upper": "drive-left bearing tower 190.0/38",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 190.0/38",
+      "upper": "drive-left bearing tower 190.0/14",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 190.0/14",
+      "upper": "drive-left bearing tower 190.0/-10",
+      "studs": 4
+    },
+    {
+      "lower": "drive-left bearing tower 190.0/-10",
+      "upper": "drive-left gear bridge pedestal 190.0/-90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left bearing tower 190.0/-10",
+      "upper": "drive-left gear bridge pedestal 190.0/-30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left gear bridge pedestal 150.0/-90.0",
+      "upper": "drive-left gear bridge -90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left gear bridge pedestal 190.0/-90.0",
+      "upper": "drive-left gear bridge -90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left gear bridge pedestal 150.0/-30.0",
+      "upper": "drive-left gear bridge -30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-left gear bridge pedestal 190.0/-30.0",
+      "upper": "drive-left gear bridge -30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right bearing tower 150.0/46",
+      "upper": "drive-right bearing tower 150.0/38",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 150.0/38",
+      "upper": "drive-right bearing tower 150.0/14",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 150.0/14",
+      "upper": "drive-right bearing tower 150.0/-10",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 150.0/-10",
+      "upper": "drive-right gear bridge pedestal 150.0/-90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right bearing tower 150.0/-10",
+      "upper": "drive-right gear bridge pedestal 150.0/-30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right bearing tower 190.0/46",
+      "upper": "drive-right bearing tower 190.0/38",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 190.0/38",
+      "upper": "drive-right bearing tower 190.0/14",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 190.0/14",
+      "upper": "drive-right bearing tower 190.0/-10",
+      "studs": 4
+    },
+    {
+      "lower": "drive-right bearing tower 190.0/-10",
+      "upper": "drive-right gear bridge pedestal 190.0/-90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right bearing tower 190.0/-10",
+      "upper": "drive-right gear bridge pedestal 190.0/-30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right gear bridge pedestal 150.0/-90.0",
+      "upper": "drive-right gear bridge -90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right gear bridge pedestal 190.0/-90.0",
+      "upper": "drive-right gear bridge -90.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right gear bridge pedestal 150.0/-30.0",
+      "upper": "drive-right gear bridge -30.0",
+      "studs": 1
+    },
+    {
+      "lower": "drive-right gear bridge pedestal 190.0/-30.0",
+      "upper": "drive-right gear bridge -30.0",
+      "studs": 1
+    },
+    {
+      "lower": "hub-side -1 30/180",
+      "upper": "hub-side -1 6/180",
+      "studs": 2
+    },
+    {
+      "lower": "hub-side -1 30/340",
+      "upper": "hub-side -1 6/340",
+      "studs": 2
+    },
+    {
+      "lower": "hub-side -1 30/240",
+      "upper": "hub-side -1 6/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side -1 6/240",
+      "upper": "hub-side -1 -18/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side -1 -18/240",
+      "upper": "hub-side -1 -42/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side -1 -42/240",
+      "upper": "hub-side -1 -50/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side -1 -50/240",
+      "upper": "removable 6x4 seat deck",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side 1 30/180",
+      "upper": "hub-side 1 6/180",
+      "studs": 2
+    },
+    {
+      "lower": "hub-side 1 30/340",
+      "upper": "hub-side 1 6/340",
+      "studs": 2
+    },
+    {
+      "lower": "hub-side 1 30/240",
+      "upper": "hub-side 1 6/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side 1 6/240",
+      "upper": "hub-side 1 -18/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side 1 -18/240",
+      "upper": "hub-side 1 -42/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side 1 -42/240",
+      "upper": "hub-side 1 -50/240",
+      "studs": 4
+    },
+    {
+      "lower": "hub-side 1 -50/240",
+      "upper": "removable 6x4 seat deck",
+      "studs": 4
+    },
+    {
+      "lower": "removable 6x4 seat deck",
+      "upper": "Mario bottom plate (stock step 419)",
+      "studs": 24
+    },
+    {
+      "lower": "steering anchor -80",
+      "upper": "anchor tile -80/-80",
+      "studs": 4
+    },
+    {
+      "lower": "steering anchor -80",
+      "upper": "anchor tile -80/-40",
+      "studs": 4
+    },
+    {
+      "lower": "steering anchor 80",
+      "upper": "anchor tile 80/-80",
+      "studs": 4
+    },
+    {
+      "lower": "steering anchor 80",
+      "upper": "anchor tile 80/-40",
+      "studs": 4
+    },
+    {
+      "lower": "blue sill -1",
+      "upper": "white sill trim -1",
+      "studs": 6
+    },
+    {
+      "lower": "white sill trim -1",
+      "upper": "red sill cover -1",
+      "studs": 6
+    },
+    {
+      "lower": "blue sill 1",
+      "upper": "white sill trim 1",
+      "studs": 6
+    },
+    {
+      "lower": "white sill trim 1",
+      "upper": "red sill cover 1",
+      "studs": 6
+    },
+    {
+      "lower": "red front bumper",
+      "upper": "red front bumper cap",
+      "studs": 12
+    },
+    {
+      "lower": "red front bumper cap",
+      "upper": "red nose badge plate",
+      "studs": 12
+    },
+    {
+      "lower": "red nose badge plate",
+      "upper": "stock printed Mario nose badge",
+      "studs": 24
+    }
+  ],
+  "axle_and_pin_mates": [
+    {
+      "part": "drive-left motor pin -40/1",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        -40.0,
+        0.0
+      ],
+      "end_ldu": [
+        -100.0,
+        -40.0,
+        0.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            -40.0,
+            0.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            0.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin -40/2",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        -40.0,
+        20.0
+      ],
+      "end_ldu": [
+        -100.0,
+        -40.0,
+        20.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            -40.0,
+            20.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            20.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin -40/3",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        -40.0,
+        100.0
+      ],
+      "end_ldu": [
+        -100.0,
+        -40.0,
+        100.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            -40.0,
+            100.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            100.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin -40/4",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        -40.0,
+        120.0
+      ],
+      "end_ldu": [
+        -100.0,
+        -40.0,
+        120.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            -40.0,
+            120.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            120.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin 40/1",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        40.0,
+        0.0
+      ],
+      "end_ldu": [
+        -100.0,
+        40.0,
+        0.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            40.0,
+            0.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            0.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin 40/2",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        40.0,
+        20.0
+      ],
+      "end_ldu": [
+        -100.0,
+        40.0,
+        20.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            40.0,
+            20.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            20.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin 40/3",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        40.0,
+        100.0
+      ],
+      "end_ldu": [
+        -100.0,
+        40.0,
+        100.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            40.0,
+            100.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            100.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left motor pin 40/4",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -140.0,
+        40.0,
+        120.0
+      ],
+      "end_ldu": [
+        -100.0,
+        40.0,
+        120.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -110.0,
+            40.0,
+            120.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            120.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left upper brace pin 40",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -160.0,
+        -40.0,
+        40.0
+      ],
+      "end_ldu": [
+        -120.0,
+        -40.0,
+        40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            40.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left rail brace 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            -40.0,
+            40.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left lower triple brace pin 40",
+      "part_id": "42924.dat",
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "start_ldu": [
+        -120.0,
+        40.0,
+        40.0
+      ],
+      "end_ldu": [
+        -180.0,
+        40.0,
+        40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-left floor anchor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -170.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left rail brace 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left upper brace pin 80",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -160.0,
+        -40.0,
+        80.0
+      ],
+      "end_ldu": [
+        -120.0,
+        -40.0,
+        80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            -40.0,
+            80.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left rail brace 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            -40.0,
+            80.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left lower triple brace pin 80",
+      "part_id": "42924.dat",
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "start_ldu": [
+        -120.0,
+        40.0,
+        80.0
+      ],
+      "end_ldu": [
+        -180.0,
+        40.0,
+        80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -130.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-left floor anchor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -170.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left rail brace 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-left input axle",
+      "part_id": "3706.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -219.5,
+        0.0,
+        -40.0
+      ],
+      "end_ldu": [
+        -100.5,
+        0.0,
+        -40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left motor",
+          "mode": "keyed",
+          "engagement_ldu": 29.5,
+          "axis_point_ldu": [
+            -110.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "991.dat/axlehole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left bearing tower 150.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left bearing tower 190.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -190.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-left input inner collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -135.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left 8 tooth pinion",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -170.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "axlehole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left input outer collar",
+          "mode": "keyed",
+          "engagement_ldu": 19.5,
+          "axis_point_ldu": [
+            -210.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "drive-left wheel axle",
+      "part_id": "3707.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -278.0,
+        0.0,
+        -80.0
+      ],
+      "end_ldu": [
+        -119.0,
+        0.0,
+        -80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-left bearing tower 150.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -150.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left bearing tower 190.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -190.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-left wheel inboard collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -135.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left 24 tooth gear",
+          "mode": "keyed",
+          "engagement_ldu": 19.25,
+          "axis_point_ldu": [
+            -170.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "s/3648s02.dat (cross bore faces)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left wheel outer spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -210.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left wheel spacer half",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -225.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left wheel hubcap spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -260.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left rim",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -240.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "s/15038s02.dat/axlehole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-left rear hubcap adapter",
+          "mode": "keyed",
+          "engagement_ldu": 4.0,
+          "axis_point_ldu": [
+            -276.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl2hol8.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin -40/1",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        -40.0,
+        0.0
+      ],
+      "end_ldu": [
+        140.0,
+        -40.0,
+        0.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            -40.0,
+            0.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            0.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin -40/2",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        -40.0,
+        20.0
+      ],
+      "end_ldu": [
+        140.0,
+        -40.0,
+        20.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            -40.0,
+            20.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            20.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin -40/3",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        -40.0,
+        100.0
+      ],
+      "end_ldu": [
+        140.0,
+        -40.0,
+        100.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            -40.0,
+            100.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            100.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin -40/4",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        -40.0,
+        120.0
+      ],
+      "end_ldu": [
+        140.0,
+        -40.0,
+        120.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            -40.0,
+            120.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            120.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin 40/1",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        40.0,
+        0.0
+      ],
+      "end_ldu": [
+        140.0,
+        40.0,
+        0.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            40.0,
+            0.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            0.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin 40/2",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        40.0,
+        20.0
+      ],
+      "end_ldu": [
+        140.0,
+        40.0,
+        20.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            40.0,
+            20.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            20.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin 40/3",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        40.0,
+        100.0
+      ],
+      "end_ldu": [
+        140.0,
+        40.0,
+        100.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            40.0,
+            100.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            100.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right motor pin 40/4",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.0,
+        40.0,
+        120.0
+      ],
+      "end_ldu": [
+        140.0,
+        40.0,
+        120.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            110.0,
+            40.0,
+            120.0
+          ],
+          "geometry": "t1190c02.dat/t1190.dat/s/t1190s02.dat/s/t1190s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            120.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right upper brace pin 40",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        -40.0,
+        40.0
+      ],
+      "end_ldu": [
+        160.0,
+        -40.0,
+        40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            40.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right rail brace 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            -40.0,
+            40.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right lower triple brace pin 40",
+      "part_id": "42924.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        40.0,
+        40.0
+      ],
+      "end_ldu": [
+        180.0,
+        40.0,
+        40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right floor anchor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            170.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-right rail brace 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            40.0,
+            40.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-right upper brace pin 80",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        -40.0,
+        80.0
+      ],
+      "end_ldu": [
+        160.0,
+        -40.0,
+        80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor rail -40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            -40.0,
+            80.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right rail brace 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            -40.0,
+            80.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "drive-right lower triple brace pin 80",
+      "part_id": "42924.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        40.0,
+        80.0
+      ],
+      "end_ldu": [
+        180.0,
+        40.0,
+        80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor rail 40",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            130.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right floor anchor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            170.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-right rail brace 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            40.0,
+            80.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "drive-right input axle",
+      "part_id": "3706.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.5,
+        0.0,
+        -40.0
+      ],
+      "end_ldu": [
+        219.5,
+        0.0,
+        -40.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right motor",
+          "mode": "keyed",
+          "engagement_ldu": 29.5,
+          "axis_point_ldu": [
+            110.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "991.dat/axlehole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right bearing tower 150.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right bearing tower 190.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            190.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "drive-right input inner collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            135.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right 8 tooth pinion",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            170.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "axlehole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right input outer collar",
+          "mode": "keyed",
+          "engagement_ldu": 19.5,
+          "axis_point_ldu": [
+            210.0,
+            0.0,
+            -40.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "drive-right wheel axle",
+      "part_id": "3707.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        119.0,
+        0.0,
+        -80.0
+      ],
+      "end_ldu": [
+        278.0,
+        0.0,
+        -80.0
+      ],
+      "matches": [
+        {
+          "part": "drive-right bearing tower 150.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            150.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right bearing tower 190.0/-10",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            190.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "drive-right wheel inboard collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            135.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right 24 tooth gear",
+          "mode": "keyed",
+          "engagement_ldu": 19.25,
+          "axis_point_ldu": [
+            170.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "s/3648s02.dat (cross bore faces)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right wheel outer spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            210.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right wheel spacer half",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            225.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right wheel hubcap spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            260.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right rim",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            240.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "s/15038s02.dat/axlehole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "drive-right rear hubcap adapter",
+          "mode": "keyed",
+          "engagement_ldu": 4.0,
+          "axis_point_ldu": [
+            276.0,
+            0.0,
+            -80.0
+          ],
+          "geometry": "axl2hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "hub pin -1/340.0",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -60.0,
+        16.0,
+        340.0
+      ],
+      "end_ldu": [
+        -20.0,
+        16.0,
+        340.0
+      ],
+      "matches": [
+        {
+          "part": "BuWizz hub",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -30.0,
+            16.0,
+            340.0
+          ],
+          "geometry": "t1119.dat/s/t1119s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "hub-side -1 6/340",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -50.0,
+            16.0,
+            340.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "hub pin -1/180.0",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -60.0,
+        16.0,
+        180.0
+      ],
+      "end_ldu": [
+        -20.0,
+        16.0,
+        180.0
+      ],
+      "matches": [
+        {
+          "part": "BuWizz hub",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -30.0,
+            16.0,
+            180.0
+          ],
+          "geometry": "t1119.dat/s/t1119s01.dat/connhol3.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "hub-side -1 6/180",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -50.0,
+            16.0,
+            180.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "hub pin 1/340.0",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        16.0,
+        340.0
+      ],
+      "end_ldu": [
+        60.0,
+        16.0,
+        340.0
+      ],
+      "matches": [
+        {
+          "part": "BuWizz hub",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            30.0,
+            16.0,
+            340.0
+          ],
+          "geometry": "t1119.dat/s/t1119s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "hub-side 1 6/340",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            50.0,
+            16.0,
+            340.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "hub pin 1/180.0",
+      "part_id": "61332.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        16.0,
+        180.0
+      ],
+      "end_ldu": [
+        60.0,
+        16.0,
+        180.0
+      ],
+      "matches": [
+        {
+          "part": "BuWizz hub",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            30.0,
+            16.0,
+            180.0
+          ],
+          "geometry": "t1119.dat/s/t1119s01.dat/connhol3.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "hub-side 1 6/180",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            50.0,
+            16.0,
+            180.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "anchor axle -80/-80",
+      "part_id": "4519.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -80.0,
+        -9.5,
+        340.0
+      ],
+      "end_ldu": [
+        -80.0,
+        49.5,
+        340.0
+      ],
+      "matches": [
+        {
+          "part": "steering anchor -80",
+          "mode": "keyed",
+          "engagement_ldu": 18.0,
+          "axis_point_ldu": [
+            -80.0,
+            39.0,
+            340.0
+          ],
+          "geometry": "axl3hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "fore-aft anchor beam -80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            10.0,
+            340.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "anchor tile -80/-80",
+          "mode": "round",
+          "engagement_ldu": 8.0,
+          "axis_point_ldu": [
+            -80.0,
+            26.0,
+            340.0
+          ],
+          "geometry": "s/15535s01.dat + p/stud4h.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor half bush -80/-80",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -80.0,
+            -5.0,
+            340.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "anchor axle -80/-40",
+      "part_id": "4519.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -80.0,
+        -9.5,
+        380.0
+      ],
+      "end_ldu": [
+        -80.0,
+        49.5,
+        380.0
+      ],
+      "matches": [
+        {
+          "part": "steering anchor -80",
+          "mode": "keyed",
+          "engagement_ldu": 18.0,
+          "axis_point_ldu": [
+            -80.0,
+            39.0,
+            380.0
+          ],
+          "geometry": "axl3hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "fore-aft anchor beam -80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            10.0,
+            380.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "anchor tile -80/-40",
+          "mode": "round",
+          "engagement_ldu": 8.0,
+          "axis_point_ldu": [
+            -80.0,
+            26.0,
+            380.0
+          ],
+          "geometry": "s/15535s01.dat + p/stud4h.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor half bush -80/-40",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -80.0,
+            -5.0,
+            380.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "motor bridge and anchor axle -80",
+      "part_id": "3707.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -80.0,
+        -94.5,
+        420.0
+      ],
+      "end_ldu": [
+        -80.0,
+        64.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "fore-aft anchor beam -80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor column spacer -80/25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -80.0,
+            25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "anchor column spacer -80/55",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -80.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -80/-85",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -80.0,
+            -85.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -80/-50",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            -50.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -80/-30",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -80.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "anchor axle 80/-80",
+      "part_id": "4519.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        80.0,
+        -9.5,
+        340.0
+      ],
+      "end_ldu": [
+        80.0,
+        49.5,
+        340.0
+      ],
+      "matches": [
+        {
+          "part": "steering anchor 80",
+          "mode": "keyed",
+          "engagement_ldu": 18.0,
+          "axis_point_ldu": [
+            80.0,
+            39.0,
+            340.0
+          ],
+          "geometry": "axl3hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "fore-aft anchor beam 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            10.0,
+            340.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "anchor tile 80/-80",
+          "mode": "round",
+          "engagement_ldu": 8.0,
+          "axis_point_ldu": [
+            80.0,
+            26.0,
+            340.0
+          ],
+          "geometry": "s/15535s01.dat + p/stud4h.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor half bush 80/-80",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            80.0,
+            -5.0,
+            340.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "anchor axle 80/-40",
+      "part_id": "4519.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        80.0,
+        -9.5,
+        380.0
+      ],
+      "end_ldu": [
+        80.0,
+        49.5,
+        380.0
+      ],
+      "matches": [
+        {
+          "part": "steering anchor 80",
+          "mode": "keyed",
+          "engagement_ldu": 18.0,
+          "axis_point_ldu": [
+            80.0,
+            39.0,
+            380.0
+          ],
+          "geometry": "axl3hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "fore-aft anchor beam 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            10.0,
+            380.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "anchor tile 80/-40",
+          "mode": "round",
+          "engagement_ldu": 8.0,
+          "axis_point_ldu": [
+            80.0,
+            26.0,
+            380.0
+          ],
+          "geometry": "s/15535s01.dat + p/stud4h.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor half bush 80/-40",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            80.0,
+            -5.0,
+            380.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "motor bridge and anchor axle 80",
+      "part_id": "3707.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        80.0,
+        -94.5,
+        420.0
+      ],
+      "end_ldu": [
+        80.0,
+        64.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "fore-aft anchor beam 80",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "s/32316s01.dat/connhole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "anchor column spacer 80/25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            80.0,
+            25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "anchor column spacer 80/55",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            80.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 80/-85",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            80.0,
+            -85.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 80/-50",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            -50.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 80/-30",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            80.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "crossbeam column axle -60",
+      "part_id": "32073.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -60.0,
+        -34.5,
+        420.0
+      ],
+      "end_ldu": [
+        -60.0,
+        64.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -60.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -60.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "crossbeam spacer -60/-25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -60.0,
+            -25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer -60/10",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -60.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer -60/25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -60.0,
+            25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer -60/55",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -60.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "crossbeam column axle 60",
+      "part_id": "32073.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        60.0,
+        -34.5,
+        420.0
+      ],
+      "end_ldu": [
+        60.0,
+        64.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            60.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            60.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "crossbeam spacer 60/-25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            60.0,
+            -25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer 60/10",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            60.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer 60/25",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            60.0,
+            25.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "crossbeam spacer 60/55",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            60.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "motor bridge axle -40",
+      "part_id": "32073.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -40.0,
+        -89.5,
+        420.0
+      ],
+      "end_ldu": [
+        -40.0,
+        9.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -40.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -40.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "motor bridge spacer -40/5",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -40.0,
+            5.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -40/-85",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -40.0,
+            -85.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -40/-50",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -40.0,
+            -50.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer -40/-30",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -40.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "motor bridge axle 40",
+      "part_id": "32073.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        40.0,
+        -89.5,
+        420.0
+      ],
+      "end_ldu": [
+        40.0,
+        9.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            40.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            40.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "motor bridge spacer 40/5",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            40.0,
+            5.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 40/-85",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            40.0,
+            -85.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 40/-50",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            40.0,
+            -50.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "motor bridge spacer 40/-30",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            40.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "steering stop brace pin -20",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -20.0,
+        0.0,
+        380.0
+      ],
+      "end_ldu": [
+        -20.0,
+        40.0,
+        380.0
+      ],
+      "matches": [
+        {
+          "part": "steering stop brace",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            30.0,
+            380.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "steering stop arm -20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            10.0,
+            380.0
+          ],
+          "geometry": "s/32523s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "stop arm fixing pin -20",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -20.0,
+        -20.0,
+        420.0
+      ],
+      "end_ldu": [
+        -20.0,
+        20.0,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "steering stop arm -20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "s/32523s01.dat/connhole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "stop post -20",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -20.0,
+        -20.0,
+        400.0
+      ],
+      "end_ldu": [
+        -20.0,
+        20.0,
+        400.0
+      ],
+      "matches": [
+        {
+          "part": "steering stop arm -20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            10.0,
+            400.0
+          ],
+          "geometry": "s/32523s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "steering stop brace pin 20",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        0.0,
+        380.0
+      ],
+      "end_ldu": [
+        20.0,
+        40.0,
+        380.0
+      ],
+      "matches": [
+        {
+          "part": "steering stop brace",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            30.0,
+            380.0
+          ],
+          "geometry": "s/32316s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "steering stop arm 20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            10.0,
+            380.0
+          ],
+          "geometry": "s/32523s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "stop arm fixing pin 20",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        -20.0,
+        420.0
+      ],
+      "end_ldu": [
+        20.0,
+        20.0,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "steering stop arm 20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            10.0,
+            420.0
+          ],
+          "geometry": "s/32523s01.dat/connhole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "stop post 20",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        -20.0,
+        400.0
+      ],
+      "end_ldu": [
+        20.0,
+        20.0,
+        400.0
+      ],
+      "matches": [
+        {
+          "part": "steering stop arm 20",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            10.0,
+            400.0
+          ],
+          "geometry": "s/32523s01.dat/beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "steering motor pin -20.0",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -20.0,
+        -100.0,
+        420.0
+      ],
+      "end_ldu": [
+        -20.0,
+        -60.0,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "Powered Up steering motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -20.0,
+            -90.0,
+            420.0
+          ],
+          "geometry": "u9479c01.dat/u9479.dat/connhol3.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "steering motor pin 20.0",
+      "part_id": "61332.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        20.0,
+        -100.0,
+        420.0
+      ],
+      "end_ldu": [
+        20.0,
+        -60.0,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "Powered Up steering motor",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            20.0,
+            -90.0,
+            420.0
+          ],
+          "geometry": "u9479c01.dat/u9479.dat/connhol3.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "steering motor transfer axle",
+      "part_id": "32073.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        0.0,
+        -99.5,
+        420.0
+      ],
+      "end_ldu": [
+        0.0,
+        -0.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 19.5,
+          "axis_point_ldu": [
+            0.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "motor front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            0.0,
+            -70.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "Powered Up steering motor",
+          "mode": "keyed",
+          "engagement_ldu": 19.5,
+          "axis_point_ldu": [
+            0.0,
+            -90.0,
+            420.0
+          ],
+          "geometry": "40940.dat/47157.dat/axlehole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "steering crank and stop lever",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            0.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "axlehol5.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "moving stop pin",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        0.0,
+        -40.0,
+        400.0
+      ],
+      "end_ldu": [
+        0.0,
+        0.0,
+        400.0
+      ],
+      "matches": [
+        {
+          "part": "steering crank and stop lever",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            0.0,
+            -30.0,
+            400.0
+          ],
+          "geometry": "connhole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "tie bar pin -120",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -120.0,
+        -60.0,
+        440.0
+      ],
+      "end_ldu": [
+        -120.0,
+        -20.0,
+        440.0
+      ],
+      "matches": [
+        {
+          "part": "continuous tie bar",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            -50.0,
+            440.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "left steering crank",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            -30.0,
+            440.0
+          ],
+          "geometry": "s/60483s01.dat/s/60483s02.dat/connhole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "left kingpin",
+      "part_id": "3706.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        -120.0,
+        -49.5,
+        420.0
+      ],
+      "end_ldu": [
+        -120.0,
+        69.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "left steering crank",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "s/60483s01.dat/s/60483s02.dat/axlehol4.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left kingpin upper collar",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -120.0,
+            -45.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left kingpin collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            -120.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left knuckle",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            16.0,
+            420.0
+          ],
+          "geometry": "bush0.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "left front spindle",
+      "part_id": "3706.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        -219.5,
+        16.0,
+        440.0
+      ],
+      "end_ldu": [
+        -100.5,
+        16.0,
+        440.0
+      ],
+      "matches": [
+        {
+          "part": "left knuckle",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -120.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "connhole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "left spindle inner collar",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            -105.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left spindle spacer inboard",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -140.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left spindle spacer outboard",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -160.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left front hubcap spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -200.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left front rim",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            -180.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axlehole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "left front hubcap adapter",
+          "mode": "keyed",
+          "engagement_ldu": 4.0,
+          "axis_point_ldu": [
+            -216.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axl2hol8.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "tie bar pin 0",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        0.0,
+        -60.0,
+        440.0
+      ],
+      "end_ldu": [
+        0.0,
+        -20.0,
+        440.0
+      ],
+      "matches": [
+        {
+          "part": "steering crank and stop lever",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            0.0,
+            -30.0,
+            440.0
+          ],
+          "geometry": "connhole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "continuous tie bar",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            0.0,
+            -50.0,
+            440.0
+          ],
+          "geometry": "beamhole.dat/peghole.dat",
+          "on_positive_side": false
+        }
+      ]
+    },
+    {
+      "part": "tie bar pin 120",
+      "part_id": "3673.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        -60.0,
+        440.0
+      ],
+      "end_ldu": [
+        120.0,
+        -20.0,
+        440.0
+      ],
+      "matches": [
+        {
+          "part": "continuous tie bar",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            -50.0,
+            440.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "right steering crank",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            -30.0,
+            440.0
+          ],
+          "geometry": "s/60483s01.dat/s/60483s02.dat/connhole.dat",
+          "on_positive_side": true
+        }
+      ]
+    },
+    {
+      "part": "right kingpin",
+      "part_id": "3706.dat",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "start_ldu": [
+        120.0,
+        -49.5,
+        420.0
+      ],
+      "end_ldu": [
+        120.0,
+        69.5,
+        420.0
+      ],
+      "matches": [
+        {
+          "part": "bottom front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            40.0,
+            420.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": true
+        },
+        {
+          "part": "top front crossbeam",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            -10.0,
+            420.0
+          ],
+          "geometry": "peghole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "right steering crank",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            -30.0,
+            420.0
+          ],
+          "geometry": "s/60483s01.dat/s/60483s02.dat/axlehol4.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right kingpin upper collar",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            120.0,
+            -45.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right kingpin collar",
+          "mode": "keyed",
+          "engagement_ldu": 10.0,
+          "axis_point_ldu": [
+            120.0,
+            55.0,
+            420.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right knuckle",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            16.0,
+            420.0
+          ],
+          "geometry": "bush0.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    },
+    {
+      "part": "right front spindle",
+      "part_id": "3706.dat",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "start_ldu": [
+        100.5,
+        16.0,
+        440.0
+      ],
+      "end_ldu": [
+        219.5,
+        16.0,
+        440.0
+      ],
+      "matches": [
+        {
+          "part": "right knuckle",
+          "mode": "round",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            120.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "connhole.dat",
+          "on_positive_side": false
+        },
+        {
+          "part": "right spindle inner collar",
+          "mode": "keyed",
+          "engagement_ldu": 9.5,
+          "axis_point_ldu": [
+            105.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axl3hole.dat",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right spindle spacer inboard",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            140.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right spindle spacer outboard",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            160.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": false,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right front hubcap spacer",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            200.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "bush.dat (axis local Z)",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right front rim",
+          "mode": "keyed",
+          "engagement_ldu": 20.0,
+          "axis_point_ldu": [
+            180.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axlehole.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        },
+        {
+          "part": "right front hubcap adapter",
+          "mode": "keyed",
+          "engagement_ldu": 4.0,
+          "axis_point_ldu": [
+            216.0,
+            16.0,
+            440.0
+          ],
+          "geometry": "axl2hol8.dat",
+          "on_positive_side": true,
+          "cross_phase_error_deg": 0.0
+        }
+      ]
+    }
+  ],
+  "isolated_parts": [],
+  "gear_mesh": [
+    {
+      "drive": "drive-left",
+      "center_distance_ldu": 40.0,
+      "gear_ratio": 3,
+      "sample_count_per_tooth_period": 181,
+      "collision_angles_deg": []
+    },
+    {
+      "drive": "drive-right",
+      "center_distance_ldu": 40.0,
+      "gear_ratio": 3,
+      "sample_count_per_tooth_period": 181,
+      "collision_angles_deg": []
+    }
+  ],
+  "unexpected_neutral_surface_intersections": [],
+  "steering_sweep": {
+    "stops_deg": [
+      -16.1279,
+      16.1279
+    ],
+    "command_limit_deg": 13,
+    "minimum_margin_deg": 3.1279,
+    "maximum_closure_error_ldu": 0.0,
+    "sample_count": 66,
+    "maximum_sample_step_deg": 0.5,
+    "collisions": []
+  },
+  "numeric_failures": [],
+  "open_validation": [
+    "Assemble a rolling prototype and measure pin seating, front anchor stiffness and kingpin endplay under load.",
+    "Fit Mario on the modeled stock base and check figure, feet and hand clearance, attachment retention, weight distribution, and rollover behavior.",
+    "Confirm rear wheel hubcap clutch and axial retention through reversals.",
+    "Route real cables and verify plug, power button and charging access with Mario in place.",
+    "Verify steering calibration, drivetrain direction, current, temperatures, remote stop, and loaded speed progressively on the bench and floor."
+  ],
+  "bom": {
+    "modeled_parts": 243,
+    "stock_mario_parts": 795,
+    "stock_set_part_count": 1972,
+    "total_model_parts": 1037,
+    "additional_lego_parts": 166,
+    "additional_buwizz_units": 3
+  }
+}

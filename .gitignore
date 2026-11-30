@@ -22,6 +22,10 @@ __pycache__/
 /coverage/
 *.log
 
+# Generated 72037 renders and printable assembly guides
+/models/72037-rc*/**/*.[pP][nN][gG]
+/models/72037-rc*/**/*.[pP][dD][fF]
+
 # Local recordings and experiment output
 /recordings/
 /runs/

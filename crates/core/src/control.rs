@@ -14,8 +14,16 @@ const SHIFT_STOP_HOLD_MS: f64 = 100.0;
 pub struct Target {
     /// Signed target speed; negative values request reverse travel.
     pub speed: f64,
-    /// Front steering angle in radians. `Rig::max_steer` bounds the minimum radius.
+    /// Front steering angle in radians. `DriveModel::max_steer` bounds the minimum radius.
     pub steering: f64,
+}
+
+/// Signed encoder counts after applying the steering centre calibration.
+#[derive(Clone, Copy)]
+pub struct Odometry {
+    pub drive_ticks: i32,
+    pub steering_ticks: i32,
+    pub healthy: bool,
 }
 
 pub struct Tracker {
@@ -100,15 +108,15 @@ impl Tracker {
         }
     }
 
-    pub fn update(&mut self, fb: Feedback, time: f64, centre: i32, rig: &Rig) {
-        let prev = self.previous.replace((fb.drive, time));
+    pub fn update(&mut self, sample: Odometry, time: f64, rig: &DriveModel) {
+        let prev = self.previous.replace((sample.drive_ticks, time));
         let Some((ticks, last_time)) = prev else {
             self.state_time = Some(time);
             return;
         };
         let dt = (time - last_time) / 1000.;
-        let ds = fb.drive.wrapping_sub(ticks) as f64 * rig.metres_per_tick;
-        if !fb.healthy || !(0.0..=0.3).contains(&dt) || ds.abs() > 0.01 + 3. * rig.speed * dt {
+        let ds = sample.drive_ticks.wrapping_sub(ticks) as f64 * rig.metres_per_tick;
+        if !sample.healthy || !(0.0..=0.3).contains(&dt) || ds.abs() > 0.01 + 3. * rig.speed * dt {
             self.pose = None;
             self.covariance = None;
             self.velocity_mps = None;
@@ -124,7 +132,7 @@ impl Tracker {
         self.blind_distance += ds.abs();
 
         if let (Some(p), Some(covariance)) = (self.pose, self.covariance) {
-            let angle = (fb.steering.wrapping_sub(centre) as f64 * rig.steering_rad_per_tick)
+            let angle = (sample.steering_ticks as f64 * rig.steering_rad_per_tick)
                 .clamp(-rig.max_steer, rig.max_steer);
             let turn = ds * angle.tan() / rig.wheelbase;
             let middle_yaw = p.yaw + turn * 0.5;
@@ -155,7 +163,7 @@ impl Tracker {
         self.velocity_mps
     }
 
-    pub fn estimate(&self, now: f64, rig: &Rig) -> Option<Pose> {
+    pub fn estimate(&self, now: f64, rig: &DriveModel) -> Option<Pose> {
         let age = now - self.seen?;
         let feedback_age = now - self.previous?.1;
         if !(0.0..=250.).contains(&feedback_age) || age < 0. {
@@ -207,7 +215,7 @@ impl Default for TrajectoryPlanner {
 impl TrajectoryPlanner {
     pub fn command(
         &mut self,
-        course: &Course,
+        course: Track<'_>,
         pose: Pose,
         measured_speed_mps: Option<f64>,
         now_ms: f64,
@@ -257,7 +265,7 @@ impl TrajectoryPlanner {
             }
             PlannerPhase::Reverse { mut distance_m } => {
                 distance_m += speed.abs() * dt_s;
-                let recovery_distance = course.rig.lookahead.max(course.rig.wheelbase);
+                let recovery_distance = course.drive.lookahead.max(course.drive.wheelbase);
                 if distance_m >= recovery_distance {
                     self.phase = PlannerPhase::StoppingForForward {
                         stopped_since_ms: None,
@@ -296,7 +304,7 @@ impl TrajectoryPlanner {
 }
 
 /// Return one feasible pure-pursuit checkpoint for the requested travel gear.
-fn pursuit(c: &Course, p: Pose, gear: Gear) -> Option<Target> {
+fn pursuit(c: Track<'_>, p: Pose, gear: Gear) -> Option<Target> {
     let n = c.path.len();
     if n < 3 {
         return None;
@@ -321,15 +329,15 @@ fn pursuit(c: &Course, p: Pose, gear: Gear) -> Option<Target> {
             nearest = (i, t)
         }
     }
-    if best > (c.lane_width - c.rig.kart_width) / 2. {
+    if best > (c.lane_width - c.drive.kart_width) / 2. {
         return None;
     }
-    let max_curvature = c.rig.max_steer.tan() / c.rig.wheelbase;
-    let max_lookahead = (c.rig.lookahead * 4.0).min(perimeter * 0.25);
+    let max_curvature = c.drive.max_steer.tan() / c.drive.wheelbase;
+    let max_lookahead = (c.drive.lookahead * 4.0).min(perimeter * 0.25);
     let steps = 24;
     for step in 0..=steps {
         let lookahead =
-            c.rig.lookahead + (max_lookahead - c.rig.lookahead) * step as f64 / steps as f64;
+            c.drive.lookahead + (max_lookahead - c.drive.lookahead) * step as f64 / steps as f64;
         let target = point_along_path(c, nearest, lookahead, gear == Gear::Forward)?;
         let dx = target[0] - p.x;
         let dy = target[1] - p.y;
@@ -346,8 +354,8 @@ fn pursuit(c: &Course, p: Pose, gear: Gear) -> Option<Target> {
         let curvature = 2.0 * local_y / distance_squared;
         if curvature.abs() <= max_curvature {
             return Some(Target {
-                speed: c.rig.speed,
-                steering: (c.rig.wheelbase * curvature).atan(),
+                speed: c.drive.speed,
+                steering: (c.drive.wheelbase * curvature).atan(),
             });
         }
     }
@@ -355,12 +363,12 @@ fn pursuit(c: &Course, p: Pose, gear: Gear) -> Option<Target> {
 }
 
 /// Pure-pursuit convenience for callers that only support forward motion.
-pub fn follow(c: &Course, p: Pose) -> Option<Target> {
+pub fn follow(c: Track<'_>, p: Pose) -> Option<Target> {
     pursuit(c, p, Gear::Forward)
 }
 
 fn point_along_path(
-    course: &Course,
+    course: Track<'_>,
     (mut index, mut fraction): (usize, f64),
     mut distance: f64,
     forward: bool,

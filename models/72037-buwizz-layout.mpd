@@ -1,0 +1,46 @@
+0 FILE 72037-buwizz-layout.ldr
+0 Name: 72037 BuWizz motorization layout concept
+0 Author: Mario Bot project
+0 !LICENSE Model layout by Mario Bot project. LDraw library parts retain their own licenses.
+0 // Schematic packaging concept, not a full set reconstruction or build-verified model.
+0 // Coordinates are LDraw units; X is left/right, Y is up, and +Z is toward the front.
+0 // Rear wheelbase uses the 72037 large tire/rim pair; front uses its smaller pair.
+0 BFC CERTIFY CCW
+0 STEP
+
+0 // Replacement Technic spine and axle crossmembers.
+1 72 -60 40 -150 0 0 -1 0 1 0 1 0 0 32278.dat
+1 72 -60 40 150 0 0 -1 0 1 0 1 0 0 32278.dat
+1 72 60 40 -150 0 0 -1 0 1 0 1 0 0 32278.dat
+1 72 60 40 150 0 0 -1 0 1 0 1 0 0 32278.dat
+1 72 0 40 -225 1 0 0 0 1 0 0 0 1 32278.dat
+1 72 0 40 225 1 0 0 0 1 0 0 0 1 32278.dat
+
+0 // Rear-wheel axle extensions. Length and engagement need physical confirmation.
+1 14 -154 86 -225 1 0 0 0 1 0 0 0 1 3707.dat
+1 14 154 86 -225 1 0 0 0 1 0 0 0 1 3707.dat
+
+0 // BuWizz Motors, mounted longitudinally with their output axes facing the rear wheels.
+1 16 -80 86 -225 0 0 -1 0 1 0 1 0 0 t1190c01.dat
+1 16 80 86 -225 0 0 1 0 -1 0 1 0 0 t1190c01.dat
+
+0 // BuWizz 3.0 Pro hub above the drive modules, with ports facing fore and aft.
+1 16 0 112 -125 1 0 0 0 1 0 0 0 1 t1116c01.dat
+
+0 // Rear wheel assemblies: each tire sits 3 LDU toward the axle center from its rim.
+1 16 -187 86 -225 0 1 0 -1 0 0 0 0 1 rear_wheel.ldr
+1 16 187 86 -225 0 1 0 -1 0 0 0 0 1 rear_wheel.ldr
+
+0 // Smaller front wheels as used by set 72037.
+1 16 -187 70 225 0 1 0 -1 0 0 0 0 1 56908c03.dat
+1 16 187 70 225 0 1 0 -1 0 0 0 0 1 56908c03.dat
+
+0 // Mario, the stock steering linkage, body shell, and display stand are omitted.
+0 NOFILE
+
+0 FILE rear_wheel.ldr
+0 Name: 72037 large rear wheel assembly
+0 BFC CERTIFY CCW
+1 0 0 0 0 1 0 0 0 1 0 0 0 1 15038.dat
+1 256 0 -3 0 1 0 0 0 1 0 0 0 1 44771.dat
+0 NOFILE

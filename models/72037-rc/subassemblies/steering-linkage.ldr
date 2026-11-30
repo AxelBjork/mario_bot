@@ -1,0 +1,87 @@
+0 72037 RC steering linkage
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/design.py. All positions are in LDraw units.
+0 // left knuckle
+1 72 -120 16 440 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right knuckle
+1 72 120 16 440 0 0 1 1 0 0 0 1 0 42003.dat
+0 STEP
+0 // left kingpin
+1 0 -120 10 420 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // left kingpin upper collar
+1 71 -120 -45 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left kingpin collar
+1 71 -120 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right kingpin
+1 0 120 10 420 0 -1 0 1 0 0 0 0 1 3706.dat
+0 // right kingpin upper collar
+1 71 120 -45 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right kingpin collar
+1 71 120 55 420 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // left front spindle
+1 0 -160 16 440 1 0 0 0 1 0 0 0 1 3706.dat
+0 // left spindle inner collar
+1 71 -105 16 440 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle spacer inboard
+1 71 -140 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left spindle spacer outboard
+1 71 -160 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // right front spindle
+1 0 160 16 440 1 0 0 0 1 0 0 0 1 3706.dat
+0 // right spindle inner collar
+1 71 105 16 440 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle spacer inboard
+1 71 140 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right spindle spacer outboard
+1 71 160 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+0 // steering crank and stop lever
+1 0 0 -30 420 1 0 0 0 1 0 0 0 1 7229.dat
+0 // left steering crank
+1 72 -120 -30 420 1 0 0 0 1 0 0 0 1 60483.dat
+0 // right steering crank
+1 72 120 -30 420 1 0 0 0 1 0 0 0 1 60483.dat
+0 STEP
+0 // continuous tie bar
+1 72 0 -50 440 0 0 1 0 1 0 -1 0 0 41239.dat
+0 // tie bar pin -120
+1 71 -120 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // tie bar pin 0
+1 71 0 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // tie bar pin 120
+1 71 120 -40 440 0 -1 0 1 0 0 0 0 1 3673.dat
+0 STEP
+0 // moving stop pin
+1 71 0 -20 400 0 -1 0 1 0 0 0 0 1 3673.dat
+0 STEP
+0 // Powered Up steering motor
+1 72 0 -90 420 1 0 0 0 0 -1 0 1 0 22169.dat
+0 // steering motor pin -20.0
+1 0 -20 -80 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor pin 20.0
+1 0 20 -80 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor transfer axle
+1 0 0 -50 420 0 -1 0 1 0 0 0 0 1 32073.dat
+0 STEP
+0 // left front hubcap spacer
+1 71 -200 16 440 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left front rim
+1 0 -190 16 440 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left front tyre
+1 256 -190 16 440 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left front hubcap adapter
+1 71 -218 16 440 0 1 0 1 0 0 0 0 -1 4032b.dat
+0 // left stock front hubcap (plain CAD geometry)
+1 14 -234 16 440 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // right front hubcap spacer
+1 71 200 16 440 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right front rim
+1 0 190 16 440 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right front tyre
+1 256 190 16 440 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right front hubcap adapter
+1 71 218 16 440 0 -1 0 1 0 0 0 0 1 4032b.dat
+0 // right stock front hubcap (plain CAD geometry)
+1 14 234 16 440 0 -1 0 1 0 0 0 0 1 35394.dat

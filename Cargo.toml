@@ -1,5 +1,6 @@
 [workspace]
 members = ["crates/core", "crates/server", "crates/phone", "crates/sim"]
+default-members = ["crates/sim"]
 resolver = "2"
 
 [workspace.package]

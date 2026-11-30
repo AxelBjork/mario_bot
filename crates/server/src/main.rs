@@ -8,7 +8,7 @@ use axum::{
 };
 use axum_server::tls_rustls::RustlsConfig;
 use kart_core::{
-    control::{Event, Session, Tracker, TrajectoryPlanner},
+    control::{Event, Odometry, Session, Tracker, TrajectoryPlanner},
     vision, Scan,
 };
 use std::{env, fs, net::SocketAddr};
@@ -88,13 +88,19 @@ fn replay(file: &str) -> Result<(), Box<dyn std::error::Error>> {
                     tracker.observe(pose, captured)
                 }
             }
-            Event::Feedback { at, data } => {
-                tracker.update(data, at, session.centre, &session.course.rig)
-            }
+            Event::Feedback { at, data } => tracker.update(
+                Odometry {
+                    drive_ticks: data.drive,
+                    steering_ticks: data.steering.wrapping_sub(session.centre),
+                    healthy: data.healthy,
+                },
+                at,
+                &session.course.rig.drive,
+            ),
             Event::Tick { at, target } => {
-                let computed = tracker
-                    .estimate(at, &session.course.rig)
-                    .map(|pose| planner.command(&session.course, pose, tracker.velocity_mps(), at));
+                let computed = tracker.estimate(at, &session.course.rig.drive).map(|pose| {
+                    planner.command(session.course.track(), pose, tracker.velocity_mps(), at)
+                });
                 println!(
                     "{}",
                     serde_json::json!({"at_ms":at,"recorded":target,"computed":computed})

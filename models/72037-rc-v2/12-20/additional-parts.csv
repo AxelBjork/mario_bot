@@ -1,0 +1,39 @@
+subsystem,ldraw_part,ldraw_color,bricklink_part,bricklink_color,lego_element_id,color,name,quantity,from_72037,additional,purchase_source,quantity_to_buy
+RC chassis,15100.dat,0,15100,11,,Black,Technic Pin with Friction with Perpendicular Pin Hole Type 1,8,0,8,BrickLink,8
+RC chassis,15100.dat,72,15100,85,,Dark Stone Grey,Technic Pin with Friction with Perpendicular Pin Hole Type 1,6,0,6,BrickLink,6
+RC chassis,18654.dat,72,18654,85,6100030 x5,Dark Stone Grey,Technic Beam  1,6,5,1,BrickLink,1
+RC chassis,22169.dat,72,bb0959c01,85,,Dark Stone Grey,Electric Control+ L Motor,1,0,1,BrickLink,1
+RC chassis,3005.dat,0,3005,11,,Black,Brick  1 x  1,8,0,8,BrickLink,8
+RC chassis,3029.dat,72,3029,85,,Dark Stone Grey,Plate  4 x 12,1,0,1,BrickLink,1
+RC chassis,3032.dat,0,3032,11,,Black,Plate  4 x  6,1,0,1,BrickLink,1
+RC chassis,32062.dat,0,32062,11,4109810 x3,Black,Technic Axle  2 Notched,4,3,1,BrickLink,1
+RC chassis,32073.dat,0,32073,11,,Black,Technic Axle  5,2,0,2,BrickLink,2
+RC chassis,32123b.dat,71,4265c,86,,Medium Stone Grey,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced,19,0,19,BrickLink,19
+RC chassis,32278.dat,0,32278,11,,Black,Technic Beam 15,2,0,2,BrickLink,2
+RC chassis,32278.dat,72,32278,85,,Dark Stone Grey,Technic Beam 15,4,0,4,BrickLink,4
+RC chassis,32316.dat,72,32316,85,4210686 x4,Dark Stone Grey,Technic Beam  5,8,4,4,BrickLink,4
+RC chassis,32449.dat,72,32449,85,,Dark Stone Grey,Technic Beam  4 x  0.5 Liftarm,2,0,2,BrickLink,2
+RC chassis,32523.dat,0,32523,11,,Black,Technic Beam  3,4,0,4,BrickLink,4
+RC chassis,32523.dat,72,32523,85,,Dark Stone Grey,Technic Beam  3,15,0,15,BrickLink,15
+RC chassis,32525.dat,72,32525,85,,Dark Stone Grey,Technic Beam 11,6,0,6,BrickLink,6
+RC chassis,3673.dat,0,3673,11,,Black,Technic Pin,2,0,2,BrickLink,2
+RC chassis,3706.dat,0,3706,11,,Black,Technic Axle  6,3,0,3,BrickLink,3
+RC chassis,3708.dat,0,3708,11,,Black,Technic Axle 12,2,0,2,BrickLink,2
+RC chassis,3713.dat,71,3713,86,,Medium Stone Grey,Technic Bush with Two Flanges,6,0,6,BrickLink,6
+RC chassis,39793.dat,72,39793,85,,Dark Stone Grey,Technic Connector Block  3 x  3 with  9 Perpendicular Holes,2,0,2,BrickLink,2
+RC chassis,40490.dat,72,40490,85,,Dark Stone Grey,Technic Beam  9,11,0,11,BrickLink,11
+RC chassis,41239.dat,0,41239,11,,Black,Technic Beam 13,4,0,4,BrickLink,4
+RC chassis,42003.dat,72,42003,85,,Dark Stone Grey,Technic Cross Block 1 x 3 (Axle/Pin/Pin),2,0,2,BrickLink,2
+RC chassis,42924.dat,1,6558,7,6299413 x13,Bright Blue,Technic Pin Long with Friction Type 2,38,13,25,BrickLink,25
+RC chassis,43857.dat,72,43857,85,,Dark Stone Grey,Technic Beam  2,2,0,2,BrickLink,2
+RC chassis,44294.dat,0,44294,11,,Black,Technic Axle  7,2,0,2,BrickLink,2
+RC chassis,4519.dat,71,4519,86,,Medium Stone Grey,Technic Axle  3,2,0,2,BrickLink,2
+RC chassis,60484.dat,0,60484,11,,Black,Technic Beam  3 x  3 T-shaped,2,0,2,BrickLink,2
+RC chassis,61332.dat,0,2780,11,6279875 x29,Black,Technic Pin with Friction Type 2,78,29,49,BrickLink,49
+RC chassis,6632.dat,0,6632,11,,Black,Technic Beam  3 x  0.5 Liftarm,4,0,4,BrickLink,4
+RC chassis,69778.dat,1,69778,7,,Bright Blue,Technic Gear 12 Tooth,3,0,3,BrickLink,3
+RC chassis,69779.dat,321,69779,153,,Dark Azure,Technic Gear 20 Tooth,2,0,2,BrickLink,2
+RC chassis,87761.dat,0,87761,11,,Black,Technic Gear Rack  1 x  7 with Pegholes and Axleholes,1,0,1,BrickLink,1
+RC chassis,89678.dat,0,89678,11,,Black,Technic Pin  1/2 with Friction,4,0,4,BrickLink,4
+RC chassis,t1116c01.dat,0,,,,Black,| BuWizz 3.0 Pro Hub with 4 Powered Up and 2 Power Functions Ports,1,0,1,BuWizz,1
+RC chassis,t1190c01.dat,71,,,,Medium Stone Grey,| BuWizz Electric Motor,2,0,2,BuWizz,2

@@ -84,17 +84,23 @@ pub struct FloorMap {
 pub struct Rig {
     /// Survey corners in decoded clockwise order, in the rear-axle frame.
     pub markers: BTreeMap<u16, [Point; 4]>,
+    pub speed_ref_per_mps: f64,
+    #[serde(flatten)]
+    pub drive: DriveModel,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct DriveModel {
     pub wheelbase: f64,
     pub kart_width: f64,
     pub metres_per_tick: f64,
     pub steering_rad_per_tick: f64,
-    pub speed_ref_per_mps: f64,
     pub speed: f64,
     pub max_steer: f64,
     pub lookahead: f64,
     pub max_blind_distance: f64,
 }
-impl Rig {
+impl DriveModel {
     pub fn valid(&self) -> bool {
         [
             self.wheelbase,
@@ -106,15 +112,18 @@ impl Rig {
         .into_iter()
         .all(|x| x.is_finite() && x > 0.)
             && self.max_steer < 1.5
-            && [
-                self.metres_per_tick,
-                self.steering_rad_per_tick,
-                self.speed_ref_per_mps,
-            ]
-            .into_iter()
-            .all(|x| x.is_finite() && x != 0.)
+            && [self.metres_per_tick, self.steering_rad_per_tick]
+                .into_iter()
+                .all(|x| x.is_finite() && x != 0.)
             && self.max_blind_distance.is_finite()
             && self.max_blind_distance >= 0.
+    }
+}
+impl Rig {
+    pub fn valid(&self) -> bool {
+        self.drive.valid()
+            && self.speed_ref_per_mps.is_finite()
+            && self.speed_ref_per_mps != 0.
             && !self.markers.is_empty()
             && self
                 .markers
@@ -124,6 +133,39 @@ impl Rig {
                 .all(|x| x.is_finite())
     }
 }
+
+#[derive(Clone, Copy)]
+pub struct Track<'a> {
+    pub path: &'a [Pixel],
+    pub lane_width: f64,
+    pub drive: &'a DriveModel,
+}
+
+impl Track<'_> {
+    /// Validate the closed path and return its length in metres.
+    pub fn perimeter(&self) -> Result<f64, &'static str> {
+        if !(3..=4096).contains(&self.path.len())
+            || self.path.iter().flatten().any(|x| !x.is_finite())
+            || !self.lane_width.is_finite()
+            || self.lane_width <= self.drive.kart_width
+        {
+            return Err("A closed path needs 3–4096 finite points and a lane wider than the kart");
+        }
+        let mut perimeter = 0.;
+        for (a, b) in self.path.iter().zip(self.path.iter().cycle().skip(1)) {
+            let length = (a[0] - b[0]).hypot(a[1] - b[1]);
+            if !length.is_finite() || length < 0.001 {
+                return Err("Each path segment must be finite and at least 1 mm long");
+            }
+            perimeter += length;
+        }
+        if !perimeter.is_finite() {
+            return Err("Path perimeter is too large");
+        }
+        Ok(perimeter)
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Course {
     pub camera: Camera,
@@ -133,12 +175,21 @@ pub struct Course {
     pub lane_width: f64,
 }
 impl Course {
+    pub fn track(&self) -> Track<'_> {
+        Track {
+            path: &self.path,
+            lane_width: self.lane_width,
+            drive: &self.rig.drive,
+        }
+    }
+
     pub fn validate(&self) -> Result<(), &'static str> {
         if !self.camera.valid() || !self.rig.valid() {
             return Err("Invalid camera or kart calibration");
         }
         if self.floor.tags.is_empty()
-            || !(self.floor.tag_size > 0.)
+            || !self.floor.tag_size.is_finite()
+            || self.floor.tag_size <= 0.
             || self
                 .floor
                 .tags
@@ -147,22 +198,6 @@ impl Course {
         {
             return Err("Use distinct floor and kart tag IDs");
         }
-        if self.path.len() < 3
-            || self.path.len() > 4096
-            || self.path.iter().flatten().any(|x| !x.is_finite())
-            || !self.lane_width.is_finite()
-            || self.lane_width <= self.rig.kart_width
-        {
-            return Err("Draw a closed path with at least three points and enough clearance");
-        }
-        if self
-            .path
-            .iter()
-            .zip(self.path.iter().cycle().skip(1))
-            .any(|(a, b)| (a[0] - b[0]).hypot(a[1] - b[1]) < 0.001)
-        {
-            return Err("Path contains coincident points");
-        }
-        Ok(())
+        self.track().perimeter().map(|_| ())
     }
 }

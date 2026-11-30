@@ -1,0 +1,325 @@
+ldraw_part,colour,assembly,source,element_id,quantity,description
+10928.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,2,Technic Gear  8 Tooth Reinforced
+14418.dat,Medium Stone Grey,mario,donor,6043639,2,PLATE 1X2 BALL CUP / FRICTION END
+15038.dat,Black,stock_wheels,donor,6284703,2,RIM Ø 56 X 34
+15100.dat,Black,steering_electronics_and_seat,BrickLink,,8,Technic Pin with Friction with Perpendicular Pin Hole Type 1
+22169.dat,Dark Stone Grey,steering_electronics_and_seat,electronics,,1,Electric Control+ L Motor
+3005.dat,Black,steering_electronics_and_seat,BrickLink,,2,Brick  1 x  1
+3005.dat,White,steering_electronics_and_seat,donor,300501,6,BRICK 1X1
+3020.dat,Black,mario,donor,302026,1,PLATE 2X4
+3020.dat,Brick Yellow,mario,donor,4114309,2,PLATE 2X4
+3021.dat,Black,mario,donor,302126,2,PLATE 2X3
+3029.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,1,Plate  4 x 12
+3032.dat,Bright Red,retained_bodywork,donor,303221,1,PLATE 4X6
+3032.dat,Dark Stone Grey,mario,donor,4211115,1,PLATE 4X6
+3032.dat,Medium Stone Grey,steering_electronics_and_seat,donor,4211404,1,PLATE 4X6
+3034.dat,Medium Stone Grey,retained_bodywork,donor,4211406,1,PLATE 2X8
+3035.dat,Medium Stone Grey,steering_electronics_and_seat,donor,4211407,1,PLATE 4X8
+3069.dat,Bright Blue,retained_bodywork,donor,306923,2,FLAT TILE 1X2
+32073.dat,Black,steering_electronics_and_seat,BrickLink,,3,Technic Axle  5
+32123b.dat,Bright Yellow,rear_drivetrain,donor,6271167,2,1/2 BUSH
+32123b.dat,Medium Stone Grey,rear_drivetrain,BrickLink,,6,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+32123b.dat,Medium Stone Grey,steering_electronics_and_seat,BrickLink,,12,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+32278.dat,Black,chassis,BrickLink,,2,Technic Beam 15
+32278.dat,Black,steering_electronics_and_seat,BrickLink,,1,Technic Beam 15
+32278.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,2,Technic Beam 15
+32278.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,2,Technic Beam 15
+32316.dat,Black,rear_drivetrain,donor,4142135,2,TECHNIC 5M BEAM
+32316.dat,Black,steering_electronics_and_seat,donor,4142135,2,TECHNIC 5M BEAM
+32316.dat,Dark Stone Grey,rear_drivetrain,donor,4210686,4,TECHNIC 5M BEAM
+32316.dat,White,steering_electronics_and_seat,donor,4249021,2,TECHNIC 5M BEAM
+32523.dat,Black,steering_electronics_and_seat,BrickLink,,4,Technic Beam  3
+32523.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,4,Technic Beam  3
+32523.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,12,Technic Beam  3
+32525.dat,Black,chassis,donor,6029578,2,TECHNIC 11M BEAM
+32525.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,2,Technic Beam 11
+32525.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,1,Technic Beam 11
+34103.dat,Black,mario,donor,6199908,2,PLATE 1X3 W/ 2 KNOBS
+35394.dat,Bright Yellow,stock_wheels,donor,6523148,2,"ROUND PLATE, DIA. 32X6.4, NO. 62"
+3648b.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,2,Technic Gear 24 Tooth with Single Axle Hole
+3706.dat,Black,rear_drivetrain,BrickLink,,2,Technic Axle  6
+3708.dat,Black,rear_drivetrain,BrickLink,,2,Technic Axle 12
+3713.dat,Medium Stone Grey,rear_drivetrain,BrickLink,,2,Technic Bush with Two Flanges
+3713.dat,Medium Stone Grey,steering_electronics_and_seat,BrickLink,,4,Technic Bush with Two Flanges
+3795.dat,Dark Stone Grey,mario,donor,4211002,1,PLATE 2X6
+39793.dat,Dark Stone Grey,chassis,BrickLink,,2,Technic Connector Block  3 x  3 with  9 Perpendicular Holes
+40490.dat,Dark Stone Grey,chassis,BrickLink,,1,Technic Beam  9
+40490.dat,Dark Stone Grey,chassis,donor,4645730,1,TECHNIC 9M BEAM
+40490.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,4,Technic Beam  9
+40490.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,3,Technic Beam  9
+41239.dat,Black,rear_drivetrain,BrickLink,,4,Technic Beam 13
+41897.dat,Black,stock_wheels,donor,6518574,2,TYRE LOW WIDE Ø56 X 28
+42003.dat,Dark Stone Grey,steering_electronics_and_seat,BrickLink,,2,Technic Cross Block 1 x 3 (Axle/Pin/Pin)
+4274.dat,Medium Stone Grey,retained_bodywork,donor,4211483,3,CONNECTOR PEG W. KNOB
+42924.dat,Bright Blue,rear_drivetrain,BrickLink,,13,Technic Pin Long with Friction Type 2
+42924.dat,Bright Blue,rear_drivetrain,donor,6299413,13,CONNECTOR PEG W. FRICTION 3M
+42924.dat,Bright Blue,steering_electronics_and_seat,BrickLink,,10,Technic Pin Long with Friction Type 2
+43857.dat,Dark Stone Grey,rear_drivetrain,BrickLink,,2,Technic Beam  2
+44294.dat,Bright Yellow,steering_electronics_and_seat,donor,6130009,2,CROSS AXLE 7M
+44375b.dat,Bright Yellow,stock_wheels,donor,6523149,2,"PARABOLA 6X6, NO. 21"
+44771.dat,Black,stock_wheels,donor,6062225,2,"TYRE LOW WIDE Ø68,8 X 36"
+4519.dat,Medium Stone Grey,steering_electronics_and_seat,BrickLink,,3,Technic Axle  3
+56908.dat,Black,stock_wheels,donor,6276858,2,"RIM WIDE 43,2X26 W/ 6 HOL.Ø 4.8"
+60474.dat,Bright Blue,mario,donor,4581501,2,PLATE 4X4 ROUND W. SNAP
+60474.dat,White,mario,donor,4515347,2,PLATE 4X4 ROUND W. SNAP
+60484.dat,Black,rear_drivetrain,BrickLink,,2,Technic Beam  3 x  3 T-shaped
+61332.dat,Black,chassis,donor,6279875,18,CONNECTOR PEG W. FRICTION
+61332.dat,Black,rear_drivetrain,BrickLink,,9,Technic Pin with Friction Type 2
+61332.dat,Black,rear_drivetrain,donor,6279875,11,CONNECTOR PEG W. FRICTION
+61332.dat,Black,steering_electronics_and_seat,BrickLink,,32,Technic Pin with Friction Type 2
+6143.dat,Dark Stone Grey,rear_drivetrain,donor,4249139,2,BRICK Ø16 W. CROSS
+6143.dat,Dark Stone Grey,steering_electronics_and_seat,donor,4249139,2,BRICK Ø16 W. CROSS
+6632.dat,Black,steering_electronics_and_seat,BrickLink,,6,Technic Beam  3 x  0.5 Liftarm
+67095.dat,Medium Nougat,mario,donor,6326106,2,"TILE 3X3, CIRCLE, NO. 1"
+67329.dat,Bright Blue,mario,donor,6378789,6,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+7212p01.dat,White,retained_bodywork,donor,6523147,1,"TILE, 6X6, CIRCLE, NO. 1"
+89678.dat,Bright Red,steering_electronics_and_seat,donor,6378120,4,4.85 BUSH FRICTION W/ KNOB
+99207.dat,Black,mario,donor,6000650,1,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+t1116c01.dat,Black,steering_electronics_and_seat,electronics,,1,| BuWizz 3.0 Pro Hub with 4 Powered Up and 2 Power Functions Ports
+t1190c01.dat,Medium Stone Grey,rear_drivetrain,electronics,,2,| BuWizz Electric Motor
+,White,mario,donor retained subassembly,242001,2,CORNER PLATE 1X2X2
+,Bright Red,mario,donor retained subassembly,242021,2,CORNER PLATE 1X2X2
+,Bright Blue,mario,donor retained subassembly,242023,4,CORNER PLATE 1X2X2
+,Bright Yellow,mario,donor retained subassembly,242024,2,CORNER PLATE 1X2X2
+,Bright Blue,mario,donor retained subassembly,243123,4,FLAT TILE 1X4
+,Bright Yellow,mario,donor retained subassembly,243124,1,FLAT TILE 1X4
+,Black,mario,donor retained subassembly,300126,1,BRICK 2X4
+,White,mario,donor retained subassembly,302001,1,PLATE 2X4
+,Bright Red,mario,donor retained subassembly,302021,4,PLATE 2X4
+,Bright Yellow,mario,donor retained subassembly,302024,2,PLATE 2X4
+,Bright Red,mario,donor retained subassembly,302121,7,PLATE 2X3
+,Bright Blue,mario,donor retained subassembly,302123,9,PLATE 2X3
+,White,mario,donor retained subassembly,302201,2,PLATE 2X2
+,Bright Red,mario,donor retained subassembly,302221,8,PLATE 2X2
+,White,mario,donor retained subassembly,302301,10,PLATE 1X2
+,Bright Red,mario,donor retained subassembly,302321,11,PLATE 1X2
+,Bright Blue,mario,donor retained subassembly,302323,2,PLATE 1X2
+,White,mario,donor retained subassembly,302401,2,PLATE 1X1
+,Bright Red,mario,donor retained subassembly,302421,8,PLATE 1X1
+,Bright Blue,mario,donor retained subassembly,302423,2,PLATE 1X1
+,Black,mario,donor retained subassembly,306226,2,ROUND BRICK 1X1
+,Bright Red,mario,donor retained subassembly,306921,6,FLAT TILE 1X2
+,Bright Red,mario,donor retained subassembly,307021,2,FLAT TILE 1X1
+,White,mario,donor retained subassembly,362201,1,BRICK 1X3
+,Bright Red,mario,donor retained subassembly,362321,12,PLATE 1X3
+,Bright Blue,mario,donor retained subassembly,362323,2,PLATE 1X3
+,Black,mario,donor retained subassembly,362326,6,PLATE 1X3
+,White,mario,donor retained subassembly,366601,3,PLATE 1X6
+,Bright Red,mario,donor retained subassembly,370921,2,"PLATE 2X4, 3XØ4.9"
+,Bright Red,mario,donor retained subassembly,371021,1,PLATE 1X4
+,Bright Blue,mario,donor retained subassembly,371023,2,PLATE 1X4
+,White,mario,donor retained subassembly,407001,4,ANGULAR BRICK 1X1
+,Brick Yellow,mario,donor retained subassembly,4113915,3,BRICK 1X1
+,Brick Yellow,mario,donor retained subassembly,4113916,3,BRICK 1X4
+,Brick Yellow,mario,donor retained subassembly,4118790,1,PLATE 2X3
+,Brick Yellow,mario,donor retained subassembly,4118793,2,ANGULAR BRICK 1X1
+,Brick Yellow,mario,donor retained subassembly,4140562,2,PLATE 2X2 ROUND
+,Bright Red,mario,donor retained subassembly,4142865,2,2M CROSS AXLE W. GROOVE
+,Brick Yellow,mario,donor retained subassembly,4159553,1,PLATE 1X1
+,Brick Yellow,mario,donor retained subassembly,4159739,2,BRICK 2X3
+,Bright Red,mario,donor retained subassembly,416221,1,FLAT TILE 1X8
+,Bright Blue,mario,donor retained subassembly,4206330,4,FLAT TILE 1X1
+,Bright Blue,mario,donor retained subassembly,4206482,6,CONN.BUSH W.FRIC./CROSSALE
+,Dark Stone Grey,mario,donor retained subassembly,4211002,2,PLATE 2X6
+,Dark Stone Grey,mario,donor retained subassembly,4211043,8,PLATE 2X3
+,Dark Stone Grey,mario,donor retained subassembly,4211094,1,PLATE 2X2
+,Reddish Brown,mario,donor retained subassembly,4211149,2,BRICK 1X2
+,Reddish Brown,mario,donor retained subassembly,4211150,6,PLATE 1X2
+,Reddish Brown,mario,donor retained subassembly,4211151,2,FLAT TILE 1X2
+,Reddish Brown,mario,donor retained subassembly,4211152,4,PLATE 1X3
+,Reddish Brown,mario,donor retained subassembly,4211159,3,PLATE 2X2 ROUND
+,Reddish Brown,mario,donor retained subassembly,4211257,2,CORNER PLATE 1X2X2
+,Medium Stone Grey,mario,donor retained subassembly,4211353,4,CORNER PLATE 1X2X2
+,Medium Stone Grey,mario,donor retained subassembly,4211445,1,PLATE 1X4
+,Medium Stone Grey,mario,donor retained subassembly,4211815,2,CROSS AXLE 3M
+,Reddish Brown,mario,donor retained subassembly,4216695,2,PLATE 2X2
+,Brick Yellow,mario,donor retained subassembly,4218749,3,PALISADE BRICK 1X2
+,Reddish Brown,mario,donor retained subassembly,4225469,3,ANGULAR BRICK 1X1
+,Dark Stone Grey,mario,donor retained subassembly,4249139,1,BRICK Ø16 W. CROSS
+,Bright Red,mario,donor retained subassembly,4251162,4,BRICK W/BOW 1/3
+,Black,mario,donor retained subassembly,4286267,1,"Fric. element, ball Ø 10.2"
+,Bright Red,mario,donor retained subassembly,447721,1,PLATE 1X10
+,Bright Yellowish Green,mario,donor retained subassembly,4504372,1,"ROOF TILE 1X1X2/3, ABS"
+,Reddish Brown,mario,donor retained subassembly,4504376,2,"ROOF TILE 1X1X2/3, ABS"
+,Bright Red,mario,donor retained subassembly,4504379,2,"ROOF TILE 1X1X2/3, ABS"
+,Bright Red,mario,donor retained subassembly,4515365,2,PLATE 1X2 W/SHAFT Ø3.2
+,Black,mario,donor retained subassembly,4515368,2,PLATE 1X2 W/SHAFT Ø3.2
+,White,mario,donor retained subassembly,4518400,1,NOSE CONE SMALL 1X1
+,Dark Stone Grey,mario,donor retained subassembly,4521187,2,PLATE 1X2 W/SHAFT Ø3.2
+,Bright Red,mario,donor retained subassembly,4533742,2,FLAT TILE 1X3
+,Bright Yellowish Green,mario,donor retained subassembly,4537937,2,PLATE 2X2
+,Bright Blue,mario,donor retained subassembly,4543998,7,BRICK W/BOW 1/3
+,White,mario,donor retained subassembly,4547489,2,"ROOF TILE 1 X 2 X 2/3, ABS"
+,Medium Stone Grey,mario,donor retained subassembly,4550325,2,PALISADE BRICK 1X2
+,White,mario,donor retained subassembly,4558952,6,BRICK 1X1 W. 1 KNOB
+,Bright Blue,mario,donor retained subassembly,4583862,1,BRICK 1X1 W. 1 KNOB
+,Bright Red,mario,donor retained subassembly,4651524,8,"ROOF TILE 1 X 2 X 2/3, ABS"
+,Medium Stone Grey,mario,donor retained subassembly,4654580,2,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+,Black,mario,donor retained subassembly,6000650,2,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+,Bright Red,mario,donor retained subassembly,6001806,2,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+,Dark Stone Grey,mario,donor retained subassembly,6012451,6,"GEAR WHEEL T=8, M=1"
+,White,mario,donor retained subassembly,6018774,4,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+,Bright Red,mario,donor retained subassembly,6019155,4,BRICK 1X2 W. 2 KNOBS
+,Black,mario,donor retained subassembly,6020193,4,ANGULAR PLATE 1.5 BOT. 1X2 1/2
+,Bright Red,mario,donor retained subassembly,6029946,5,PLATE W. BOW 1X2X2/3
+,White,mario,donor retained subassembly,6034044,10,PLATE W. BOW 1X2X2/3
+,Reddish Brown,mario,donor retained subassembly,6037289,4,SLIDE SHOE ROUND 2X2
+,Bright Red,mario,donor retained subassembly,6045937,6,BRICK WITH BOW 1X4
+,Bright Blue,mario,donor retained subassembly,6045938,1,BRICK WITH BOW 1X4
+,Bright Blue,mario,donor retained subassembly,6055065,8,PLATE W. BOW 1X2X2/3
+,Bright Yellowish Green,mario,donor retained subassembly,6073026,1,BRICK 1X1 W. 1 KNOB
+,Dark Stone Grey,mario,donor retained subassembly,6092572,12,"PLATE 1X2, W/ 1 KNOB"
+,Reddish Brown,mario,donor retained subassembly,6100769,1,FLAT TILE 1X3
+,Reddish Brown,mario,donor retained subassembly,6102975,2,PLATE 1X2 W/SHAFT Ø3.2
+,White,mario,donor retained subassembly,6104805,2,PLATE 3X3
+,Bright Red,mario,donor retained subassembly,6105976,2,PLATE W. BOW  2X2X2/3
+,Bright Blue,mario,donor retained subassembly,6116786,8,PLATE W. BOW  2X2X2/3
+,White,mario,donor retained subassembly,6117940,2,ANGLE PLATE 1X2 / 2X2
+,Medium Stone Grey,mario,donor retained subassembly,6117967,3,ANGLE PLATE 1X2 / 2X2
+,Reddish Brown,mario,donor retained subassembly,6117976,4,ANGLE PLATE 1X2 / 2X2
+,Bright Yellow,mario,donor retained subassembly,6130007,4,CROSS AXLE 3M
+,Bright Red,mario,donor retained subassembly,6132210,1,"BRICK, W/ HALF BOW 2X3, W/ CUT"
+,Reddish Brown,mario,donor retained subassembly,6135494,3,"CROSS AXLE, 3 MODULE, W/ END STOP"
+,Bright Yellow,mario,donor retained subassembly,614124,6,ROUND PLATE 1X1
+,Black,mario,donor retained subassembly,614126,6,ROUND PLATE 1X1
+,Reddish Brown,mario,donor retained subassembly,6146858,7,PLATE W. BOW  2X2X2/3
+,Reddish Brown,mario,donor retained subassembly,6153863,2,PLATE 1X1 ROUND W/ 3.2 SHAFT
+,Bright Red,mario,donor retained subassembly,6168634,2,"PLATE 1x2 W. HORIZONTAL HOLE Ø4,85 REV."
+,White,mario,donor retained subassembly,6168642,6,PL.ROUND 1X1 W. THROUGHG. HOLE
+,Bright Blue,mario,donor retained subassembly,6172411,3,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Bright Blue,mario,donor retained subassembly,6172414,3,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,White,mario,donor retained subassembly,6172674,8,"TILE 2X2, W/ BOW"
+,Reddish Brown,mario,donor retained subassembly,6172922,2,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+,White,mario,donor retained subassembly,6174937,2,PLATE 1X1 ROUND W/ 3.2 SHAFT
+,Bright Red,mario,donor retained subassembly,6177505,3,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Bright Red,mario,donor retained subassembly,6177507,3,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,White,mario,donor retained subassembly,6178921,4,BRICK 1X2 WITH CROSS HOLE
+,Black,mario,donor retained subassembly,6178922,6,BRICK 1X2 WITH CROSS HOLE
+,Bright Red,mario,donor retained subassembly,6186398,4,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+,Bright Red,mario,donor retained subassembly,6187620,2,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+,Bright Blue,mario,donor retained subassembly,6189191,1,BRICK 1X2 W. 2 KNOBS
+,Bright Blue,mario,donor retained subassembly,6194724,8,"TILE 2X2, W/ BOW"
+,Bright Blue,mario,donor retained subassembly,6196596,3,FLAT TILE 2X3
+,Bright Blue,mario,donor retained subassembly,6198025,2,"BRICK, W/ HALF BOW 2X3, W/ CUT"
+,Bright Yellowish Green,mario,donor retained subassembly,6208291,1,BRICK 1X2 W. 2 KNOBS
+,White,mario,donor retained subassembly,6213880,2,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,White,mario,donor retained subassembly,6213881,2,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Brick Yellow,mario,donor retained subassembly,6214334,2,BRICK 1X2X1 2/3 W/4 KNOBS
+,White,mario,donor retained subassembly,6218841,6,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+,Brick Yellow,mario,donor retained subassembly,6232135,1,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+,Black,mario,donor retained subassembly,6234695,2,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+,Reddish Brown,mario,donor retained subassembly,6236915,1,Plate 1 x 2 with Side Bar
+,Bright Red,mario,donor retained subassembly,6244918,1,BRICK 2X4 W/ CROSS HOLE
+,Medium Stone Grey,mario,donor retained subassembly,6248890,12,"PLATE 1X2, ROUNDED, NO. 1"
+,Reddish Brown,mario,donor retained subassembly,6248944,11,"PLATE 1X2, ROUNDED, NO. 1"
+,White,mario,donor retained subassembly,6250591,4,"FLAT TILE 1X1, 1/2 CIRCLE"
+,Bright Red,mario,donor retained subassembly,6252037,6,"BRICK 1X2, OUTSIDE HALF BOW"
+,Bright Red,mario,donor retained subassembly,6256923,2,"PLATE 1X4, W/ 2 KNOBS, NO. 2"
+,White,mario,donor retained subassembly,6261390,2,"ANGLE ELEMENT, 157,5 DEGR. [3]"
+,Reddish Brown,mario,donor retained subassembly,6261744,2,GOLD INGOT
+,Bright Red,mario,donor retained subassembly,6267049,2,PLATE 1X2 W/FORK/VERTICAL/END
+,Bright Red,mario,donor retained subassembly,6271820,1,BUSH FOR CROSS AXLE
+,Black,mario,donor retained subassembly,6275806,2,BRICK 1X2X1 2/3 W/4 KNOBS
+,Bright Yellow,mario,donor retained subassembly,6280475,1,"PLATE 1X1, W/ 1.5 PLATE 1X1, DOWNWARDS"
+,White,mario,donor retained subassembly,6285777,8,"BRICK 1X1X1 1/3, W/ ARCH"
+,Reddish Brown,mario,donor retained subassembly,6290396,1,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Reddish Brown,mario,donor retained subassembly,6290397,1,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Bright Yellow,mario,donor retained subassembly,6294771,2,SLIDE SHOE ROUND 2X2
+,Bright Blue,mario,donor retained subassembly,6297327,4,ROOF TILE 1X4X1
+,Bright Blue,mario,donor retained subassembly,6299413,1,CONNECTOR PEG W. FRICTION 3M
+,Reddish Brown,mario,donor retained subassembly,6316450,4,BRICK W/ BOW 2X2X1 1/3
+,Bright Red,mario,donor retained subassembly,6319330,2,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+,Reddish Brown,mario,donor retained subassembly,6325975,2,BRICK W/BOW 1/3
+,Reddish Brown,mario,donor retained subassembly,6328180,4,"FLAT TILE 1X1, 1/2 CIRCLE"
+,Bright Yellowish Green,mario,donor retained subassembly,6332867,1,"ANGLE ELEMENT, 0 DEGREES [1]"
+,Black,mario,donor retained subassembly,6335317,5,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+,Medium Stone Grey,mario,donor retained subassembly,6337268,2,"PLATE 1X2 W/HOLDER, VERTICAL"
+,Reddish Brown,mario,donor retained subassembly,6338135,2,"PLATE 2X1 W/HOLDER,VERTICAL"
+,Dark Stone Grey,mario,donor retained subassembly,6344022,2,PLATE 1X1 W. UP RIGHT HOLDER
+,Bright Blue,mario,donor retained subassembly,6344028,2,PLATE 1X1 W. UP RIGHT HOLDER
+,Bright Red,mario,donor retained subassembly,6345429,2,"BRICK 1X1 W/HOLDER, H0RIZONTAL"
+,Bright Red,mario,donor retained subassembly,6345637,2,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+,White,mario,donor retained subassembly,6345886,2,"BRICK 1X1, W/ CROSS HOLEÂ Â Â Â Â"
+,Reddish Brown,mario,donor retained subassembly,6348057,4,PLATE 1X1 W. UP RIGHT HOLDER
+,Black,mario,donor retained subassembly,6350415,4,PLATE 1X5
+,Light Nougat,mario,donor retained subassembly,6357789,4,PLATE 2X3
+,Light Nougat,mario,donor retained subassembly,6357796,4,PLATE W. BOW 1X2X2/3
+,Dark Stone Grey,mario,donor retained subassembly,6360824,1,BALL CUP 3M Ø10.2
+,Medium Stone Grey,mario,donor retained subassembly,6362975,2,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+,Light Nougat,mario,donor retained subassembly,6369188,6,PLATE 1X2
+,Light Nougat,mario,donor retained subassembly,6369190,1,"BRICK 1X3,OUTSIDE HALF ARCH,W/ CUTOUT"
+,Bright Red,mario,donor retained subassembly,6371582,6,PLATE 1X5
+,Bright Red,mario,donor retained subassembly,6372478,2,"PLATE 1X1, W/ 1.5 PLATE 1X1, DOWNWARDS"
+,Medium Stone Grey,mario,donor retained subassembly,6383177,2,BRICK 1X2 W/ 1 KNOB
+,Light Nougat,mario,donor retained subassembly,6384589,2,PLATE 2X2 ROUND
+,Black,mario,donor retained subassembly,6388352,4,PLATE 1X1X2/3
+,Bright Red,mario,donor retained subassembly,6399645,2,SHAFT 2M DIA. 3.2 W/ STOP
+,Medium Nougat,mario,donor retained subassembly,6411587,2,BRICK 1X2 W. 2 KNOBS
+,Dark Stone Grey,mario,donor retained subassembly,6413109,1,PLATE 1X5
+,Medium Stone Grey,mario,donor retained subassembly,6421522,2,"PLATE 2X3, W/ CUT OUT"
+,White,mario,donor retained subassembly,6428803,2,SHAFT 3M Ø3.2
+,Bright Blue,mario,donor retained subassembly,6429287,2,BRICK W. BOW 2X4
+,Bright Red,mario,donor retained subassembly,6435045,2,1/4 SPHERE 3X3X1
+,White,mario,donor retained subassembly,6439046,2,STICK Ø 3.2 W/ HOLDER
+,Reddish Brown,mario,donor retained subassembly,6439053,2,STICK Ø 3.2 W/ HOLDER
+,Light Nougat,mario,donor retained subassembly,6440976,2,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+,Bright Blue,mario,donor retained subassembly,6441096,4,1/4 SPHERE 3X3X1
+,Bright Red,mario,donor retained subassembly,6442314,4,"BRICK 2X2X2/3, INVERTED BOW"
+,White,mario,donor retained subassembly,6442358,6,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+,Brick Yellow,mario,donor retained subassembly,6443061,8,PL.ROUND 1X1 W. THROUGHG. HOLE
+,Medium Stone Grey,mario,donor retained subassembly,6448319,2,PLATE 2X2 W. BALL
+,Medium Stone Grey,mario,donor retained subassembly,6448793,4,"PLATE 1X1X2/3, W/ 1 KNOB, ROUNDED"
+,Reddish Brown,mario,donor retained subassembly,6452011,6,1/4 SPHERE 1X1X1 1/3
+,Dark Stone Grey,mario,donor retained subassembly,6457961,2,PLATE 2X2 W/ HOR. 3.2 SHAFT
+,Medium Stone Grey,mario,donor retained subassembly,6469440,2,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+,Black,mario,donor retained subassembly,6469445,2,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+,Bright Blue,mario,donor retained subassembly,6473177,2,"TILE 2X2, W/ DEG. 45 CUT"
+,Black,mario,donor retained subassembly,6475339,1,BRICK 1X2 W/ 1 KNOB
+,White,mario,donor retained subassembly,6476051,1,BRICK 1X3 W/ 3X4.85 HOLE
+,Light Nougat,mario,donor retained subassembly,6480356,3,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Light Nougat,mario,donor retained subassembly,6480363,2,PLATE W. BOW  2X2X2/3
+,Light Nougat,mario,donor retained subassembly,6480371,3,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+,Light Nougat,mario,donor retained subassembly,6480394,1,FLAT TILE 1X1
+,Light Nougat,mario,donor retained subassembly,6492198,1,PLATE 1X3 W/ 2 KNOBS
+,Bright Red,mario,donor retained subassembly,6493105,2,CORNER PLATE 1X3X3
+,Bright Red,mario,donor retained subassembly,6494104,2,BRICK 1X3 W/ 3X4.85 HOLE
+,Light Nougat,mario,donor retained subassembly,6501239,6,PLATE 1X3
+,Bright Red,mario,donor retained subassembly,6507845,1,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+,Bright Blue,mario,donor retained subassembly,6507847,3,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+,Bright Red,mario,donor retained subassembly,6507856,1,"SHELL 6X8X2, OUTSIDE BOW, W/ CUT OUT"
+,Bright Red,mario,donor retained subassembly,6508117,8,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+,Light Nougat,mario,donor retained subassembly,6509879,3,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+,Light Nougat,mario,donor retained subassembly,6509880,3,"BRICK 1X1X1 1/3, W/ ARCH"
+,Light Nougat,mario,donor retained subassembly,6512570,2,"TILE 1X2, W/ 1/2 CIRCLE"
+,Bright Red,mario,donor retained subassembly,6513907,1,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+,Bright Blue,mario,donor retained subassembly,6513909,3,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+,Bright Red,mario,donor retained subassembly,6523150,1,"1/2 SPHERE 3X6, NO. 2"
+,White,mario,donor retained subassembly,6523151,2,"PLATE W/ BOW 1X4X2/3, NO. 28"
+,Light Nougat,mario,donor retained subassembly,6523152,1,"FLAT TILE 2X4, NO. 387"
+,Light Nougat,mario,donor retained subassembly,6523153,1,"FLAT TILE 2X4, NO. 388"
+,Light Nougat,mario,donor retained subassembly,6523154,1,"FLAT TILE 1X3, NO. 64"
+,Light Nougat,mario,donor retained subassembly,6523155,1,"TILE 2X2, 1/2 CIRCLE, NO. 1"
+,Reddish Brown,mario,donor retained subassembly,6526059,4,"PLATE 2X2, 1/4 CIRCLE, W/ CUT OUT"
+,Bright Yellow,mario,donor retained subassembly,6527809,2,"TILE 1X2, W/ 1/2 CIRCLE"
+,Bright Yellow,mario,donor retained subassembly,6527829,2,PLATE 1X1 W/3.2 SHAFT/1.5 HOLE
+,Black,mario,donor retained subassembly,6528112,1,Plate Round 2 x 6 Scalloped Edge
+,Light Nougat,mario,donor retained subassembly,6532794,1,Large Figure Nose
+,Black,mario,donor retained subassembly,6533639,2,BRICK 1X2X1 1/3 W/ 2 PLATES 2X2
+,Bright Red,mario,donor retained subassembly,6533766,2,"TILE 1X3, INVERTED, W/ 3.2 HOLE"
+,Bright Red,mario,donor retained subassembly,6536991,2,"BRICK 1X1X1, BOW"
+,Light Nougat,mario,donor retained subassembly,6540217,1,"TILE 2X2, 1/2 CIRCLE, NO. 2"
+,White,mario,donor retained subassembly,6541091,2,"TILE 2X2, 1/2 CIRCLE"
+,Bright Red,mario,donor retained subassembly,6542271,2,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+,Bright Red,mario,donor retained subassembly,6547135,2,FRIC/STUMP WITH CROSS HOLE
+,Bright Red,mario,donor retained subassembly,6547136,10,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+,Bright Red,mario,donor retained subassembly,6547138,2,"1/4 SPHERE 2X2X1 2/3, W/ CUTOUT, NO. 1"
+,Bright Red,mario,donor retained subassembly,6547139,6,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+,Bright Blue,mario,donor retained subassembly,6547140,2,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+,Bright Red,mario,donor retained subassembly,6547141,2,"TECHNIC ROTOR, 2 BLADES"
+,Bright Yellow,mario,donor retained subassembly,6547142,2,"PLATE 1X2, 1/2 CIRCLE, W/ 1 KNOB"
+,Bright Blue,mario,donor retained subassembly,6547143,3,"BRICK, 1X2X1, BOW, W/ CUTOUT"
+,Light Nougat,mario,donor retained subassembly,6547144,2,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+,Light Nougat,mario,donor retained subassembly,6547145,8,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+,Light Nougat,mario,donor retained subassembly,6547147,4,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+,Reddish Brown,mario,donor retained subassembly,6551600,2,"PLATE 1X3, ROUNDED, NO. 1"
+,Reddish Brown,mario,donor retained subassembly,6551601,2,1/4 SPHERE 3X3X1

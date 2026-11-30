@@ -1,0 +1,59 @@
+0 72037 RC technic chassis
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/v3.py. All positions are in LDraw units.
+0 // longitudinal rail -1
+1 0 -100 20 320 1 0 0 0 1 0 0 0 1 32278.dat
+0 // upper side rail -1
+1 72 -100 0 260 1 0 0 0 1 0 0 0 1 40490.dat
+0 // longitudinal rail 1
+1 0 100 20 320 1 0 0 0 1 0 0 0 1 32278.dat
+0 // upper side rail 1
+1 72 100 0 260 1 0 0 0 1 0 0 0 1 40490.dat
+0 STEP
+0 // pinned transverse crossmember 180
+1 0 0 40 180 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // pinned transverse crossmember 340
+1 0 0 40 340 0 0 1 0 1 0 -1 0 0 32525.dat
+0 STEP
+0 // 90-degree rear chassis joint -1
+1 72 -100 40 220 1 0 0 0 1 0 0 0 1 39793.dat
+0 // lower chassis joint pin -1/180
+1 0 -100 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // lower chassis joint pin -1/220
+1 0 -100 30 220 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // lower chassis joint pin -1/340
+1 0 -100 30 340 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // 90-degree rear chassis joint 1
+1 72 100 40 220 1 0 0 0 1 0 0 0 1 39793.dat
+0 // lower chassis joint pin 1/180
+1 0 100 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // lower chassis joint pin 1/220
+1 0 100 30 220 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // lower chassis joint pin 1/340
+1 0 100 30 340 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // longitudinal splice pin -1/200
+1 0 -100 10 200 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin -1/260
+1 0 -100 10 260 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin -1/280
+1 0 -100 10 280 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin -1/320
+1 0 -100 10 320 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear chassis face pin -1/200
+1 0 -130 40 200 1 0 0 0 1 0 0 0 1 61332.dat
+0 // rear chassis face pin -1/240
+1 0 -130 40 240 1 0 0 0 1 0 0 0 1 61332.dat
+0 // longitudinal splice pin 1/200
+1 0 100 10 200 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin 1/260
+1 0 100 10 260 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin 1/280
+1 0 100 10 280 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // longitudinal splice pin 1/320
+1 0 100 10 320 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear chassis face pin 1/200
+1 0 130 40 200 1 0 0 0 1 0 0 0 1 61332.dat
+0 // rear chassis face pin 1/240
+1 0 130 40 240 1 0 0 0 1 0 0 0 1 61332.dat

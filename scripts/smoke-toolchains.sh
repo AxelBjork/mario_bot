@@ -16,8 +16,7 @@ node scripts/smoke-wasm.mjs "$smoke_dir/tag.bmp"
 
 echo "Testing and running the hardware-free cart simulation..."
 cargo test --locked -p kart-sim
-cargo run --locked -p kart-sim -- --output-dir "$smoke_dir/demo"
-python3 -c 'import json,sys,xml.etree.ElementTree as E; assert json.load(open(sys.argv[1]))["status"] == "completed"; E.parse(sys.argv[2])' \
-    "$smoke_dir/demo/result.json" "$smoke_dir/demo/result.svg"
+cargo build --locked -p kart-sim
+python3 scripts/smoke-sim.py target/debug/kart-sim
 
 echo "All available toolchain smoke checks passed."

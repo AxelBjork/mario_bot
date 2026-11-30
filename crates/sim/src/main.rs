@@ -1,22 +1,88 @@
-use axum::{
-    extract::{DefaultBodyLimit, State},
-    http::{header, StatusCode},
-    response::IntoResponse,
-    routing::{get, post},
-    Json, Router,
-};
-use axum_server::tls_rustls::RustlsConfig;
-use kart_core::Course;
-use kart_sim::{render_svg, simulate, PoseSeed, SimulationOptions, SimulationResult};
-use serde::Serialize;
-use std::{env, fs, net::SocketAddr, path::PathBuf, process::ExitCode, sync::Arc};
+mod https;
 
-const DEFAULT_COURSE: &str = "examples/demo-course.json";
-const DEFAULT_POSE: &str = "examples/demo-pose.json";
-const DEFAULT_OUTPUT: &str = "runs/demo";
+use kart_sim::{render_svg, simulate, PoseSeed, SimulationCourse, SimulationOptions};
+use serde::de::DeserializeOwned;
+use std::{
+    env,
+    error::Error,
+    fs,
+    net::SocketAddr,
+    path::{Path, PathBuf},
+    process::ExitCode,
+};
+
+type AppResult<T> = Result<T, Box<dyn Error>>;
 const DEFAULT_ADDRESS: &str = "127.0.0.1:8444";
 const DEFAULT_CERTIFICATE: &str = "certs/server.pem";
 const DEFAULT_KEY: &str = "certs/server-key.pem";
+const DEFAULT_COURSE: &str = include_str!("../../../examples/demo-course.json");
+const DEFAULT_POSE: &str = include_str!("../../../examples/demo-pose.json");
+
+struct TlsOptions {
+    address: SocketAddr,
+    certificate: PathBuf,
+    key: PathBuf,
+}
+
+struct Args {
+    course: Option<PathBuf>,
+    pose: Option<PathBuf>,
+    output_dir: PathBuf,
+    simulation: SimulationOptions,
+    tls: Option<TlsOptions>,
+}
+
+impl Args {
+    fn parse(mut args: impl Iterator<Item = String>) -> AppResult<Option<Self>> {
+        let first = args.next();
+        let serving = first.as_deref() == Some("serve");
+        let mut simulation = SimulationOptions::default();
+        if serving {
+            simulation.laps = 1;
+        }
+        let mut config = Self {
+            course: None,
+            pose: None,
+            output_dir: "runs/demo".into(),
+            simulation,
+            tls: if serving {
+                Some(TlsOptions {
+                    address: DEFAULT_ADDRESS.parse()?,
+                    certificate: DEFAULT_CERTIFICATE.into(),
+                    key: DEFAULT_KEY.into(),
+                })
+            } else {
+                None
+            },
+        };
+        let mut input = first.into_iter().filter(|_| !serving).chain(args);
+        while let Some(flag) = input.next() {
+            let mut value = || {
+                input
+                    .next()
+                    .ok_or_else(|| format!("missing value for {flag}"))
+            };
+            match flag.as_str() {
+                "-h" | "--help" => return Ok(None),
+                "--course" => config.course = Some(value()?.into()),
+                "--pose" => config.pose = Some(value()?.into()),
+                "--laps" => config.simulation.laps = value()?.parse()?,
+                "--seed" => config.simulation.seed = value()?.parse()?,
+                "--output-dir" if !serving => config.output_dir = value()?.into(),
+                "--address" | "--cert" | "--key" if serving => {
+                    let tls = config.tls.as_mut().expect("serve options available");
+                    match flag.as_str() {
+                        "--address" => tls.address = value()?.parse()?,
+                        "--cert" => tls.certificate = value()?.into(),
+                        _ => tls.key = value()?.into(),
+                    }
+                }
+                _ => return Err(format!("unknown argument {flag:?}, see --help").into()),
+            }
+        }
+        Ok(Some(config))
+    }
+}
 
 #[tokio::main]
 async fn main() -> ExitCode {
@@ -29,38 +95,31 @@ async fn main() -> ExitCode {
     }
 }
 
-async fn run() -> Result<(), Box<dyn std::error::Error>> {
-    let args = env::args().skip(1).collect::<Vec<_>>();
-    if args.first().is_some_and(|arg| arg == "serve") {
-        return serve(&args[1..]).await;
-    }
-    if args
-        .first()
-        .is_some_and(|arg| arg == "--help" || arg == "-h")
-    {
-        print_help();
+async fn run() -> AppResult<()> {
+    let Some(args) = Args::parse(env::args().skip(1))? else {
+        println!(
+            "kart-sim [--course FILE] [--pose FILE] [--output-dir DIR] [--laps N] [--seed N]\n\
+             kart-sim serve [--address IP:PORT] [--cert FILE] [--key FILE] [--course FILE] [--pose FILE] [--laps N] [--seed N]\n\
+             Defaults include the bundled oval course and seed pose, 3 batch laps or 1 interactive lap, and seed 1.\n\
+             The server listens on {DEFAULT_ADDRESS} with {DEFAULT_CERTIFICATE} and {DEFAULT_KEY}."
+        );
         return Ok(());
+    };
+    let course: SimulationCourse = load_input(args.course.as_deref(), DEFAULT_COURSE)?;
+    let initial: PoseSeed = load_input(args.pose.as_deref(), DEFAULT_POSE)?;
+    let result = simulate(&course, initial, args.simulation)?;
+
+    if let Some(tls) = args.tls {
+        return https::serve(tls, course, initial, args.simulation, result).await;
     }
 
-    run_cli(&args)
-}
-
-fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
-    if args.iter().any(|arg| arg == "--help" || arg == "-h") {
-        print_help();
-        return Ok(());
-    }
-    let (course_path, pose_path, output_dir, options) = parse_simulation_args(args)?;
-    let course: Course = serde_json::from_slice(&fs::read(&course_path)?)?;
-    let seed: PoseSeed = serde_json::from_slice(&fs::read(&pose_path)?)?;
-    let result = simulate(&course, seed, options)?;
-    fs::create_dir_all(&output_dir)?;
-    let result_path = output_dir.join("result.json");
-    let svg_path = output_dir.join("result.svg");
-    let mut json = serde_json::to_vec_pretty(&result)?;
-    json.push(b'\n');
-    fs::write(&result_path, json)?;
-    fs::write(&svg_path, render_svg(&course, &result))?;
+    fs::create_dir_all(&args.output_dir)?;
+    let trace_path = args.output_dir.join("result.json");
+    let report_path = args.output_dir.join("result.svg");
+    let mut trace = serde_json::to_vec_pretty(&result)?;
+    trace.push(b'\n');
+    fs::write(&trace_path, trace)?;
+    fs::write(&report_path, render_svg(&course, &result))?;
 
     println!("Status: {:?}", result.status);
     println!(
@@ -72,158 +131,18 @@ fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         result.metrics.cross_track_rmse_m
     );
     println!("Commands: {}", result.metrics.command_count);
-    println!("Driving command trace: {}", result_path.display());
-    println!("SVG result: {}", svg_path.display());
+    println!("Driving command trace: {}", trace_path.display());
+    println!("SVG result: {}", report_path.display());
     Ok(())
 }
 
-fn parse_simulation_args(
-    args: &[String],
-) -> Result<(PathBuf, PathBuf, PathBuf, SimulationOptions), Box<dyn std::error::Error>> {
-    let mut course_path = PathBuf::from(DEFAULT_COURSE);
-    let mut pose_path = PathBuf::from(DEFAULT_POSE);
-    let mut output_dir = PathBuf::from(DEFAULT_OUTPUT);
-    let mut options = SimulationOptions::default();
-
-    let mut args = args.iter();
-    while let Some(arg) = args.next() {
-        match arg.as_str() {
-            "--course" => course_path = PathBuf::from(value(&mut args, "--course")?),
-            "--pose" => pose_path = PathBuf::from(value(&mut args, "--pose")?),
-            "--output-dir" => output_dir = PathBuf::from(value(&mut args, "--output-dir")?),
-            "--laps" => options.laps = value(&mut args, "--laps")?.parse()?,
-            "--seed" => options.seed = value(&mut args, "--seed")?.parse()?,
-            other => return Err(format!("Unknown argument {other:?}; use --help for usage").into()),
+fn load_input<T: DeserializeOwned>(path: Option<&Path>, bundled: &str) -> AppResult<T> {
+    match path {
+        Some(path) => {
+            let bytes = fs::read(path).map_err(|error| format!("{}: {error}", path.display()))?;
+            Ok(serde_json::from_slice(&bytes)
+                .map_err(|error| format!("{}: {error}", path.display()))?)
         }
+        None => Ok(serde_json::from_str(bundled)?),
     }
-
-    Ok((course_path, pose_path, output_dir, options))
-}
-
-async fn serve(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
-    let mut address = DEFAULT_ADDRESS.to_owned();
-    let mut certificate = PathBuf::from(DEFAULT_CERTIFICATE);
-    let mut key = PathBuf::from(DEFAULT_KEY);
-    let mut course_path = PathBuf::from(DEFAULT_COURSE);
-    let mut pose_path = PathBuf::from(DEFAULT_POSE);
-    let mut options = SimulationOptions::default();
-
-    let mut args = args.iter();
-    while let Some(arg) = args.next() {
-        match arg.as_str() {
-            "--help" | "-h" => {
-                print_help();
-                return Ok(());
-            }
-            "--address" => address = value(&mut args, "--address")?.to_owned(),
-            "--cert" => certificate = PathBuf::from(value(&mut args, "--cert")?),
-            "--key" => key = PathBuf::from(value(&mut args, "--key")?),
-            "--course" => course_path = PathBuf::from(value(&mut args, "--course")?),
-            "--pose" => pose_path = PathBuf::from(value(&mut args, "--pose")?),
-            "--laps" => options.laps = value(&mut args, "--laps")?.parse()?,
-            "--seed" => options.seed = value(&mut args, "--seed")?.parse()?,
-            other => return Err(format!("Unknown server argument {other:?}; use --help").into()),
-        }
-    }
-
-    let address: SocketAddr = address.parse()?;
-    let course: Course = serde_json::from_slice(&fs::read(&course_path)?)?;
-    let initial: PoseSeed = serde_json::from_slice(&fs::read(&pose_path)?)?;
-    let initial_result = simulate(&course, initial, options)?;
-
-    rustls::crypto::ring::default_provider()
-        .install_default()
-        .map_err(|_| "TLS provider already installed")?;
-    let tls = RustlsConfig::from_pem_file(certificate, key).await?;
-    let state = Arc::new(ServerState {
-        course,
-        initial,
-        options,
-        initial_result,
-    });
-    let app = Router::new()
-        .route("/", get(index))
-        .route("/app.js", get(script))
-        .route("/app.css", get(styles))
-        .route("/api/demo", get(demo))
-        .route("/api/simulate", post(recalculate))
-        .layer(DefaultBodyLimit::max(2 * 1024 * 1024))
-        .with_state(state);
-
-    eprintln!("Serving the kart simulator at https://{address}");
-    eprintln!("Drag path markers to edit; drag the empty map to pan; shift-drag to move the path.");
-    axum_server::bind_rustls(address, tls)
-        .serve(app.into_make_service())
-        .await?;
-    Ok(())
-}
-
-struct ServerState {
-    course: Course,
-    initial: PoseSeed,
-    options: SimulationOptions,
-    initial_result: SimulationResult,
-}
-
-#[derive(Serialize)]
-struct DemoPayload {
-    course: Course,
-    result: SimulationResult,
-}
-
-async fn demo(State(state): State<Arc<ServerState>>) -> Json<DemoPayload> {
-    Json(DemoPayload {
-        course: state.course.clone(),
-        result: state.initial_result.clone(),
-    })
-}
-
-async fn recalculate(
-    State(state): State<Arc<ServerState>>,
-    Json(course): Json<Course>,
-) -> Result<Json<SimulationResult>, (StatusCode, String)> {
-    tokio::task::spawn_blocking(move || simulate(&course, state.initial, state.options))
-        .await
-        .map_err(|error| (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()))?
-        .map(Json)
-        .map_err(|error| (StatusCode::UNPROCESSABLE_ENTITY, error))
-}
-
-async fn index() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "text/html; charset=utf-8")],
-        include_str!("../../../web/sim.html"),
-    )
-}
-
-async fn script() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
-        include_str!("../../../web/sim.js"),
-    )
-}
-
-async fn styles() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
-        include_str!("../../../web/sim.css"),
-    )
-}
-
-fn value<'a>(
-    args: &mut impl Iterator<Item = &'a String>,
-    name: &str,
-) -> Result<&'a str, Box<dyn std::error::Error>> {
-    args.next()
-        .map(String::as_str)
-        .ok_or_else(|| format!("Missing value for {name}").into())
-}
-
-fn print_help() {
-    println!(
-        "kart-sim [--course FILE] [--pose FILE] [--output-dir DIR] [--laps N] [--seed N]\n\
-         kart-sim serve [--address IP:PORT] [--cert FILE] [--key FILE] [--course FILE] [--pose FILE] [--laps N] [--seed N]\n\
-         Defaults: {DEFAULT_COURSE}, {DEFAULT_POSE}, 3 laps, seed 1.\n\
-         The server defaults to https://127.0.0.1:8444 using {DEFAULT_CERTIFICATE} and {DEFAULT_KEY}."
-    );
 }

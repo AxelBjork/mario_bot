@@ -3,65 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#f4f3ea">
   <title>Kart simulation</title>
   <link rel="stylesheet" href="/app.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main>
-    <header>
+    <header class="page-header">
+      <div class="page-mark" aria-hidden="true"><span></span></div>
       <div>
-        <p class="eyebrow">HARDWARE-FREE CONTROL DEMO</p>
-        <h1>Kart simulation</h1>
-        <p class="intro">Scrub through a simulated drive, reshape the closed track, and recalculate the controller path.</p>
+        <h1>Kart simulator</h1>
+        <p>Shape a closed track and watch the controller drive one lap.</p>
       </div>
-      <div id="status" class="status" role="status" aria-live="polite">Loading course and simulation…</div>
     </header>
 
-    <section class="map-card" aria-label="Simulation map">
-      <div class="map-toolbar">
-        <div>
-          <h2>Top-down map</h2>
-          <p>Drag numbered markers to edit the track. Drag the map to pan; Shift-drag to move the whole path. Scroll to zoom.</p>
-        </div>
-        <button id="recalculate" class="primary" disabled>Recalculate trajectory</button>
-      </div>
-      <svg id="map" viewBox="0 0 900 600" role="img" aria-label="Top-down track and simulated kart position">
-        <g id="scene"></g>
-      </svg>
-      <div class="legend" aria-label="Map legend">
-        <span><i class="swatch track"></i>Track</span>
-        <span><i class="swatch trail"></i>Driven path</span>
-        <span><i class="swatch detections"></i>Pose detections</span>
-        <span><i class="swatch kart"></i>Kart</span>
-        <span><i class="swatch marker"></i>Editable track point</span>
-      </div>
-    </section>
+    <div class="workspace">
+      <section class="map-card" aria-labelledby="map-title">
+        <header class="map-toolbar">
+          <h2 id="map-title">Track map</h2>
+          <div class="map-tools">
+            <div class="editor-mode" role="group" aria-label="Map controls">
+              <button id="mode-edit" type="button" aria-pressed="true" disabled>Edit track</button>
+              <button id="mode-pan" type="button" aria-pressed="false" disabled>Pan map</button>
+            </div>
+          </div>
+        </header>
 
-    <section class="timeline-card" aria-label="Command timeline">
-      <div class="timeline-heading">
-        <div>
-          <h2>Lap timeline</h2>
-          <p id="frame-label">Waiting for simulation</p>
-        </div>
-        <div class="command-readout">
-          <span>Speed <strong id="speed">—</strong></span>
-          <span>Steering <strong id="steering">—</strong></span>
-        </div>
-      </div>
-      <label class="sr-only" for="timeline">Scrub through simulated commands</label>
-      <input id="timeline" type="range" min="0" max="0" value="0" disabled>
-      <div class="timeline-ends"><span>Start</span><span id="timeline-end">End</span></div>
-    </section>
+        <div class="map-surface">
+          <svg id="map" viewBox="-1.25 -0.8 2.5 1.6" role="group" aria-labelledby="map-title" aria-describedby="map-hint">
+            <defs>
+              <pattern id="grid-minor" width=".1" height=".1" patternUnits="userSpaceOnUse">
+                <path d="M .1 0 H 0 V .1" fill="none" stroke="#c6d1bc" stroke-width=".004"/>
+              </pattern>
+              <pattern id="grid-major" width=".5" height=".5" patternUnits="userSpaceOnUse">
+                <rect width=".5" height=".5" fill="url(#grid-minor)"/>
+                <path d="M .5 0 H 0 V .5" fill="none" stroke="#a9baa1" stroke-width=".006"/>
+              </pattern>
+              <pattern id="start-checker" width=".033" height=".033" patternUnits="userSpaceOnUse">
+                <rect width=".033" height=".033" fill="#f3f5e8"/>
+                <path d="M .0165 0 H .033 V .0165 H .0165 Z M 0 .0165 H .0165 V .033 H 0 Z" fill="#202c26"/>
+              </pattern>
+            </defs>
+            <rect id="map-grid" class="map-grid" x="-4" y="-3" width="8" height="6" fill="url(#grid-major)"/>
+            <g id="axes" class="map-axes" aria-hidden="true">
+              <path id="map-axes"/>
+              <path d="M -.017 0 H .017 M 0 -.017 V .017" class="map-origin"/>
+            </g>
+            <path id="previous-track" class="previous-track" aria-hidden="true" visibility="hidden"/>
+            <path id="track-edge" class="track-edge" aria-hidden="true"/>
+            <path id="track-lane" class="track-lane" aria-hidden="true"/>
+            <path id="track-center" class="track-center" aria-hidden="true"/>
+            <g id="start-line" aria-hidden="true"><rect fill="url(#start-checker)"/></g>
+            <g id="trajectory" class="trajectory" aria-hidden="true" visibility="hidden">
+              <path id="planned-trail" class="planned-trail"/>
+              <path id="driven-trail" class="driven-trail"/>
+              <g id="detections"/>
+              <g id="kart"/>
+            </g>
+            <path id="track-hit" class="track-hit" aria-hidden="true"/>
+            <g id="track-points" aria-label="Editable track points"/>
+          </svg>
 
-    <section class="metrics" aria-label="Simulation metrics">
-      <div><span>Run status</span><strong id="run-status">—</strong></div>
-      <div><span>Lap progress</span><strong id="lap-progress">—</strong></div>
-      <div><span>Cross-track RMS</span><strong id="cross-track">—</strong></div>
-      <div><span>Commands</span><strong id="command-count">—</strong></div>
-    </section>
-    <footer>Track edits and path translation recalculate the same deterministic three-lap simulation. This model does not use camera or hardware input.</footer>
+          <div class="view-controls" role="group" aria-label="Map view">
+            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+            <button id="view-reset" type="button" aria-label="Reset map view" title="Reset map view" disabled>⌂</button>
+          </div>
+          <div class="scale" aria-hidden="true"><span id="scale-label"></span><span id="scale-bar"></span></div>
+        </div>
+
+        <div class="map-details">
+          <p id="map-hint">Drag the track to move the loop, or a point to reshape it.</p>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="swatch loop"></i>Track</span>
+            <span><i class="swatch driven"></i>Driven path</span>
+            <span><i class="swatch detection"></i>Pose reading</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="run-column" aria-label="Lap playback and telemetry">
+        <section class="lap-card" aria-labelledby="lap-title">
+          <div class="lap-heading">
+            <h2 id="lap-title">Lap playback</h2>
+            <div id="status" class="status" data-kind="busy" role="status">Loading</div>
+          </div>
+
+          <div class="lap-clock">
+            <output id="elapsed" for="timeline" aria-live="off">0.0</output><span> s</span>
+          </div>
+
+          <label for="timeline" class="sr-only">Lap playback position</label>
+          <input id="timeline" class="timeline" type="range" min="0" max="0" step="1" value="0" disabled>
+          <div class="timeline-ends"><span>0 s</span><span id="timeline-end">—</span></div>
+
+          <div class="playback-actions">
+            <button id="playback-toggle" type="button" class="playback-toggle" disabled>
+              <span id="play-icon" aria-hidden="true"></span><span id="play-label">Play</span>
+            </button>
+            <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled>↺</button>
+          </div>
+          <p id="run-message" class="run-message">Preparing the first lap.</p>
+        </section>
+
+        <section class="telemetry-card" aria-labelledby="telemetry-title">
+          <h2 id="telemetry-title">Telemetry</h2>
+          <dl class="telemetry">
+            <div><dt>Lap progress</dt><dd id="lap-progress">—</dd></div>
+            <div><dt>Speed command</dt><dd id="speed">—</dd></div>
+            <div><dt>Steering command</dt><dd id="steering">—</dd></div>
+            <div title="Root mean square distance from the track centerline"><dt>Cross-track RMS</dt><dd id="cross-track">—</dd></div>
+            <div><dt>Commands</dt><dd id="command-count">—</dd></div>
+          </dl>
+        </section>
+
+        <div class="track-actions">
+          <button id="track-reset" type="button" disabled>Reset track</button>
+          <button id="recalculate" type="button" hidden>Try again</button>
+        </div>
+      </aside>
+    </div>
   </main>
 </body>
 </html>

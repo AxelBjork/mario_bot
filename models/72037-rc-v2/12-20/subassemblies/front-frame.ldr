@@ -1,0 +1,131 @@
+0 72037 RC front frame
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/revision.py. All positions are in LDraw units.
+0 // lower kingpin crossbeam
+1 72 0 40 500 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // upper kingpin crossbeam
+1 72 0 0 500 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // rear motor support lower crossbeam
+1 72 0 20 480 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // rear motor support bottom crossbeam
+1 72 0 40 480 0 0 1 0 1 0 -1 0 0 32525.dat
+0 STEP
+0 // front rail extension -1
+1 0 -100 20 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front extension splice -1
+1 0 -100 10 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front rail extension 1
+1 0 100 20 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front extension splice 1
+1 0 100 10 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // front rail overlay -1
+1 72 -100 0 440 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front rail overlay 1
+1 72 100 0 440 1 0 0 0 1 0 0 0 1 32316.dat
+0 STEP
+0 // rear motor support side pin -1
+1 0 -100 30 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear motor support side pin 1
+1 0 100 30 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear steering motor support
+1 72 0 0 480 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // rear motor support attachment -80
+1 1 -80 20 480 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // rear motor support attachment 80
+1 1 80 20 480 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // rack guide transverse support -20
+1 72 0 0 520 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // rack guide support pin -80/-20
+1 0 -80 10 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack guide support pin 80/-20
+1 0 80 10 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack guide transverse support 20
+1 72 0 0 560 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // rack guide support pin -80/20
+1 0 -80 10 560 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack guide support pin 80/20
+1 0 80 10 560 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // narrow nose kingpin splice -1
+1 1 -80 20 500 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front splice pin -1
+1 0 -100 10 400 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin -1/420
+1 1 -100 20 420 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin -1/440
+1 1 -100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // kingpin bridge through-pin -1
+1 1 -100 20 500 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // narrow nose kingpin splice 1
+1 1 80 20 500 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front splice pin 1
+1 0 100 10 400 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin 1/420
+1 1 100 20 420 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin 1/440
+1 1 100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // kingpin bridge through-pin 1
+1 1 100 20 500 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // rack side guide pin -60/-20
+1 0 -60 -10 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack side guide pin -60/20
+1 0 -60 -10 560 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor mount pin -1
+1 0 -30 -20 500 1 0 0 0 1 0 0 0 1 61332.dat
+0 // steering motor rear mount pin -1
+1 0 -60 -10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack side guide pin 60/-20
+1 0 60 -10 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack side guide pin 60/20
+1 0 60 -10 560 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // steering motor mount pin 1
+1 0 30 -20 500 1 0 0 0 1 0 0 0 1 61332.dat
+0 // steering motor rear mount pin 1
+1 0 60 -10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // pinion front brace crossmember
+1 72 0 0 580 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // front brace crossmember pin -1
+1 0 -80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front brace crossmember pin 1
+1 0 80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack end stop pin -1
+1 0 -100 -10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack tray pin -1
+1 0 -80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack end stop pin 1
+1 0 100 -10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rack tray pin 1
+1 0 80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // front lower rail -1
+1 0 -100 40 440 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail -1
+1 0 -80 20 540 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front lower rail 1
+1 0 100 40 440 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail 1
+1 0 80 20 540 1 0 0 0 1 0 0 0 1 32316.dat
+0 // rack side guide -60/-20
+1 72 -60 -20 520 1 0 0 0 1 0 0 0 1 15100.dat
+0 // rack side guide -60/20
+1 72 -60 -20 560 1 0 0 0 1 0 0 0 1 18654.dat
+0 // steering motor side rail -1
+1 72 -40 -20 500 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // steering motor rear mount -1
+1 72 -60 -20 480 1 0 0 0 1 0 0 0 1 15100.dat
+0 // rack side guide 60/-20
+1 72 60 -20 520 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 // rack side guide 60/20
+1 72 60 -20 560 1 0 0 0 1 0 0 0 1 18654.dat
+0 // steering motor side rail 1
+1 72 40 -20 500 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // steering motor rear mount 1
+1 72 60 -20 480 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 // rack tray
+1 72 0 0 540 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // rack end stop block -1
+1 72 -100 -20 540 1 0 0 0 1 0 0 0 1 18654.dat
+0 // rack end stop block 1
+1 72 100 -20 540 1 0 0 0 1 0 0 0 1 18654.dat
