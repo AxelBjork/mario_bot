@@ -1,0 +1,72 @@
+0 wheel-ends
+0 BFC CERTIFY CCW
+0 // left knuckle
+1 72 -180 0 20 0 0 1 1 0 0 0 1 0 42003.dat
+0 // left kingpin
+1 0 -180 -60 0 0 -1 0 1 0 0 0 0 1 3737.dat
+0 // left lower kingpin bush
+1 71 -180 35 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left crank lower spacer -40
+1 71 -180 -40 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank lower spacer -60
+1 71 -180 -60 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -100
+1 71 -180 -100 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -120
+1 71 -180 -120 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left spindle
+1 0 -234.5 0 20 1 0 0 0 1 0 0 0 1 44294.dat
+0 // left spindle inner collar
+1 71 -165 0 20 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle inner spacer
+1 71 -200 0 20 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left original rim
+1 0 -230 0 20 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left original tyre
+1 256 -230 0 20 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left outer thrust collar
+1 71 -260 0 20 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left hubcap adapter
+1 72 -294 0 20 0 1 0 1 0 0 0 0 -1 6143.dat
+0 // left original yellow hubcap
+1 14 -310 0 20 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // left keyed arm -85
+1 72 -180 -85 -40 1 0 0 0 1 0 0 0 1 32056.dat
+0 // left keyed arm -75
+1 72 -180 -75 -40 1 0 0 0 1 0 0 0 1 32056.dat
+0 // tie pivot left
+1 71 -180 -90 -20 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // right knuckle
+1 72 180 0 20 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right kingpin
+1 0 180 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // right lower kingpin bush
+1 71 180 35 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right crank lower spacer -40
+1 71 180 -40 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right crank lower spacer -60
+1 71 180 -60 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right upper kingpin bush
+1 71 180 -95 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right spindle
+1 0 234.5 0 20 1 0 0 0 1 0 0 0 1 44294.dat
+0 // right spindle inner collar
+1 71 165 0 20 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle inner spacer
+1 71 200 0 20 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right original rim
+1 0 230 0 20 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right original tyre
+1 256 230 0 20 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right outer thrust collar
+1 71 260 0 20 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right hubcap adapter
+1 72 294 0 20 0 -1 0 1 0 0 0 0 1 6143.dat
+0 // right original yellow hubcap
+1 14 310 0 20 0 -1 0 1 0 0 0 0 1 35394.dat
+0 // right keyed arm -85
+1 72 180 -85 -40 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // right keyed arm -75
+1 72 180 -75 -40 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // tie pivot right
+1 71 180 -90 -20 0 -1 0 1 0 0 0 0 1 3673.dat

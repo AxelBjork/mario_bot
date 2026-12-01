@@ -1,0 +1,14 @@
+ldraw_part,bricklink_part,description,quantity,colour_requirement,assembly,reason,covered_by_v31_additional_parts
+3031.dat,3031,Plate  4 x  4,2,7,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.,0
+4032a.dat,4032,Plate  2 x  2 Round with Axlehole,2,3,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.,0
+3031.dat,3031,Plate  4 x  4,2,any,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.,0
+32316.dat,32316,Technic Beam  5,6,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.,0
+3713.dat,3713,Technic Bush with Two Flanges,6,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.,6
+3737.dat,3737,Technic Axle 10,1,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.,0
+39793.dat,39793,Technic Connector Block  3 x  3 with  9 Perpendicular Holes,2,any,chassis; steering_electronics_and_seat,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.,2
+41239.dat,41239,Technic Beam 13,2,any,chassis; rear_drivetrain,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.,4
+43857.dat,43857,Technic Beam  2,5,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.,2
+44294.dat,44294,Technic Axle  7,1,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.,0
+42924.dat,6558,Technic Pin Long with Friction Type 2,2,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.,23
+89678.dat,89678,Technic Pin  1/2 with Friction,4,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.,0
+98100.dat,98100,Cone  2 x  2 Truncated,2,any,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.,0

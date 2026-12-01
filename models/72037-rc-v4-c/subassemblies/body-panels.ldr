@@ -1,0 +1,16 @@
+0 body-panels
+0 BFC CERTIFY CCW
+0 // pod saddle stud pin -1/300
+1 4 -100 -10 300 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle stud pin -1/340
+1 4 -100 -10 340 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // white side highlight -1
+1 15 -160 -34 310 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // pod saddle stud pin 1/300
+1 4 100 -10 300 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle stud pin 1/340
+1 4 100 -10 340 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // white side highlight 1
+1 15 160 -34 310 0 0 1 0 1 0 -1 0 0 2431.dat
+0 // red hood shoulder
+1 4 10 -46 490 1 0 0 0 1 0 0 0 1 3020.dat

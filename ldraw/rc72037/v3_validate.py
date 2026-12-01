@@ -355,7 +355,7 @@ def steering_alternatives(library, v3_check, chosen):
     return rows
 
 
-def report(kart, allocation, steering_step=1., gear_step=6., regressions=None):
+def report(kart, allocation, steering_step=1., gear_step=6., regressions=None, *, include_alternatives=True):
     inspection = DonorInspection(kart)
     for p in kart.flat():
         inspection.verify(np.allclose(p.r.T @ p.r, I) and np.isclose(np.linalg.det(p.r), 1),
@@ -427,7 +427,8 @@ def report(kart, allocation, steering_step=1., gear_step=6., regressions=None):
                       "figure_context_geometry": local_geometry,
                       "materials_strength_measured": False, "part_sources": "Official LDraw"},
         "donor_inventory": allocation.metrics(),
-        "steering_alternatives": steering_alternatives(kart.lib, inspection, steering),
+        **({"steering_alternatives": steering_alternatives(kart.lib, inspection, steering)}
+           if include_alternatives else {}),
         "validation_conditions": {"mm_per_ldu": .4, "nominal_crossing_tolerance_ldu": .02,
                                   "steering_sample_step_deg": steering_step, "gear_step_pinion_deg": gear_step,
                                   "intentional_contacts": ["Seat studs, specifically matched axle/pin seats",

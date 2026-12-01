@@ -2,6 +2,7 @@
 //! with x forwards, y left and z up. Image coordinates are unmirrored source pixels.
 pub mod buwizz;
 pub mod control;
+mod planner;
 pub mod vision;
 use nalgebra::{Isometry3, Translation3, UnitQuaternion, Vector3};
 use serde::{Deserialize, Serialize};

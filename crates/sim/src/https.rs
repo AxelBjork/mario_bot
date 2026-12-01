@@ -1,15 +1,17 @@
 use crate::{AppResult, TlsOptions};
 use axum::{
     body::Bytes,
-    extract::{DefaultBodyLimit, State},
+    extract::{DefaultBodyLimit, Path, State},
     http::{header, StatusCode},
     response::{IntoResponse, Response},
     routing::{get, post},
     Json, Router,
 };
 use axum_server::tls_rustls::RustlsConfig;
-use kart_core::{DriveModel, Pixel};
-use kart_sim::{simulate, PoseSeed, SimulationCourse, SimulationOptions, SimulationResult};
+use kart_core::{DriveModel, FloorMap, Pixel};
+use kart_sim::{
+    simulate, PhysicsConfig, PoseSeed, SimulationCourse, SimulationOptions, SimulationResult,
+};
 use serde::{Deserialize, Serialize};
 use std::{net::TcpListener, sync::Arc};
 use tokio::sync::Semaphore;
@@ -53,9 +55,11 @@ fn router(
     let demo = Bytes::from(serde_json::to_vec(&DemoPayload {
         course: &course,
         result: &result,
+        floor: kart_sim::camera::floor_layout(&course.path, course.lane_width).ok(),
     })?);
     let state = Arc::new(ServerState {
         rig: course.rig,
+        physics: course.physics,
         initial,
         start: TrackStart::from_path(&course.path).expect("validated course"),
         options,
@@ -92,12 +96,72 @@ fn router(
         )
         .route("/api/demo", get(demo_response))
         .route("/api/simulate", post(recalculate))
+        .route(
+            "/sim-track.js",
+            get(|| async { javascript(include_str!("../../../web/sim-track.js")) }),
+        )
+        .route(
+            "/sim-camera.js",
+            get(|| async { javascript(include_str!("../../../web/sim-camera.js")) }),
+        )
+        .route(
+            "/sim-camera-worker.js",
+            get(|| async { javascript(include_str!("../../../web/sim-camera-worker.js")) }),
+        )
+        .route(
+            "/frame-vision.js",
+            get(|| async { javascript(include_str!("../../../web/frame-vision.js")) }),
+        )
+        .route(
+            "/vision.js",
+            get(|| generated("web/vision.js", "text/javascript; charset=utf-8")),
+        )
+        .route(
+            "/vision.wasm",
+            get(|| generated("web/vision.wasm", "application/wasm")),
+        )
+        .route("/sim-pkg/{asset}", get(synthetic_package))
         .layer(DefaultBodyLimit::max(1024 * 1024))
         .with_state(state))
 }
 
+fn javascript(content: &'static str) -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        content,
+    )
+}
+
+async fn generated(path: &'static str, mime: &'static str) -> Response {
+    match tokio::fs::read(path).await {
+        Ok(bytes) => ([(header::CONTENT_TYPE, mime)], bytes).into_response(),
+        Err(_) => (
+            StatusCode::NOT_FOUND,
+            "Build camera assets with scripts/build-web.sh.",
+        )
+            .into_response(),
+    }
+}
+
+async fn synthetic_package(Path(asset): Path<String>) -> Response {
+    match asset.as_str() {
+        "kart_phone.js" => {
+            generated(
+                "web/sim-pkg/kart_phone.js",
+                "text/javascript; charset=utf-8",
+            )
+            .await
+        }
+        "kart_phone_bg.wasm" => {
+            generated("web/sim-pkg/kart_phone_bg.wasm", "application/wasm").await
+        }
+        _ => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
 struct ServerState {
     rig: DriveModel,
+    physics: Option<PhysicsConfig>,
     initial: PoseSeed,
     start: TrackStart,
     options: SimulationOptions,
@@ -142,6 +206,7 @@ impl TrackStart {
 struct DemoPayload<'a> {
     course: &'a SimulationCourse,
     result: &'a SimulationResult,
+    floor: Option<FloorMap>,
 }
 
 #[derive(Deserialize)]
@@ -170,7 +235,9 @@ async fn recalculate(
     let course = SimulationCourse {
         rig: state.rig,
         path: edit.path,
+        anchors: None,
         lane_width: edit.lane_width,
+        physics: state.physics,
     };
     tokio::task::spawn_blocking(move || {
         let _permit = permit;

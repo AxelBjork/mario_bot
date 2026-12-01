@@ -9,7 +9,16 @@ The requested official part files are:
 
 Both files are from the official 2025-02 LDraw update and are licensed under CC BY 4.0. See the [hub part page](https://library.ldraw.org/parts/26824) and [motor part page](https://library.ldraw.org/parts/26903). The library contains their referenced subparts. The setup script currently fetches the latest complete library, not a pinned snapshot; LDraw parts remain available as ordinary `.dat` files once downloaded.
 
-## Active V3 fixed reduction
+## Active V3.1 prototype release
+
+Use the [V3.1 construction and procurement package](../models/72037-rc-v3.1/README.md) for a physical prototype. Generate it with the same Python environment and LDraw library as V3.
+
+```sh
+PYTHONPATH=build/rc72037-deps python3 ldraw/rc72037/generate_v31.py --run-tests --require-clean-cad
+PYTHONPATH=build/rc72037-deps python3 ldraw/rc72037/generate_v31.py --run-tests --require-clean-cad --archive build/72037-rc-v3.1-release.zip
+```
+
+## V3 fixed reduction review
 
 The [V3 package](../models/72037-rc-v3/README.md) contains one 8T/24T configuration, its donor allocation and the requirements for closing CAD and physical validation. From the repository root, use the existing Python environment and official LDraw library.
 

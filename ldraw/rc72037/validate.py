@@ -14,7 +14,7 @@ SHAFT_PARTS = {"3707.dat", "3705.dat", "3706.dat", "4519.dat", "44294.dat", "320
 STUD_PARTS = {
     "3958.dat", "7212p01.dat", "15535.dat", "3894.dat", "2456.dat", "3004.dat", "3005.dat", "3007.dat", "3009.dat", "3010.dat", "3024.dat", "3029.dat",
     "3031.dat", "3032.dat", "3036.dat", "3623.dat", "3666.dat", "3700.dat", "3701.dat",
-    "3702.dat", "3710.dat", "3795.dat", "6636.dat", "39789.dat", "92438.dat",
+    "3702.dat", "3710.dat", "3795.dat", "6541.dat", "6636.dat", "39789.dat", "92438.dat",
 }
 BORE_PRIMITIVES = {
     "connhole.dat", "connhol3.dat", "peghole.dat", "axlehole.dat", "axlehol4.dat",

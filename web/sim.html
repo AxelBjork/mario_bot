@@ -26,6 +26,9 @@
             <div class="editor-mode" role="group" aria-label="Map controls">
               <button id="mode-edit" type="button" aria-pressed="true" disabled>Edit track</button>
               <button id="mode-pan" type="button" aria-pressed="false" disabled>Pan map</button>
+              <button id="camera-toggle" type="button" aria-expanded="false" aria-controls="camera-panel" disabled>
+                Synthetic camera
+              </button>
             </div>
           </div>
         </header>
@@ -50,6 +53,7 @@
               <path id="map-axes"/>
               <path d="M -.017 0 H .017 M 0 -.017 V .017" class="map-origin"/>
             </g>
+            <g id="floor-tags" aria-label="Fixed floor tags"/>
             <path id="previous-track" class="previous-track" aria-hidden="true" visibility="hidden"/>
             <path id="track-edge" class="track-edge" aria-hidden="true"/>
             <path id="track-lane" class="track-lane" aria-hidden="true"/>
@@ -64,6 +68,7 @@
             <path id="track-hit" class="track-hit" aria-hidden="true"/>
             <g id="track-points" aria-label="Editable track points"/>
           </svg>
+          <canvas id="camera-image" width="960" height="720" aria-label="Track over the synthetic detector frame" hidden></canvas>
 
           <div class="view-controls" role="group" aria-label="Map view">
             <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
@@ -74,13 +79,55 @@
         </div>
 
         <div class="map-details">
-          <p id="map-hint">Drag the track to move the loop, or a point to reshape it.</p>
+          <p id="map-hint">Drag an anchor to reshape the track, or drag the lane to move the whole loop.</p>
           <div class="legend" aria-label="Map legend">
             <span><i class="swatch loop"></i>Track</span>
             <span><i class="swatch driven"></i>Driven path</span>
             <span><i class="swatch detection"></i>Pose reading</span>
+            <span><i class="swatch anchor"></i>Floor tag</span>
           </div>
         </div>
+        <section id="camera-panel" class="camera-panel" aria-labelledby="camera-title" hidden>
+          <div class="camera-heading">
+            <h2 id="camera-title">Camera settings</h2>
+            <label class="camera-overlay"><input id="camera-overlay" type="checkbox" checked> Detected corners</label>
+          </div>
+          <div class="camera-readouts">
+            <span id="camera-frame-label">Loading the vision worker</span>
+            <span id="camera-pose-label"></span>
+            <span id="camera-feedback-label"></span>
+          </div>
+          <fieldset id="camera-settings" disabled>
+            <legend>Fixed view</legend>
+            <div class="camera-fields">
+              <label>Map X (m)<input id="camera-x" type="number" step="any" required></label>
+              <label>Map Y (m)<input id="camera-y" type="number" step="any" required></label>
+              <label>Height (m)<input id="camera-height" type="number" min="0.2" max="100" step="any" required></label>
+              <label>Heading (°)<input id="camera-heading" type="number" step="any" required></label>
+              <label>Tilt down (°)<input id="camera-tilt" type="number" min="5" max="90" step="any" required></label>
+            </div>
+            <details class="camera-faults">
+              <summary>Observation faults</summary>
+              <div class="camera-fields">
+                <label>Delay (ms)<input id="camera-delay" type="number" min="0" max="1000" step="1" value="0" required></label>
+                <label>Hide tags
+                  <select id="camera-hide">
+                    <option value="">None</option><option value="floor">Floor</option><option value="kart">Kart</option>
+                  </select>
+                </label>
+                <label>From (s)<input id="camera-from" type="number" min="0" max="600" step="any" value="2" required></label>
+                <label>For (s)<input id="camera-duration" type="number" min="0" max="600" step="any" value="0.5" required></label>
+              </div>
+            </details>
+          </fieldset>
+          <div class="camera-actions">
+            <button id="camera-run" type="button" disabled>Run from here</button>
+            <button id="camera-reset" type="button" disabled>Reset view</button>
+            <button id="camera-fast" type="button" hidden>Show fast lap</button>
+            <button id="camera-cancel" type="button" hidden>Cancel calculation</button>
+          </div>
+          <p id="camera-status" role="status">Starting pose comes from the timeline. Each trial starts from rest.</p>
+        </section>
       </section>
 
       <aside class="run-column" aria-label="Lap playback and telemetry">
@@ -109,10 +156,32 @@
 
         <section class="telemetry-card" aria-labelledby="telemetry-title">
           <h2 id="telemetry-title">Telemetry</h2>
+          <dl class="motion-readouts">
+            <div>
+              <dt>Actual speed</dt>
+              <dd id="actual-speed">—</dd>
+              <dd class="command-value">Target <span id="speed">—</span></dd>
+            </div>
+            <div>
+              <dt>Actual steering</dt>
+              <dd id="actual-steering">—</dd>
+              <dd class="command-value">Target <span id="steering">—</span></dd>
+            </div>
+          </dl>
+
+          <table class="motor-readouts">
+            <thead>
+              <tr><th scope="col">Rear motor</th><th scope="col">PWM</th><th scope="col">Current</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Left</th><td id="left-pwm">—</td><td id="left-current">—</td></tr>
+              <tr><th scope="row">Right</th><td id="right-pwm">—</td><td id="right-current">—</td></tr>
+            </tbody>
+          </table>
+
           <dl class="telemetry">
+            <div id="lateral-reading"><dt>Lateral acceleration</dt><dd id="lateral-accel">—</dd></div>
             <div><dt>Lap progress</dt><dd id="lap-progress">—</dd></div>
-            <div><dt>Speed command</dt><dd id="speed">—</dd></div>
-            <div><dt>Steering command</dt><dd id="steering">—</dd></div>
             <div title="Root mean square distance from the track centerline"><dt>Cross-track RMS</dt><dd id="cross-track">—</dd></div>
             <div><dt>Commands</dt><dd id="command-count">—</dd></div>
           </dl>

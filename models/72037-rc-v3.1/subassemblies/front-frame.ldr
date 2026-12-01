@@ -1,0 +1,93 @@
+0 72037 RC front frame
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/v31.py. All positions are in LDraw units.
+0 // lower kingpin crossbeam
+1 72 0 40 520 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // upper kingpin crossbeam
+1 72 0 0 520 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // rear motor support bottom crossbeam
+1 72 0 40 500 0 0 1 0 1 0 -1 0 0 32525.dat
+0 STEP
+0 // front rail extension -1
+1 0 -100 20 500 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front extension splice -1
+1 0 -100 10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front rail extension 1
+1 0 100 20 500 1 0 0 0 1 0 0 0 1 32523.dat
+0 // front extension splice 1
+1 0 100 10 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // front rail overlay -1
+1 15 -100 0 460 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front rail overlay 1
+1 15 100 0 460 1 0 0 0 1 0 0 0 1 32316.dat
+0 STEP
+0 // rear motor support side pin -1
+1 0 -100 30 500 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // rear motor support side pin 1
+1 0 100 30 500 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // narrow nose kingpin splice -1
+1 1 -80 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front splice pin -1
+1 0 -100 10 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin -1/440
+1 1 -100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin -1/460
+1 1 -100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // kingpin bridge through-pin -1
+1 1 -100 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // narrow nose kingpin splice 1
+1 1 80 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front splice pin 1
+1 0 100 10 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front bridge pin 1/440
+1 1 100 20 440 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // front bridge pin 1/460
+1 1 100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // kingpin bridge through-pin 1
+1 1 100 20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor bridge through-pin -1
+1 1 -60 -20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor bridge upper pin -1/40
+1 0 -40 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge upper pin -1/80
+1 0 -80 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop beam anchoring pin -1
+1 0 -80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge through-pin 1
+1 1 60 -20 520 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor bridge upper pin 1/40
+1 0 40 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor bridge upper pin 1/80
+1 0 80 -50 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // stop beam anchoring pin 1
+1 0 80 10 540 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose mount beam pin -1
+1 0 -80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose mount beam pin 1
+1 0 80 10 580 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // front lower rail -1
+1 0 -100 40 460 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail -1
+1 0 -80 20 560 1 0 0 0 1 0 0 0 1 32316.dat
+0 // front lower rail 1
+1 0 100 40 460 1 0 0 0 1 0 0 0 1 32523.dat
+0 // narrow nose rail 1
+1 0 80 20 560 1 0 0 0 1 0 0 0 1 32316.dat
+0 // motor bridge
+1 72 0 -60 520 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // positive steering stop crossbar
+1 72 0 0 540 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // motor bridge wing -1/-40
+1 72 -60 -40 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge wing -1/-20
+1 72 -60 -20 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge wing 1/-40
+1 72 60 -40 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // motor bridge wing 1/-20
+1 72 60 -20 520 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // removable nose mount beam
+1 72 0 0 580 0 0 1 0 1 0 -1 0 0 40490.dat

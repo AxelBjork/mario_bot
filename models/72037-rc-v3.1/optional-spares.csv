@@ -1,0 +1,5 @@
+ldraw_part,bricklink_part,quantity,colour_requirement,reason
+61332.dat,2780,4,any,Replace lost 2L friction pins during teardown.
+42924.dat,6558,2,any,Replace lost 3L friction pins during teardown.
+32123b.dat,4265c,2,any,Replace loose or lost thrust collars.
+10928.dat,10928,1,any,Replace a worn pinion after bench testing.

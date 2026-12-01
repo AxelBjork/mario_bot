@@ -1,0 +1,10 @@
+0 retained-bodywork
+0 BFC CERTIFY CCW
+0 // nose stud pin -40
+1 71 -40 -30 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 0
+1 71 0 -30 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 40
+1 71 40 -30 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose lower donor layer
+1 71 10 -38 510 1 0 0 0 1 0 0 0 1 3035.dat

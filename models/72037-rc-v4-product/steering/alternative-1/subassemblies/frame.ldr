@@ -1,0 +1,38 @@
+0 frame
+0 BFC CERTIFY CCW
+0 // crossbar -40
+1 72 0 -40 0 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // crossbar 0
+1 72 0 0 0 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // left end bearing -20
+1 72 -140 -20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // left end bearing 20
+1 72 -140 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin -1/100
+1 71 -100 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin -1/140
+1 71 -140 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left stop carrier
+1 72 -120 -60 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // left stop carrier through-pin
+1 71 -120 -40 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left hard stop
+1 72 -120 -80 20 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // left stop carrier pin
+1 0 -120 -70 20 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // right end bearing -20
+1 72 140 -20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // right end bearing 20
+1 72 140 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin 1/100
+1 71 100 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin 1/140
+1 71 140 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right stop carrier
+1 72 120 -60 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // right stop carrier through-pin
+1 71 120 -40 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right hard stop
+1 72 120 -80 20 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // right stop carrier pin
+1 0 120 -70 20 0 -1 0 1 0 0 0 0 1 61332.dat

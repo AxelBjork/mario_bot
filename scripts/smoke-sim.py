@@ -81,7 +81,20 @@ def check_api(base, tls, lap):
     assert b"#map" in request("/app.css")
     baseline = json.loads(request("/api/demo"))
     assert baseline["result"] == lap
-    assert set(baseline["course"]) == {"rig", "path", "lane_width"}
+    assert set(baseline["course"]) == {"rig", "path", "anchors", "lane_width", "physics"}
+    assert baseline["course"]["physics"] == lap["physics"]
+    assert math.isclose(math.degrees(lap["physics"]["steering"]["max_angle_rad"]), 30)
+    assert max(abs(x) for x, _ in baseline["course"]["path"]) <= 1.56
+    assert max(abs(y) for _, y in baseline["course"]["path"]) <= 0.82
+    y_min = min(y for _, y in baseline["course"]["path"])
+    y_max = max(y for _, y in baseline["course"]["path"])
+    paper = baseline["floor"]["tag_size"] * 0.625 * math.sqrt(2)
+    lane_and_paper = baseline["course"]["lane_width"] / 2 + paper
+    assert all(floor["y"] < y_min - lane_and_paper or floor["y"] > y_max + lane_and_paper
+               for floor in baseline["floor"]["tags"].values())
+    assert lap["metrics"]["recoveries_completed"] == 0
+    assert all(frame["command"]["speed"] >= 0 and not frame["recovery_active"]
+               for frame in lap["commands"])
 
     edit = {key: baseline["course"][key] for key in ("path", "lane_width")}
     assert json.loads(request("/api/simulate", edit)) == lap
@@ -109,6 +122,21 @@ def check_api(base, tls, lap):
     heading_delta = turned_pose["yaw"] - original_pose["yaw"]
     assert math.isclose(math.remainder(heading_delta, math.tau), math.pi / 2, abs_tol=1e-10)
 
+    rectangle = [[0, 0], [.65, 0], [1.3, 0], [1.3, 1.3], [0, 1.3],
+                 [-1.3, 1.3], [-1.3, 0], [-.65, 0]]
+    for sign in [1, -1]:
+        sharp = {"path": [[x, y * sign] for x, y in rectangle], "lane_width": .42}
+        recovered = json.loads(request("/api/simulate", sharp))
+        assert_completed_lap(recovered)
+        assert recovered["metrics"]["recoveries_completed"] == 4
+        reverse_time_m_s = sum(
+            max(0, -frame["actual_speed_mps"])
+            for frame in recovered["commands"] if frame["recovery_active"]
+        )
+        assert reverse_time_m_s * recovered["step_ms"] / 1000 >= 1.0
+        final = recovered["final_pose"]
+        assert math.hypot(final["x"], final["y"]) < .04
+
     request("/api/simulate", {**edit, "path": [[0, 0], [0, 0], [1, 0]]}, 422)
     request("/api/simulate", b"{", 400)
     request("/api/simulate", b" " * (1024 * 1024 + 1), 413)
@@ -126,6 +154,24 @@ def assert_completed_lap(result):
     assert commands[0]["at_ms"] == seed_time
     assert commands[-1]["at_ms"] + step == seed_time + result["elapsed_ms"]
     assert result["elapsed_ms"] == len(commands) * step
+    physics = result["physics"]
+    assert step == physics["simulation"]["control_dt_s"] * 1000
+    assert not result["disturbances"]
+    assert any(frame["actual_speed_mps"] > 0.4 for frame in commands)
+    assert any(abs(frame["left_current_a"] - frame["right_current_a"]) > 0.005
+               for frame in commands)
+    pwm_limit = physics["drive"]["max_pwm"]
+    current_limit = physics["drive"]["current_limit_a"]
+    delay_ms = physics["simulation"]["command_delay_s"] * 1000
+    for frame in commands:
+        assert abs(frame["actual_steering_rad"]) <= physics["steering"]["max_angle_rad"]
+        assert abs(frame["left_pwm"]) <= pwm_limit
+        assert abs(frame["right_pwm"]) <= pwm_limit
+        assert abs(frame["left_current_a"]) <= current_limit
+        assert abs(frame["right_current_a"]) <= current_limit
+        if frame["at_ms"] <= seed_time + delay_ms:
+            assert frame["actual_speed_mps"] == frame["left_pwm"] == 0
+    assert "lateral_accel_g" in result["final_state"]
 
 
 if __name__ == "__main__":

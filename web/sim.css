@@ -40,7 +40,7 @@ button {
 button:disabled { cursor: default; opacity: .48; }
 button:focus-visible, .timeline:focus-visible { outline: 2px solid #b0402e; outline-offset: 3px; }
 .editor-mode button { padding: 8px 11px; min-height: 35px; color: var(--muted); white-space: nowrap; }
-.editor-mode button[aria-pressed="true"] { background: #fffef9; border-color: #e0e2d4; color: var(--text); box-shadow: 0 1px 3px #202b2211; }
+.editor-mode button:is([aria-pressed="true"], [aria-expanded="true"]) { background: #fffef9; border-color: #e0e2d4; color: var(--text); box-shadow: 0 1px 3px #202b2211; }
 .editor-mode button:hover:not(:disabled) { color: #18271d; }
 
 .map-surface { position: relative; background: #dfe6d3; border-block: 1px solid #cad4c0; overflow: hidden; }
@@ -96,6 +96,45 @@ button:focus-visible, .timeline:focus-visible { outline: 2px solid #b0402e; outl
 .swatch { display: block; width: 13px; height: 3px; border-radius: 2px; background: #45554a; }
 .swatch.driven { background: #c5633b; }
 .swatch.detection { width: 6px; height: 6px; border-radius: 50%; background: #6b834d; }
+.swatch.anchor { width: 9px; height: 9px; border-radius: 1px; border: 2px solid #fffef9; outline: 1px solid #526454; }
+
+.camera-actions button {
+  border-color: var(--outline); background: var(--paper); min-height: 37px; padding: 7px 11px;
+}
+.camera-actions button:hover:not(:disabled) { background: #e9eee1; }
+.camera-panel { padding: 14px 18px 17px; border-top: 1px solid var(--outline); }
+.camera-heading, .camera-readouts, .camera-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px;
+}
+.camera-heading, .camera-readouts { justify-content: space-between; }
+.camera-overlay { display: flex; align-items: center; gap: 4px; font-size: .75rem; }
+.camera-overlay input { accent-color: #3a5d48; }
+#camera-image:not([hidden]) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #e3e9db; }
+.camera-view :is(#map, .view-controls, .scale) { visibility: hidden; }
+.camera-view + .map-details .legend { display: none; }
+.camera-readouts { margin: 8px 0 13px; font: .71rem var(--mono); color: var(--muted); }
+#camera-settings { margin: 0; min-width: 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--outline); }
+#camera-settings legend { padding: 0 8px 0 0; font-size: .8rem; font-weight: 720; }
+.camera-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+.camera-fields label { display: grid; gap: 4px; font-size: .72rem; color: var(--muted); }
+.camera-fields :is(input, select) {
+  width: 100%; padding: 6px 7px; color: var(--text); background: var(--paper);
+  border: 1px solid var(--outline); border-radius: 6px; font: .83rem var(--mono);
+}
+.camera-fields input:invalid:not(:disabled) { border-color: var(--accent); }
+.camera-faults { margin-top: 9px; font-size: .78rem; }
+.camera-faults summary { cursor: pointer; padding: 6px 0; }
+.camera-actions { margin-top: 10px; }
+.camera-actions #camera-run { background: #263a2f; color: #f9f8e9; border-color: #263a2f; }
+.camera-actions #camera-run:hover:not(:disabled) { background: #3b5042; }
+#camera-status { margin-top: 9px; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+#camera-status:is([data-outcome="tracking_lost"], [data-outcome="error"]) { color: #9c3627; }
+@media (min-width: 900px) {
+  .workspace:has(#camera-panel:not([hidden])) .run-column { position: sticky; top: 12px; }
+}
+@media (max-width: 650px) {
+  .camera-fields :is(input, select) { font-size: 1rem; }
+}
 
 .run-column { display: grid; gap: 11px; min-width: 0; }
 .lap-card { padding: 17px; background: #263a2f; color: #f9f8e9; border-radius: 15px; box-shadow: 0 5px 13px #3445321c; }
@@ -128,11 +167,25 @@ button:focus-visible, .timeline:focus-visible { outline: 2px solid #b0402e; outl
 .replay:hover:not(:disabled) { background: #3b5042; }
 .run-message { color: #ced7c6; font-size: .73rem; line-height: 1.45; min-height: 1.45em; margin-top: 12px; overflow-wrap: anywhere; }
 .telemetry-card { padding: 15px 16px 5px; }
-.telemetry-card h2 { margin-bottom: 4px; }
-.telemetry div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid #e5e8da; }
+.telemetry-card h2 { margin-bottom: 10px; }
+.motion-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.motion-readouts div { padding: 8px; border: 1px solid #e6e9dc; border-radius: 8px; background: #f0f3e9; min-width: 0; }
+.motion-readouts dt { color: var(--muted); font-size: .68rem; }
+.motion-readouts dd { color: #293d31; font: 680 clamp(.76rem, 1.7vw, .98rem) var(--mono); white-space: nowrap; margin-top: 3px; }
+.motion-readouts .command-value { color: var(--muted); font: .64rem var(--mono); white-space: normal; }
+.motor-readouts { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: right; table-layout: fixed; }
+.motor-readouts :is(th, td) { padding: 6px 0; font-size: .7rem; }
+.motor-readouts th { color: var(--muted); font-weight: 580; }
+.motor-readouts td { color: #293d31; font-family: var(--mono); }
+.motor-readouts th:first-child { text-align: left; }
+.motor-readouts thead { border-bottom: 1px solid #e5e8da; }
+.motor-readouts tbody { border-bottom: 1px solid #dfe5d6; }
+.telemetry div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e5e8da; }
 .telemetry div:last-child { border-bottom: 0; }
-.telemetry dt { color: var(--muted); font-size: .74rem; }
+.telemetry dt { color: var(--muted); font-size: .73rem; }
 .telemetry dd { color: #293d31; font: 680 .72rem var(--mono); white-space: nowrap; }
+.telemetry [data-warn="true"] :is(dt, dd) { color: #9c3627; font-weight: 760; }
+
 .track-actions { display: flex; gap: 8px; }
 .track-actions button { min-height: 36px; padding: 7px 10px; border-color: var(--outline); background: var(--paper); }
 .track-actions button:hover:not(:disabled) { background: #e8edde; }
@@ -157,7 +210,8 @@ button:focus-visible, .timeline:focus-visible { outline: 2px solid #b0402e; outl
   .map-toolbar { padding: 8px 9px 8px 12px; }
   .map-details { padding: 9px 12px; }
   .run-column { margin-top: 10px; }
-  .view-controls { right: 8px; top: 8px; }
+  .view-controls { right: 8px; top: 8px; grid-auto-flow: column; }
+  .view-controls button + button { border-top-color: transparent; border-left-color: #e3e5d7; }
 }
 @media (max-width: 350px) {
   .map-toolbar h2 { font-size: .89rem; }

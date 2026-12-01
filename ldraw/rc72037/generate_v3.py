@@ -33,49 +33,55 @@ def editable(parts, path, title):
     path.write_text("\n".join(lines)+"\n")
 
 
-def fixtures(kart, output):
+def fixtures(kart, output, label="V3", include_historical=True):
     out = output / "fixtures"
     out.mkdir(exist_ok=True)
     steer = [p for p in kart.sections["technic-chassis"] if p.name.startswith("longitudinal rail ")]
     steer += kart.sections["front-frame"] + kart.sections["front-steering"]
-    old = TechnicKart(kart.lib, "8-24")
-    coupon = old.sections["front-frame"] + old.sections["front-steering"]
     rear = kart.sections["drive-right"]
-    for name, title, parts in (
-        ("direct-steering", "V3 stand-alone direct steering module", steer),
-        ("rear-gearbox", "V3 right 3:1 gearbox; mirror left from full model", rear),
-        ("v2-rack-diagnostic", "Historical V2 rack and pinion interference fixture", coupon),
-    ):
+    designs = [
+        ("direct-steering", f"{label} stand-alone direct steering module", steer),
+        ("rear-gearbox", f"{label} right 3:1 gearbox; mirror left from full model", rear),
+    ]
+    if include_historical:
+        old = TechnicKart(kart.lib, "8-24")
+        coupon = old.sections["front-frame"] + old.sections["front-steering"]
+        designs.append(("v2-rack-diagnostic", "Historical V2 rack and pinion interference fixture", coupon))
+    for name, title, parts in designs:
         editable(parts, out / f"{name}.mpd", title)
         rows = [{"ldraw_part": part, "bricklink_part": catalog(part)[0],
                  "quantity": count, "notes": "Optional fixture. Transfer vehicle parts when practical."}
                 for part, count in sorted(Counter(p.part for p in parts).items())]
         write_csv(out / f"{name}-bom.csv", rows)
-    return steer, rear, coupon
+    return tuple(parts for _, _, parts in designs)
 
 
-def render(kart, out):
+def render(kart, out, label="V3", *, show_nose_on_rolling_chassis=True):
     from render import Renderer
     images = out / "renders"
     images.mkdir(exist_ok=True)
     renderer = Renderer(kart.lib)
     renderer.overview(kart, images)
     renderer.save(exploded(kart, "drivetrain"), images / "exploded-drivetrain.png",
-                  (1, -1, 1), -Y, "V3 3:1 rear drivetrain | exploded right side")
+                  (1, -1, 1), -Y, f"{label} 3:1 rear drivetrain | exploded right side")
     steered = kart.sections["front-frame"] + kart.sections["front-steering"]
     lifts = (("Powered Up", -110), ("motor bridge", -53), ("central", -33),
              ("tie bar", -52), ("kingpin", -23))
     expanded = [replace(p, p=p.p + next((dy for key, dy in lifts if key in p.name), 0)*Y)
                 for p in steered]
     renderer.save(expanded, images / "exploded-steering.png", (1, -1, 1), -Y,
-                  "V3 direct crank steering | exploded")
+                  f"{label} direct crank steering | exploded")
     for section in ("technic-chassis", "front-frame", "hub-and-seat", "mario-lower-body",
                     "retained-bodywork"):
         renderer.save(kart.sections[section], images / f"{section}.png", (1, -1, 1), -Y,
                       section.replace("-", " ").title())
     bare = [p for p in kart.flat() if not p.name.startswith("Mario ")]
+    if not show_nose_on_rolling_chassis:
+        nose = {p.name for p in kart.sections["retained-bodywork"]}
+        bare = [p for p in bare if p.name not in nose]
     renderer.save(bare, images / "rolling-chassis.png", (1, -1, 1), -Y,
-                  "V3 chassis before installing the complete donor figure")
+                  f"{label} chassis before installing the complete donor figure")
+    return renderer
 
 
 ASSEMBLY = [
@@ -187,10 +193,15 @@ def procurement_report(out, before, after):
     (out / "procurement-comparison.json").write_text(json.dumps(data, indent=2)+"\n")
 
 
-def package(kart, out, archive, reference, fixture_parts):
-    files = {Path("models/72037-rc-v3") / p.relative_to(out): p for p in out.rglob("*") if p.is_file()}
+def package(kart, out, archive, reference, fixture_parts, *,
+            release="72037-rc-v3", release_files=None):
+    files = {Path("models") / release / p.relative_to(out): p for p in out.rglob("*")
+             if p.is_file() and (release_files is None or p.relative_to(out) in release_files)}
+    if release_files is not None and len(files) != len(release_files):
+        raise ValueError("Missing deliverables in the release output")
     files.update({Path("ldraw/rc72037") / p.name: p for p in HERE.iterdir()
-                  if p.suffix in (".py", ".md", ".csv", ".txt", ".html")})
+                  if p.suffix in (".py", ".md", ".csv", ".txt", ".html")
+                  or p.name.endswith(".template.json")})
     for name in ("model-bom.csv", "additional-parts.csv"):
         files[Path("models/72037-rc-v2/8-24")/name] = reference.with_name(name)
     seeds = {"22169c01.dat", "58124c01.dat", "23816a.dat", "32270.dat", "3590.dat"}
@@ -203,10 +214,10 @@ def package(kart, out, archive, reference, fixture_parts):
             files[Path("build/ldraw/library/ldraw") / name] = p
     archive.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(archive, "w", compression=ZIP_DEFLATED) as z:
-        index = ZipInfo("72037-rc-v3/START-HERE.md", date_time=(2026, 11, 30, 0, 0, 0))
-        z.writestr(index, "Open [review guide](models/72037-rc-v3/README.md).\n")
+        index = ZipInfo(f"{release}/START-HERE.md", date_time=(2026, 11, 30, 0, 0, 0))
+        z.writestr(index, f"Open [the assembly and procurement guide](models/{release}/README.md).\n")
         for p, local in sorted(files.items()):
-            info = ZipInfo(f"72037-rc-v3/{p.as_posix()}", date_time=(2026, 11, 30, 0, 0, 0))
+            info = ZipInfo(f"{release}/{p.as_posix()}", date_time=(2026, 11, 30, 0, 0, 0))
             info.compress_type = ZIP_DEFLATED
             z.writestr(info, local.read_bytes())
     print(archive)

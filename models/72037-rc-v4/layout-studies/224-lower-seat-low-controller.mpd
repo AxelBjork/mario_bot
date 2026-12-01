@@ -1,0 +1,419 @@
+0 FILE packaging.ldr
+0 V4 hardware packaging screen
+0 // Shell, chassis and mounts unresolved. Position study only.
+0 BFC CERTIFY CCW
+0 // drive-left motor
+1 71 -80 0 0 0 0 -1 0 1 0 1 0 0 t1190c01.dat
+0 // drive-left motor rail -40
+1 72 -140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-left gearbox cage rail -40
+1 72 -160 -40 40 0 1 0 -1 0 0 0 0 1 32525.dat
+0 // drive-left motor pin -40/0
+1 1 -140 -40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin -40/1
+1 1 -140 -40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin -40/2
+1 1 -140 -40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin -40/3
+1 1 -140 -40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor rail 40
+1 72 -140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-left gearbox cage rail 40
+1 72 -160 40 80 0 1 0 -1 0 0 0 0 1 32278.dat
+0 // drive-left motor pin 40/0
+1 1 -140 40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin 40/1
+1 1 -140 40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin 40/2
+1 1 -140 40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor pin 40/3
+1 1 -140 40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left motor cage exit rail
+1 72 -140 40 200 0 1 0 -1 0 0 0 0 1 32316.dat
+0 // drive-left cage exit pin 160
+1 0 -150 40 160 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left cage exit pin 180
+1 0 -150 40 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left cage exit pin 220
+1 0 -150 40 220 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left bearing rail 160
+1 0 -160 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-left bearing rail 200
+1 0 -200 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-left outer bearing T
+1 0 -220 -40 -60 0 1 0 0 0 1 1 0 0 60484.dat
+0 // drive-left outer bearing vertical spacer
+1 72 -200 -30 -60 0 1 0 0 0 1 1 0 0 43857.dat
+0 // drive-left upper bearing web
+1 72 -180 -40 -40 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-left outer bearing round pin
+1 0 -210 0 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left outer bearing brace pin
+1 1 -200 -40 -60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left outer bearing brace lower pin
+1 0 -210 -20 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left outer bearing inner web pin
+1 0 -170 -40 -40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left rear gearbox cross tie spacer
+1 72 -180 0 -160 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-left gearbox rear cross tie -160
+1 1 -180 0 -160 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left gearbox rear cross tie -140
+1 1 -180 0 -140 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left box vertical web 40
+1 72 -180 0 40 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-left web pin -40/40
+1 0 -170 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left web pin 40/40
+1 0 -170 40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left gearbox front cross tie 40
+1 1 -180 0 40 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left box vertical web 60
+1 72 -180 0 60 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-left web pin -40/60
+1 0 -170 -40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left web pin 40/60
+1 0 -170 40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-left gearbox front cross tie 60
+1 1 -180 0 60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-left input axle
+1 0 -180 0 -40 1 0 0 0 1 0 0 0 1 3706.dat
+0 // drive-left input thrust inner
+1 71 -145 0 -40 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // drive-left pinion
+1 72 -180 0 -40 0 0 -1 0 1 0 1 0 0 10928.dat
+0 // drive-left input outer collar
+1 71 -235 0 -40 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // drive-left wheel axle
+1 0 -204.5 0 -80 1 0 0 0 0.9914449 -0.1305262 0 0.1305262 0.9914449 3708.dat
+0 // drive-left wheel inner collar
+1 71 -145 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 32123b.dat
+0 // drive-left driven gear
+1 72 -180 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 3648b.dat
+0 // drive-left wheel outer collar
+1 71 -235 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 32123b.dat
+0 // drive-left wheel cap thrust collar
+1 71 -290 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 3713.dat
+0 // drive-left rim
+1 0 -263 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 15038.dat
+0 // drive-left tyre
+1 256 -260 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 44771.dat
+0 // drive-left rear hubcap adapter
+1 72 -324 0 -80 0 1 0 0.9914449 0 0.1305262 0.1305262 0 -0.9914449 6143.dat
+0 // drive-left stock rear hubcap (plain CAD geometry)
+1 14 -332 0 -80 0 1 0 0.9914449 0 0.1305262 0.1305262 0 -0.9914449 44375b.dat
+0 // drive-right motor
+1 71 80 0 0 0 0 1 0 -1 0 1 0 0 t1190c01.dat
+0 // drive-right motor rail -40
+1 72 140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right gearbox cage rail -40
+1 72 160 -40 40 0 1 0 -1 0 0 0 0 1 32525.dat
+0 // drive-right motor pin -40/0
+1 1 140 -40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/1
+1 1 140 -40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/2
+1 1 140 -40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/3
+1 1 140 -40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor rail 40
+1 72 140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right gearbox cage rail 40
+1 72 160 40 80 0 1 0 -1 0 0 0 0 1 32278.dat
+0 // drive-right motor pin 40/0
+1 1 140 40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/1
+1 1 140 40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/2
+1 1 140 40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/3
+1 1 140 40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor cage exit rail
+1 72 140 40 200 0 1 0 -1 0 0 0 0 1 32316.dat
+0 // drive-right cage exit pin 160
+1 0 150 40 160 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right cage exit pin 180
+1 0 150 40 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right cage exit pin 220
+1 0 150 40 220 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right bearing rail 160
+1 0 160 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-right bearing rail 200
+1 0 200 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-right outer bearing T
+1 0 220 -40 -60 0 1 0 0 0 1 1 0 0 60484.dat
+0 // drive-right outer bearing vertical spacer
+1 72 200 -30 -60 0 1 0 0 0 1 1 0 0 43857.dat
+0 // drive-right upper bearing web
+1 72 180 -40 -40 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-right outer bearing round pin
+1 0 210 0 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right outer bearing brace pin
+1 1 200 -40 -60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right outer bearing brace lower pin
+1 0 210 -20 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right outer bearing inner web pin
+1 0 170 -40 -40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right rear gearbox cross tie spacer
+1 72 180 0 -160 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-right gearbox rear cross tie -160
+1 1 180 0 -160 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right gearbox rear cross tie -140
+1 1 180 0 -140 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right box vertical web 40
+1 72 180 0 40 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right web pin -40/40
+1 0 170 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right web pin 40/40
+1 0 170 40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right gearbox front cross tie 40
+1 1 180 0 40 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right box vertical web 60
+1 72 180 0 60 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right web pin -40/60
+1 0 170 -40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right web pin 40/60
+1 0 170 40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right gearbox front cross tie 60
+1 1 180 0 60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right input axle
+1 0 180 0 -40 1 0 0 0 1 0 0 0 1 3706.dat
+0 // drive-right input thrust inner
+1 71 145 0 -40 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // drive-right pinion
+1 72 180 0 -40 0 0 1 0 1 0 -1 0 0 10928.dat
+0 // drive-right input outer collar
+1 71 235 0 -40 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // drive-right wheel axle
+1 0 204.5 0 -80 1 0 0 0 0.9914449 -0.1305262 0 0.1305262 0.9914449 3708.dat
+0 // drive-right wheel inner collar
+1 71 145 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right driven gear
+1 72 180 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3648b.dat
+0 // drive-right wheel outer collar
+1 71 235 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right wheel cap thrust collar
+1 71 290 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3713.dat
+0 // drive-right rim
+1 0 263 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 15038.dat
+0 // drive-right tyre
+1 256 260 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 44771.dat
+0 // drive-right rear hubcap adapter
+1 72 324 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 6143.dat
+0 // drive-right stock rear hubcap (plain CAD geometry)
+1 14 332 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 44375b.dat
+0 // crossbar -40
+1 72 0 -20 460 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // crossbar 0
+1 72 0 20 460 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // left end bearing -20
+1 72 -140 0 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // left end bearing 20
+1 72 -140 40 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin -1/100
+1 71 -100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin -1/140
+1 71 -140 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left stop carrier
+1 72 -120 -40 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // left stop carrier through-pin
+1 71 -120 -20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left hard stop
+1 72 -120 -60 480 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // left stop carrier pin
+1 0 -120 -50 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // right end bearing -20
+1 72 140 0 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // right end bearing 20
+1 72 140 40 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin 1/100
+1 71 100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin 1/140
+1 71 140 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right stop carrier
+1 72 120 -40 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // right stop carrier through-pin
+1 71 120 -20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right hard stop
+1 72 120 -60 480 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // right stop carrier pin
+1 0 120 -50 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // left knuckle
+1 72 -180 20 480 0 0 1 1 0 0 0 1 0 42003.dat
+0 // left kingpin
+1 0 -180 -40 460 0 -1 0 1 0 0 0 0 1 3737.dat
+0 // left lower kingpin bush
+1 71 -180 55 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left crank lower spacer -40
+1 71 -180 -20 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank lower spacer -60
+1 71 -180 -40 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -100
+1 71 -180 -80 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -120
+1 71 -180 -100 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left spindle
+1 0 -234.5 20 480 1 0 0 0 1 0 0 0 1 44294.dat
+0 // left spindle inner collar
+1 71 -165 20 480 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle inner spacer
+1 71 -200 20 480 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left original rim
+1 0 -230 20 480 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left original tyre
+1 256 -230 20 480 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left outer thrust collar
+1 71 -260 20 480 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left hubcap adapter
+1 72 -294 20 480 0 1 0 1 0 0 0 0 -1 6143.dat
+0 // left original yellow hubcap
+1 14 -310 20 480 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // left keyed arm -85
+1 72 -180 -65 420 1 0 0 0 1 0 0 0 1 32056.dat
+0 // left keyed arm -75
+1 72 -180 -55 420 1 0 0 0 1 0 0 0 1 32056.dat
+0 // tie pivot left
+1 71 -160 -70 420 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // right knuckle
+1 72 180 20 480 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right kingpin
+1 0 180 -10 460 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // right lower kingpin bush
+1 71 180 55 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right crank lower spacer -40
+1 71 180 -20 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right crank lower spacer -60
+1 71 180 -40 460 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right upper kingpin bush
+1 71 180 -75 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right spindle
+1 0 234.5 20 480 1 0 0 0 1 0 0 0 1 44294.dat
+0 // right spindle inner collar
+1 71 165 20 480 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle inner spacer
+1 71 200 20 480 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right original rim
+1 0 230 20 480 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right original tyre
+1 256 230 20 480 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right outer thrust collar
+1 71 260 20 480 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right hubcap adapter
+1 72 294 20 480 0 -1 0 1 0 0 0 0 1 6143.dat
+0 // right original yellow hubcap
+1 14 310 20 480 0 -1 0 1 0 0 0 0 1 35394.dat
+0 // right keyed arm -85
+1 72 180 -65 420 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // right keyed arm -75
+1 72 180 -55 420 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // tie pivot right
+1 71 160 -70 420 0 -1 0 1 0 0 0 0 1 3673.dat
+0 // tie extension left
+1 72 -140 -80 420 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // tie splice left 120
+1 0 -120 -90 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie splice left 140
+1 0 -140 -90 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie extension right
+1 72 140 -80 420 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // tie splice right 120
+1 0 120 -90 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie splice right 140
+1 0 140 -90 420 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie backbone
+1 72 0 -100 420 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // motor tower crossbar -60
+1 72 -20 -40 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -80
+1 72 -20 -60 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -100
+1 72 -20 -80 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -120
+1 72 -20 -100 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor face bridge
+1 72 -100 -120 460 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // motor tower pin -40/-60
+1 71 -40 -40 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -20/-60
+1 71 -20 -40 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin 0/-100
+1 71 0 -80 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin 20/-100
+1 71 20 -80 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -60/-120
+1 71 -60 -100 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -40/-120
+1 71 -40 -100 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // 88013 motor
+1 72 -180 -140 460 1 0 0 0 0 -1 0 1 0 22169.dat
+0 // motor face pin -200
+1 0 -200 -130 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor face pin -160
+1 0 -160 -130 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // BuWizz hub
+1 0 10 -22 260 1 0 0 0 1 0 0 0 1 t1116c01.dat
+0 // Mario bottom plate (stock step 419)
+1 72 10 -82 170 1 0 0 0 1 0 0 0 1 3032.dat
+0 // Mario step 419 central plate
+1 0 10 -90 170 0 0 1 0 1 0 -1 0 0 3020.dat
+0 // Mario step 420 side plate -1
+1 0 -30 -90 180 0 0 1 0 1 0 -1 0 0 3021.dat
+0 // Mario step 420 side plate 1
+1 0 50 -90 180 0 0 1 0 1 0 -1 0 0 3021.dat
+0 // Mario step 421 rear lower bracket
+1 0 10 -98 140 1 0 0 0 1 0 0 0 1 99207.dat
+0 // Mario step 422 lower torso cross plate
+1 72 10 -98 170 1 0 0 0 1 0 0 0 1 3795.dat
+0 // Mario step 422 lower torso jumper -1
+1 0 -20 -98 200 1 0 0 0 1 0 0 0 1 34103.dat
+0 // Mario step 422 lower torso jumper 1
+1 0 40 -98 200 1 0 0 0 1 0 0 0 1 34103.dat
+0 // Mario hip socket -1
+1 71 -30 -138 180 0 0 -1 0 1 0 1 0 0 14418.dat
+0 // Mario leg core layer 0 -1
+1 1 -30 -130.6131 223.5841 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario leg core layer 1 -1
+1 1 -30 -120.9362 262.396 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario leg core layer 2 -1
+1 1 -30 -111.2593 301.2078 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario step 473 leg upper brace -1
+1 19 -30 -138.4015 266.7506 0 0 -1 0.2419219 0.9702957 0 0.9702957 -0.2419219 0 3020.dat
+0 // Mario shoe ankle cuff -1
+1 1 -30 -99.64709 347.782 1 0 0 0 0.2419219 -0.9702957 0 0.9702957 0.2419219 60474.dat
+0 // Mario shoe toe disc -1
+1 84 -30 -89.48637 388.5344 1 0 0 0 -0.2419219 0.9702957 0 -0.9702957 -0.2419219 67095.dat
+0 // Mario glove cuff -1
+1 15 -80 -261 299 1 0 0 0 0 -1 0 1 0 60474.dat
+0 // Mario hip socket 1
+1 71 50 -138 180 0 0 -1 0 1 0 1 0 0 14418.dat
+0 // Mario leg core layer 0 1
+1 1 50 -130.6131 223.5841 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario leg core layer 1 1
+1 1 50 -120.9362 262.396 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario leg core layer 2 1
+1 1 50 -111.2593 301.2078 -1 0 0 0 0.2419219 0.9702957 0 0.9702957 -0.2419219 67329.dat
+0 // Mario step 473 leg upper brace 1
+1 19 50 -138.4015 266.7506 0 0 -1 0.2419219 0.9702957 0 0.9702957 -0.2419219 0 3020.dat
+0 // Mario shoe ankle cuff 1
+1 1 50 -99.64709 347.782 1 0 0 0 0.2419219 -0.9702957 0 0.9702957 0.2419219 60474.dat
+0 // Mario shoe toe disc 1
+1 84 50 -89.48637 388.5344 1 0 0 0 -0.2419219 0.9702957 0 -0.9702957 -0.2419219 67095.dat
+0 // Mario glove cuff 1
+1 15 100 -261 299 1 0 0 0 0 -1 0 1 0 60474.dat
+0 // nose stud pin -40
+1 71 -40 -10 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 0
+1 71 0 -10 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 40
+1 71 40 -10 520 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose lower donor layer
+1 71 10 -18 530 1 0 0 0 1 0 0 0 1 3034.dat
+0 // red donor hood panel
+1 4 10 -26 550 1 0 0 0 1 0 0 0 1 3032.dat
+0 // blue lower donor bumper edge -60
+1 1 -60 -26 530 0 0 1 0 1 0 -1 0 0 3069.dat
+0 // blue lower donor bumper edge 80
+1 1 80 -26 530 0 0 1 0 1 0 -1 0 0 3069.dat
+0 // original printed nose emblem
+1 15 10 -34 570 1 0 0 0 1 0 0 0 1 7212p01.dat
+0 NOFILE

@@ -1,0 +1,175 @@
+0 FILE axle.ldr
+0 V4 steering study alternative 3
+0 BFC CERTIFY CCW
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 frame.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 wheel-ends.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 tie-link.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 motor-mount.ldr
+0 NOFILE
+0 FILE frame.ldr
+0 frame
+0 BFC CERTIFY CCW
+0 // crossbar -40
+1 72 0 -40 0 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // crossbar 0
+1 72 0 0 0 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // left end bearing -20
+1 72 -140 -20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // left end bearing 20
+1 72 -140 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin -1/100
+1 71 -100 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin -1/140
+1 71 -140 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left stop carrier
+1 72 -120 -60 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // left stop carrier through-pin
+1 71 -120 -40 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left hard stop
+1 72 -120 -80 20 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // left stop carrier pin
+1 0 -120 -70 20 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // right end bearing -20
+1 72 140 -20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // right end bearing 20
+1 72 140 20 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin 1/100
+1 71 100 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin 1/140
+1 71 140 0 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right stop carrier
+1 72 120 -60 20 1 0 0 0 1 0 0 0 1 32523.dat
+0 // right stop carrier through-pin
+1 71 120 -40 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right hard stop
+1 72 120 -80 20 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // right stop carrier pin
+1 0 120 -70 20 0 -1 0 1 0 0 0 0 1 61332.dat
+0 NOFILE
+0 FILE wheel-ends.ldr
+0 wheel-ends
+0 BFC CERTIFY CCW
+0 // left knuckle
+1 72 -180 0 20 0 0 1 1 0 0 0 1 0 42003.dat
+0 // left kingpin
+1 0 -180 -60 0 0 -1 0 1 0 0 0 0 1 3737.dat
+0 // left lower kingpin bush
+1 71 -180 35 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left crank lower spacer -40
+1 71 -180 -40 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank lower spacer -60
+1 71 -180 -60 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -100
+1 71 -180 -100 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left crank upper spacer -120
+1 71 -180 -120 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // left spindle
+1 0 -234.5 0 20 1 0 0 0 1 0 0 0 1 44294.dat
+0 // left spindle inner collar
+1 71 -165 0 20 0 0 -1 0 1 0 1 0 0 32123b.dat
+0 // left spindle inner spacer
+1 71 -200 0 20 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left original rim
+1 0 -230 0 20 0 0 -1 0 1 0 1 0 0 56908.dat
+0 // left original tyre
+1 256 -230 0 20 0 0 -1 0 1 0 1 0 0 41897.dat
+0 // left outer thrust collar
+1 71 -260 0 20 0 0 -1 0 1 0 1 0 0 3713.dat
+0 // left hubcap adapter
+1 72 -294 0 20 0 1 0 1 0 0 0 0 -1 6143.dat
+0 // left original yellow hubcap
+1 14 -310 0 20 0 1 0 1 0 0 0 0 -1 35394.dat
+0 // left keyed arm -85
+1 72 -180 -85 -40 1 0 0 0 1 0 0 0 1 32056.dat
+0 // left keyed arm -75
+1 72 -180 -75 -40 1 0 0 0 1 0 0 0 1 32056.dat
+0 // tie pivot left
+1 71 -140 -90 -40 1 0 0 0 -1 0 0 0 -1 3749.dat
+0 // right knuckle
+1 72 180 0 20 0 0 1 1 0 0 0 1 0 42003.dat
+0 // right kingpin
+1 0 180 -30 0 0 -1 0 1 0 0 0 0 1 44294.dat
+0 // right lower kingpin bush
+1 71 180 35 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right crank lower spacer -40
+1 71 180 -40 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right crank lower spacer -60
+1 71 180 -60 0 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // right upper kingpin bush
+1 71 180 -95 0 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right spindle
+1 0 234.5 0 20 1 0 0 0 1 0 0 0 1 44294.dat
+0 // right spindle inner collar
+1 71 165 0 20 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // right spindle inner spacer
+1 71 200 0 20 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right original rim
+1 0 230 0 20 0 0 1 0 1 0 -1 0 0 56908.dat
+0 // right original tyre
+1 256 230 0 20 0 0 1 0 1 0 -1 0 0 41897.dat
+0 // right outer thrust collar
+1 71 260 0 20 0 0 1 0 1 0 -1 0 0 3713.dat
+0 // right hubcap adapter
+1 72 294 0 20 0 -1 0 1 0 0 0 0 1 6143.dat
+0 // right original yellow hubcap
+1 14 310 0 20 0 -1 0 1 0 0 0 0 1 35394.dat
+0 // right keyed arm -85
+1 72 180 -85 -40 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // right keyed arm -75
+1 72 180 -75 -40 -1 0 0 0 -1 0 0 0 1 32056.dat
+0 // tie pivot right
+1 71 140 -90 -40 1 0 0 0 -1 0 0 0 -1 3749.dat
+0 NOFILE
+0 FILE tie-link.ldr
+0 tie-link
+0 BFC CERTIFY CCW
+0 // tie extension left
+1 72 -100 -100 -40 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // tie splice left 120
+1 0 -80 -110 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie splice left 140
+1 0 -100 -110 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie extension right
+1 72 100 -100 -40 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // tie splice right 120
+1 0 80 -110 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie splice right 140
+1 0 100 -110 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // tie backbone
+1 72 0 -120 -40 0 0 1 0 1 0 -1 0 0 32278.dat
+0 NOFILE
+0 FILE motor-mount.ldr
+0 motor-mount
+0 BFC CERTIFY CCW
+0 // motor tower crossbar -60
+1 72 -20 -60 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -80
+1 72 -20 -80 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -100
+1 72 -20 -100 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor tower crossbar -120
+1 72 -20 -120 0 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // motor face bridge
+1 72 -100 -140 0 0 0 1 0 1 0 -1 0 0 32525.dat
+0 // motor tower pin -40/-60
+1 71 -40 -60 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -20/-60
+1 71 -20 -60 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin 0/-100
+1 71 0 -100 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin 20/-100
+1 71 20 -100 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -60/-120
+1 71 -60 -120 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // motor tower pin -40/-120
+1 71 -40 -120 0 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // 88013 motor
+1 72 -180 -160 0 1 0 0 0 0 -1 0 1 0 22169.dat
+0 // motor face pin -200
+1 0 -200 -150 0 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // motor face pin -160
+1 0 -160 -150 0 0 -1 0 1 0 0 0 0 1 61332.dat
+0 NOFILE

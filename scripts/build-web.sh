@@ -9,3 +9,5 @@ else
 fi
 cargo build --locked --release -p kart-phone --target wasm32-unknown-unknown
 wasm-bindgen --target web --out-dir web/pkg target/wasm32-unknown-unknown/release/kart_phone.wasm
+cargo build --locked --release -p kart-phone --features synthetic-camera --target wasm32-unknown-unknown
+wasm-bindgen --target web --out-dir web/sim-pkg target/wasm32-unknown-unknown/release/kart_phone.wasm

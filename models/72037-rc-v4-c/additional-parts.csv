@@ -1,0 +1,28 @@
+ldraw_part,bricklink_part,description,quantity,colour_requirement,assembly,reason
+10928.dat,10928,Technic Gear  8 Tooth Reinforced,2,any,rear_drivetrain,Donor has no compatible spur pair at the required 16 mm centre distance.
+15100.dat,15100,Technic Pin with Friction with Perpendicular Pin Hole Type 1,2,any,steering_electronics_and_seat,Required keyed or perpendicular joint geometry. Donor lacks the matching connection feature.
+61332.dat,2780,Technic Pin with Friction Type 2,31,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+3029.dat,3029,Plate  4 x 12,1,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.
+3031.dat,3031,Plate  4 x  4,2,any,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.
+3031.dat,3031,Plate  4 x  4,2,7,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.
+32278.dat,32278,Technic Beam 15,4,any,rear_drivetrain; steering_electronics_and_seat,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.
+32316.dat,32316,Technic Beam  5,6,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.
+32523.dat,32523,Technic Beam  3,9,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+32525.dat,32525,Technic Beam 11,3,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+3648b.dat,3648,Technic Gear 24 Tooth with Single Axle Hole,2,any,rear_drivetrain,Donor has no compatible spur pair at the required 16 mm centre distance.
+3706.dat,3706,Technic Axle  6,2,any,rear_drivetrain,Shaft or pivot length must retain all supported and keyed intervals. Donor lengths cannot fill this seat.
+3708.dat,3708,Technic Axle 12,2,any,rear_drivetrain,Shaft or pivot length must retain all supported and keyed intervals. Donor lengths cannot fill this seat.
+3713.dat,3713,Technic Bush with Two Flanges,12,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+3737.dat,3737,Technic Axle 10,1,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.
+39793.dat,39793,Technic Connector Block  3 x  3 with  9 Perpendicular Holes,4,any,chassis; steering_electronics_and_seat,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.
+4032a.dat,4032,Plate  2 x  2 Round with Axlehole,2,3,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.
+40490.dat,40490,Technic Beam  9,6,any,chassis; rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated chassis position. Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+41239.dat,41239,Technic Beam 13,6,any,chassis; rear_drivetrain,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.
+42003.dat,42003,Technic Cross Block 1 x 3 (Axle/Pin/Pin),2,any,steering_electronics_and_seat,Required keyed or perpendicular joint geometry. Donor lacks the matching connection feature.
+32123b.dat,4265c,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced,11,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+43857.dat,43857,Technic Beam  2,7,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+44294.dat,44294,Technic Axle  7,1,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.
+60484.dat,60484,Technic Beam  3 x  3 T-shaped,2,any,rear_drivetrain,Rigid bored structure on the load path. Tested substitutions must preserve its bearing or pin grid.
+42924.dat,6558,Technic Pin Long with Friction Type 2,25,any,rear_drivetrain; steering_electronics_and_seat,Remaining donor inventory cannot fill this validated rear drivetrain position. Remaining donor inventory cannot fill this validated steering electronics and seat position.
+89678.dat,89678,Technic Pin  1/2 with Friction,4,any,steering_electronics_and_seat,Remaining donor inventory cannot fill this validated steering electronics and seat position.
+98100.dat,98100,Cone  2 x  2 Truncated,2,any,adapted_bodywork,Remaining donor inventory cannot fill this validated adapted bodywork position.

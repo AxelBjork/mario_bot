@@ -9,7 +9,7 @@ if (!markerPath) throw new Error('Pass the BMP produced by smoke-native.py');
 const rustModule = await import(path.join(root, 'web/pkg/kart_phone.js'));
 rustModule.initSync({ module: fs.readFileSync(path.join(root, 'web/pkg/kart_phone_bg.wasm')) });
 if (typeof rustModule.start !== 'function' || typeof rustModule.analyze !== 'function') {
-    throw new Error('Rust phone WASM is missing the placeholder browser exports');
+    throw new Error('Rust phone WASM is missing the browser vision exports');
 }
 rustModule.start();
 const rustResult = JSON.parse(rustModule.analyze(
@@ -17,10 +17,10 @@ const rustResult = JSON.parse(rustModule.analyze(
     1234,
     96,
     96,
-    {},
+    undefined,
     () => undefined,
 ));
-if (rustResult.kind !== 'placeholder_observations' || rustResult.tags[0]?.id !== 23) {
+if (rustResult.kind !== 'observations' || rustResult.tags[0]?.id !== 23 || rustResult.pose !== null) {
     throw new Error('Rust phone WASM did not preserve a dummy tag observation');
 }
 console.log('Rust phone WASM: initialized, ran its startup guard, and processed dummy worker observations.');

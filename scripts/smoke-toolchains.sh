@@ -13,6 +13,7 @@ scripts/build-web.sh
 
 python3 scripts/smoke-native.py target/debug/kart-server "$smoke_dir/tag.bmp"
 node scripts/smoke-wasm.mjs "$smoke_dir/tag.bmp"
+node scripts/smoke-camera.mjs
 
 echo "Testing and running the hardware-free cart simulation..."
 cargo test --locked -p kart-sim

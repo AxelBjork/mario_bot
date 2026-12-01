@@ -1,0 +1,854 @@
+{
+  "manual": "72037-v4-product-assembly.pdf",
+  "steps": [
+    {
+      "step": 1,
+      "pdf_page": 3,
+      "chapter": "Rear drive cages",
+      "title": "Identify both slow outputs",
+      "placements": [
+        "drive-left motor",
+        "drive-right motor"
+      ]
+    },
+    {
+      "step": 2,
+      "pdf_page": 4,
+      "chapter": "Rear drive cages",
+      "title": "Pin the lower cage rails",
+      "placements": [
+        "drive-left motor rail 40",
+        "drive-left gearbox cage rail 40",
+        "drive-left motor pin 40/0",
+        "drive-left motor pin 40/1",
+        "drive-left motor pin 40/2",
+        "drive-left motor pin 40/3",
+        "drive-right motor rail 40",
+        "drive-right gearbox cage rail 40",
+        "drive-right motor pin 40/0",
+        "drive-right motor pin 40/1",
+        "drive-right motor pin 40/2",
+        "drive-right motor pin 40/3"
+      ]
+    },
+    {
+      "step": 3,
+      "pdf_page": 5,
+      "chapter": "Rear drive cages",
+      "title": "Pin the upper cage rails",
+      "placements": [
+        "drive-left motor rail -40",
+        "drive-left gearbox cage rail -40",
+        "drive-left motor pin -40/0",
+        "drive-left motor pin -40/1",
+        "drive-left motor pin -40/2",
+        "drive-left motor pin -40/3",
+        "drive-right motor rail -40",
+        "drive-right gearbox cage rail -40",
+        "drive-right motor pin -40/0",
+        "drive-right motor pin -40/1",
+        "drive-right motor pin -40/2",
+        "drive-right motor pin -40/3"
+      ]
+    },
+    {
+      "step": 4,
+      "pdf_page": 6,
+      "chapter": "Rear drive cages",
+      "title": "Fit the 5L chassis tabs",
+      "placements": [
+        "drive-left motor cage exit rail",
+        "drive-left cage exit pin 160",
+        "drive-left cage exit pin 180",
+        "drive-left cage exit pin 220",
+        "drive-right motor cage exit rail",
+        "drive-right cage exit pin 160",
+        "drive-right cage exit pin 180",
+        "drive-right cage exit pin 220"
+      ]
+    },
+    {
+      "step": 5,
+      "pdf_page": 7,
+      "chapter": "Rear drive cages",
+      "title": "Brace the front of each cage",
+      "placements": [
+        "drive-left box vertical web 40",
+        "drive-left web pin -40/40",
+        "drive-left web pin 40/40",
+        "drive-left box vertical web 60",
+        "drive-left web pin -40/60",
+        "drive-left web pin 40/60",
+        "drive-right box vertical web 40",
+        "drive-right web pin -40/40",
+        "drive-right web pin 40/40",
+        "drive-right box vertical web 60",
+        "drive-right web pin -40/60",
+        "drive-right web pin 40/60"
+      ]
+    },
+    {
+      "step": 6,
+      "pdf_page": 8,
+      "chapter": "Rear drive cages",
+      "title": "Set the inner bearing rails",
+      "placements": [
+        "drive-left bearing rail 160",
+        "drive-left rear gearbox cross tie spacer",
+        "drive-right bearing rail 160",
+        "drive-right rear gearbox cross tie spacer"
+      ]
+    },
+    {
+      "step": 7,
+      "pdf_page": 9,
+      "chapter": "Rear drive cages",
+      "title": "Pin the upper bearing web",
+      "placements": [
+        "drive-left upper bearing web",
+        "drive-left outer bearing inner web pin",
+        "drive-right upper bearing web",
+        "drive-right outer bearing inner web pin"
+      ]
+    },
+    {
+      "step": 8,
+      "pdf_page": 10,
+      "chapter": "Rear gearboxes",
+      "title": "Load the two inboard half bushes",
+      "placements": [
+        "drive-left input thrust inner",
+        "drive-left wheel inner collar",
+        "drive-right input thrust inner",
+        "drive-right wheel inner collar"
+      ]
+    },
+    {
+      "step": 9,
+      "pdf_page": 11,
+      "chapter": "Rear gearboxes",
+      "title": "Position the 8T and 24T gears",
+      "placements": [
+        "drive-left pinion",
+        "drive-left driven gear",
+        "drive-right pinion",
+        "drive-right driven gear"
+      ]
+    },
+    {
+      "step": 10,
+      "pdf_page": 12,
+      "chapter": "Rear gearboxes",
+      "title": "Slide in the two shafts",
+      "placements": [
+        "drive-left input axle",
+        "drive-left wheel axle",
+        "drive-right input axle",
+        "drive-right wheel axle"
+      ]
+    },
+    {
+      "step": 11,
+      "pdf_page": 13,
+      "chapter": "Rear gearboxes",
+      "title": "Close the middle bearing rails",
+      "placements": [
+        "drive-left bearing rail 200",
+        "drive-left gearbox rear cross tie -160",
+        "drive-left gearbox rear cross tie -140",
+        "drive-left gearbox front cross tie 40",
+        "drive-left gearbox front cross tie 60",
+        "drive-right bearing rail 200",
+        "drive-right gearbox rear cross tie -160",
+        "drive-right gearbox rear cross tie -140",
+        "drive-right gearbox front cross tie 40",
+        "drive-right gearbox front cross tie 60"
+      ]
+    },
+    {
+      "step": 12,
+      "pdf_page": 14,
+      "chapter": "Rear gearboxes",
+      "title": "Fit each outer T bearing",
+      "placements": [
+        "drive-left outer bearing T",
+        "drive-left outer bearing vertical spacer",
+        "drive-left outer bearing round pin",
+        "drive-right outer bearing T",
+        "drive-right outer bearing vertical spacer",
+        "drive-right outer bearing round pin"
+      ]
+    },
+    {
+      "step": 13,
+      "pdf_page": 15,
+      "chapter": "Rear gearboxes",
+      "title": "Brace the outer T bearings",
+      "placements": [
+        "drive-left outer bearing brace pin",
+        "drive-left outer bearing brace lower pin",
+        "drive-right outer bearing brace pin",
+        "drive-right outer bearing brace lower pin"
+      ]
+    },
+    {
+      "step": 14,
+      "pdf_page": 16,
+      "chapter": "Rear gearboxes",
+      "title": "Retain and test the shafts",
+      "placements": [
+        "drive-left input outer collar",
+        "drive-left wheel outer collar",
+        "drive-right input outer collar",
+        "drive-right wheel outer collar"
+      ]
+    },
+    {
+      "step": 15,
+      "pdf_page": 17,
+      "chapter": "Main frame",
+      "title": "Join the two long rails",
+      "placements": [
+        "longitudinal rail -1",
+        "longitudinal rail 1",
+        "forward cross tie pin -1/400",
+        "forward cross tie pin -1/440",
+        "forward cross tie pin 1/400",
+        "forward cross tie pin 1/440",
+        "pinned middle cross tie 400",
+        "pinned middle cross tie 440"
+      ]
+    },
+    {
+      "step": 16,
+      "pdf_page": 18,
+      "chapter": "Main frame",
+      "title": "Add the upper side rails",
+      "placements": [
+        "upper side rail -1",
+        "upper side rail 1",
+        "mid rail splice pin -1/280",
+        "mid rail splice pin -1/320",
+        "mid rail splice pin 1/280",
+        "mid rail splice pin 1/320"
+      ]
+    },
+    {
+      "step": 17,
+      "pdf_page": 19,
+      "chapter": "Main frame",
+      "title": "Fit the rear angle blocks",
+      "placements": [
+        "90-degree rear chassis joint -1",
+        "lower chassis joint pin -1/220",
+        "90-degree rear chassis joint 1",
+        "lower chassis joint pin 1/220",
+        "rear chassis tie -1/240",
+        "rear chassis tie 1/240"
+      ]
+    },
+    {
+      "step": 18,
+      "pdf_page": 20,
+      "chapter": "Main frame",
+      "title": "Attach the two gearbox cages",
+      "placements": [
+        "rear chassis face pin -1/200",
+        "rear chassis face pin -1/240",
+        "rear chassis face pin 1/200",
+        "rear chassis face pin 1/240"
+      ]
+    },
+    {
+      "step": 19,
+      "pdf_page": 21,
+      "chapter": "Front bearings and stops",
+      "title": "Fit the lower front bearings",
+      "placements": [
+        "left end bearing 20",
+        "right end bearing 20"
+      ]
+    },
+    {
+      "step": 20,
+      "pdf_page": 22,
+      "chapter": "Front bearings and stops",
+      "title": "Stack the upper front bearings",
+      "placements": [
+        "crossbar -40",
+        "left end bearing -20",
+        "right end bearing -20",
+        "front outboard sandwich spacer -1",
+        "front outboard sandwich spacer 1"
+      ]
+    },
+    {
+      "step": 21,
+      "pdf_page": 23,
+      "chapter": "Front bearings and stops",
+      "title": "Pin both front bearing stacks",
+      "placements": [
+        "crossbox through-pin -1/100",
+        "crossbox through-pin -1/140",
+        "crossbox through-pin 1/100",
+        "crossbox through-pin 1/140"
+      ]
+    },
+    {
+      "step": 22,
+      "pdf_page": 24,
+      "chapter": "Front bearings and stops",
+      "title": "Fit the two stop carriers",
+      "placements": [
+        "left stop carrier",
+        "left stop carrier through-pin",
+        "right stop carrier",
+        "right stop carrier through-pin"
+      ]
+    },
+    {
+      "step": 23,
+      "pdf_page": 25,
+      "chapter": "Front bearings and stops",
+      "title": "Seat the two hard stops",
+      "placements": [
+        "left hard stop",
+        "left stop carrier pin",
+        "right hard stop",
+        "right stop carrier pin"
+      ]
+    },
+    {
+      "step": 24,
+      "pdf_page": 26,
+      "chapter": "Direct-link steering",
+      "title": "Capture the front knuckles",
+      "placements": [
+        "left knuckle",
+        "left kingpin",
+        "left lower kingpin bush",
+        "right knuckle",
+        "right kingpin",
+        "right lower kingpin bush"
+      ]
+    },
+    {
+      "step": 25,
+      "pdf_page": 27,
+      "chapter": "Direct-link steering",
+      "title": "Space the lower crank positions",
+      "placements": [
+        "left crank lower spacer -40",
+        "left crank lower spacer -60",
+        "right crank lower spacer -40",
+        "right crank lower spacer -60"
+      ]
+    },
+    {
+      "step": 26,
+      "pdf_page": 28,
+      "chapter": "Direct-link steering",
+      "title": "Fit the keyed arms",
+      "placements": [
+        "left keyed arm -85",
+        "left keyed arm -75",
+        "right keyed arm -85",
+        "right keyed arm -75"
+      ]
+    },
+    {
+      "step": 27,
+      "pdf_page": 29,
+      "chapter": "Direct-link steering",
+      "title": "Retain the right arm stack",
+      "placements": [
+        "left crank upper spacer -100",
+        "left crank upper spacer -120",
+        "right upper kingpin bush"
+      ]
+    },
+    {
+      "step": 28,
+      "pdf_page": 30,
+      "chapter": "Direct-link steering",
+      "title": "Build the tie beam",
+      "placements": [
+        "tie extension left",
+        "tie splice left 120",
+        "tie splice left 140",
+        "tie extension right",
+        "tie splice right 120",
+        "tie splice right 140",
+        "tie backbone"
+      ]
+    },
+    {
+      "step": 29,
+      "pdf_page": 31,
+      "chapter": "Direct-link steering",
+      "title": "Join the tie beam to the arms",
+      "placements": [
+        "tie pivot left",
+        "tie pivot right"
+      ]
+    },
+    {
+      "step": 30,
+      "pdf_page": 32,
+      "chapter": "Direct-link steering",
+      "title": "Pin the lower motor tower",
+      "placements": [
+        "motor tower crossbar -60",
+        "motor tower crossbar -80",
+        "motor tower pin -40/-60",
+        "motor tower pin -20/-60"
+      ]
+    },
+    {
+      "step": 31,
+      "pdf_page": 33,
+      "chapter": "Direct-link steering",
+      "title": "Close the upper tower",
+      "placements": [
+        "motor tower crossbar -100",
+        "motor tower crossbar -120",
+        "motor tower pin 0/-100",
+        "motor tower pin 20/-100"
+      ]
+    },
+    {
+      "step": 32,
+      "pdf_page": 34,
+      "chapter": "Direct-link steering",
+      "title": "Pin on the motor bridge",
+      "placements": [
+        "motor face bridge",
+        "motor tower pin -60/-120",
+        "motor tower pin -40/-120"
+      ]
+    },
+    {
+      "step": 33,
+      "pdf_page": 35,
+      "chapter": "Direct-link steering",
+      "title": "Fit and pin the 88013",
+      "placements": [
+        "88013 motor",
+        "motor face pin -200",
+        "motor face pin -160"
+      ]
+    },
+    {
+      "step": 34,
+      "pdf_page": 36,
+      "chapter": "Original wheels",
+      "title": "Thread the front spindles",
+      "placements": [
+        "left spindle",
+        "left spindle inner collar",
+        "left spindle inner spacer",
+        "right spindle",
+        "right spindle inner collar",
+        "right spindle inner spacer"
+      ]
+    },
+    {
+      "step": 35,
+      "pdf_page": 37,
+      "chapter": "Original wheels",
+      "title": "Mount the small wheel pairs",
+      "placements": [
+        "left original rim",
+        "left original tyre",
+        "left outer thrust collar",
+        "right original rim",
+        "right original tyre",
+        "right outer thrust collar"
+      ]
+    },
+    {
+      "step": 36,
+      "pdf_page": 38,
+      "chapter": "Original wheels",
+      "title": "Fit both front hubcaps",
+      "placements": [
+        "left hubcap adapter",
+        "left original yellow hubcap",
+        "right hubcap adapter",
+        "right original yellow hubcap"
+      ]
+    },
+    {
+      "step": 37,
+      "pdf_page": 39,
+      "chapter": "Original wheels",
+      "title": "Mount the large wheel pairs",
+      "placements": [
+        "drive-left wheel cap thrust collar",
+        "drive-left rim",
+        "drive-left tyre",
+        "drive-right wheel cap thrust collar",
+        "drive-right rim",
+        "drive-right tyre"
+      ]
+    },
+    {
+      "step": 38,
+      "pdf_page": 40,
+      "chapter": "Original wheels",
+      "title": "Fit both rear hubcaps",
+      "placements": [
+        "drive-left rear hubcap adapter",
+        "drive-left stock rear hubcap (plain CAD geometry)",
+        "drive-right rear hubcap adapter",
+        "drive-right stock rear hubcap (plain CAD geometry)"
+      ]
+    },
+    {
+      "step": 39,
+      "pdf_page": 41,
+      "chapter": "Controller and cable routing",
+      "title": "Pin the front controller blocks",
+      "placements": [
+        "hub right-angle dock -1/340",
+        "controller rail anchor -1/360",
+        "hub right-angle dock 1/340",
+        "controller rail anchor 1/360"
+      ]
+    },
+    {
+      "step": 40,
+      "pdf_page": 42,
+      "chapter": "Controller and cable routing",
+      "title": "Add the front upright docks",
+      "placements": [
+        "hub vertical dock -1/340",
+        "hub dock lower pin -1/340",
+        "hub vertical dock 1/340",
+        "hub dock lower pin 1/340"
+      ]
+    },
+    {
+      "step": 41,
+      "pdf_page": 43,
+      "chapter": "Controller and cable routing",
+      "title": "Pin the rear controller forks",
+      "placements": [
+        "hub rear fork -1",
+        "hub rear rail pin -1",
+        "hub rear fork 1",
+        "hub rear rail pin 1"
+      ]
+    },
+    {
+      "step": 42,
+      "pdf_page": 44,
+      "chapter": "Controller and cable routing",
+      "title": "Fit the rear upright docks",
+      "placements": [
+        "hub vertical dock -1/180",
+        "hub rear integrated pin -1",
+        "hub rear fork pin -1",
+        "hub vertical dock 1/180",
+        "hub rear integrated pin 1",
+        "hub rear fork pin 1"
+      ]
+    },
+    {
+      "step": 43,
+      "pdf_page": 45,
+      "chapter": "Controller and cable routing",
+      "title": "Lower and pin the controller",
+      "placements": [
+        "BuWizz hub",
+        "hub pin -1/180",
+        "hub pin -1/340",
+        "hub pin 1/180",
+        "hub pin 1/340"
+      ]
+    },
+    {
+      "step": 44,
+      "pdf_page": 46,
+      "chapter": "Controller and cable routing",
+      "title": "Route the three motor leads",
+      "placements": []
+    },
+    {
+      "step": 45,
+      "pdf_page": 47,
+      "chapter": "Controller and cable routing",
+      "title": "Bench-check the rolling chassis",
+      "placements": []
+    },
+    {
+      "step": 46,
+      "pdf_page": 48,
+      "chapter": "Seat and service access",
+      "title": "Install the four seat posts",
+      "placements": [
+        "seat half pin -1/220",
+        "seat post -1/220",
+        "seat half pin -1/260",
+        "seat post -1/260",
+        "seat half pin 1/220",
+        "seat post 1/220",
+        "seat half pin 1/260",
+        "seat post 1/260"
+      ]
+    },
+    {
+      "step": 47,
+      "pdf_page": 49,
+      "chapter": "Seat and service access",
+      "title": "Shim and bridge the seat posts",
+      "placements": [
+        "seat transverse studded plate",
+        "seat shim -1/220/-42",
+        "seat shim -1/220/-50",
+        "seat shim -1/260/-42",
+        "seat shim -1/260/-50",
+        "seat shim 1/220/-42",
+        "seat shim 1/220/-50",
+        "seat shim 1/260/-42",
+        "seat shim 1/260/-50"
+      ]
+    },
+    {
+      "step": 48,
+      "pdf_page": 50,
+      "chapter": "Seat and service access",
+      "title": "Fit the removable seat deck",
+      "placements": [
+        "removable 6x4 seat deck",
+        "left setback plate",
+        "right setback plate"
+      ]
+    },
+    {
+      "step": 49,
+      "pdf_page": 51,
+      "chapter": "Front body and cockpit",
+      "title": "Pin on the nose extensions",
+      "placements": [
+        "removable nose mount beam",
+        "nose extension -80",
+        "nose extension rear pin -80",
+        "nose extension front pin -80",
+        "nose extension 80",
+        "nose extension rear pin 80",
+        "nose extension front pin 80"
+      ]
+    },
+    {
+      "step": 50,
+      "pdf_page": 52,
+      "chapter": "Front body and cockpit",
+      "title": "Add the nose stud carrier",
+      "placements": [
+        "nose stud pin -40",
+        "nose stud pin 0",
+        "nose stud pin 40",
+        "nose lower donor layer"
+      ]
+    },
+    {
+      "step": 51,
+      "pdf_page": 53,
+      "chapter": "Front body and cockpit",
+      "title": "Layer the blue bumper and decks",
+      "placements": [
+        "Blue wraparound bumper",
+        "Red bonnet deck",
+        "Red nose tip deck"
+      ]
+    },
+    {
+      "step": 52,
+      "pdf_page": 54,
+      "chapter": "Front body and cockpit",
+      "title": "Build the bonnet shoulders",
+      "placements": [
+        "White curved bonnet shoulder -1",
+        "Red bonnet cheek foot -1",
+        "White curved bonnet shoulder 1",
+        "Red bonnet cheek foot 1"
+      ]
+    },
+    {
+      "step": 53,
+      "pdf_page": 55,
+      "chapter": "Front body and cockpit",
+      "title": "Close the bonnet and add the badge",
+      "placements": [
+        "Curve of red hood -1",
+        "Curve of red hood 1",
+        "Red lift for badge",
+        "Upper red badge bed",
+        "Donor M nose emblem"
+      ]
+    },
+    {
+      "step": 54,
+      "pdf_page": 56,
+      "chapter": "Front body and cockpit",
+      "title": "Raise the decorative column post",
+      "placements": [
+        "Column offset jumper",
+        "Column backing -86",
+        "Column backing -110",
+        "Column backing -134",
+        "Column perforated anchor"
+      ]
+    },
+    {
+      "step": 55,
+      "pdf_page": 57,
+      "chapter": "Front body and cockpit",
+      "title": "Fit the decorative steering wheel",
+      "placements": [
+        "Decorative column anchor pin",
+        "Column keyed sleeve",
+        "One-piece steering wheel axle",
+        "Original decorative steering wheel"
+      ]
+    },
+    {
+      "step": 56,
+      "pdf_page": 58,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Add the four pod saddles",
+      "placements": [
+        "pod saddle stud pin -1/300",
+        "pod saddle -1/300",
+        "pod saddle stud pin -1/340",
+        "pod saddle -1/340",
+        "pod saddle stud pin 1/300",
+        "pod saddle 1/300",
+        "pod saddle stud pin 1/340",
+        "pod saddle 1/340"
+      ]
+    },
+    {
+      "step": 57,
+      "pdf_page": 59,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Layer the blue pod bases",
+      "placements": [
+        "left blue pod undertray",
+        "left blue sill floor",
+        "right blue pod undertray",
+        "right blue sill floor"
+      ]
+    },
+    {
+      "step": 58,
+      "pdf_page": 60,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Build the pod walls and stripes",
+      "placements": [
+        "left blue panel bottom stripe",
+        "left white panel belt line",
+        "left black pod inner wall",
+        "left black pod rear wall",
+        "right blue panel bottom stripe",
+        "right white panel belt line",
+        "right black pod inner wall",
+        "right black pod rear wall"
+      ]
+    },
+    {
+      "step": 59,
+      "pdf_page": 61,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Fit the curved red pod covers",
+      "placements": [
+        "left red cover subframe",
+        "left red curved cover",
+        "left red trailing edge",
+        "left red leading edge",
+        "right red cover subframe",
+        "right red curved cover",
+        "right red trailing edge",
+        "right red leading edge"
+      ]
+    },
+    {
+      "step": 60,
+      "pdf_page": 62,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Pin the motor fairing rails",
+      "placements": [
+        "Fairing motor pin -200",
+        "Fairing top beam -200",
+        "Fairing stud pin -200",
+        "Fairing motor pin -160",
+        "Fairing top beam -160",
+        "Fairing stud pin -160"
+      ]
+    },
+    {
+      "step": 61,
+      "pdf_page": 63,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Add the red motor fascia",
+      "placements": [
+        "Open back fairing cap",
+        "Fascia downward bracket",
+        "Steering fascia red panel"
+      ]
+    },
+    {
+      "step": 62,
+      "pdf_page": 64,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Pin the two exhaust mounts",
+      "placements": [
+        "Engine platform integrated pin left",
+        "Engine platform stud pin left",
+        "Engine platform integrated pin right",
+        "Engine platform stud pin right"
+      ]
+    },
+    {
+      "step": 63,
+      "pdf_page": 65,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Bridge both exhaust platforms",
+      "placements": [
+        "left exhaust dock deck",
+        "right exhaust dock deck",
+        "Rear black engine deck"
+      ]
+    },
+    {
+      "step": 64,
+      "pdf_page": 66,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Build the two exhaust stacks",
+      "placements": [
+        "Exhaust black outer collar left",
+        "Exhaust metallic aft barrel left",
+        "Exhaust black outer collar right",
+        "Exhaust metallic aft barrel right"
+      ]
+    },
+    {
+      "step": 65,
+      "pdf_page": 67,
+      "chapter": "Side pods, fairing and exhausts",
+      "title": "Finish the rear engine deck",
+      "placements": [
+        "Exhaust yellow bezel left",
+        "Exhaust dark outlet left",
+        "Exhaust yellow bezel right",
+        "Exhaust dark outlet right",
+        "Dark curved engine cover -30",
+        "Dark curved engine cover 50",
+        "Engine rail silver inset"
+      ]
+    }
+  ],
+  "stock_mario_steps": "419–700",
+  "stock_mario_placements": 795
+}

@@ -24,5 +24,5 @@ em++ -O3 -fexceptions vision/bridge.cpp -Ibuild/cv-wasm \
     -lopencv_aruco -lopencv_calib3d -lopencv_features2d -lopencv_imgproc -lopencv_flann -lopencv_core \
     -Lbuild/cv-wasm/3rdparty/lib -lzlib \
     -sDISABLE_EXCEPTION_CATCHING=0 -sALLOW_MEMORY_GROWTH=1 -sMODULARIZE=1 -sEXPORT_NAME=createVision \
-    -sEXPORT_ES6=1 -sENVIRONMENT=worker,node -sEXPORTED_FUNCTIONS=_detect_tags,_fit_pose,_malloc,_free \
+    -sEXPORT_ES6=1 -sENVIRONMENT=web,worker -sEXPORTED_FUNCTIONS=_detect_tags,_fit_pose,_render_tags,_malloc,_free \
     -o web/vision.js

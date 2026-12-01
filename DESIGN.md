@@ -46,7 +46,7 @@ Serve the app and WebSocket from a desktop origin that the phone trusts over HTT
 
 `TECH_STACK.md` is authoritative for the current implementation. `kart-core::Tracker` now predicts map-frame pose from signed drive ticks and the measured steering angle, then fuses camera-derived pose observations with an extended Kalman update and rejects large innovations. Encoder-derived speed is filtered separately for direction changes. Track edits change the course consumed by the planner; they are map updates, not vehicle-pose measurements.
 
-`TrajectoryPlanner` searches forward along the closed course for a pure-pursuit checkpoint whose curvature respects the measured steering limit. If no forward checkpoint fits and a prior checkpoint is reachable in reverse, it commands stop, waits for low measured speed, reverses a short distance, stops, and replans. This first step is a local heuristic. It does not solve global obstacle avoidance or guarantee a complete path for arbitrary track edits. Calibrate turn radius and reverse behavior in simulation first, then measure both on the raised-wheel bench before floor use.
+`TrajectoryPlanner` searches forward along the closed course for a pure-pursuit checkpoint whose curvature respects the steering limit. The hardware-free simulator also gives it a declared obstacle-free recovery envelope. When normal pursuit cannot turn onto a downstream segment, it can stop and plan forward, reverse, and forward arcs with a verified rejoin. The shared planner requires explicit clearance before it can leave the lane. Actual hardware steering and reverse behavior still need bench measurements.
 
 ## Stop behavior
 
@@ -105,6 +105,29 @@ V3 retains V2's reinforced rear cages and uses a fixed 8T/24T reduction on the r
 
 V3 allocates all 795 Mario pieces and all twelve original wheel components before the remaining donor inventory. The CAD model includes partial lower-figure references and separate pose envelopes. The final parts list is pending exact figure clearance and confirmation of the selected rearward motor sockets on actual hardware. Bench commissioning starts with low PWM, independent motor direction and hand-tested steering stops. The [V3 decision report](models/72037-rc-v3/engineering-decisions.md) records the historical alternatives and the [commissioning checklist](models/72037-rc-v3/commissioning.md) records the test sequence.
 
+### V3.1 physical prototype release
+
+V3.1 freezes the V3 drivetrain and direct steering geometry. Four donor 6541 Technic bricks replace the upper seat-column bricks and preserve both modeled seat load paths. The mechanical purchase list drops to 167 pieces across 22 lines, with the 88013 listed separately under electronics. Official LDraw inspection and the published motor photograph agree that the selected rounded-end socket is rearward on both mounted drive units. The [digital report](models/72037-rc-v3.1/validation.json) records the preserved ±22° command range, 10.402 mm nominal clearance and completed model checks.
+
+Physical assembly and driving remain pending. Start with both rear wheels raised, confirm the slower output on each actual motor and verify steering at approximately ±15° before the first floor run. Complete the bare-chassis checks before the stock Mario dry-fit and the optional donor bodywork trials. Record hardware results in an independent [commissioning record](models/72037-rc-v3.1/commissioning-record.template.json). [V3.1 assembly and purchasing package](models/72037-rc-v3.1/README.md)
+
+### V4 Track Edition
+
+The prototype axle uses double-supported kingpins, two inward-pointing keyed steering arms, a lapped tie beam and direct drive from an 88013. The sampled CAD command is ±30° equivalent. Asymmetric mechanical stops leave 11.03° and 3.08° of motor reserve and require neutral trim on the bench. Wheel-spin and spindle mating checks use the donor rims, tyres and yellow covers. Geometry tests and physical observations remain separate. [Axle design review](models/72037-rc-v4/engineering-decisions.md)
+
+Milestone C integrates the 224 mm layout with a mechanically pinned chassis, lowered controller and removable rearward seat. The original wheels, fixed 3:1 gearboxes and direct-link axle remain. The adapted exterior clears the sampled steering sweep. A validated CAD cable corridor runs to the controller, with USB-C and power-button access after the seat and exhaust wings are lifted. [Integrated engineering review](models/72037-rc-v4-c/engineering-review.md)
+
+The operating steering limit is ±25° equivalent to preserve at least 6° of motor travel before either mechanical stop. Initial physical calibration uses ±15° equivalent around true straight ahead. The nonlinear transfer drives the simulated servo in motor-angle coordinates. The remaining release gates cover exact stock figure geometry, actual cable routing and restraint, physical assembly and low-speed driving. [Integrated validation](models/72037-rc-v4-c/validation.json)
+
+
+The [V4 product integration candidate](models/72037-rc-v4-product/README.md)
+uses the same guarded front axle and rear drive cages. The stock reference
+contains 1,972 explicit donor placements. The product contains all 795 Mario
+placements and splits the hood, side pods, motor fascia, cockpit and rear deck
+for assembly and service. The source conversion leaves stock cap registration,
+several print projections and internal figure contacts open under the digital
+acceptance criteria. Bench assembly and driving are separate release steps.
+
 ## Open decisions
 
 | Decision | What will inform it |
@@ -131,6 +154,22 @@ For the next software-only vision milestone, use the synthetic corpus for detect
 
 `kart-sim` uses one scenario runner for batch and HTTPS runs. A scenario contains a closed path, lane width, vehicle dimensions and limits, simulated encoder scales, an initial map-frame pose, lap count, and noise seed. The shared controller and pose filter consume the same motion model and odometry types in simulation and replay.
 
-The simulator uses a 20 ms kinematic bicycle step, ideal speed response, and rate-limited steering. Encoders are quantized, pose observations arrive every 100 ms with seeded noise, and two repeatable lateral and heading disturbances exercise recovery. The planner can reverse during local recovery. Progress projects the simulated rear axle onto the closest path segment, so courses should have a clear, unambiguous loop. Command frames report the pose at the start of each step. The final pose and elapsed time include the last applied command.
+The V3 plant integrates position, yaw, signed longitudinal velocity, steering angle, signed PWM and each motor current with fourth-order Runge–Kutta at 1 ms. The controller runs every 20 ms and its commands take effect after an 80 ms delay, held until a new command arrives. The bicycle model sets the yaw rate from applied speed and steering. The rear wheel speeds follow their inner and outer radii and produce separate back-EMF, current and torque estimates. Rear traction is capped using the static rear load. Rolling and motor friction resist motion on a level surface. The two identical drive inputs share a 30% duty cap and a 500 ms full-range ramp. At neutral, coast cuts the current reference to zero, while active brake uses zero applied voltage and retains back-EMF torque. The independent steering actuator combines a 120 ms lag with rate and angle limits. Configured backlash applies a symmetric command deadband and defaults to zero.
 
-The HTTPS UI receives the bundled scenario and complete one-lap trace in one response. Course edits submit a new path and lane width using the configured vehicle model, lap count, and seed. The initial pose moves with the start segment so the kart can start an edited loop even if the whole track moved. The page shows each trace with the track that produced it. Runs terminate on lap completion, five seconds without movement, or their time budget. The model assumes idealized measurements and omits camera image formation, communications delay, and drivetrain dynamics.
+The nominal V3 dimensions come from the CAD design. Mass and centre of gravity are estimates. Motor constants use the supplied no-load and stall measurements. Friction, gear efficiency, actuator response, and transport delay remain model assumptions. The compact demo assumes an experimental ±30° steering command and hypothetical ±32° hard stops, for a 0.430 m minimum rear axle turn radius at the 248 mm wheelbase. V3 and V3.1 CAD report mechanical stops at ±29.36° and a nominal ±22° command range. The physical commissioning profile starts around ±15°. The 0.4 g lateral acceleration warning reports kinematic acceleration. The model omits lateral slip, roll, load transfer, battery sag, and camera image formation.
+
+Encoders are synthetic and quantized. Pose observations arrive every 100 ms with seeded noise. These observations update the filter while physical position evolves continuously. The default 0.60 m lane follows a roughly 3.08 m × 1.57 m centerline with rounded ends and a shallow S-bend. Eight visible anchors define the sampled curve. At sharper corners the simulator declares a clear 1.25 m radius around the stopped rear axle for off-lane recovery. The planner stops between changes of travel direction and checks position and heading before returning to ordinary pursuit. This envelope assumes empty simulated space.
+
+Lap progress projects the rear axle onto an arc within reach of its actual movement. During a recovery it holds the last accepted station. A verified rejoin credits only the local signed course advance reachable from the distance actually driven. Command frames report pose, plant state and recovery status at the start of each control step. The final pose, plant state and elapsed time include the last applied command.
+
+The HTTPS UI receives the bundled scenario and complete one-lap trace in one response. Course edits submit a new path and lane width using the configured vehicle model, lap count, and seed. The initial pose follows the start segment. The page shows each trace with the track that produced it. Runs terminate on lap completion, five seconds without movement, or their time budget.
+
+## Synthetic camera trials
+
+The browser can also step the Rust simulator plant from vision alone. A pinhole camera projects fixed floor tags and kart-mounted top and side tags into a 960 × 720 frame every 100 ms of simulated time. OpenCV rasterizes the AprilTag patterns and runs the same detector used by the phone worker. The pose fit estimates the camera from floor corners, then intersects kart-corner rays at their mounting heights and fits a level rear-axle pose. The controller estimates speed and yaw rate from successive detections. Ground truth feeds the renderer and scores the resulting run.
+
+A trial locks the camera settings and starts from rest at the rear-axle pose selected on the timeline. It drives one forward lap within the simulation budget. Observation delay and floor or kart tag blackouts run on the simulation clock. At 250 ms without a fresh pose, the trial latches a neutral command and measures the remaining travel with the configured actuator delay and neutral mode.
+
+The synthetic view assumes a fixed camera, a planar floor, and known intrinsics and tag geometry. It renders a plain background with projected tag boundaries. Use it to compare algorithm and controller changes on repeated inputs. Phone processing times, motion blur, camera handoffs, and physical stopping distances require separate tests.
+
+The editor and camera share a viewport. Camera mode projects the virtual lane over the detector frame after vision processing. The six floor tags sit outside the default lane, including their white borders, and stay at fixed map coordinates when the track is edited.

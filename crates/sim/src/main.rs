@@ -96,11 +96,29 @@ async fn main() -> ExitCode {
 }
 
 async fn run() -> AppResult<()> {
-    let Some(args) = Args::parse(env::args().skip(1))? else {
+    let mut input = env::args().skip(1).peekable();
+    if input.peek().is_some_and(|arg| arg == "track-study") {
+        input.next();
+        const USAGE: &str = "Usage: kart-sim track-study PHYSICS_JSON OUT_JSON [COURSE_JSON POSE_JSON]";
+        let input_path = input.next().ok_or(USAGE)?;
+        let output_path = input.next().ok_or(USAGE)?;
+        let course_path = input.next();
+        let pose_path = input.next();
+        if course_path.is_some() != pose_path.is_some() || input.next().is_some() {
+            return Err(USAGE.into());
+        }
+        let physics = load_input(Some(Path::new(&input_path)), "")?;
+        let course = load_input(course_path.as_deref().map(Path::new), DEFAULT_COURSE)?;
+        let pose = load_input(pose_path.as_deref().map(Path::new), DEFAULT_POSE)?;
+        let study = kart_sim::track_study(physics, &course, pose)?;
+        fs::write(output_path, serde_json::to_vec_pretty(&study)?)?;
+        return Ok(());
+    }
+    let Some(args) = Args::parse(input)? else {
         println!(
             "kart-sim [--course FILE] [--pose FILE] [--output-dir DIR] [--laps N] [--seed N]\n\
              kart-sim serve [--address IP:PORT] [--cert FILE] [--key FILE] [--course FILE] [--pose FILE] [--laps N] [--seed N]\n\
-             Defaults include the bundled oval course and seed pose, 3 batch laps or 1 interactive lap, and seed 1.\n\
+             Defaults include the bundled stadium course and seed pose, 3 batch laps or 1 interactive lap, and seed 1.\n\
              The server listens on {DEFAULT_ADDRESS} with {DEFAULT_CERTIFICATE} and {DEFAULT_KEY}."
         );
         return Ok(());

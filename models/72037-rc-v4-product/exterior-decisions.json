@@ -1,0 +1,768 @@
+[
+  {
+    "variant": "donor",
+    "neutral_intersection_count": 164,
+    "neutral_intersections": [
+      [
+        "Original hood module 1393",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1404",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1407",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1409",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1446",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1448",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1449",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1451",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1452",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1460",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1468",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1470",
+        "removable nose mount beam"
+      ],
+      [
+        "Original hood module 1394",
+        "nose extension 80"
+      ],
+      [
+        "Original hood module 1403",
+        "nose extension 80"
+      ],
+      [
+        "Original hood module 1470",
+        "nose extension 80"
+      ],
+      [
+        "Original hood module 1470",
+        "nose extension front pin 80"
+      ],
+      [
+        "Original hood module 1460",
+        "nose stud pin -40"
+      ],
+      [
+        "Original hood module 1407",
+        "nose stud pin 0"
+      ],
+      [
+        "Original hood module 1446",
+        "nose stud pin 0"
+      ],
+      [
+        "Original hood module 1451",
+        "nose stud pin 0"
+      ],
+      [
+        "Original hood module 1448",
+        "nose stud pin 40"
+      ],
+      [
+        "Original hood module 1449",
+        "nose stud pin 40"
+      ],
+      [
+        "Original hood module 1393",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1404",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1405",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1407",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1408",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1409",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1413",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1448",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1449",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1451",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1452",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1460",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1467",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1468",
+        "nose lower donor layer"
+      ],
+      [
+        "Original hood module 1470",
+        "nose lower donor layer"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1393"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1404"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1405"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1407"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1408"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1409"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1410"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1411"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1415"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1422"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1423"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1426"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1428"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1434"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1437"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1448"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1449"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1450"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1451"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1452"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1453"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1459"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1460"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1461"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1462"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1463"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1467"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1468"
+      ],
+      [
+        "Blue wraparound bumper",
+        "Original hood module 1470"
+      ],
+      [
+        "Original hood module 1393",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1394",
+        "Original hood module 1403"
+      ],
+      [
+        "Original hood module 1394",
+        "Original hood module 1408"
+      ],
+      [
+        "Original hood module 1394",
+        "Original hood module 1412"
+      ],
+      [
+        "Original hood module 1394",
+        "Original hood module 1414"
+      ],
+      [
+        "Original hood module 1394",
+        "Original hood module 1470"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1404"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1408"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1409"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1412"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1413"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1414"
+      ],
+      [
+        "Original hood module 1403",
+        "Original hood module 1467"
+      ],
+      [
+        "Original hood module 1404",
+        "Original hood module 1408"
+      ],
+      [
+        "Original hood module 1404",
+        "Original hood module 1409"
+      ],
+      [
+        "Original hood module 1404",
+        "Original hood module 1470"
+      ],
+      [
+        "Original hood module 1405",
+        "Original hood module 1408"
+      ],
+      [
+        "Original hood module 1405",
+        "Original hood module 1413"
+      ],
+      [
+        "Original hood module 1405",
+        "Original hood module 1463"
+      ],
+      [
+        "Original hood module 1405",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1406",
+        "Original hood module 1427"
+      ],
+      [
+        "Original hood module 1407",
+        "Original hood module 1448"
+      ],
+      [
+        "Original hood module 1407",
+        "Original hood module 1451"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1410"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1415"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1416"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1456"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1459"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1461"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1463"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1467"
+      ],
+      [
+        "Original hood module 1408",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1409",
+        "Original hood module 1410"
+      ],
+      [
+        "Original hood module 1410",
+        "Original hood module 1411"
+      ],
+      [
+        "Original hood module 1410",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1412",
+        "Original hood module 1414"
+      ],
+      [
+        "Original hood module 1412",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1413",
+        "Original hood module 1467"
+      ],
+      [
+        "Original hood module 1413",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1414",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1415",
+        "Original hood module 1467"
+      ],
+      [
+        "Original hood module 1416",
+        "Original hood module 1417"
+      ],
+      [
+        "Original hood module 1416",
+        "Original hood module 1448"
+      ],
+      [
+        "Original hood module 1416",
+        "Original hood module 1451"
+      ],
+      [
+        "Original hood module 1416",
+        "Original hood module 1457"
+      ],
+      [
+        "Original hood module 1416",
+        "Original hood module 1464"
+      ],
+      [
+        "Column backing -86",
+        "Original hood module 1416"
+      ],
+      [
+        "Original hood module 1417",
+        "Original hood module 1418"
+      ],
+      [
+        "Original hood module 1417",
+        "Original hood module 1432"
+      ],
+      [
+        "Original hood module 1417",
+        "Original hood module 1456"
+      ],
+      [
+        "Column offset jumper",
+        "Original hood module 1417"
+      ],
+      [
+        "Column backing -86",
+        "Original hood module 1417"
+      ],
+      [
+        "Original hood module 1418",
+        "Original hood module 1419"
+      ],
+      [
+        "Original hood module 1418",
+        "Original hood module 1420"
+      ],
+      [
+        "Original hood module 1418",
+        "Original hood module 1424"
+      ],
+      [
+        "Original hood module 1418",
+        "Original hood module 1454"
+      ],
+      [
+        "Original hood module 1418",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1419",
+        "Original hood module 1432"
+      ],
+      [
+        "Original hood module 1420",
+        "Original hood module 1432"
+      ],
+      [
+        "Original hood module 1424",
+        "Original hood module 1432"
+      ],
+      [
+        "Original hood module 1424",
+        "Original hood module 1448"
+      ],
+      [
+        "Original hood module 1424",
+        "Original hood module 1449"
+      ],
+      [
+        "Original hood module 1424",
+        "Original hood module 1451"
+      ],
+      [
+        "Original hood module 1424",
+        "Original hood module 1452"
+      ],
+      [
+        "Original hood module 1426",
+        "Original hood module 1427"
+      ],
+      [
+        "Original hood module 1427",
+        "Original hood module 1428"
+      ],
+      [
+        "Original hood module 1427",
+        "Original hood module 1445"
+      ],
+      [
+        "Original hood module 1430",
+        "Original hood module 1445"
+      ],
+      [
+        "Original hood module 1432",
+        "Original hood module 1454"
+      ],
+      [
+        "Original hood module 1432",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1434",
+        "Original hood module 1436"
+      ],
+      [
+        "Original hood module 1436",
+        "Original hood module 1437"
+      ],
+      [
+        "Original hood module 1436",
+        "Original hood module 1438"
+      ],
+      [
+        "Original hood module 1438",
+        "Original hood module 1442"
+      ],
+      [
+        "Original hood module 1441",
+        "Original hood module 1444"
+      ],
+      [
+        "Original hood module 1446",
+        "Original hood module 1447"
+      ],
+      [
+        "Original hood module 1446",
+        "Original hood module 1448"
+      ],
+      [
+        "Original hood module 1446",
+        "Original hood module 1451"
+      ],
+      [
+        "Original hood module 1448",
+        "Original hood module 1449"
+      ],
+      [
+        "Original hood module 1448",
+        "Original hood module 1456"
+      ],
+      [
+        "Original hood module 1449",
+        "Original hood module 1450"
+      ],
+      [
+        "Original hood module 1451",
+        "Original hood module 1452"
+      ],
+      [
+        "Original hood module 1451",
+        "Original hood module 1456"
+      ],
+      [
+        "Original hood module 1452",
+        "Original hood module 1453"
+      ],
+      [
+        "Original hood module 1455",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1456",
+        "Original hood module 1457"
+      ],
+      [
+        "Original hood module 1456",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1457",
+        "Original hood module 1464"
+      ],
+      [
+        "Column offset jumper",
+        "Original hood module 1457"
+      ],
+      [
+        "Column backing -86",
+        "Original hood module 1457"
+      ],
+      [
+        "Original hood module 1458",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1460",
+        "Original hood module 1461"
+      ],
+      [
+        "Original hood module 1460",
+        "Original hood module 1469"
+      ],
+      [
+        "Original hood module 1461",
+        "Original hood module 1462"
+      ],
+      [
+        "Original hood module 1461",
+        "Original hood module 1464"
+      ],
+      [
+        "Column backing -86",
+        "Original hood module 1464"
+      ],
+      [
+        "Original hood module 1468",
+        "Original hood module 1469"
+      ]
+    ],
+    "unregistered_attachments": {
+      "left-pod": [],
+      "right-pod": [],
+      "rear-engine": [],
+      "hood": [
+        "Original hood module 1393",
+        "Original hood module 1394",
+        "Original hood module 1403",
+        "Original hood module 1404",
+        "Original hood module 1405",
+        "Original hood module 1406",
+        "Original hood module 1407",
+        "Original hood module 1408",
+        "Original hood module 1409",
+        "Original hood module 1410",
+        "Original hood module 1411",
+        "Original hood module 1412",
+        "Original hood module 1413",
+        "Original hood module 1414",
+        "Original hood module 1415",
+        "Original hood module 1416",
+        "Original hood module 1417",
+        "Original hood module 1418",
+        "Original hood module 1419",
+        "Original hood module 1420",
+        "Original hood module 1421",
+        "Original hood module 1422",
+        "Original hood module 1423",
+        "Original hood module 1424",
+        "Original hood module 1426",
+        "Original hood module 1427",
+        "Original hood module 1428",
+        "Original hood module 1429",
+        "Original hood module 1430",
+        "Original hood module 1431",
+        "Original hood module 1432",
+        "Original hood module 1434",
+        "Original hood module 1435",
+        "Original hood module 1436",
+        "Original hood module 1437",
+        "Original hood module 1438",
+        "Original hood module 1439",
+        "Original hood module 1440",
+        "Original hood module 1441",
+        "Original hood module 1442",
+        "Original hood module 1443",
+        "Original hood module 1444",
+        "Original hood module 1445",
+        "Original hood module 1446",
+        "Original hood module 1447",
+        "Original hood module 1448",
+        "Original hood module 1449",
+        "Original hood module 1450",
+        "Original hood module 1451",
+        "Original hood module 1452",
+        "Original hood module 1453",
+        "Original hood module 1454",
+        "Original hood module 1455",
+        "Original hood module 1456",
+        "Original hood module 1457",
+        "Original hood module 1458",
+        "Original hood module 1459",
+        "Original hood module 1460",
+        "Original hood module 1461",
+        "Original hood module 1462",
+        "Original hood module 1463",
+        "Original hood module 1464",
+        "Original hood module 1465",
+        "Original hood module 1466",
+        "Original hood module 1467",
+        "Original hood module 1468",
+        "Original hood module 1469",
+        "Original hood module 1470"
+      ],
+      "cockpit": [
+        "Column backing -110",
+        "Column backing -134",
+        "Column backing -86",
+        "Column keyed sleeve",
+        "Column offset jumper",
+        "Column perforated anchor",
+        "Decorative column anchor pin",
+        "One-piece steering wheel axle",
+        "Original decorative steering wheel"
+      ],
+      "motor-fairing": []
+    },
+    "vehicle_piece_count": 1181,
+    "selected": false
+  },
+  {
+    "variant": "sculpted",
+    "neutral_intersection_count": 0,
+    "neutral_intersections": [],
+    "unregistered_attachments": {
+      "left-pod": [],
+      "right-pod": [],
+      "rear-engine": [],
+      "hood": [],
+      "cockpit": [],
+      "motor-fairing": []
+    },
+    "vehicle_piece_count": 1124,
+    "selected": true
+  }
+]

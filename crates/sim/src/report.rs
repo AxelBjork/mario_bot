@@ -1,5 +1,5 @@
-use crate::{SimulationCourse, SimulationResult};
-use kart_core::{control::Target, Pose};
+use crate::{CommandFrame, SimulationCourse, SimulationResult};
+use kart_core::Pose;
 use std::fmt::Write as _;
 
 pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> String {
@@ -58,16 +58,6 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
         let (x, y) = map.point(pose.x, pose.y);
         writeln!(svg, "<circle cx=\"{x:.1}\" cy=\"{y:.1}\" r=\"3.3\" fill=\"#12b76a\" stroke=\"white\" stroke-width=\"1\"/>").unwrap();
     }
-    for disturbance in &result.disturbances {
-        let (x, y) = map.point(disturbance.actual_pose.x, disturbance.actual_pose.y);
-        writeln!(
-            svg,
-            "<path d=\"M {:.1} {:.1} l 8 8 m 0 -8 l -8 8\" stroke=\"#d92d20\" stroke-width=\"2\"/>",
-            x - 4.0,
-            y - 4.0
-        )
-        .unwrap();
-    }
     if let Some(first) = result.commands.first() {
         let (x, y) = map.point(first.actual_pose.x, first.actual_pose.y);
         writeln!(svg, "<circle cx=\"{x:.1}\" cy=\"{y:.1}\" r=\"6\" fill=\"#175cd3\" stroke=\"white\" stroke-width=\"2\"/>").unwrap();
@@ -78,7 +68,6 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
         ("#175cd3", "actual", "", 170.0),
         ("#f79009", "estimate", "5 4", 270.0),
         ("#12b76a", "detections", "", 375.0),
-        ("#d92d20", "disturbance", "", 490.0),
     ] {
         if label == "detections" {
             writeln!(
@@ -86,8 +75,6 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
                 "<circle cx=\"{x:.1}\" cy=\"{legend_y:.1}\" r=\"3.3\" fill=\"{color}\"/>"
             )
             .unwrap();
-        } else if label == "disturbance" {
-            writeln!(svg, "<path d=\"M {:.1} {:.1} l 8 8 m 0 -8 l -8 8\" stroke=\"{color}\" stroke-width=\"2\"/>", x - 4.0, legend_y - 4.0).unwrap();
         } else {
             writeln!(svg, "<line x1=\"{x:.1}\" y1=\"{legend_y:.1}\" x2=\"{:.1}\" y2=\"{legend_y:.1}\" stroke=\"{color}\" stroke-width=\"2.5\" stroke-dasharray=\"{dash}\"/>", x + 24.0).unwrap();
         }
@@ -103,14 +90,25 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
     // Command channels over simulation time.
     writeln!(svg, "<rect x=\"690\" y=\"78\" width=\"394\" height=\"550\" rx=\"8\" fill=\"#fff\" stroke=\"#d0d5dd\"/>").unwrap();
     writeln!(svg, "<text x=\"714\" y=\"108\" class=\"title\" style=\"font-size:16px\">Driving commands</text>").unwrap();
+    let speed_range = result
+        .commands
+        .iter()
+        .map(|frame| frame.plant.actual_speed_mps.abs())
+        .fold(
+            course
+                .rig
+                .speed
+                .max(result.final_state.actual_speed_mps.abs()),
+            f64::max,
+        );
     render_chart(
         &mut svg,
         result,
         132.,
         "Speed (m/s)",
         "#175cd3",
-        course.rig.speed,
-        |target| target.speed,
+        speed_range,
+        |frame| (frame.command.speed, frame.plant.actual_speed_mps),
     );
     render_chart(
         &mut svg,
@@ -119,9 +117,13 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
         "Steering (rad)",
         "#7f56d9",
         course.rig.max_steer,
-        |target| target.steering,
+        |frame| (frame.command.steering, frame.plant.actual_steering_rad),
     );
-    writeln!(svg, "<text x=\"714\" y=\"602\" class=\"subtitle\">Green: detections · red: disturbances · orange dashed: estimated pose.</text>").unwrap();
+    writeln!(
+        svg,
+        "<text x=\"714\" y=\"602\" class=\"subtitle\">Solid: Applied · dashed: Command.</text>"
+    )
+    .unwrap();
     writeln!(svg, "</svg>").unwrap();
     svg
 }
@@ -133,7 +135,7 @@ fn render_chart(
     label: &str,
     color: &str,
     range: f64,
-    channel: impl Fn(Target) -> f64,
+    channel: impl Fn(&CommandFrame) -> (f64, f64),
 ) {
     let x = 714.0;
     writeln!(
@@ -166,14 +168,18 @@ fn render_chart(
     .unwrap();
     let start = result.initial_detection.at_ms;
     let time_span = result.elapsed_ms.max(1.0);
-    let mut points = String::new();
+    let mut requested = String::new();
+    let mut actual = String::new();
     for frame in &result.commands {
         let px = left + (frame.at_ms - start) / time_span * plot_w;
-        let value = (channel(frame.command) / range).clamp(-1.0, 1.0);
-        let py = top + (1.0 - value) * 0.5 * plot_h;
-        write!(points, "{px:.1},{py:.1} ").unwrap();
+        let (target, applied) = channel(frame);
+        for (points, value) in [(&mut requested, target), (&mut actual, applied)] {
+            let py = top + (1.0 - (value / range).clamp(-1.0, 1.0)) * 0.5 * plot_h;
+            write!(points, "{px:.1},{py:.1} ").unwrap();
+        }
     }
-    writeln!(svg, "<polyline points=\"{points}\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2\" stroke-linejoin=\"round\"/>").unwrap();
+    writeln!(svg, "<polyline points=\"{requested}\" fill=\"none\" stroke=\"{color}\" stroke-opacity=\".50\" stroke-dasharray=\"3 3\" stroke-width=\"1.5\"/>").unwrap();
+    writeln!(svg, "<polyline points=\"{actual}\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2\" stroke-linejoin=\"round\"/>").unwrap();
     writeln!(
         svg,
         "<text x=\"{left:.1}\" y=\"{:.1}\" class=\"subtitle\">0 s</text>",

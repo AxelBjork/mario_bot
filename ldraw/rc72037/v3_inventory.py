@@ -174,7 +174,8 @@ class Allocation:
                                             for e, r in self.stock.items() if self.remaining[e]])
         wanted = ET.Element("INVENTORY")
         extra = []
-        for (bl, color), rows in sorted(self.wanted().items()):
+        for (bl, color), rows in sorted(self.wanted().items(),
+                                        key=lambda entry: (entry[0][0], entry[0][1] or 0)):
             part = rows[0]["ldraw_part"]
             buckets = sorted({r["allocation"] for r in rows})
             name = self.kart.lib.path(part).read_text(encoding="utf-8-sig").splitlines()[0][2:]

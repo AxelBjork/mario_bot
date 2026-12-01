@@ -1,0 +1,20 @@
+0 motor-fairing
+0 BFC CERTIFY CCW
+0 // Fairing motor pin -200
+1 0 -200 -290 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // Fairing top beam -200
+1 4 -200 -300 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Fairing stud pin -200
+1 0 -200 -310 500 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // Fairing motor pin -160
+1 0 -160 -290 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // Fairing top beam -160
+1 4 -160 -300 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // Fairing stud pin -160
+1 0 -160 -310 500 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // Open back fairing cap
+1 4 -170 -318 510 1 0 0 0 1 0 0 0 1 3020.dat
+0 // Fascia downward bracket
+1 4 -170 -326 520 -1 0 0 0 1 0 0 0 -1 44728.dat
+0 // Steering fascia red panel
+1 4 -170 -246 542 0 0 1 -1 0 0 0 -1 0 3035.dat

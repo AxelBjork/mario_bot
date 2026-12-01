@@ -1,0 +1,18 @@
+0 body-panels
+0 BFC CERTIFY CCW
+0 // pod saddle stud pin -1/300
+1 0 -100 -10 300 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle -1/300
+1 4 -110 -18 290 1 0 0 0 1 0 0 0 1 3022.dat
+0 // pod saddle stud pin -1/340
+1 0 -100 -10 340 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle -1/340
+1 4 -110 -18 330 1 0 0 0 1 0 0 0 1 3022.dat
+0 // pod saddle stud pin 1/300
+1 0 100 -10 300 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle 1/300
+1 4 110 -18 290 1 0 0 0 1 0 0 0 1 3022.dat
+0 // pod saddle stud pin 1/340
+1 0 100 -10 340 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // pod saddle 1/340
+1 4 110 -18 330 1 0 0 0 1 0 0 0 1 3022.dat

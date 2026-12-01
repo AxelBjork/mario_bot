@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <vector>
 #include <opencv2/aruco.hpp>
 #include <opencv2/calib3d.hpp>
@@ -104,6 +105,58 @@ extern "C" int fit_pose(const double* camera, const double* objects, const doubl
         return 0;
     }
 }
+
+#ifdef __EMSCRIPTEN__
+extern "C" int render_tags(unsigned char* output, int width, int height,
+                           const double* tags, int count) {
+    try {
+        cv::Mat frame(height, width, CV_8UC4, output);
+        frame.setTo(cv::Scalar(255, 255, 255, 255));
+        auto dictionary = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
+        static std::map<int, cv::Mat> textures;
+        const cv::Point2f black_boundary[] = {
+            {11.5f, 11.5f}, {107.5f, 11.5f}, {107.5f, 107.5f}, {11.5f, 107.5f}
+        };
+        const std::vector<cv::Point2f> paper_boundary = {
+            {0, 0}, {119, 0}, {119, 119}, {0, 119}
+        };
+        const cv::Rect image(0, 0, width, height);
+        for (int i = 0; i < count; ++i, tags += 9) {
+            const int id = static_cast<int>(tags[0]);
+            if (id < 0 || id >= dictionary->bytesList.rows) return 0;
+            cv::Point2f corners[4];
+            for (int j = 0; j < 4; ++j) {
+                const double x = tags[1 + 2*j], y = tags[2 + 2*j];
+                if (!(std::abs(x) < 1e6 && std::abs(y) < 1e6)) return 0;
+                corners[j] = cv::Point2f(x, y);
+            }
+            auto transform = cv::getPerspectiveTransform(black_boundary, corners);
+            std::vector<cv::Point2f> projected_paper;
+            cv::perspectiveTransform(paper_boundary, projected_paper, transform);
+            if (std::any_of(projected_paper.begin(), projected_paper.end(), [](auto point) {
+                return !(std::abs(point.x) < 1e6 && std::abs(point.y) < 1e6);
+            })) continue;
+            const cv::Rect area = cv::boundingRect(projected_paper) & image;
+            if (area.empty()) continue;
+            auto& texture = textures[id];
+            if (texture.empty()) {
+                cv::Mat marker;
+                cv::aruco::drawMarker(dictionary, id, 96, marker);
+                cv::copyMakeBorder(marker, marker, 12, 12, 12, 12, cv::BORDER_CONSTANT, 255);
+                cv::cvtColor(marker, texture, cv::COLOR_GRAY2RGBA);
+            }
+            // Warp only the marker's visible rectangle rather than the whole frame.
+            transform.row(0) -= area.x * transform.row(2);
+            transform.row(1) -= area.y * transform.row(2);
+            cv::warpPerspective(texture, frame(area), transform, area.size(),
+                                cv::INTER_LINEAR, cv::BORDER_TRANSPARENT);
+        }
+        return 1;
+    } catch (const cv::Exception&) {
+        return 0;
+    }
+}
+#endif
 
 #ifndef __EMSCRIPTEN__
 extern "C" int marker_image(int id, unsigned char* output) {

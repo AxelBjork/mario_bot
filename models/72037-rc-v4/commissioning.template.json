@@ -1,0 +1,50 @@
+{
+  "revision": "72037 V4 Track Edition steering coupon",
+  "physical_steering_validated": false,
+  "vehicle_build_ready": false,
+  "date": null,
+  "builder": null,
+  "hardware": {
+    "steering_motor": null,
+    "buwizz_firmware": null,
+    "app_version": null
+  },
+  "hand_checks": {
+    "front_wheel_free_rotation_both_sides": null,
+    "kingpin_play_left_deg": null,
+    "kingpin_play_right_deg": null,
+    "toe_left_deg": null,
+    "toe_right_deg": null,
+    "hard_stop_motor_deg_left": null,
+    "hard_stop_motor_deg_right": null,
+    "stop_contact_only_at_designated_surfaces": null,
+    "cap_and_spindle_retention": null
+  },
+  "raised_powered_checks": {
+    "centering_pwm_percent": null,
+    "steering_current_limit_a": null,
+    "angle_after_power_curve_trim_left_deg": null,
+    "angle_after_power_curve_trim_right_deg": null,
+    "return_from_left_error_deg": null,
+    "return_from_right_error_deg": null,
+    "initial_steering_limit_deg": null,
+    "measured_wheel_angles_by_motor_position": [],
+    "peak_steering_current_a": null,
+    "steering_motor_temperature_c": null,
+    "calibration_repeatable": null
+  },
+  "vehicle_only_pending": {
+    "rolling_chassis_ground_clearance_mm": null,
+    "assembly_mass_kg": null,
+    "wheel_loads_n": null,
+    "mario_foot_hand_and_seat_fit": null,
+    "bodywork_sweep_and_service_fit": null,
+    "cable_bend_clearance_mm": null,
+    "both_outer_output_sockets_confirmed": null,
+    "both_rear_drives_held_3_to_1_without_binding": null,
+    "low_speed_steering_and_drive_character": null,
+    "bluetooth_disconnect_drive_stop": null
+  },
+  "unresolved_findings": [],
+  "evidence_paths": []
+}

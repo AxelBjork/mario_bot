@@ -1,0 +1,20 @@
+0 72037 RC retained bodywork
+0 Author: Mario Bot project
+0 BFC CERTIFY CCW
+0 // Generated from ldraw/rc72037/v31.py. All positions are in LDraw units.
+0 // nose stud pin -40
+1 71 -40 -10 580 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 0
+1 71 0 -10 580 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose stud pin 40
+1 71 40 -10 580 0 1 0 -1 0 0 0 0 1 4274.dat
+0 // nose lower donor layer
+1 71 10 -18 590 1 0 0 0 1 0 0 0 1 3034.dat
+0 // red donor hood panel
+1 4 10 -26 610 1 0 0 0 1 0 0 0 1 3032.dat
+0 // blue lower donor bumper edge -60
+1 1 -60 -26 590 0 0 1 0 1 0 -1 0 0 3069.dat
+0 // blue lower donor bumper edge 80
+1 1 80 -26 590 0 0 1 0 1 0 -1 0 0 3069.dat
+0 // original printed nose emblem
+1 15 10 -34 630 1 0 0 0 1 0 0 0 1 7212p01.dat

@@ -1,0 +1,20 @@
+0 cockpit
+0 BFC CERTIFY CCW
+0 // Column offset jumper
+1 72 30 -62 520 1 0 0 0 1 0 0 0 1 15573.dat
+0 // Column backing -86
+1 15 30 -86 520 1 0 0 0 1 0 0 0 1 3005.dat
+0 // Column backing -110
+1 15 30 -110 520 1 0 0 0 1 0 0 0 1 3005.dat
+0 // Column backing -134
+1 15 30 -134 520 1 0 0 0 1 0 0 0 1 3005.dat
+0 // Column perforated anchor
+1 0 30 -158 520 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // Decorative column anchor pin
+1 0 20 -148 520 1 0 0 0 1 0 0 0 1 61332.dat
+0 // Column keyed sleeve
+1 72 10 -165.4653 529.745 0 0 -1 0.4872492 0.873263 0 0.873263 -0.4872492 0 6536.dat
+0 // One-piece steering wheel axle
+1 0 10 -207.2283 454.8959 0 0 -1 0.4872492 0.873263 0 0.873263 -0.4872492 0 3737.dat
+0 // Original decorative steering wheel
+1 0 10 -251.568 375.429 -1 0 0 0 0.4872492 0.873263 0 0.873263 -0.4872492 2741.dat

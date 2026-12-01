@@ -1,0 +1,64 @@
+{
+  "scope": "All modeled panels, mounts, chassis, running gear and electronics. Complete Mario and wiring use mass proxies. No scale measurements.",
+  "model": "V3.1 prior mass bounds, 26% ABS envelope fill, partial figure replaced by estimated full Mario mass.",
+  "estimated_mass_kg": 1.2682817625257894,
+  "estimated_assembly_masses_kg": {
+    "technic-chassis": 0.013177379854745598,
+    "front-frame": 0.010447274573824003,
+    "hub-and-seat": 0.01807112321105921,
+    "retained-bodywork": 0.007445350400000002,
+    "body-panels": 0.01791794597041432,
+    "front_axle": 0.1342374031682548,
+    "rear_drive": 0.3369916802274911,
+    "figure_sample": 0.62199360512,
+    "controller": 0.108
+  },
+  "estimated_cg_mm": [
+    -0.904653,
+    -48.242086,
+    73.095734
+  ],
+  "estimated_cg_height_mm": 83.41785246732111,
+  "estimated_rear_static_fraction": 0.530822617115458,
+  "static_axle_loads_n_front_rear": [
+    5.837432,
+    6.604412
+  ],
+  "static_side_loads_n_left_right": [
+    6.278132,
+    6.163712
+  ],
+  "four_load_model_n": {
+    "front_left": 2.945557745872092,
+    "front_right": 2.891874102708962,
+    "rear_left": 3.332574690441345,
+    "rear_right": 3.2718375513555973
+  },
+  "estimated_inertia_kg_m2": {
+    "yaw": 0.009299769091504494,
+    "pitch": 0.009706401726264835,
+    "roll": 0.008276218102202961
+  },
+  "estimated_lateral_tip_threshold_g": 1.168397591594449,
+  "mass_bound_scenarios": [
+    {
+      "scenario": "all assumed low",
+      "mass_kg": 0.9163549693891841,
+      "cg_mm": [
+        -1.256113,
+        -47.62236,
+        71.3761
+      ]
+    },
+    {
+      "scenario": "all assumed high",
+      "mass_kg": 1.662850820041262,
+      "cg_mm": [
+        -0.709486,
+        -47.494009,
+        74.723722
+      ]
+    }
+  ],
+  "measured": false
+}

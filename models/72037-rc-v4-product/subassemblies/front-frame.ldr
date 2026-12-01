@@ -1,0 +1,54 @@
+0 front-frame
+0 BFC CERTIFY CCW
+0 // crossbar -40
+1 72 0 -20 460 0 0 1 0 1 0 -1 0 0 32278.dat
+0 // left end bearing -20
+1 0 -140 0 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // left end bearing 20
+1 15 -140 40 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin -1/100
+1 71 -100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin -1/140
+1 71 -140 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left stop carrier
+1 72 -120 -40 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // left stop carrier through-pin
+1 71 -120 -20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // left hard stop
+1 72 -120 -60 480 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // left stop carrier pin
+1 0 -120 -50 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // right end bearing -20
+1 0 140 0 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // right end bearing 20
+1 15 140 40 460 0 0 1 0 1 0 -1 0 0 32316.dat
+0 // crossbox through-pin 1/100
+1 71 100 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // crossbox through-pin 1/140
+1 71 140 20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right stop carrier
+1 72 120 -40 480 1 0 0 0 1 0 0 0 1 32523.dat
+0 // right stop carrier through-pin
+1 71 120 -20 460 0 -1 0 1 0 0 0 0 1 42924.dat
+0 // right hard stop
+1 72 120 -60 480 0 0 1 0 1 0 -1 0 0 18654.dat
+0 // right stop carrier pin
+1 0 120 -50 480 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // front outboard sandwich spacer -1
+1 72 -140 20 460 1 0 0 0 1 0 0 0 1 18654.dat
+0 // front outboard sandwich spacer 1
+1 72 140 20 460 1 0 0 0 1 0 0 0 1 18654.dat
+0 // removable nose mount beam
+1 72 0 -20 520 0 0 1 0 1 0 -1 0 0 40490.dat
+0 // nose extension -80
+1 72 -80 0 500 1 0 0 0 1 0 0 0 1 32316.dat
+0 // nose extension rear pin -80
+1 0 -80 -10 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose extension front pin -80
+1 0 -80 -10 520 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose extension 80
+1 72 80 0 500 1 0 0 0 1 0 0 0 1 32316.dat
+0 // nose extension rear pin 80
+1 0 80 -10 460 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // nose extension front pin 80
+1 0 80 -10 520 0 -1 0 1 0 0 0 0 1 61332.dat

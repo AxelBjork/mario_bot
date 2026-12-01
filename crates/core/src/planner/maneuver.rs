@@ -1,0 +1,458 @@
+use super::{target, ClosedPath, Projection, STOP};
+use crate::{control::Target, DriveModel, Pose, Track};
+
+const FULL_REVERSE_DISTANCE_M: f64 = 0.28;
+const MIN_REALIGN_REVERSE_DISTANCE_M: f64 = 0.21;
+const MIN_LEG_DISTANCE_M: f64 = 0.062;
+const REJOIN_HEADING_ERROR_RAD: f64 = 0.23;
+const RECOVERY_SPEED_MPS: f64 = 0.22;
+const RECOVERY_DECEL_MPS2: f64 = 0.52;
+const STEERING_SETTLE_MS: f64 = 460.0;
+const STATIONARY_SPEED_MPS: f64 = 0.022;
+const REACHED_LEG_END_M: f64 = 0.021;
+
+#[derive(Clone, Copy)]
+struct Arc {
+    start: Pose,
+    length: f64,
+    direction: f64,
+    curvature: f64,
+}
+
+impl Arc {
+    fn at(self, distance: f64) -> Pose {
+        follow_arc(self.start, self.direction * distance, self.curvature)
+    }
+
+    fn progress(self, pose: Pose) -> f64 {
+        // Use the nearest radial point for a curved leg, or the dot product
+        // along a straight leg. Neither changes when filtered speed lags.
+        let (sin, cos) = self.start.yaw.sin_cos();
+        if self.curvature.abs() < 1e-8 {
+            return self.direction
+                * ((pose.x - self.start.x) * cos + (pose.y - self.start.y) * sin);
+        }
+        let center_x = self.start.x - sin / self.curvature;
+        let center_y = self.start.y + cos / self.curvature;
+        let start_angle = (self.start.y - center_y).atan2(self.start.x - center_x);
+        let current_angle = (pose.y - center_y).atan2(pose.x - center_x);
+        self.direction * wrap_angle(current_angle - start_angle) / self.curvature
+    }
+
+    fn steering(self, pose: Pose, progress: f64, bound: f64) -> f64 {
+        let checkpoint = self.at(progress + 0.15);
+        let dx = checkpoint.x - pose.x;
+        let dy = checkpoint.y - pose.y;
+        let (sin, cos) = pose.yaw.sin_cos();
+        let denominator = dx * dx + dy * dy;
+        if denominator <= 1e-6 {
+            return self.curvature;
+        }
+        (2.0 * (-dx * sin + dy * cos) / denominator).clamp(-bound, bound)
+    }
+}
+
+pub(super) fn follow_arc(pose: Pose, signed_distance: f64, curvature: f64) -> Pose {
+    let half_turn = curvature * signed_distance * 0.5;
+    let distance = if half_turn.abs() <= 1e-8 {
+        signed_distance
+    } else {
+        signed_distance * half_turn.sin() / half_turn
+    };
+    let mid_yaw = pose.yaw + half_turn;
+    Pose {
+        x: pose.x + distance * mid_yaw.cos(),
+        y: pose.y + distance * mid_yaw.sin(),
+        yaw: pose.yaw + 2.0 * half_turn,
+    }
+}
+
+struct Route {
+    legs: Vec<Arc>,
+    goal_station: f64,
+}
+
+enum Stage {
+    Settling { stationary_since: Option<f64> },
+    Driving,
+    Braking,
+}
+
+pub(super) struct Maneuver {
+    route: Route,
+    origin: Pose,
+    radius: f64,
+    leg_index: usize,
+    stage: Stage,
+    stage_started_ms: f64,
+}
+
+pub(super) enum Step {
+    Moving(Target),
+    Rejoined(Projection),
+    Blocked,
+}
+
+impl Maneuver {
+    pub(super) fn plan(
+        path: &ClosedPath,
+        model: &DriveModel,
+        start: Pose,
+        station: f64,
+        clearance_radius: f64,
+        require_full_turn: bool,
+        now_ms: f64,
+    ) -> Option<Self> {
+        // The envelope is the caller's declared obstacle-free disk. Leave
+        // room for the rest of the vehicle around the rear-axle state.
+        let radius = clearance_radius - (model.wheelbase + model.kart_width * 0.5);
+        let route = best_route(path, model, start, station, radius, require_full_turn)?;
+        Some(Self {
+            route,
+            origin: start,
+            radius,
+            leg_index: 0,
+            stage: Stage::Settling {
+                stationary_since: None,
+            },
+            stage_started_ms: now_ms,
+        })
+    }
+
+    pub(super) fn command(
+        &mut self,
+        path: &ClosedPath,
+        course: Track<'_>,
+        pose: Pose,
+        speed: Option<f64>,
+        delay_s: f64,
+        now_ms: f64,
+    ) -> Step {
+        let model = course.drive;
+        if distance(self.origin, pose) > self.radius {
+            return Step::Blocked;
+        }
+        let Some(speed) = speed else {
+            // With stale speed, a direction change is never allowed.
+            self.stage = Stage::Settling {
+                stationary_since: None,
+            };
+            self.stage_started_ms = now_ms;
+            return Step::Moving(STOP);
+        };
+        let leg = self.route.legs[self.leg_index];
+        let parked = target(model, 0.0, leg.curvature);
+        let progress = leg.progress(pose);
+        let error = distance(pose, leg.at(progress.clamp(0.0, leg.length)));
+        if error > 0.13 {
+            return Step::Blocked;
+        }
+        let elapsed_ms = now_ms - self.stage_started_ms;
+        match &mut self.stage {
+            Stage::Settling { stationary_since } => {
+                if elapsed_ms > 3000.0 + delay_s * 1000.0 {
+                    return Step::Blocked;
+                }
+                if speed.abs() > STATIONARY_SPEED_MPS {
+                    *stationary_since = None;
+                } else {
+                    let since = *stationary_since.get_or_insert(now_ms);
+                    if now_ms - since >= STEERING_SETTLE_MS + delay_s * 1000.0 {
+                        self.stage = Stage::Driving;
+                        self.stage_started_ms = now_ms;
+                    }
+                }
+                Step::Moving(parked)
+            }
+            Stage::Driving => {
+                let cap = RECOVERY_SPEED_MPS.min(model.speed);
+                if elapsed_ms / 1000.0 > 1.6 + 2.4 * leg.length / cap {
+                    return Step::Blocked;
+                }
+                let remaining = leg.length - progress.max(0.0);
+                if remaining <= REACHED_LEG_END_M {
+                    self.stage = Stage::Braking;
+                    self.stage_started_ms = now_ms;
+                    return Step::Moving(parked);
+                }
+                let brake_distance = (remaining - speed.abs() * delay_s).max(0.004);
+                let safe_speed = (2.0 * RECOVERY_DECEL_MPS2 * brake_distance).sqrt();
+                let bound = 0.99 * steering_bound(model);
+                let curvature = leg.steering(pose, progress.max(0.0), bound);
+                Step::Moving(target(
+                    model,
+                    leg.direction * cap.min(safe_speed),
+                    curvature,
+                ))
+            }
+            Stage::Braking => {
+                if elapsed_ms > 3000.0 + delay_s * 1000.0 {
+                    return Step::Blocked;
+                }
+                if speed.abs() > STATIONARY_SPEED_MPS || elapsed_ms < 200.0 + delay_s * 1000.0 {
+                    return Step::Moving(parked);
+                }
+                if self.leg_index + 1 < self.route.legs.len() {
+                    self.leg_index += 1;
+                    self.stage = Stage::Settling {
+                        stationary_since: Some(now_ms),
+                    };
+                    self.stage_started_ms = now_ms;
+                    let upcoming = self.route.legs[self.leg_index];
+                    return Step::Moving(target(model, 0.0, upcoming.curvature));
+                }
+
+                let clearance = (course.lane_width - model.kart_width) * 0.5;
+                let rejoined = path.project(pose, Some(self.route.goal_station), 0.0);
+                if let Some(projection) = rejoined.filter(|projection| {
+                    projection.error <= clearance
+                        && (projection.station - self.route.goal_station).abs() <= 0.12
+                        && wrap_angle(pose.yaw - path.heading(projection.station)).abs()
+                            <= REJOIN_HEADING_ERROR_RAD
+                }) {
+                    return Step::Rejoined(projection);
+                }
+                Step::Blocked
+            }
+        }
+    }
+}
+
+fn best_route(
+    path: &ClosedPath,
+    model: &DriveModel,
+    origin: Pose,
+    station: f64,
+    radius: f64,
+    require_full_turn: bool,
+) -> Option<Route> {
+    if radius <= 0.0 {
+        return None;
+    }
+    let (minimum_reverse_distance, rejoin_heading_span) = if require_full_turn {
+        (FULL_REVERSE_DISTANCE_M, 0.24)
+    } else {
+        (MIN_REALIGN_REVERSE_DISTANCE_M, 0.42)
+    };
+    let mut best = None;
+    let mut best_cost = f64::INFINITY;
+
+    // Seek re-entry on a downstream segment with room for ordinary pursuit.
+    for sample in 0..15 {
+        let ahead = 0.22 + 0.055 * f64::from(sample);
+        if ahead > radius * 1.6 || ahead > path.length / 4.0 {
+            break;
+        }
+        let goal_station = station + ahead;
+        let yaw = path.heading(goal_station);
+        if wrap_angle(path.heading(goal_station - 0.11) - path.heading(goal_station + 0.11)).abs()
+            > rejoin_heading_span
+        {
+            continue;
+        }
+        let [x, y] = path.point(goal_station);
+        let destination = Pose { x, y, yaw };
+        let heading_delta = wrap_angle(yaw - origin.yaw);
+        if distance(origin, destination) > radius || !(0.35..=2.75).contains(&heading_delta.abs()) {
+            continue;
+        }
+        let handedness = heading_delta.signum();
+
+        // Choose three bounded arcs with fixed F/R/F gears. The angles sum
+        // exactly to the downstream heading. Optional collinear end sections
+        // solve the remaining two position constraints without moving the goal.
+        for curvature_fraction in [0.98, 0.90, 0.82] {
+            let curve = curvature_fraction * steering_bound(model);
+            for first in -8..=26 {
+                let first = f64::from(first) * 0.065 * handedness;
+                for middle in 5..=22 {
+                    let middle = f64::from(middle) * 0.065 * handedness;
+                    let last = heading_delta - first - middle;
+                    let angles = [first, middle, last];
+                    let lengths = angles.map(|angle| angle.abs() / curve);
+                    if lengths[0] < MIN_LEG_DISTANCE_M
+                        || !(minimum_reverse_distance..=0.68).contains(&lengths[1])
+                        || lengths[2] < MIN_LEG_DISTANCE_M
+                        || angles.iter().any(|angle| angle.abs() > 1.7)
+                    {
+                        continue;
+                    }
+                    let gears = [1.0, -1.0, 1.0];
+                    let mut end = origin;
+                    for index in 0..3 {
+                        end = follow_arc(
+                            end,
+                            gears[index] * lengths[index],
+                            gears[index] * angles[index].signum() * curve,
+                        );
+                    }
+                    let Some((approach, exit)) = line_offsets(origin, end, destination) else {
+                        continue;
+                    };
+                    let cost = approach
+                        + exit
+                        + lengths[0]
+                        + 1.1 * lengths[1]
+                        + lengths[2]
+                        + if approach >= 0.04 { 0.08 } else { 0.0 }
+                        + if exit >= 0.04 { 0.08 } else { 0.0 }
+                        + 0.025 * (first.signum() != handedness) as u8 as f64;
+                    if cost >= best_cost || cost > radius * 3.8 {
+                        continue;
+                    }
+                    let mut legs = Vec::with_capacity(5);
+                    let mut start = origin;
+                    if approach > 1e-8 {
+                        push_leg(&mut legs, &mut start, approach, 1.0, 0.0);
+                    }
+                    for index in 0..3 {
+                        push_leg(
+                            &mut legs,
+                            &mut start,
+                            lengths[index],
+                            gears[index],
+                            gears[index] * angles[index].signum() * curve,
+                        );
+                    }
+                    if exit > 1e-8 {
+                        push_leg(&mut legs, &mut start, exit, 1.0, 0.0);
+                    }
+                    // Sample the arcs themselves, reserving some slack for
+                    // the physical plant's settling error during execution.
+                    if legs.iter().any(|leg| {
+                        (0..=12).any(|i| {
+                            distance(origin, leg.at(leg.length * f64::from(i) / 12.0))
+                                > radius - 0.05
+                        })
+                    }) {
+                        continue;
+                    }
+                    best_cost = cost;
+                    best = Some(Route { legs, goal_station });
+                }
+            }
+        }
+    }
+    best
+}
+
+fn line_offsets(origin: Pose, end: Pose, destination: Pose) -> Option<(f64, f64)> {
+    let x = destination.x - end.x;
+    let y = destination.y - end.y;
+    let (a_sin, a_cos) = origin.yaw.sin_cos();
+    let (b_sin, b_cos) = destination.yaw.sin_cos();
+    let determinant = a_cos * b_sin - a_sin * b_cos;
+    if determinant.abs() < 0.1 {
+        return None;
+    }
+    let approach = (x * b_sin - y * b_cos) / determinant;
+    let exit = (a_cos * y - a_sin * x) / determinant;
+    // Very short extensions add a stop for negligible improvement. In these
+    // cases keep the trajectory endpoint within the bounded rejoin tolerance.
+    if !(-0.027..=0.65).contains(&approach) || !(-0.027..=0.52).contains(&exit) {
+        return None;
+    }
+    Some((
+        if approach >= 0.04 { approach } else { 0.0 },
+        if exit >= 0.04 { exit } else { 0.0 },
+    ))
+}
+
+fn push_leg(legs: &mut Vec<Arc>, start: &mut Pose, length: f64, direction: f64, curvature: f64) {
+    let leg = Arc {
+        start: *start,
+        length,
+        direction,
+        curvature,
+    };
+    legs.push(leg);
+    *start = leg.at(length);
+}
+
+fn steering_bound(model: &DriveModel) -> f64 {
+    model.max_steer.tan() / model.wheelbase
+}
+
+fn distance(a: Pose, b: Pose) -> f64 {
+    (a.x - b.x).hypot(a.y - b.y)
+}
+
+fn wrap_angle(angle: f64) -> f64 {
+    angle.sin().atan2(angle.cos())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::f64::consts::FRAC_PI_2;
+
+    fn model() -> DriveModel {
+        DriveModel {
+            wheelbase: 0.248,
+            kart_width: 0.277,
+            metres_per_tick: 0.0005,
+            steering_rad_per_tick: 0.001,
+            speed: 0.53,
+            max_steer: 30.0_f64.to_radians(),
+            lookahead: 0.27,
+            max_blind_distance: 0.2,
+        }
+    }
+
+    fn sharp_loop(sign: f64) -> [[f64; 2]; 8] {
+        [
+            [0.0, 0.0],
+            [0.65, 0.0],
+            [1.30, 0.0],
+            [1.30, sign * 1.30],
+            [0.0, sign * 1.30],
+            [-1.30, sign * 1.30],
+            [-1.30, 0.0],
+            [-0.65, 0.0],
+        ]
+    }
+
+    #[test]
+    fn plans_mirrored_three_point_turns_and_finds_downstream_tangents() {
+        for sign in [-1.0, 1.0] {
+            let model = model();
+            let points = sharp_loop(sign);
+            let course = Track {
+                path: &points,
+                drive: &model,
+                lane_width: 0.42,
+            };
+            let origin = Pose {
+                x: 1.10,
+                y: 0.0,
+                yaw: 0.0,
+            };
+            let path = ClosedPath::new(course).unwrap();
+            let station = path.project(origin, None, 0.0).unwrap().station;
+            let turn = Maneuver::plan(&path, &model, origin, station, 1.25, true, 0.0).unwrap();
+            let changes = turn
+                .route
+                .legs
+                .windows(2)
+                .filter(|pair| pair[0].direction != pair[1].direction)
+                .count();
+            assert_eq!(changes, 2);
+            let reverse = turn
+                .route
+                .legs
+                .iter()
+                .find(|leg| leg.direction < 0.0)
+                .unwrap();
+            assert!(reverse.length >= FULL_REVERSE_DISTANCE_M);
+            let last = *turn.route.legs.last().unwrap();
+            let end = last.at(last.length);
+            assert!((end.x - 1.30).abs() <= 0.04);
+            assert!(end.y * sign > 0.12);
+            assert!(wrap_angle(end.yaw - sign * FRAC_PI_2).abs() < 1e-8);
+            for leg in turn.route.legs {
+                assert!(leg.curvature.abs() <= steering_bound(&model));
+            }
+            assert!(Maneuver::plan(&path, &model, origin, station, 0.42, true, 0.0).is_none());
+        }
+    }
+}

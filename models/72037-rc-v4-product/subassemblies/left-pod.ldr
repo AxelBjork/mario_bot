@@ -1,0 +1,22 @@
+0 left-pod
+0 BFC CERTIFY CCW
+0 // left blue pod undertray
+1 1 -150 -26 310 0 0 1 0 1 0 -1 0 0 3035.dat
+0 // left blue sill floor
+1 1 -150 -34 310 0 0 1 0 1 0 -1 0 0 3035.dat
+0 // left blue panel bottom stripe
+1 1 -180 -58 310 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // left white panel belt line
+1 15 -180 -82 310 0 0 1 0 1 0 -1 0 0 3009.dat
+0 // left black pod inner wall
+1 0 -150 -58 270 0 0 1 0 1 0 -1 0 0 3001.dat
+0 // left black pod rear wall
+1 0 -150 -58 350 0 0 1 0 1 0 -1 0 0 3001.dat
+0 // left red cover subframe
+1 4 -160 -90 310 0 0 1 0 1 0 -1 0 0 3035.dat
+0 // left red curved cover
+1 4 -160 -114 350 1 0 0 0 1 0 0 0 1 42918.dat
+0 // left red trailing edge
+1 4 -190 -90 250 1 0 0 0 1 0 0 0 1 11477.dat
+0 // left red leading edge
+1 4 -190 -90 370 -1 0 0 0 1 0 0 0 -1 11477.dat

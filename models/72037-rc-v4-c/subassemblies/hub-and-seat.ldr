@@ -1,0 +1,88 @@
+0 hub-and-seat
+0 BFC CERTIFY CCW
+0 // removable 6x4 seat deck
+1 71 10 -74 170 1 0 0 0 1 0 0 0 1 3032.dat
+0 // seat transverse studded plate
+1 72 10 -58 250 1 0 0 0 1 0 0 0 1 3029.dat
+0 // left setback plate
+1 71 -30 -66 210 0 0 1 0 1 0 -1 0 0 3032.dat
+0 // right setback plate
+1 0 70 -66 210 0 0 1 0 1 0 -1 0 0 3795.dat
+0 // seat half pin -1/220
+1 0 -100 -10 220 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // seat post -1/220
+1 15 -100 -34 220 1 0 0 0 1 0 0 0 1 3005.dat
+0 // seat shim -1/220/-42
+1 15 -100 -42 220 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat shim -1/220/-50
+1 15 -100 -50 220 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat half pin -1/260
+1 0 -100 -10 260 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // seat post -1/260
+1 15 -100 -34 260 1 0 0 0 1 0 0 0 1 3005.dat
+0 // seat shim -1/260/-42
+1 15 -100 -42 260 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat shim -1/260/-50
+1 15 -100 -50 260 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat half pin 1/220
+1 0 100 -10 220 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // seat post 1/220
+1 15 100 -34 220 1 0 0 0 1 0 0 0 1 3005.dat
+0 // seat shim 1/220/-42
+1 15 100 -42 220 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat shim 1/220/-50
+1 4 100 -50 220 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat half pin 1/260
+1 0 100 -10 260 0 1 0 -1 0 0 0 0 1 89678.dat
+0 // seat post 1/260
+1 15 100 -34 260 1 0 0 0 1 0 0 0 1 3005.dat
+0 // seat shim 1/260/-42
+1 15 100 -42 260 1 0 0 0 1 0 0 0 1 3024.dat
+0 // seat shim 1/260/-50
+1 4 100 -50 260 1 0 0 0 1 0 0 0 1 3024.dat
+0 // BuWizz hub
+1 0 10 -22 260 1 0 0 0 1 0 0 0 1 t1116c01.dat
+0 // hub vertical dock -1/180
+1 72 -40 30 180 0 1 0 0 0 1 1 0 0 43857.dat
+0 // hub pin -1/180
+1 0 -30 20 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub rear fork -1
+1 72 -80 20 180 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // hub rear integrated pin -1
+1 72 -60 40 180 1 0 0 0 1 0 0 0 1 15100.dat
+0 // hub rear fork pin -1
+1 0 -60 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub rear rail pin -1
+1 0 -100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub vertical dock -1/340
+1 72 -40 30 340 0 1 0 0 0 1 1 0 0 43857.dat
+0 // hub pin -1/340
+1 0 -30 20 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub right-angle dock -1/340
+1 72 -80 40 360 1 0 0 0 1 0 0 0 1 39793.dat
+0 // hub dock lower pin -1/340
+1 0 -50 40 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // controller rail anchor -1/360
+1 0 -100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub vertical dock 1/180
+1 72 60 30 180 0 1 0 0 0 1 1 0 0 43857.dat
+0 // hub pin 1/180
+1 0 50 20 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub rear fork 1
+1 72 90 20 180 0 0 1 0 1 0 -1 0 0 43857.dat
+0 // hub rear integrated pin 1
+1 72 80 40 180 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 // hub rear fork pin 1
+1 0 80 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub rear rail pin 1
+1 0 100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub vertical dock 1/340
+1 72 60 30 340 0 1 0 0 0 1 1 0 0 43857.dat
+0 // hub pin 1/340
+1 0 50 20 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub right-angle dock 1/340
+1 72 100 40 360 1 0 0 0 1 0 0 0 1 39793.dat
+0 // hub dock lower pin 1/340
+1 0 70 40 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // controller rail anchor 1/360
+1 0 100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
