@@ -1,0 +1,1125 @@
+placement,section,ldraw_part,bricklink_part,colour,required_colour,element_id,source_line,print_identity,source,description
+Donor M nose emblem,hood,7212p01.dat,7212pb001,White,1,6523147,1464,7212pr0001,donor,"TILE, 6X6, CIRCLE, NO. 1"
+Original decorative steering wheel,cockpit,2741.dat,2741,Black,11,4125213,1302,,donor,TECHNIC STEERING WHEEL
+drive-left stock rear hubcap (plain CAD geometry),drive-left,44375b.dat,44375bpb019,Bright Yellow,any,6523149,801,44375bpr0019,donor,"PARABOLA 6X6, NO. 21"
+drive-right stock rear hubcap (plain CAD geometry),drive-right,44375b.dat,44375bpb019,Bright Yellow,any,6523149,811,44375bpr0019,donor,"PARABOLA 6X6, NO. 21"
+left original yellow hubcap,front-steering,35394.dat,35394pb006,Bright Yellow,any,6523148,778,35394pr0006,donor,"ROUND PLATE, DIA. 32X6.4, NO. 62"
+right original yellow hubcap,front-steering,35394.dat,35394pb006,Bright Yellow,any,6523148,1973,35394pr0006,donor,"ROUND PLATE, DIA. 32X6.4, NO. 62"
+Mario stock 40,mario-head,48729b.dat,48729b,Reddish Brown,any,6439053,40,,donor,STICK Ø 3.2 W/ HOLDER
+Mario stock 41,mario-head,26047.dat,26047,Reddish Brown,any,6153863,41,,donor,PLATE 1X1 ROUND W/ 3.2 SHAFT
+Mario stock 42,mario-head,5520.dat,5520pb003R,Light Nougat,any,6523155,42,5520pr0001,donor,"TILE 2X2, 1/2 CIRCLE, NO. 1"
+Mario stock 43,mario-head,4032b.dat,4032,Light Nougat,any,6384589,43,,donor,PLATE 2X2 ROUND
+Mario stock 44,mario-head,1748.dat,1748,Light Nougat,any,6512570,44,,donor,"TILE 1X2, W/ 1/2 CIRCLE"
+Mario stock 45,mario-head,24201.dat,24201,Reddish Brown,any,6172922,45,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 76,mario-head,5520.dat,5520pb003L,Light Nougat,any,6540217,76,5520pr0002,donor,"TILE 2X2, 1/2 CIRCLE, NO. 2"
+Mario stock 77,mario-head,4032b.dat,4032,Light Nougat,any,6384589,77,,donor,PLATE 2X2 ROUND
+Mario stock 78,mario-head,1748.dat,1748,Light Nougat,any,6512570,78,,donor,"TILE 1X2, W/ 1/2 CIRCLE"
+Mario stock 79,mario-head,26047.dat,26047,Reddish Brown,any,6153863,79,,donor,PLATE 1X1 ROUND W/ 3.2 SHAFT
+Mario stock 80,mario-head,24201.dat,24201,Reddish Brown,any,6172922,80,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 81,mario-head,48729b.dat,48729b,Reddish Brown,any,6439053,81,,donor,STICK Ø 3.2 W/ HOLDER
+Mario stock 82,mario-head,32064a.dat,32064a,Black,any,6178922,82,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 85,mario-head,32064a.dat,32064a,Black,any,6178922,85,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1181,mario-head,53585.dat,53585,Black,any,4286267,1181,,donor,"Fric. element, ball Ø 10.2"
+Mario stock 1255,mario-head,50950.dat,50950,Bright Blue,any,4543998,1255,,donor,BRICK W/BOW 1/3
+Mario stock 1274,mario-head,50950.dat,50950,Bright Blue,any,4543998,1274,,donor,BRICK W/BOW 1/3
+Mario stock 1480,mario-head,87087.dat,87087,White,any,4558952,1480,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1481,mario-head,5520.dat,5520,White,any,6541091,1481,,donor,"TILE 2X2, 1/2 CIRCLE"
+Mario stock 1526,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1526,,donor,PLATE 2X3
+Mario stock 1527,mario-head,3623.dat,3623,Reddish Brown,any,4211152,1527,,donor,PLATE 1X3
+Mario stock 1528,mario-head,11212.dat,11212,White,any,6104805,1528,,donor,PLATE 3X3
+Mario stock 1529,mario-head,73825.dat,73825,Black,any,6335317,1529,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1530,mario-head,11212.dat,11212,White,any,6104805,1530,,donor,PLATE 3X3
+Mario stock 1531,mario-head,99207.dat,99207,Light Nougat,any,6547147,1531,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1532,mario-head,e6523153.dat,87079pb1516L,Light Nougat,any,6523153,1532,87079pr9864,donor,"FLAT TILE 2X4, NO. 388"
+Mario stock 1533,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1533,,donor,PLATE 2X3
+Mario stock 1534,mario-head,e6523152.dat,87079pb1516R,Light Nougat,any,6523152,1534,87079pr9865,donor,"FLAT TILE 2X4, NO. 387"
+Mario stock 1535,mario-head,60478.dat,60478,Black,any,4515368,1535,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1536,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1536,,donor,PLATE 2X3
+Mario stock 1537,mario-head,3021.dat,3021,Light Nougat,any,6357789,1537,,donor,PLATE 2X3
+Mario stock 1538,mario-head,15068.dat,15068,Light Nougat,any,6480363,1538,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1540,mario-head,60478.dat,60478,Black,any,4515368,1540,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1541,mario-head,78329.dat,78329,Dark Stone Grey,any,6413109,1541,,donor,PLATE 1X5
+Mario stock 1542,mario-head,4070.dat,4070,Reddish Brown,any,4225469,1542,,donor,ANGULAR BRICK 1X1
+Mario stock 1543,mario-head,86996.dat,86996,Black,any,6388352,1543,,donor,PLATE 1X1X2/3
+Mario stock 1544,mario-head,78329.dat,78329,Black,any,6350415,1544,,donor,PLATE 1X5
+Mario stock 1545,mario-head,3022.dat,3022,Dark Stone Grey,any,4211094,1545,,donor,PLATE 2X2
+Mario stock 1546,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1546,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1547,mario-head,86876.dat,86876,Medium Stone Grey,any,6383177,1547,,donor,BRICK 1X2 W/ 1 KNOB
+Mario stock 1548,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1548,,donor,PLATE 2X3
+Mario stock 1549,mario-head,3623.dat,3623,Reddish Brown,any,4211152,1549,,donor,PLATE 1X3
+Mario stock 1550,mario-head,4070.dat,4070,Reddish Brown,any,4225469,1550,,donor,ANGULAR BRICK 1X1
+Mario stock 1551,mario-head,77850.dat,77850,Reddish Brown,any,6551600,1551,,donor,"PLATE 1X3, ROUNDED, NO. 1"
+Mario stock 1552,mario-head,3062b.dat,3062b,Black,any,306226,1552,,donor,ROUND BRICK 1X1
+Mario stock 1553,mario-head,36841.dat,36841,Bright Yellow,any,6280475,1553,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, DOWNWARDS"
+Mario stock 1554,mario-head,87087.dat,87087,Bright Yellowish Green,any,6073026,1554,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1555,mario-head,86996.dat,86996,Black,any,6388352,1555,,donor,PLATE 1X1X2/3
+Mario stock 1556,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1556,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1557,mario-head,54200.dat,54200,Bright Yellowish Green,any,4504372,1557,,donor,"ROOF TILE 1X1X2/3, ABS"
+Mario stock 1558,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1558,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1559,mario-head,2420.dat,2420,Reddish Brown,any,4211257,1559,,donor,CORNER PLATE 1X2X2
+Mario stock 1560,mario-head,77850.dat,77850,Reddish Brown,any,6551600,1560,,donor,"PLATE 1X3, ROUNDED, NO. 1"
+Mario stock 1561,mario-head,3062b.dat,3062b,Black,any,306226,1561,,donor,ROUND BRICK 1X1
+Mario stock 1562,mario-head,99780.dat,99780,Black,any,6020193,1562,,donor,ANGULAR PLATE 1.5 BOT. 1X2 1/2
+Mario stock 1563,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1563,,donor,PLATE 2X3
+Mario stock 1564,mario-head,24246.dat,24246,Reddish Brown,any,6328180,1564,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1565,mario-head,24246.dat,24246,Reddish Brown,any,6328180,1565,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1566,mario-head,36840.dat,36840,Black,any,6234695,1566,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+Mario stock 1568,mario-head,32016.dat,32016,White,any,6261390,1568,,donor,"ANGLE ELEMENT, 157,5 DEGR. [3]"
+Mario stock 1569,mario-head,4519.dat,4519,Bright Yellow,any,6130007,1569,,donor,CROSS AXLE 3M
+Mario stock 1570,mario-head,73230.dat,73230,White,any,6345886,1570,,donor,"BRICK 1X1, W/ CROSS HOLEÂ Â Â Â Â"
+Mario stock 1571,mario-head,2420.dat,2420,Reddish Brown,any,4211257,1571,,donor,CORNER PLATE 1X2X2
+Mario stock 1572,mario-head,4304.dat,4304,Black,any,6469445,1572,,donor,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+Mario stock 1573,mario-head,39789.dat,39789,Bright Red,any,6244918,1573,,donor,BRICK 2X4 W/ CROSS HOLE
+Mario stock 1575,mario-head,15068.dat,15068,Bright Red,any,6105976,1575,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1576,mario-head,3709b.dat,3709b,Bright Red,any,370921,1576,,donor,"PLATE 2X4, 3XØ4.9"
+Mario stock 1577,mario-head,4032b.dat,4032,Reddish Brown,any,4211159,1577,,donor,PLATE 2X2 ROUND
+Mario stock 1578,mario-head,3710.dat,3710,Medium Stone Grey,any,4211445,1578,,donor,PLATE 1X4
+Mario stock 1579,mario-head,48336.dat,48336,Reddish Brown,any,6236915,1579,,donor,Plate 1 x 2 with Side Bar
+Mario stock 1580,mario-head,2420.dat,2420,Medium Stone Grey,any,4211353,1580,,donor,CORNER PLATE 1X2X2
+Mario stock 1581,mario-head,36840.dat,36840,Black,any,6234695,1581,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+Mario stock 1582,mario-head,59900.dat,59900,White,any,4518400,1582,,donor,NOSE CONE SMALL 1X1
+Mario stock 1583,mario-head,3709b.dat,3709b,Bright Red,any,370921,1583,,donor,"PLATE 2X4, 3XØ4.9"
+Mario stock 1584,mario-head,4519.dat,4519,Bright Yellow,any,6130007,1584,,donor,CROSS AXLE 3M
+Mario stock 1585,mario-head,73825.dat,73825,Black,any,6335317,1585,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1586,mario-head,32064a.dat,32064a,Black,any,6178922,1586,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1587,mario-head,63864.dat,63864,Reddish Brown,any,6100769,1587,,donor,FLAT TILE 1X3
+Mario stock 1588,mario-head,3623.dat,3623,Reddish Brown,any,4211152,1588,,donor,PLATE 1X3
+Mario stock 1589,mario-head,3021.dat,3021,Dark Stone Grey,any,4211043,1589,,donor,PLATE 2X3
+Mario stock 1590,mario-head,99780.dat,99780,Black,any,6020193,1590,,donor,ANGULAR PLATE 1.5 BOT. 1X2 1/2
+Mario stock 1591,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1591,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1592,mario-head,6558.dat,6558,Bright Blue,any,6299413,1592,,donor,CONNECTOR PEG W. FRICTION 3M
+Mario stock 1593,mario-head,99563.dat,99563,Reddish Brown,any,6261744,1593,,donor,GOLD INGOT
+Mario stock 1594,mario-head,73825.dat,73825,Light Nougat,any,6440976,1594,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1595,mario-head,3622.dat,3622,White,any,362201,1595,,donor,BRICK 1X3
+Mario stock 1596,mario-head,86876.dat,86876,Medium Stone Grey,any,6383177,1596,,donor,BRICK 1X2 W/ 1 KNOB
+Mario stock 1597,mario-head,3005.dat,3005,Brick Yellow,any,4113915,1597,,donor,BRICK 1X1
+Mario stock 1598,mario-head,99207.dat,99207,Light Nougat,any,6547147,1598,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1599,mario-head,3021.dat,3021,Light Nougat,any,6357789,1599,,donor,PLATE 2X3
+Mario stock 1601,mario-head,99781.dat,99781,White,any,6018774,1601,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1602,mario-head,73825.dat,73825,Light Nougat,any,6440976,1602,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1603,mario-head,15068.dat,15068,Reddish Brown,any,6146858,1603,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1604,mario-head,93571.dat,93571,Dark Stone Grey,any,6360824,1604,,donor,BALL CUP 3M Ø10.2
+Mario stock 1605,mario-head,4519.dat,4519,Bright Yellow,any,6130007,1605,,donor,CROSS AXLE 3M
+Mario stock 1606,mario-head,4070.dat,4070,Reddish Brown,any,4225469,1606,,donor,ANGULAR BRICK 1X1
+Mario stock 1607,mario-head,34103.dat,34103,Light Nougat,any,6492198,1607,,donor,PLATE 1X3 W/ 2 KNOBS
+Mario stock 1608,mario-head,7211.dat,7211,Black,any,6528112,1608,,donor,Plate Round 2 x 6 Scalloped Edge
+Mario stock 1609,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1609,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1610,mario-head,3070b.dat,3070b,Light Nougat,any,6480394,1610,,donor,FLAT TILE 1X1
+Mario stock 1611,mario-head,3005.dat,3005,Brick Yellow,any,4113915,1611,,donor,BRICK 1X1
+Mario stock 1612,mario-head,32064a.dat,32064a,Black,any,6178922,1612,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1613,mario-head,32016.dat,32016,White,any,6261390,1613,,donor,"ANGLE ELEMENT, 157,5 DEGR. [3]"
+Mario stock 1614,mario-head,2420.dat,2420,Medium Stone Grey,any,4211353,1614,,donor,CORNER PLATE 1X2X2
+Mario stock 1616,mario-head,73230.dat,73230,White,any,6345886,1616,,donor,"BRICK 1X1, W/ CROSS HOLEÂ Â Â Â Â"
+Mario stock 1617,mario-head,73825.dat,73825,Black,any,6335317,1617,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1618,mario-head,99563.dat,99563,Reddish Brown,any,6261744,1618,,donor,GOLD INGOT
+Mario stock 1619,mario-head,3005.dat,3005,Brick Yellow,any,4113915,1619,,donor,BRICK 1X1
+Mario stock 1622,mario-head,3010.dat,3010,Brick Yellow,any,4113916,1622,,donor,BRICK 1X4
+Mario stock 1623,mario-head,73825.dat,73825,Black,any,6335317,1623,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1624,mario-head,3021.dat,3021,Light Nougat,any,6357789,1624,,donor,PLATE 2X3
+Mario stock 1625,mario-head,99781.dat,99781,White,any,6018774,1625,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1626,mario-head,99207.dat,99207,Light Nougat,any,6547147,1626,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1627,mario-head,2420.dat,2420,White,any,242001,1627,,donor,CORNER PLATE 1X2X2
+Mario stock 1628,mario-head,3023.dat,3023,Light Nougat,any,6369188,1628,,donor,PLATE 1X2
+Mario stock 1629,mario-head,99781.dat,99781,White,any,6018774,1629,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1630,mario-head,3010.dat,3010,Brick Yellow,any,4113916,1630,,donor,BRICK 1X4
+Mario stock 1631,mario-head,2420.dat,2420,White,any,242001,1631,,donor,CORNER PLATE 1X2X2
+Mario stock 1632,mario-head,3023.dat,3023,Light Nougat,any,6369188,1632,,donor,PLATE 1X2
+Mario stock 1633,mario-head,99207.dat,99207,Light Nougat,any,6547147,1633,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1634,mario-head,99781.dat,99781,White,any,6018774,1634,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1635,mario-head,3623.dat,3623,Light Nougat,any,6501239,1635,,donor,PLATE 1X3
+Mario stock 1636,mario-head,3021.dat,3021,Light Nougat,any,6357789,1636,,donor,PLATE 2X3
+Mario stock 1637,mario-head,99207.dat,99207,Medium Stone Grey,any,4654580,1637,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1638,mario-head,79389.dat,79389,Medium Stone Grey,any,6362975,1638,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1639,mario-head,5907.dat,5907,Light Nougat,any,6547145,1639,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1640,mario-head,3023.dat,3023,Light Nougat,any,6369188,1640,,donor,PLATE 1X2
+Mario stock 1641,mario-head,3623.dat,3623,Light Nougat,any,6501239,1641,,donor,PLATE 1X3
+Mario stock 1642,mario-head,15068.dat,15068,Light Nougat,any,6480363,1642,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1643,mario-head,79389.dat,79389,Medium Stone Grey,any,6362975,1643,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1644,mario-head,5907.dat,5907,Light Nougat,any,6547145,1644,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1645,mario-head,99207.dat,99207,Medium Stone Grey,any,4654580,1645,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1646,mario-head,3023.dat,3023,Light Nougat,any,6369188,1646,,donor,PLATE 1X2
+Mario stock 1647,mario-head,73825.dat,73825,Black,any,6335317,1647,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1648,mario-head,73825.dat,73825,Bright Red,any,6345637,1648,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1650,mario-head,3023.dat,3023,Bright Red,any,302321,1650,,donor,PLATE 1X2
+Mario stock 1651,mario-head,3022.dat,3022,Bright Red,any,302221,1651,,donor,PLATE 2X2
+Mario stock 1652,mario-head,2420.dat,2420,Bright Red,any,242021,1652,,donor,CORNER PLATE 1X2X2
+Mario stock 1653,mario-head,50950.dat,50950,Bright Red,any,4251162,1653,,donor,BRICK W/BOW 1/3
+Mario stock 1654,mario-head,11211.dat,11211,Bright Red,any,6019155,1654,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1655,mario-head,60478.dat,60478,Reddish Brown,any,6102975,1655,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1656,mario-head,50950.dat,50950,Bright Red,any,4251162,1656,,donor,BRICK W/BOW 1/3
+Mario stock 1657,mario-head,3022.dat,3022,Bright Red,any,302221,1657,,donor,PLATE 2X2
+Mario stock 1658,mario-head,3023.dat,3023,Bright Red,any,302321,1658,,donor,PLATE 1X2
+Mario stock 1659,mario-head,73825.dat,73825,Bright Red,any,6345637,1659,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, UPWARDS"
+Mario stock 1661,mario-head,2420.dat,2420,Bright Red,any,242021,1661,,donor,CORNER PLATE 1X2X2
+Mario stock 1662,mario-head,11211.dat,11211,Bright Red,any,6019155,1662,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1663,mario-head,4070.dat,4070,Brick Yellow,any,4118793,1663,,donor,ANGULAR BRICK 1X1
+Mario stock 1664,mario-head,15712.dat,15712,Reddish Brown,any,6348057,1664,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1665,mario-head,6141.dat,6141,Black,any,614126,1665,,donor,ROUND PLATE 1X1
+Mario stock 1666,mario-head,2420.dat,2420,Medium Stone Grey,any,4211353,1666,,donor,CORNER PLATE 1X2X2
+Mario stock 1667,mario-head,32952.dat,32952,White,any,6218841,1667,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1668,mario-head,3666.dat,3666,White,any,366601,1668,,donor,PLATE 1X6
+Mario stock 1669,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1669,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1670,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1670,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1671,mario-head,54200.dat,54200,Reddish Brown,any,4504376,1671,,donor,"ROOF TILE 1X1X2/3, ABS"
+Mario stock 1672,mario-head,3623.dat,3623,Black,any,362326,1672,,donor,PLATE 1X3
+Mario stock 1673,mario-head,2420.dat,2420,Medium Stone Grey,any,4211353,1673,,donor,CORNER PLATE 1X2X2
+Mario stock 1674,mario-head,4070.dat,4070,Brick Yellow,any,4118793,1674,,donor,ANGULAR BRICK 1X1
+Mario stock 1675,mario-head,6141.dat,6141,Black,any,614126,1675,,donor,ROUND PLATE 1X1
+Mario stock 1676,mario-head,15712.dat,15712,Reddish Brown,any,6348057,1676,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1677,mario-head,76797.dat,76797,Reddish Brown,any,6551601,1677,,donor,1/4 SPHERE 3X3X1
+Mario stock 1678,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1678,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1679,mario-head,3010.dat,3010,Brick Yellow,any,4113916,1679,,donor,BRICK 1X4
+Mario stock 1680,mario-head,76797.dat,76797,Reddish Brown,any,6551601,1680,,donor,1/4 SPHERE 3X3X1
+Mario stock 1681,mario-head,32952.dat,32952,White,any,6218841,1681,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1682,mario-head,3623.dat,3623,Black,any,362326,1682,,donor,PLATE 1X3
+Mario stock 1683,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1683,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1684,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1684,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1685,mario-head,54200.dat,54200,Reddish Brown,any,4504376,1685,,donor,"ROOF TILE 1X1X2/3, ABS"
+Mario stock 1686,mario-head,11477.dat,11477,Bright Red,any,6029946,1686,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1687,mario-head,6141.dat,6141,Black,any,614126,1687,,donor,ROUND PLATE 1X1
+Mario stock 1688,mario-head,63868.dat,63868,Reddish Brown,any,6338135,1688,,donor,"PLATE 2X1 W/HOLDER,VERTICAL"
+Mario stock 1689,mario-head,15068.dat,15068,Reddish Brown,any,6146858,1689,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1690,mario-head,4032b.dat,4032,Reddish Brown,any,4211159,1690,,donor,PLATE 2X2 ROUND
+Mario stock 1691,mario-head,2654.dat,2654,Reddish Brown,any,6037289,1691,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1692,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1692,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1693,mario-head,2654.dat,2654,Reddish Brown,any,6037289,1693,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1694,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1694,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1695,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1695,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1758,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1758,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1773,mario-head,3069a.dat,3069a,Bright Red,any,306921,1773,,donor,FLAT TILE 1X2
+Mario stock 1774,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1774,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1775,mario-head,60478.dat,60478,Dark Stone Grey,any,4521187,1775,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1776,mario-head,50950.dat,50950,Reddish Brown,any,6325975,1776,,donor,BRICK W/BOW 1/3
+Mario stock 1777,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1777,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1778,mario-head,2654.dat,2654,Reddish Brown,any,6037289,1778,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1779,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1779,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1780,mario-head,1871.dat,1871,Reddish Brown,any,6452011,1780,,donor,1/4 SPHERE 1X1X1 1/3
+Mario stock 1781,mario-head,60478.dat,60478,Reddish Brown,any,6102975,1781,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1782,mario-head,50950.dat,50950,Reddish Brown,any,6325975,1782,,donor,BRICK W/BOW 1/3
+Mario stock 1783,mario-head,4032b.dat,4032,Reddish Brown,any,4211159,1783,,donor,PLATE 2X2 ROUND
+Mario stock 1784,mario-head,15068.dat,15068,Reddish Brown,any,6146858,1784,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1785,mario-head,63868.dat,63868,Reddish Brown,any,6338135,1785,,donor,"PLATE 2X1 W/HOLDER,VERTICAL"
+Mario stock 1786,mario-head,2654.dat,2654,Reddish Brown,any,6037289,1786,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1787,mario-head,60478.dat,60478,Dark Stone Grey,any,4521187,1787,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1788,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1788,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1789,mario-head,3069a.dat,3069a,Bright Red,any,306921,1789,,donor,FLAT TILE 1X2
+Mario stock 1791,mario-head,5852.dat,5852,Bright Red,any,6547139,1791,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1792,mario-head,3024.dat,3024,Bright Red,any,302421,1792,,donor,PLATE 1X1
+Mario stock 1793,mario-head,11477.dat,11477,Bright Red,any,6029946,1793,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1794,mario-head,11153.dat,11153,Bright Red,any,6045937,1794,,donor,BRICK WITH BOW 1X4
+Mario stock 1795,mario-head,6141.dat,6141,Black,any,614126,1795,,donor,ROUND PLATE 1X1
+Mario stock 1797,mario-head,11153.dat,11153,Bright Red,any,6045937,1797,,donor,BRICK WITH BOW 1X4
+Mario stock 1798,mario-head,29120.dat,29120,Reddish Brown,any,6290397,1798,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1799,mario-head,15712.dat,15712,Reddish Brown,any,6348057,1799,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1801,mario-head,5852.dat,5852,Bright Red,any,6547139,1801,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1802,mario-head,11153.dat,11153,Bright Red,any,6045937,1802,,donor,BRICK WITH BOW 1X4
+Mario stock 1803,mario-head,3023.dat,3023,Bright Red,any,302321,1803,,donor,PLATE 1X2
+Mario stock 1804,mario-head,29119.dat,29119,Reddish Brown,any,6290396,1804,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1805,mario-head,15712.dat,15712,Reddish Brown,any,6348057,1805,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1806,mario-head,3024.dat,3024,Bright Red,any,302421,1806,,donor,PLATE 1X1
+Mario stock 1807,mario-head,6141.dat,6141,Black,any,614126,1807,,donor,ROUND PLATE 1X1
+Mario stock 1808,mario-head,6141.dat,6141,Black,any,614126,1808,,donor,ROUND PLATE 1X1
+Mario stock 1810,mario-head,3023.dat,3023,Bright Red,any,302321,1810,,donor,PLATE 1X2
+Mario stock 1811,mario-head,11477.dat,11477,Light Nougat,any,6357796,1811,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1812,mario-head,3623.dat,3623,Light Nougat,any,6501239,1812,,donor,PLATE 1X3
+Mario stock 1813,mario-head,87994.dat,87994,White,any,6428803,1813,,donor,SHAFT 3M Ø3.2
+Mario stock 1814,mario-head,5907.dat,5907,Light Nougat,any,6547145,1814,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1815,mario-head,70681.dat,70681,Light Nougat,any,6369190,1815,,donor,"BRICK 1X3,OUTSIDE HALF ARCH,W/ CUTOUT"
+Mario stock 1816,mario-head,11477.dat,11477,Light Nougat,any,6357796,1816,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1817,mario-head,29120.dat,29120,Light Nougat,any,6480356,1817,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1818,mario-head,35480.dat,35480,Medium Stone Grey,any,6248890,1818,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1819,mario-head,36840.dat,36840,Light Nougat,any,6509879,1819,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+Mario stock 1820,mario-head,3623.dat,3623,Reddish Brown,any,4211152,1820,,donor,PLATE 1X3
+Mario stock 1821,mario-head,36840.dat,36840,Light Nougat,any,6509879,1821,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+Mario stock 1822,mario-head,3623.dat,3623,Light Nougat,any,6501239,1822,,donor,PLATE 1X3
+Mario stock 1823,mario-head,3623.dat,3623,Light Nougat,any,6501239,1823,,donor,PLATE 1X3
+Mario stock 1824,mario-head,36840.dat,36840,Light Nougat,any,6509879,1824,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS"
+Mario stock 1825,mario-head,5852.dat,5852,Light Nougat,any,6547144,1825,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1826,mario-head,87994.dat,87994,White,any,6428803,1826,,donor,SHAFT 3M Ø3.2
+Mario stock 1828,mario-head,15712.dat,15712,Dark Stone Grey,any,6344022,1828,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1829,mario-head,11477.dat,11477,Light Nougat,any,6357796,1829,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1830,mario-head,35480.dat,35480,Medium Stone Grey,any,6248890,1830,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1831,mario-head,29120.dat,29120,Light Nougat,any,6480356,1831,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1832,mario-head,5907.dat,5907,Light Nougat,any,6547145,1832,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1833,mario-head,3023.dat,3023,Light Nougat,any,6369188,1833,,donor,PLATE 1X2
+Mario stock 1834,mario-head,5907.dat,5907,Light Nougat,any,6547145,1834,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1835,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1835,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1836,mario-head,6091.dat,6091,Light Nougat,any,6509880,1836,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1837,mario-head,5907.dat,5907,Light Nougat,any,6547145,1837,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1838,mario-head,29119.dat,29119,Light Nougat,any,6480371,1838,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1839,mario-head,5907.dat,5907,Light Nougat,any,6547145,1839,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1840,mario-head,15712.dat,15712,Dark Stone Grey,any,6344022,1840,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1841,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1841,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1842,mario-head,29119.dat,29119,Light Nougat,any,6480371,1842,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1843,mario-head,86996.dat,86996,Black,any,6388352,1843,,donor,PLATE 1X1X2/3
+Mario stock 1844,mario-head,29120.dat,29120,Light Nougat,any,6480356,1844,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1845,mario-head,5852.dat,5852,Light Nougat,any,6547144,1845,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1847,mario-head,86996.dat,86996,Black,any,6388352,1847,,donor,PLATE 1X1X2/3
+Mario stock 1848,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1848,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1849,mario-head,5907.dat,5907,Light Nougat,any,6547145,1849,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1850,mario-head,85861.dat,85861,Brick Yellow,any,6443061,1850,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1851,mario-head,3023.dat,3023,Light Nougat,any,6369188,1851,,donor,PLATE 1X2
+Mario stock 1852,mario-head,3623.dat,3623,Light Nougat,any,6501239,1852,,donor,PLATE 1X3
+Mario stock 1853,mario-head,3024.dat,3024,Brick Yellow,any,4159553,1853,,donor,PLATE 1X1
+Mario stock 1854,mario-head,11477.dat,11477,Light Nougat,any,6357796,1854,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1855,mario-head,29119.dat,29119,Light Nougat,any,6480371,1855,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1856,mario-head,6091.dat,6091,Light Nougat,any,6509880,1856,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1857,mario-head,63864pz5.dat,63864pb294,Light Nougat,any,6523154,1857,63864pr0058,donor,"FLAT TILE 1X3, NO. 64"
+Mario stock 1858,mario-head,6091.dat,6091,Light Nougat,any,6509880,1858,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1862,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1862,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1863,mario-head,24246.dat,24246,Reddish Brown,any,6328180,1863,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1892,mario-head,87087.dat,87087,White,any,4558952,1892,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1894,mario-head,5520.dat,5520,White,any,6541091,1894,,donor,"TILE 2X2, 1/2 CIRCLE"
+Mario stock 1921,mario-head,24246.dat,24246,Reddish Brown,any,6328180,1921,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1922,mario-head,35480.dat,35480,Reddish Brown,any,6248944,1922,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 9999,mario-head,7256.dat,7256,Light Nougat,any,6532794,9999,,donor,Large Figure Nose
+Mario stock 392,mario-body,3573.dat,3573,Bright Blue,any,6547140,392,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 393,mario-body,99207.dat,99207,Black,any,6000650,393,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 394,mario-body,3020.dat,3020,Black,any,302026,394,,donor,PLATE 2X4
+Mario stock 395,mario-body,3573.dat,3573,Bright Blue,any,6547140,395,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 396,mario-body,3021.dat,3021,Bright Blue,any,302123,396,,donor,PLATE 2X3
+Mario stock 397,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,397,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 398,mario-body,30136.dat,30136,Brick Yellow,any,4218749,398,,donor,PALISADE BRICK 1X2
+Mario stock 399,mario-body,3795.dat,3795,Dark Stone Grey,any,4211002,399,,donor,PLATE 2X6
+Mario stock 400,mario-body,30136.dat,30136,Brick Yellow,any,4218749,400,,donor,PALISADE BRICK 1X2
+Mario stock 401,mario-body,99207.dat,99207,Black,any,6000650,401,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 402,mario-body,76797.dat,76797,Bright Blue,any,6441096,402,,donor,1/4 SPHERE 3X3X1
+Mario stock 403,mario-body,99207.dat,99207,Black,any,6000650,403,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 404,mario-body,76797.dat,76797,Bright Blue,any,6441096,404,,donor,1/4 SPHERE 3X3X1
+"Mario base plate, official step 419",mario-body,3032.dat,3032,Dark Stone Grey,any,4211115,405,,donor,PLATE 4X6
+Mario stock 406,mario-body,3021.dat,3021,Black,any,302126,406,,donor,PLATE 2X3
+Mario stock 407,mario-body,3021.dat,3021,Black,any,302126,407,,donor,PLATE 2X3
+Mario stock 408,mario-body,3002.dat,3002,Brick Yellow,any,4159739,408,,donor,BRICK 2X3
+Mario stock 409,mario-body,3941.dat,3941,Dark Stone Grey,any,4249139,409,,donor,BRICK Ø16 W. CROSS
+Mario stock 410,mario-body,24309.dat,24309,Bright Blue,any,6198025,410,,donor,"BRICK, W/ HALF BOW 2X3, W/ CUT"
+Mario stock 411,mario-body,3623.dat,3623,Bright Blue,any,362323,411,,donor,PLATE 1X3
+Mario stock 412,mario-body,99780.dat,99780,Black,any,6020193,412,,donor,ANGULAR PLATE 1.5 BOT. 1X2 1/2
+Mario stock 413,mario-body,44728.dat,44728,Medium Stone Grey,any,6117967,413,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 414,mario-body,3795.dat,3795,Dark Stone Grey,any,4211002,414,,donor,PLATE 2X6
+Mario stock 415,mario-body,44728.dat,44728,Medium Stone Grey,any,6117967,415,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 416,mario-body,3623.dat,3623,Bright Blue,any,362323,416,,donor,PLATE 1X3
+Mario stock 417,mario-body,24309.dat,24309,Bright Blue,any,6198025,417,,donor,"BRICK, W/ HALF BOW 2X3, W/ CUT"
+Mario stock 418,mario-body,99780.dat,99780,Black,any,6020193,418,,donor,ANGULAR PLATE 1.5 BOT. 1X2 1/2
+Mario stock 419,mario-body,3666.dat,3666,White,any,366601,419,,donor,PLATE 1X6
+Mario stock 420,mario-body,2420.dat,2420,Bright Yellow,any,242024,420,,donor,CORNER PLATE 1X2X2
+Mario stock 421,mario-body,44728.dat,44728,Medium Stone Grey,any,6117967,421,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 422,mario-body,30136.dat,30136,Brick Yellow,any,4218749,422,,donor,PALISADE BRICK 1X2
+Mario stock 423,mario-body,60470b.dat,60470b,Medium Stone Grey,any,6337268,423,,donor,"PLATE 1X2 W/HOLDER, VERTICAL"
+Mario stock 424,mario-body,3020.dat,3020,Bright Yellow,any,302024,424,,donor,PLATE 2X4
+Mario stock 425,mario-body,3002.dat,3002,Brick Yellow,any,4159739,425,,donor,BRICK 2X3
+Mario stock 426,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,426,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 427,mario-body,3020.dat,3020,Bright Yellow,any,302024,427,,donor,PLATE 2X4
+Mario stock 428,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,428,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 429,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,429,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 430,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,430,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 431,mario-body,34103.dat,34103,Black,any,6199908,431,,donor,PLATE 1X3 W/ 2 KNOBS
+Mario stock 432,mario-body,22885.dat,22885,Black,any,6275806,432,,donor,BRICK 1X2X1 2/3 W/4 KNOBS
+Mario stock 433,mario-body,78329.dat,78329,Black,any,6350415,433,,donor,PLATE 1X5
+Mario stock 434,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,434,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 435,mario-body,3070b.dat,3070b,Bright Blue,any,4206330,435,,donor,FLAT TILE 1X1
+Mario stock 436,mario-body,3023.dat,3023,Bright Blue,any,302323,436,,donor,PLATE 1X2
+Mario stock 437,mario-body,3710.dat,3710,Bright Blue,any,371023,437,,donor,PLATE 1X4
+Mario stock 438,mario-body,22885.dat,22885,Black,any,6275806,438,,donor,BRICK 1X2X1 2/3 W/4 KNOBS
+Mario stock 439,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,439,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 440,mario-body,3710.dat,3710,Bright Blue,any,371023,440,,donor,PLATE 1X4
+Mario stock 441,mario-body,3023.dat,3023,Bright Blue,any,302323,441,,donor,PLATE 1X2
+Mario stock 442,mario-body,32952.dat,32952,Bright Red,any,6187620,442,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 443,mario-body,32952.dat,32952,Bright Red,any,6187620,443,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 444,mario-body,78329.dat,78329,Black,any,6350415,444,,donor,PLATE 1X5
+Mario stock 445,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,445,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 446,mario-body,11153.dat,11153,Bright Blue,any,6045938,446,,donor,BRICK WITH BOW 1X4
+Mario stock 447,mario-body,3021.dat,3021,Bright Blue,any,302123,447,,donor,PLATE 2X3
+Mario stock 448,mario-body,26603.dat,26603,Bright Blue,any,6196596,448,,donor,FLAT TILE 2X3
+Mario stock 449,mario-body,3070b.dat,3070b,Bright Blue,any,4206330,449,,donor,FLAT TILE 1X1
+Mario stock 450,mario-body,78329.dat,78329,Bright Red,any,6371582,450,,donor,PLATE 1X5
+Mario stock 451,mario-body,63864.dat,63864,Bright Red,any,4533742,451,,donor,FLAT TILE 1X3
+Mario stock 452,mario-body,32952.dat,32952,Brick Yellow,any,6232135,452,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 453,mario-body,6141.dat,6141,Bright Yellow,any,614124,453,,donor,ROUND PLATE 1X1
+Mario stock 454,mario-body,63864.dat,63864,Bright Red,any,4533742,454,,donor,FLAT TILE 1X3
+Mario stock 455,mario-body,3021.dat,3021,Dark Stone Grey,any,4211043,455,,donor,PLATE 2X3
+Mario stock 456,mario-body,78329.dat,78329,Black,any,6350415,456,,donor,PLATE 1X5
+Mario stock 457,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,457,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 458,mario-body,3666.dat,3666,White,any,366601,458,,donor,PLATE 1X6
+Mario stock 459,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,459,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 460,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,460,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 461,mario-body,86876.dat,86876,Black,any,6475339,461,,donor,BRICK 1X2 W/ 1 KNOB
+Mario stock 462,mario-body,60470b.dat,60470b,Medium Stone Grey,any,6337268,462,,donor,"PLATE 1X2 W/HOLDER, VERTICAL"
+Mario stock 463,mario-body,3795.dat,3795,Dark Stone Grey,any,4211002,463,,donor,PLATE 2X6
+Mario stock 464,mario-body,34103.dat,34103,Black,any,6199908,464,,donor,PLATE 1X3 W/ 2 KNOBS
+Mario stock 465,mario-body,2420.dat,2420,Bright Yellow,any,242024,465,,donor,CORNER PLATE 1X2X2
+Mario stock 466,mario-body,3070b.dat,3070b,Bright Blue,any,4206330,466,,donor,FLAT TILE 1X1
+Mario stock 1127,mario-body,3386.dat,3386,Medium Stone Grey,any,6448793,1127,,donor,"PLATE 1X1X2/3, W/ 1 KNOB, ROUNDED"
+Mario stock 1128,mario-body,36841.dat,36841,Bright Red,any,6372478,1128,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, DOWNWARDS"
+Mario stock 1129,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,1129,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1130,mario-body,3023.dat,3023,White,any,302301,1130,,donor,PLATE 1X2
+Mario stock 1131,mario-body,99781.dat,99781,Bright Red,any,6319330,1131,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1132,mario-body,54200.dat,54200,Bright Red,any,4504379,1132,,donor,"ROOF TILE 1X1X2/3, ABS"
+Mario stock 1133,mario-body,3623.dat,3623,Bright Red,any,362321,1133,,donor,PLATE 1X3
+Mario stock 1134,mario-body,37352.dat,37352,Bright Red,any,6252037,1134,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1135,mario-body,5565.dat,5565,Bright Red,any,6494104,1135,,donor,BRICK 1X3 W/ 3X4.85 HOLE
+Mario stock 1136,mario-body,3023.dat,3023,Bright Red,any,302321,1136,,donor,PLATE 1X2
+Mario stock 1137,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1137,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1138,mario-body,36841.dat,36841,Bright Red,any,6372478,1138,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X1, DOWNWARDS"
+Mario stock 1139,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,1139,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1140,mario-body,99781.dat,99781,Bright Red,any,6319330,1140,,donor,"ANGULAR PLATE 1,5 TOP 1X2 1/2"
+Mario stock 1141,mario-body,3623.dat,3623,Bright Red,any,362321,1141,,donor,PLATE 1X3
+Mario stock 1142,mario-body,54200.dat,54200,Bright Red,any,4504379,1142,,donor,"ROOF TILE 1X1X2/3, ABS"
+Mario stock 1143,mario-body,3023.dat,3023,White,any,302301,1143,,donor,PLATE 1X2
+Mario stock 1144,mario-body,37352.dat,37352,Bright Red,any,6252037,1144,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1145,mario-body,5565.dat,5565,Bright Red,any,6494104,1145,,donor,BRICK 1X3 W/ 3X4.85 HOLE
+Mario stock 1146,mario-body,3023.dat,3023,Bright Red,any,302321,1146,,donor,PLATE 1X2
+Mario stock 1147,mario-body,3386.dat,3386,Medium Stone Grey,any,6448793,1147,,donor,"PLATE 1X1X2/3, W/ 1 KNOB, ROUNDED"
+Mario stock 1148,mario-body,3386.dat,3386,Medium Stone Grey,any,6448793,1148,,donor,"PLATE 1X1X2/3, W/ 1 KNOB, ROUNDED"
+Mario stock 1149,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1149,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1150,mario-body,14418.dat,14418,Medium Stone Grey,any,6043639,1150,,donor,PLATE 1X2 BALL CUP / FRICTION END
+Mario stock 1151,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1151,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1152,mario-body,3021.dat,3021,Bright Blue,any,302123,1152,,donor,PLATE 2X3
+Mario stock 1153,mario-body,11211.dat,11211,Bright Blue,any,6189191,1153,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1154,mario-body,76797.dat,76797,Bright Blue,any,6441096,1154,,donor,1/4 SPHERE 3X3X1
+Mario stock 1155,mario-body,87087.dat,87087,Bright Blue,any,4583862,1155,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1156,mario-body,5841.dat,5841,Bright Blue,any,6547143,1156,,donor,"BRICK, 1X2X1, BOW, W/ CUTOUT"
+Mario stock 1157,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1157,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1158,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1158,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1159,mario-body,14418.dat,14418,Medium Stone Grey,any,6043639,1159,,donor,PLATE 1X2 BALL CUP / FRICTION END
+Mario stock 1160,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1160,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1161,mario-body,3623.dat,3623,Bright Red,any,362321,1161,,donor,PLATE 1X3
+Mario stock 1162,mario-body,5565.dat,5565,White,any,6476051,1162,,donor,BRICK 1X3 W/ 3X4.85 HOLE
+Mario stock 1163,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1163,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1164,mario-body,6141.dat,6141,Bright Yellow,any,614124,1164,,donor,ROUND PLATE 1X1
+Mario stock 1165,mario-body,15573.dat,15573,Dark Stone Grey,any,6092572,1165,,donor,"PLATE 1X2, W/ 1 KNOB"
+Mario stock 1166,mario-body,3386.dat,3386,Medium Stone Grey,any,6448793,1166,,donor,"PLATE 1X1X2/3, W/ 1 KNOB, ROUNDED"
+Mario stock 1167,mario-body,11477.dat,11477,Bright Red,any,6029946,1167,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1168,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1168,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1169,mario-body,43093.dat,43093,Bright Blue,any,4206482,1169,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1170,mario-body,93606.dat,93606,Bright Blue,any,6429287,1170,,donor,BRICK W. BOW 2X4
+Mario stock 1171,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1171,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1172,mario-body,43093.dat,43093,Bright Blue,any,4206482,1172,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1173,mario-body,32124.dat,32124,Bright Red,any,6547141,1173,,donor,"TECHNIC ROTOR, 2 BLADES"
+Mario stock 1174,mario-body,24316.dat,24316,Reddish Brown,any,6135494,1174,,donor,"CROSS AXLE, 3 MODULE, W/ END STOP"
+Mario stock 1175,mario-body,3022.dat,3022,Bright Red,any,302221,1175,,donor,PLATE 2X2
+Mario stock 1176,mario-body,3022.dat,3022,Bright Red,any,302221,1176,,donor,PLATE 2X2
+Mario stock 1177,mario-body,32124.dat,32124,Bright Red,any,6547141,1177,,donor,"TECHNIC ROTOR, 2 BLADES"
+Mario stock 1178,mario-body,78329.dat,78329,Bright Red,any,6371582,1178,,donor,PLATE 1X5
+Mario stock 1179,mario-body,3022.dat,3022,Bright Red,any,302221,1179,,donor,PLATE 2X2
+Mario stock 1180,mario-body,3713.dat,3713,Bright Red,any,6271820,1180,,donor,BUSH FOR CROSS AXLE
+Mario stock 1182,mario-body,3022.dat,3022,Bright Red,any,302221,1182,,donor,PLATE 2X2
+Mario stock 1183,mario-body,11211.dat,11211,Bright Red,any,6019155,1183,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1184,mario-body,6141.dat,6141,Bright Yellow,any,614124,1184,,donor,ROUND PLATE 1X1
+Mario stock 1185,mario-body,85984.dat,85984,Bright Red,any,4651524,1185,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1186,mario-body,85984.dat,85984,Bright Red,any,4651524,1186,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1187,mario-body,5841.dat,5841,Bright Blue,any,6547143,1187,,donor,"BRICK, 1X2X1, BOW, W/ CUTOUT"
+Mario stock 1188,mario-body,5066.dat,5066,Dark Stone Grey,any,6457961,1188,,donor,PLATE 2X2 W/ HOR. 3.2 SHAFT
+Mario stock 1189,mario-body,3022.dat,3022,Bright Red,any,302221,1189,,donor,PLATE 2X2
+Mario stock 1190,mario-body,3021.dat,3021,Bright Blue,any,302123,1190,,donor,PLATE 2X3
+Mario stock 1191,mario-body,41740.dat,41740,Bright Red,any,6256923,1191,,donor,"PLATE 1X4, W/ 2 KNOBS, NO. 2"
+Mario stock 1192,mario-body,3623.dat,3623,Bright Red,any,362321,1192,,donor,PLATE 1X3
+Mario stock 1193,mario-body,35787.dat,35787,Bright Blue,any,6473177,1193,,donor,"TILE 2X2, W/ DEG. 45 CUT"
+Mario stock 1194,mario-body,3022.dat,3022,Bright Red,any,302221,1194,,donor,PLATE 2X2
+Mario stock 1195,mario-body,3021.dat,3021,Bright Blue,any,302123,1195,,donor,PLATE 2X3
+Mario stock 1196,mario-body,3623.dat,3623,Bright Red,any,362321,1196,,donor,PLATE 1X3
+Mario stock 1197,mario-body,35787.dat,35787,Bright Blue,any,6473177,1197,,donor,"TILE 2X2, W/ DEG. 45 CUT"
+Mario stock 1198,mario-body,5066.dat,5066,Dark Stone Grey,any,6457961,1198,,donor,PLATE 2X2 W/ HOR. 3.2 SHAFT
+Mario stock 1199,mario-body,41740.dat,41740,Bright Red,any,6256923,1199,,donor,"PLATE 1X4, W/ 2 KNOBS, NO. 2"
+Mario stock 1200,mario-body,6141.dat,6141,Bright Yellow,any,614124,1200,,donor,ROUND PLATE 1X1
+Mario stock 1201,mario-body,3070b.dat,3070b,Bright Blue,any,4206330,1201,,donor,FLAT TILE 1X1
+Mario stock 1202,mario-body,11477.dat,11477,Bright Blue,any,6055065,1202,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1203,mario-body,50950.dat,50950,Bright Blue,any,4543998,1203,,donor,BRICK W/BOW 1/3
+Mario stock 1204,mario-body,37352.dat,37352,Bright Red,any,6252037,1204,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1205,mario-body,3020.dat,3020,Bright Red,any,302021,1205,,donor,PLATE 2X4
+Mario stock 1206,mario-body,3623.dat,3623,Bright Red,any,362321,1206,,donor,PLATE 1X3
+Mario stock 1207,mario-body,3623.dat,3623,Black,any,362326,1207,,donor,PLATE 1X3
+Mario stock 1208,mario-body,3623.dat,3623,Bright Red,any,362321,1208,,donor,PLATE 1X3
+Mario stock 1209,mario-body,78329.dat,78329,Bright Red,any,6371582,1209,,donor,PLATE 1X5
+Mario stock 1210,mario-body,3020.dat,3020,Bright Red,any,302021,1210,,donor,PLATE 2X4
+Mario stock 1211,mario-body,32803.dat,32803,Bright Red,any,6442314,1211,,donor,"BRICK 2X2X2/3, INVERTED BOW"
+Mario stock 1212,mario-body,78329.dat,78329,Bright Red,any,6371582,1212,,donor,PLATE 1X5
+Mario stock 1213,mario-body,32803.dat,32803,Bright Red,any,6442314,1213,,donor,"BRICK 2X2X2/3, INVERTED BOW"
+Mario stock 1214,mario-body,35459.dat,35459,Bright Red,any,6533766,1214,,donor,"TILE 1X3, INVERTED, W/ 3.2 HOLE"
+Mario stock 1215,mario-body,20482.dat,20482,Bright Yellow,any,6527829,1215,,donor,PLATE 1X1 W/3.2 SHAFT/1.5 HOLE
+Mario stock 1216,mario-body,54657.dat,54657,Bright Red,any,6267049,1216,,donor,PLATE 1X2 W/FORK/VERTICAL/END
+Mario stock 1217,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1217,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1218,mario-body,24316.dat,24316,Reddish Brown,any,6135494,1218,,donor,"CROSS AXLE, 3 MODULE, W/ END STOP"
+Mario stock 1219,mario-body,30552.dat,30552,Bright Red,any,6547135,1219,,donor,FRIC/STUMP WITH CROSS HOLE
+Mario stock 1220,mario-body,1748.dat,1748,Bright Yellow,any,6527809,1220,,donor,"TILE 1X2, W/ 1/2 CIRCLE"
+Mario stock 1221,mario-body,2654.dat,2654,Bright Yellow,any,6294771,1221,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1222,mario-body,1745.dat,1745,Bright Yellow,any,6547142,1222,,donor,"PLATE 1X2, 1/2 CIRCLE, W/ 1 KNOB"
+Mario stock 1223,mario-body,1745.dat,1745,Bright Yellow,any,6547142,1223,,donor,"PLATE 1X2, 1/2 CIRCLE, W/ 1 KNOB"
+Mario stock 1224,mario-body,2654.dat,2654,Bright Yellow,any,6294771,1224,,donor,SLIDE SHOE ROUND 2X2
+Mario stock 1225,mario-body,1748.dat,1748,Bright Yellow,any,6527809,1225,,donor,"TILE 1X2, W/ 1/2 CIRCLE"
+Mario stock 1226,mario-body,30552.dat,30552,Bright Red,any,6547135,1226,,donor,FRIC/STUMP WITH CROSS HOLE
+Mario stock 1227,mario-body,24316.dat,24316,Reddish Brown,any,6135494,1227,,donor,"CROSS AXLE, 3 MODULE, W/ END STOP"
+Mario stock 1228,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1228,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1229,mario-body,78329.dat,78329,Bright Red,any,6371582,1229,,donor,PLATE 1X5
+Mario stock 1230,mario-body,32803.dat,32803,Bright Red,any,6442314,1230,,donor,"BRICK 2X2X2/3, INVERTED BOW"
+Mario stock 1231,mario-body,3020.dat,3020,Bright Red,any,302021,1231,,donor,PLATE 2X4
+Mario stock 1232,mario-body,20482.dat,20482,Bright Yellow,any,6527829,1232,,donor,PLATE 1X1 W/3.2 SHAFT/1.5 HOLE
+Mario stock 1233,mario-body,35459.dat,35459,Bright Red,any,6533766,1233,,donor,"TILE 1X3, INVERTED, W/ 3.2 HOLE"
+Mario stock 1234,mario-body,78329.dat,78329,Bright Red,any,6371582,1234,,donor,PLATE 1X5
+Mario stock 1235,mario-body,3623.dat,3623,Bright Red,any,362321,1235,,donor,PLATE 1X3
+Mario stock 1236,mario-body,3020.dat,3020,Bright Red,any,302021,1236,,donor,PLATE 2X4
+Mario stock 1237,mario-body,3623.dat,3623,Bright Red,any,362321,1237,,donor,PLATE 1X3
+Mario stock 1238,mario-body,3623.dat,3623,Black,any,362326,1238,,donor,PLATE 1X3
+Mario stock 1239,mario-body,37352.dat,37352,Bright Red,any,6252037,1239,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1240,mario-body,32803.dat,32803,Bright Red,any,6442314,1240,,donor,"BRICK 2X2X2/3, INVERTED BOW"
+Mario stock 1241,mario-body,54657.dat,54657,Bright Red,any,6267049,1241,,donor,PLATE 1X2 W/FORK/VERTICAL/END
+Mario stock 1242,mario-body,43093.dat,43093,Bright Blue,any,4206482,1242,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1243,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1243,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1244,mario-body,50950.dat,50950,Bright Blue,any,4543998,1244,,donor,BRICK W/BOW 1/3
+Mario stock 1245,mario-body,15712.dat,15712,Bright Blue,any,6344028,1245,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1246,mario-body,29120.dat,29120,Bright Blue,any,6172414,1246,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1247,mario-body,60478.dat,60478,Bright Red,any,4515365,1247,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1248,mario-body,50950.dat,50950,Bright Blue,any,4543998,1248,,donor,BRICK W/BOW 1/3
+Mario stock 1249,mario-body,35480.dat,35480,Medium Stone Grey,any,6248890,1249,,donor,"PLATE 1X2, ROUNDED, NO. 1"
+Mario stock 1250,mario-body,3024.dat,3024,Bright Red,any,302421,1250,,donor,PLATE 1X1
+Mario stock 1251,mario-body,5093.dat,5093,Bright Blue,any,6513909,1251,,donor,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+Mario stock 1252,mario-body,15712.dat,15712,Bright Blue,any,6344028,1252,,donor,PLATE 1X1 W. UP RIGHT HOLDER
+Mario stock 1253,mario-body,29119.dat,29119,Bright Blue,any,6172411,1253,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1254,mario-body,60478.dat,60478,Bright Red,any,4515365,1254,,donor,PLATE 1X2 W/SHAFT Ø3.2
+Mario stock 1256,mario-body,76797.dat,76797,Bright Blue,any,6441096,1256,,donor,1/4 SPHERE 3X3X1
+Mario stock 1257,mario-body,11211.dat,11211,Bright Red,any,6019155,1257,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1258,mario-body,5841.dat,5841,Bright Blue,any,6547143,1258,,donor,"BRICK, 1X2X1, BOW, W/ CUTOUT"
+Mario stock 1259,mario-body,6141.dat,6141,Bright Yellow,any,614124,1259,,donor,ROUND PLATE 1X1
+Mario stock 1260,mario-body,3623.dat,3623,Bright Red,any,362321,1260,,donor,PLATE 1X3
+Mario stock 1261,mario-body,50950.dat,50950,Bright Blue,any,4543998,1261,,donor,BRICK W/BOW 1/3
+Mario stock 1262,mario-body,3024.dat,3024,Bright Red,any,302421,1262,,donor,PLATE 1X1
+Mario stock 1263,mario-body,10928.dat,10928,Dark Stone Grey,any,6012451,1263,,donor,"GEAR WHEEL T=8, M=1"
+Mario stock 1264,mario-body,43093.dat,43093,Bright Blue,any,4206482,1264,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1265,mario-body,11477.dat,11477,Bright Blue,any,6055065,1265,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1266,mario-body,5095.dat,5095,Bright Blue,any,6507847,1266,,donor,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+Mario stock 1267,mario-body,3021.dat,3021,Dark Stone Grey,any,4211043,1267,,donor,PLATE 2X3
+Mario stock 1268,mario-body,15068.dat,15068,Bright Red,any,6105976,1268,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1269,mario-body,93606.dat,93606,Bright Blue,any,6429287,1269,,donor,BRICK W. BOW 2X4
+Mario stock 1270,mario-body,50950.dat,50950,Bright Blue,any,4543998,1270,,donor,BRICK W/BOW 1/3
+Mario stock 1271,mario-body,6141.dat,6141,Bright Yellow,any,614124,1271,,donor,ROUND PLATE 1X1
+Mario stock 1272,mario-body,3024.dat,3024,Bright Blue,any,302423,1272,,donor,PLATE 1X1
+Mario stock 1273,mario-body,3024.dat,3024,Bright Blue,any,302423,1273,,donor,PLATE 1X1
+Mario stock 1276,mario-body,5907.dat,5907,Bright Red,any,6547136,1276,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1277,mario-body,18677.dat,18677,Bright Red,any,6168634,1277,,donor,"PLATE 1x2 W. HORIZONTAL HOLE Ø4,85 REV."
+Mario stock 1278,mario-body,18677.dat,18677,Bright Red,any,6168634,1278,,donor,"PLATE 1x2 W. HORIZONTAL HOLE Ø4,85 REV."
+Mario stock 1279,mario-body,37352.dat,37352,Bright Red,any,6252037,1279,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1280,mario-body,5907.dat,5907,Bright Red,any,6547136,1280,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1283,mario-body,5907.dat,5907,Bright Red,any,6547136,1283,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1284,mario-body,5907.dat,5907,Bright Red,any,6547136,1284,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1285,mario-body,24201.dat,24201,Bright Red,any,6186398,1285,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 1286,mario-body,37352.dat,37352,Bright Red,any,6252037,1286,,donor,"BRICK 1X2, OUTSIDE HALF BOW"
+Mario stock 1287,mario-body,24201.dat,24201,Bright Red,any,6186398,1287,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 1288,mario-body,5907.dat,5907,Bright Red,any,6547136,1288,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1289,mario-body,5907.dat,5907,Bright Red,any,6547136,1289,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1290,mario-body,5907.dat,5907,Bright Red,any,6547136,1290,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1291,mario-body,5907.dat,5907,Bright Red,any,6547136,1291,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1292,mario-body,5907.dat,5907,Bright Red,any,6547136,1292,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1293,mario-body,5907.dat,5907,Bright Red,any,6547136,1293,,donor,"BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1"
+Mario stock 1303,mario-body,7126.dat,7126,Bright Red,any,6536991,1303,,donor,"BRICK 1X1X1, BOW"
+Mario stock 1304,mario-body,27925.dat,27925,Bright Blue,any,6194724,1304,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1305,mario-body,60474.dat,60474,Bright Blue,any,4581501,1305,,donor,PLATE 4X4 ROUND W. SNAP
+Mario stock 1306,mario-body,27925.dat,27925,Bright Blue,any,6194724,1306,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1307,mario-body,27925.dat,27925,Bright Blue,any,6194724,1307,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1308,mario-body,27925.dat,27925,Bright Blue,any,6194724,1308,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1336,mario-body,11477.dat,11477,Bright Blue,any,6055065,1336,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1337,mario-body,27925.dat,27925,Bright Blue,any,6194724,1337,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1338,mario-body,60474.dat,60474,Bright Blue,any,4581501,1338,,donor,PLATE 4X4 ROUND W. SNAP
+Mario stock 1339,mario-body,27925.dat,27925,Bright Blue,any,6194724,1339,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1340,mario-body,27925.dat,27925,Bright Blue,any,6194724,1340,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1341,mario-body,27925.dat,27925,Bright Blue,any,6194724,1341,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1342,mario-body,15456.dat,15456,Medium Stone Grey,any,6448319,1342,,donor,PLATE 2X2 W. BALL
+Mario stock 1343,mario-body,67329.dat,67329,Bright Blue,any,6378789,1343,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1344,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1344,,donor,PLATE 1X2
+Mario stock 1345,mario-body,60477.dat,60477,Bright Blue,any,6297327,1345,,donor,ROOF TILE 1X4X1
+Mario stock 1346,mario-body,3020.dat,3020,Brick Yellow,any,4114309,1346,,donor,PLATE 2X4
+Mario stock 1347,mario-body,3623.dat,3623,Black,any,362326,1347,,donor,PLATE 1X3
+Mario stock 1348,mario-body,26603.dat,26603,Bright Blue,any,6196596,1348,,donor,FLAT TILE 2X3
+Mario stock 1349,mario-body,79180.dat,79180,Black,any,6533639,1349,,donor,BRICK 1X2X1 1/3 W/ 2 PLATES 2X2
+Mario stock 1350,mario-body,32064a.dat,32064a,White,any,6178921,1350,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1351,mario-body,67329.dat,67329,Bright Blue,any,6378789,1351,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1352,mario-body,3021.dat,3021,Bright Blue,any,302123,1352,,donor,PLATE 2X3
+Mario stock 1353,mario-body,15068.dat,15068,Bright Blue,any,6116786,1353,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1354,mario-body,2431.dat,2431,Bright Blue,any,243123,1354,,donor,FLAT TILE 1X4
+Mario stock 1355,mario-body,60477.dat,60477,Bright Blue,any,6297327,1355,,donor,ROOF TILE 1X4X1
+Mario stock 1356,mario-body,67329.dat,67329,Bright Blue,any,6378789,1356,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1357,mario-body,3021.dat,3021,Bright Blue,any,302123,1357,,donor,PLATE 2X3
+Mario stock 1358,mario-body,2431.dat,2431,Bright Blue,any,243123,1358,,donor,FLAT TILE 1X4
+Mario stock 1359,mario-body,15068.dat,15068,Bright Blue,any,6116786,1359,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1360,mario-body,4519.dat,4519,Medium Stone Grey,any,4211815,1360,,donor,CROSS AXLE 3M
+Mario stock 1361,mario-body,32064a.dat,32064a,White,any,6178921,1361,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1362,mario-body,3022.dat,3022,Reddish Brown,any,4216695,1362,,donor,PLATE 2X2
+Mario stock 1363,mario-body,3004.dat,3004,Reddish Brown,any,4211149,1363,,donor,BRICK 1X2
+Mario stock 1364,mario-body,11211.dat,11211,Medium Nougat,any,6411587,1364,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1365,mario-body,67095.dat,67095,Medium Nougat,any,6326106,1365,,donor,"TILE 3X3, CIRCLE, NO. 1"
+Mario stock 1366,mario-body,3069a.dat,3069a,Reddish Brown,any,4211151,1366,,donor,FLAT TILE 1X2
+Mario stock 1367,mario-body,79491.dat,79491,Reddish Brown,any,6526059,1367,,donor,"PLATE 2X2, 1/4 CIRCLE, W/ CUT OUT"
+Mario stock 1368,mario-body,67810.dat,67810,Reddish Brown,any,6316450,1368,,donor,BRICK W/ BOW 2X2X1 1/3
+Mario stock 1369,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1369,,donor,PLATE 1X2
+Mario stock 1370,mario-body,44728.dat,44728,Reddish Brown,any,6117976,1370,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1371,mario-body,15068.dat,15068,Reddish Brown,any,6146858,1371,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1372,mario-body,5093.dat,5093,Bright Blue,any,6513909,1372,,donor,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+Mario stock 1373,mario-body,11477.dat,11477,Bright Blue,any,6055065,1373,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1374,mario-body,44728.dat,44728,Reddish Brown,any,6117976,1374,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1375,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1375,,donor,PLATE 1X2
+Mario stock 1376,mario-body,15068.dat,15068,Reddish Brown,any,6146858,1376,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1377,mario-body,67810.dat,67810,Reddish Brown,any,6316450,1377,,donor,BRICK W/ BOW 2X2X1 1/3
+Mario stock 1378,mario-body,79491.dat,79491,Reddish Brown,any,6526059,1378,,donor,"PLATE 2X2, 1/4 CIRCLE, W/ CUT OUT"
+Mario stock 1379,mario-body,29120.dat,29120,Bright Blue,any,6172414,1379,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1380,mario-body,11477.dat,11477,Bright Blue,any,6055065,1380,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1381,mario-body,5095.dat,5095,Bright Blue,any,6507847,1381,,donor,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+Mario stock 1382,mario-body,29119.dat,29119,Bright Blue,any,6172411,1382,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1383,mario-body,15068.dat,15068,Bright Blue,any,6116786,1383,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1384,mario-body,2420.dat,2420,Bright Blue,any,242023,1384,,donor,CORNER PLATE 1X2X2
+Mario stock 1385,mario-body,15068.dat,15068,Bright Blue,any,6116786,1385,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1386,mario-body,2420.dat,2420,Bright Blue,any,242023,1386,,donor,CORNER PLATE 1X2X2
+Mario stock 1388,mario-body,60475b.dat,60475b,Bright Red,any,6345429,1388,,donor,"BRICK 1X1 W/HOLDER, H0RIZONTAL"
+Mario stock 1389,mario-body,60475b.dat,60475b,Bright Red,any,6345429,1389,,donor,"BRICK 1X1 W/HOLDER, H0RIZONTAL"
+Mario stock 1390,mario-body,5852.dat,5852,Bright Red,any,6547139,1390,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1471,mario-body,85861.dat,85861,White,any,6168642,1471,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1472,mario-body,3023.dat,3023,White,any,302301,1472,,donor,PLATE 1X2
+Mario stock 1473,mario-body,79389.dat,79389,White,any,6442358,1473,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1474,mario-body,93273.dat,93273,White,any,6523151,1474,93273pr0027,donor,"PLATE W/ BOW 1X4X2/3, NO. 28"
+Mario stock 1475,mario-body,3024.dat,3024,White,any,302401,1475,,donor,PLATE 1X1
+Mario stock 1476,mario-body,79389.dat,79389,White,any,6442358,1476,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1477,mario-body,3023.dat,3023,White,any,302301,1477,,donor,PLATE 1X2
+Mario stock 1478,mario-body,3023.dat,3023,White,any,302301,1478,,donor,PLATE 1X2
+Mario stock 1479,mario-body,24246.dat,24246,White,any,6250591,1479,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1482,mario-body,87087.dat,87087,White,any,4558952,1482,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1483,mario-body,85861.dat,85861,White,any,6168642,1483,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1484,mario-body,87087.dat,87087,White,any,4558952,1484,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1485,mario-body,4304.dat,4304,Medium Stone Grey,any,6469440,1485,,donor,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+Mario stock 1486,mario-body,79389.dat,79389,White,any,6442358,1486,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1487,mario-body,11477.dat,11477,White,any,6034044,1487,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1488,mario-body,30136.dat,30136,Medium Stone Grey,any,4550325,1488,,donor,PALISADE BRICK 1X2
+Mario stock 1489,mario-body,85984.dat,85984,White,any,4547489,1489,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1490,mario-body,44728.dat,44728,White,any,6117940,1490,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1491,mario-body,3022.dat,3022,White,any,302201,1491,,donor,PLATE 2X2
+Mario stock 1492,mario-body,3023.dat,3023,White,any,302301,1492,,donor,PLATE 1X2
+Mario stock 1493,mario-body,6091.dat,6091,White,any,6285777,1493,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1494,mario-body,4070.dat,4070,White,any,407001,1494,,donor,ANGULAR BRICK 1X1
+Mario stock 1495,mario-body,11477.dat,11477,White,any,6034044,1495,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1496,mario-body,4032b.dat,4032,Brick Yellow,any,4140562,1496,,donor,PLATE 2X2 ROUND
+Mario stock 1497,mario-body,60474.dat,60474,White,any,4515347,1497,,donor,PLATE 4X4 ROUND W. SNAP
+Mario stock 1498,mario-body,27925.dat,27925,White,any,6172674,1498,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1499,mario-body,27925.dat,27925,White,any,6172674,1499,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1500,mario-body,27925.dat,27925,White,any,6172674,1500,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1501,mario-body,27925.dat,27925,White,any,6172674,1501,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1502,mario-body,43093.dat,43093,Bright Blue,any,4206482,1502,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1503,mario-body,4070.dat,4070,White,any,407001,1503,,donor,ANGULAR BRICK 1X1
+Mario stock 1504,mario-body,24246.dat,24246,White,any,6250591,1504,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1505,mario-body,26047.dat,26047,White,any,6174937,1505,,donor,PLATE 1X1 ROUND W/ 3.2 SHAFT
+Mario stock 1506,mario-body,6091.dat,6091,White,any,6285777,1506,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1507,mario-body,78258.dat,78258,Bright Red,any,6399645,1507,,donor,SHAFT 2M DIA. 3.2 W/ STOP
+Mario stock 1508,mario-body,29119.dat,29119,White,any,6213881,1508,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1509,mario-body,11477.dat,11477,White,any,6034044,1509,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1510,mario-body,11477.dat,11477,White,any,6034044,1510,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1511,mario-body,11477.dat,11477,White,any,6034044,1511,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1512,mario-body,48729b.dat,48729b,White,any,6439046,1512,,donor,STICK Ø 3.2 W/ HOLDER
+Mario stock 1513,mario-body,6091.dat,6091,White,any,6285777,1513,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1514,mario-body,6091.dat,6091,White,any,6285777,1514,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1515,mario-body,29120.dat,29120,White,any,6213880,1515,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1521,mario-body,7126.dat,7126,Bright Red,any,6536991,1521,,donor,"BRICK 1X1X1, BOW"
+Mario stock 1860,mario-body,5906.dat,5906,Bright Red,any,6547138,1860,,donor,"1/4 SPHERE 2X2X1 2/3, W/ CUTOUT, NO. 1"
+Mario stock 1861,mario-body,5852.dat,5852,Bright Red,any,6547139,1861,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1865,mario-body,85861.dat,85861,White,any,6168642,1865,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1866,mario-body,85861.dat,85861,White,any,6168642,1866,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1867,mario-body,85861.dat,85861,White,any,6168642,1867,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1868,mario-body,5906.dat,5906,Bright Red,any,6547138,1868,,donor,"1/4 SPHERE 2X2X1 2/3, W/ CUTOUT, NO. 1"
+Mario stock 1869,mario-body,3024.dat,3024,White,any,302401,1869,,donor,PLATE 1X1
+Mario stock 1870,mario-body,79389.dat,79389,White,any,6442358,1870,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1871,mario-body,93273.dat,93273,White,any,6523151,1871,93273pr0027,donor,"PLATE W/ BOW 1X4X2/3, NO. 28"
+Mario stock 1872,mario-body,6091.dat,6091,White,any,6285777,1872,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1873,mario-body,87087.dat,87087,White,any,4558952,1873,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1874,mario-body,11477.dat,11477,White,any,6034044,1874,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1875,mario-body,3022.dat,3022,White,any,302201,1875,,donor,PLATE 2X2
+Mario stock 1876,mario-body,44728.dat,44728,White,any,6117940,1876,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1877,mario-body,30136.dat,30136,Medium Stone Grey,any,4550325,1877,,donor,PALISADE BRICK 1X2
+Mario stock 1878,mario-body,4304.dat,4304,Medium Stone Grey,any,6469440,1878,,donor,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+Mario stock 1879,mario-body,3023.dat,3023,White,any,302301,1879,,donor,PLATE 1X2
+Mario stock 1880,mario-body,4032b.dat,4032,Brick Yellow,any,4140562,1880,,donor,PLATE 2X2 ROUND
+Mario stock 1881,mario-body,60474.dat,60474,White,any,4515347,1881,,donor,PLATE 4X4 ROUND W. SNAP
+Mario stock 1882,mario-body,27925.dat,27925,White,any,6172674,1882,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1883,mario-body,27925.dat,27925,White,any,6172674,1883,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1884,mario-body,27925.dat,27925,White,any,6172674,1884,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1885,mario-body,27925.dat,27925,White,any,6172674,1885,,donor,"TILE 2X2, W/ BOW"
+Mario stock 1886,mario-body,43093.dat,43093,Bright Blue,any,4206482,1886,,donor,CONN.BUSH W.FRIC./CROSSALE
+Mario stock 1887,mario-body,4070.dat,4070,White,any,407001,1887,,donor,ANGULAR BRICK 1X1
+Mario stock 1888,mario-body,4070.dat,4070,White,any,407001,1888,,donor,ANGULAR BRICK 1X1
+Mario stock 1889,mario-body,79389.dat,79389,White,any,6442358,1889,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1890,mario-body,85984.dat,85984,White,any,4547489,1890,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1891,mario-body,11477.dat,11477,White,any,6034044,1891,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1893,mario-body,79389.dat,79389,White,any,6442358,1893,,donor,"PLATE 1X1, W/ 1.5 PLATE 1X2, DOWNWARDS"
+Mario stock 1895,mario-body,87087.dat,87087,White,any,4558952,1895,,donor,BRICK 1X1 W. 1 KNOB
+Mario stock 1896,mario-body,85861.dat,85861,White,any,6168642,1896,,donor,PL.ROUND 1X1 W. THROUGHG. HOLE
+Mario stock 1897,mario-body,3023.dat,3023,White,any,302301,1897,,donor,PLATE 1X2
+Mario stock 1898,mario-body,24246.dat,24246,White,any,6250591,1898,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1899,mario-body,3023.dat,3023,White,any,302301,1899,,donor,PLATE 1X2
+Mario stock 1900,mario-body,3023.dat,3023,White,any,302301,1900,,donor,PLATE 1X2
+Mario stock 1901,mario-body,78258.dat,78258,Bright Red,any,6399645,1901,,donor,SHAFT 2M DIA. 3.2 W/ STOP
+Mario stock 1902,mario-body,6091.dat,6091,White,any,6285777,1902,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1903,mario-body,11477.dat,11477,White,any,6034044,1903,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1904,mario-body,29119.dat,29119,White,any,6213881,1904,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1905,mario-body,48729b.dat,48729b,White,any,6439046,1905,,donor,STICK Ø 3.2 W/ HOLDER
+Mario stock 1906,mario-body,24246.dat,24246,White,any,6250591,1906,,donor,"FLAT TILE 1X1, 1/2 CIRCLE"
+Mario stock 1907,mario-body,26047.dat,26047,White,any,6174937,1907,,donor,PLATE 1X1 ROUND W/ 3.2 SHAFT
+Mario stock 1908,mario-body,11477.dat,11477,White,any,6034044,1908,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1909,mario-body,6091.dat,6091,White,any,6285777,1909,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1910,mario-body,11477.dat,11477,White,any,6034044,1910,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1911,mario-body,6091.dat,6091,White,any,6285777,1911,,donor,"BRICK 1X1X1 1/3, W/ ARCH"
+Mario stock 1912,mario-body,29120.dat,29120,White,any,6213880,1912,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1923,mario-body,67329.dat,67329,Bright Blue,any,6378789,1923,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1924,mario-body,3021.dat,3021,Bright Blue,any,302123,1924,,donor,PLATE 2X3
+Mario stock 1925,mario-body,2431.dat,2431,Bright Blue,any,243123,1925,,donor,FLAT TILE 1X4
+Mario stock 1926,mario-body,3021.dat,3021,Bright Blue,any,302123,1926,,donor,PLATE 2X3
+Mario stock 1927,mario-body,15068.dat,15068,Bright Blue,any,6116786,1927,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1928,mario-body,15068.dat,15068,Bright Blue,any,6116786,1928,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1929,mario-body,67329.dat,67329,Bright Blue,any,6378789,1929,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1930,mario-body,32064a.dat,32064a,White,any,6178921,1930,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1931,mario-body,2431.dat,2431,Bright Blue,any,243123,1931,,donor,FLAT TILE 1X4
+Mario stock 1932,mario-body,26603.dat,26603,Bright Blue,any,6196596,1932,,donor,FLAT TILE 2X3
+Mario stock 1933,mario-body,79180.dat,79180,Black,any,6533639,1933,,donor,BRICK 1X2X1 1/3 W/ 2 PLATES 2X2
+Mario stock 1934,mario-body,67329.dat,67329,Bright Blue,any,6378789,1934,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1935,mario-body,3623.dat,3623,Black,any,362326,1935,,donor,PLATE 1X3
+Mario stock 1936,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1936,,donor,PLATE 1X2
+Mario stock 1937,mario-body,60477.dat,60477,Bright Blue,any,6297327,1937,,donor,ROOF TILE 1X4X1
+Mario stock 1938,mario-body,3020.dat,3020,Brick Yellow,any,4114309,1938,,donor,PLATE 2X4
+Mario stock 1939,mario-body,60477.dat,60477,Bright Blue,any,6297327,1939,,donor,ROOF TILE 1X4X1
+Mario stock 1940,mario-body,15456.dat,15456,Medium Stone Grey,any,6448319,1940,,donor,PLATE 2X2 W. BALL
+Mario stock 1941,mario-body,4519.dat,4519,Medium Stone Grey,any,4211815,1941,,donor,CROSS AXLE 3M
+Mario stock 1942,mario-body,32064a.dat,32064a,White,any,6178921,1942,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1943,mario-body,3022.dat,3022,Reddish Brown,any,4216695,1943,,donor,PLATE 2X2
+Mario stock 1944,mario-body,3004.dat,3004,Reddish Brown,any,4211149,1944,,donor,BRICK 1X2
+Mario stock 1945,mario-body,15068.dat,15068,Reddish Brown,any,6146858,1945,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1946,mario-body,44728.dat,44728,Reddish Brown,any,6117976,1946,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1947,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1947,,donor,PLATE 1X2
+Mario stock 1948,mario-body,11211.dat,11211,Medium Nougat,any,6411587,1948,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1949,mario-body,67095.dat,67095,Medium Nougat,any,6326106,1949,,donor,"TILE 3X3, CIRCLE, NO. 1"
+Mario stock 1950,mario-body,11477.dat,11477,Bright Blue,any,6055065,1950,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1951,mario-body,79491.dat,79491,Reddish Brown,any,6526059,1951,,donor,"PLATE 2X2, 1/4 CIRCLE, W/ CUT OUT"
+Mario stock 1952,mario-body,67810.dat,67810,Reddish Brown,any,6316450,1952,,donor,BRICK W/ BOW 2X2X1 1/3
+Mario stock 1953,mario-body,15068.dat,15068,Reddish Brown,any,6146858,1953,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1954,mario-body,3023.dat,3023,Reddish Brown,any,4211150,1954,,donor,PLATE 1X2
+Mario stock 1955,mario-body,44728.dat,44728,Reddish Brown,any,6117976,1955,,donor,ANGLE PLATE 1X2 / 2X2
+Mario stock 1956,mario-body,15068.dat,15068,Bright Blue,any,6116786,1956,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1957,mario-body,11477.dat,11477,Bright Blue,any,6055065,1957,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1958,mario-body,79491.dat,79491,Reddish Brown,any,6526059,1958,,donor,"PLATE 2X2, 1/4 CIRCLE, W/ CUT OUT"
+Mario stock 1959,mario-body,67810.dat,67810,Reddish Brown,any,6316450,1959,,donor,BRICK W/ BOW 2X2X1 1/3
+Mario stock 1960,mario-body,2420.dat,2420,Bright Blue,any,242023,1960,,donor,CORNER PLATE 1X2X2
+Mario stock 1961,mario-body,29119.dat,29119,Bright Blue,any,6172411,1961,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1962,mario-body,11477.dat,11477,Bright Blue,any,6055065,1962,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1963,mario-body,3069a.dat,3069a,Reddish Brown,any,4211151,1963,,donor,FLAT TILE 1X2
+Mario stock 1964,mario-body,29120.dat,29120,Bright Blue,any,6172414,1964,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1965,mario-body,5095.dat,5095,Bright Blue,any,6507847,1965,,donor,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+Mario stock 1966,mario-body,5093.dat,5093,Bright Blue,any,6513909,1966,,donor,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+Mario stock 1967,mario-body,2420.dat,2420,Bright Blue,any,242023,1967,,donor,CORNER PLATE 1X2X2
+Mario stock 1968,mario-body,15068.dat,15068,Bright Blue,any,6116786,1968,,donor,PLATE W. BOW  2X2X2/3
+Mario stock 1976,mario-body,24201.dat,24201,Bright Red,any,6186398,1976,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 1980,mario-body,24201.dat,24201,Bright Red,any,6186398,1980,,donor,"PLATE, W/ HALF BOW, INV. 1X2X2/3"
+Mario stock 1539,mario-cap,77844.dat,77844,Bright Red,any,6493105,1539,,donor,CORNER PLATE 1X3X3
+Mario stock 1567,mario-cap,32062.dat,32062,Bright Red,any,4142865,1567,,donor,2M CROSS AXLE W. GROOVE
+Mario stock 1574,mario-cap,3710.dat,3710,Bright Red,any,371021,1574,,donor,PLATE 1X4
+Mario stock 1600,mario-cap,3069a.dat,3069a,Bright Red,any,306921,1600,,donor,FLAT TILE 1X2
+Mario stock 1615,mario-cap,32062.dat,32062,Bright Red,any,4142865,1615,,donor,2M CROSS AXLE W. GROOVE
+Mario stock 1620,mario-cap,3069a.dat,3069a,Bright Red,any,306921,1620,,donor,FLAT TILE 1X2
+Mario stock 1621,mario-cap,77844.dat,77844,Bright Red,any,6493105,1621,,donor,CORNER PLATE 1X3X3
+Mario stock 1649,mario-cap,85984.dat,85984,Bright Red,any,4651524,1649,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1660,mario-cap,85984.dat,85984,Bright Red,any,4651524,1660,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1696,mario-cap,3023.dat,3023,Bright Red,any,302321,1696,,donor,PLATE 1X2
+Mario stock 1697,mario-cap,4162.dat,4162,Bright Red,any,416221,1697,,donor,FLAT TILE 1X8
+Mario stock 1698,mario-cap,3021.dat,3021,Bright Red,any,302121,1698,,donor,PLATE 2X3
+Mario stock 1699,mario-cap,3021.dat,3021,Bright Red,any,302121,1699,,donor,PLATE 2X3
+Mario stock 1700,mario-cap,3023.dat,3023,Bright Red,any,302321,1700,,donor,PLATE 1X2
+Mario stock 1701,mario-cap,3021.dat,3021,Bright Red,any,302121,1701,,donor,PLATE 2X3
+Mario stock 1702,mario-cap,67329.dat,67329,Bright Red,any,6542271,1702,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1703,mario-cap,22885.dat,22885,Brick Yellow,any,6214334,1703,,donor,BRICK 1X2X1 2/3 W/4 KNOBS
+Mario stock 1704,mario-cap,3573.dat,3573,Bright Red,any,6508117,1704,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1705,mario-cap,32952.dat,32952,White,any,6218841,1705,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1706,mario-cap,3021.dat,3021,Bright Red,any,302121,1706,,donor,PLATE 2X3
+Mario stock 1707,mario-cap,3573.dat,3573,Bright Red,any,6508117,1707,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1708,mario-cap,3573.dat,3573,Bright Red,any,6508117,1708,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1709,mario-cap,3573.dat,3573,Bright Red,any,6508117,1709,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1710,mario-cap,32952.dat,32952,White,any,6218841,1710,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1711,mario-cap,85984.dat,85984,Bright Red,any,4651524,1711,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1712,mario-cap,e6523150.dat,6957pb02,Bright Red,any,6523150,1712,6957pr0002,donor,"1/2 SPHERE 3X6, NO. 2"
+Mario stock 1713,mario-cap,32952.dat,32952,White,any,6218841,1713,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1714,mario-cap,3573.dat,3573,Bright Red,any,6508117,1714,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1715,mario-cap,85984.dat,85984,Bright Red,any,4651524,1715,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1716,mario-cap,3020.dat,3020,White,any,302001,1716,,donor,PLATE 2X4
+Mario stock 1717,mario-cap,32952.dat,32952,White,any,6218841,1717,,donor,"BRICK 1X1X1 2/3, W/ VERT. KNOBS"
+Mario stock 1718,mario-cap,3573.dat,3573,Bright Red,any,6508117,1718,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1719,mario-cap,32064a.dat,32064a,Black,any,6178922,1719,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1720,mario-cap,4519.dat,4519,Bright Yellow,any,6130007,1720,,donor,CROSS AXLE 3M
+Mario stock 1721,mario-cap,32064a.dat,32064a,Black,any,6178922,1721,,donor,BRICK 1X2 WITH CROSS HOLE
+Mario stock 1722,mario-cap,3022.dat,3022,Bright Yellowish Green,any,4537937,1722,,donor,PLATE 2X2
+Mario stock 1723,mario-cap,32013.dat,32013,Bright Yellowish Green,any,6332867,1723,,donor,"ANGLE ELEMENT, 0 DEGREES [1]"
+Mario stock 1724,mario-cap,3001.dat,3001,Black,any,300126,1724,,donor,BRICK 2X4
+Mario stock 1725,mario-cap,4477.dat,4477,Bright Red,any,447721,1725,,donor,PLATE 1X10
+Mario stock 1726,mario-cap,3070b.dat,3070b,Bright Red,any,307021,1726,,donor,FLAT TILE 1X1
+Mario stock 1727,mario-cap,3070b.dat,3070b,Bright Red,any,307021,1727,,donor,FLAT TILE 1X1
+Mario stock 1728,mario-cap,2431.dat,2431,Bright Yellow,any,243124,1728,,donor,FLAT TILE 1X4
+Mario stock 1729,mario-cap,3021.dat,3021,Bright Red,any,302121,1729,,donor,PLATE 2X3
+Mario stock 1730,mario-cap,3021.dat,3021,Brick Yellow,any,4118790,1730,,donor,PLATE 2X3
+Mario stock 1731,mario-cap,5274.dat,5274,Bright Red,any,6507856,1731,,donor,"SHELL 6X8X2, OUTSIDE BOW, W/ CUT OUT"
+Mario stock 1732,mario-cap,3069a.dat,3069a,Bright Red,any,306921,1732,,donor,FLAT TILE 1X2
+Mario stock 1733,mario-cap,3023.dat,3023,Bright Red,any,302321,1733,,donor,PLATE 1X2
+Mario stock 1734,mario-cap,4304.dat,4304,Black,any,6469445,1734,,donor,PLATE 2X2X2/3 W/ 2. HOR. KNOB
+Mario stock 1735,mario-cap,3022.dat,3022,Bright Yellowish Green,any,4537937,1735,,donor,PLATE 2X2
+Mario stock 1736,mario-cap,11211.dat,11211,Bright Yellowish Green,any,6208291,1736,,donor,BRICK 1X2 W. 2 KNOBS
+Mario stock 1737,mario-cap,67329.dat,67329,Bright Red,any,6542271,1737,,donor,"BRICK 1X2X1 2/3, W/ 8 KNOBS"
+Mario stock 1738,mario-cap,3021.dat,3021,Bright Red,any,302121,1738,,donor,PLATE 2X3
+Mario stock 1739,mario-cap,3021.dat,3021,Bright Red,any,302121,1739,,donor,PLATE 2X3
+Mario stock 1740,mario-cap,3573.dat,3573,Bright Red,any,6508117,1740,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1741,mario-cap,3573.dat,3573,Bright Red,any,6508117,1741,,donor,"BRICK 1X4X1 2/3, OUTSIDE HALF BOW"
+Mario stock 1742,mario-cap,22885.dat,22885,Brick Yellow,any,6214334,1742,,donor,BRICK 1X2X1 2/3 W/4 KNOBS
+Mario stock 1743,mario-cap,3024.dat,3024,Bright Red,any,302421,1743,,donor,PLATE 1X1
+Mario stock 1744,mario-cap,3024.dat,3024,Bright Red,any,302421,1744,,donor,PLATE 1X1
+Mario stock 1745,mario-cap,76797.dat,76797,Bright Red,any,6435045,1745,,donor,1/4 SPHERE 3X3X1
+Mario stock 1746,mario-cap,11153.dat,11153,Bright Red,any,6045937,1746,,donor,BRICK WITH BOW 1X4
+Mario stock 1747,mario-cap,5095.dat,5095,Bright Red,any,6507845,1747,,donor,"PLATE 2X2X2/3, HALF BOW, W/ CUT, LEFT"
+Mario stock 1748,mario-cap,29120.dat,29120,Bright Red,any,6177505,1748,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1749,mario-cap,50950.dat,50950,Bright Red,any,4251162,1749,,donor,BRICK W/BOW 1/3
+Mario stock 1750,mario-cap,5093.dat,5093,Bright Red,any,6513907,1750,,donor,"PLATE 2X2X2/3, HALF BOW W/ CUT, RIGHT"
+Mario stock 1751,mario-cap,99207.dat,99207,Bright Red,any,6001806,1751,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1752,mario-cap,3024.dat,3024,Bright Red,any,302421,1752,,donor,PLATE 1X1
+Mario stock 1753,mario-cap,29120.dat,29120,Bright Red,any,6177505,1753,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1754,mario-cap,5852.dat,5852,Bright Red,any,6547139,1754,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1755,mario-cap,29119.dat,29119,Bright Red,any,6177507,1755,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1756,mario-cap,85984.dat,85984,Bright Red,any,4651524,1756,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1757,mario-cap,85984.dat,85984,Bright Red,any,4651524,1757,,donor,"ROOF TILE 1 X 2 X 2/3, ABS"
+Mario stock 1759,mario-cap,3069a.dat,3069a,Bright Red,any,306921,1759,,donor,FLAT TILE 1X2
+Mario stock 1760,mario-cap,29119.dat,29119,Bright Red,any,6177507,1760,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1761,mario-cap,76797.dat,76797,Bright Red,any,6435045,1761,,donor,1/4 SPHERE 3X3X1
+Mario stock 1762,mario-cap,24309.dat,24309,Bright Red,any,6132210,1762,,donor,"BRICK, W/ HALF BOW 2X3, W/ CUT"
+Mario stock 1763,mario-cap,5852.dat,5852,Bright Red,any,6547139,1763,,donor,"BRICK, 2X2X2/3, 1/4 SPHERE, W/ CUTOUT"
+Mario stock 1764,mario-cap,73831.dat,73831,Medium Stone Grey,any,6421522,1764,,donor,"PLATE 2X3, W/ CUT OUT"
+Mario stock 1765,mario-cap,99207.dat,99207,Bright Red,any,6001806,1765,,donor,ANGULAR PLATE 1.5 BOT. 1X2 2/2
+Mario stock 1766,mario-cap,3024.dat,3024,Bright Red,any,302421,1766,,donor,PLATE 1X1
+Mario stock 1767,mario-cap,50950.dat,50950,Bright Red,any,4251162,1767,,donor,BRICK W/BOW 1/3
+Mario stock 1768,mario-cap,3023.dat,3023,Bright Red,any,302321,1768,,donor,PLATE 1X2
+Mario stock 1769,mario-cap,3023.dat,3023,Bright Red,any,302321,1769,,donor,PLATE 1X2
+Mario stock 1770,mario-cap,11153.dat,11153,Bright Red,any,6045937,1770,,donor,BRICK WITH BOW 1X4
+Mario stock 1771,mario-cap,73831.dat,73831,Medium Stone Grey,any,6421522,1771,,donor,"PLATE 2X3, W/ CUT OUT"
+Mario stock 1772,mario-cap,3623.dat,3623,Bright Red,any,362321,1772,,donor,PLATE 1X3
+Mario stock 1790,mario-cap,3623.dat,3623,Bright Red,any,362321,1790,,donor,PLATE 1X3
+Mario stock 1796,mario-cap,11477.dat,11477,Bright Red,any,6029946,1796,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1800,mario-cap,11477.dat,11477,Bright Red,any,6029946,1800,,donor,PLATE W. BOW 1X2X2/3
+Mario stock 1809,mario-cap,11153.dat,11153,Bright Red,any,6045937,1809,,donor,BRICK WITH BOW 1X4
+Mario stock 1827,mario-cap,29120.dat,29120,Bright Red,any,6177505,1827,,donor,"LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Mario stock 1846,mario-cap,29119.dat,29119,Bright Red,any,6177507,1846,,donor,"RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT"
+Blue wraparound bumper,hood,3033.dat,3033,Bright Blue,7,,,,BrickLink,Plate  6 x 10
+Red bonnet deck,hood,3032.dat,3032,Bright Red,5,303221,,,donor,PLATE 4X6
+Red nose tip deck,hood,3020.dat,3020,Bright Red,5,302021,,,donor,PLATE 2X4
+White curved bonnet shoulder -1,hood,93273.dat,93273,White,1,,,,BrickLink,Slope Brick Curved  4 x  1 Double
+Red bonnet cheek foot -1,hood,3001.dat,3001,Bright Red,5,,,,BrickLink,Brick  2 x  4
+Curve of red hood -1,hood,42918.dat,42918,Bright Red,5,6321762,,,donor,"BRICK 2X8,OUTSIDE BOW,W/ CUT OUT,NO. 1"
+White curved bonnet shoulder 1,hood,93273.dat,93273,White,1,,,,BrickLink,Slope Brick Curved  4 x  1 Double
+Red bonnet cheek foot 1,hood,3001.dat,3001,Bright Red,5,,,,BrickLink,Brick  2 x  4
+Curve of red hood 1,hood,42918.dat,42918,Bright Red,5,6321762,,,donor,"BRICK 2X8,OUTSIDE BOW,W/ CUT OUT,NO. 1"
+Red lift for badge,hood,3001.dat,3001,Bright Red,5,,,,BrickLink,Brick  2 x  4
+Upper red badge bed,hood,3001.dat,3001,Bright Red,5,,,,BrickLink,Brick  2 x  4
+left blue pod undertray,left-pod,3035.dat,3035,Bright Blue,7,,,,BrickLink,Plate  4 x  8
+left blue sill floor,left-pod,3035.dat,3035,Bright Blue,7,,,,BrickLink,Plate  4 x  8
+left blue panel bottom stripe,left-pod,3009.dat,3009,Bright Blue,7,,,,BrickLink,Brick  1 x  6
+left white panel belt line,left-pod,3009.dat,3009,White,1,,,,BrickLink,Brick  1 x  6
+left black pod inner wall,left-pod,3001.dat,3001,Black,11,,,,BrickLink,Brick  2 x  4
+left black pod rear wall,left-pod,3001.dat,3001,Black,11,,,,BrickLink,Brick  2 x  4
+left red cover subframe,left-pod,3035.dat,3035,Bright Red,5,,,,BrickLink,Plate  4 x  8
+left red curved cover,left-pod,42918.dat,42918,Bright Red,5,,,,BrickLink,Slope Brick Curved  8 x  2
+left red trailing edge,left-pod,11477.dat,11477,Bright Red,5,,,,BrickLink,Slope Brick Curved  2 x  1
+left red leading edge,left-pod,11477.dat,11477,Bright Red,5,,,,BrickLink,Slope Brick Curved  2 x  1
+left exhaust dock deck,rear-engine,3032.dat,3032,Black,11,,,,BrickLink,Plate  4 x  6
+Exhaust black outer collar left,rear-engine,98100.dat,98100,Black,11,,,,BrickLink,Cone  2 x  2 Truncated
+Exhaust metallic aft barrel left,rear-engine,3941.dat,3941,Silver Metallic,95,,,,BrickLink,Brick  2 x  2 Round without Reinforcement
+Exhaust yellow bezel left,rear-engine,4032a.dat,4032,Bright Yellow,3,,,,BrickLink,Plate  2 x  2 Round with Axlehole
+Exhaust dark outlet left,rear-engine,4150.dat,4150,Black,11,,,,BrickLink,Tile  2 x  2 Round with Cross Underside Stud
+right exhaust dock deck,rear-engine,3032.dat,3032,Black,11,,,,BrickLink,Plate  4 x  6
+Exhaust black outer collar right,rear-engine,98100.dat,98100,Black,11,,,,BrickLink,Cone  2 x  2 Truncated
+Exhaust metallic aft barrel right,rear-engine,3941.dat,3941,Silver Metallic,95,,,,BrickLink,Brick  2 x  2 Round without Reinforcement
+Exhaust yellow bezel right,rear-engine,4032a.dat,4032,Bright Yellow,3,,,,BrickLink,Plate  2 x  2 Round with Axlehole
+Exhaust dark outlet right,rear-engine,4150.dat,4150,Black,11,,,,BrickLink,Tile  2 x  2 Round with Cross Underside Stud
+Rear black engine deck,rear-engine,3029.dat,3029,Black,11,,,,BrickLink,Plate  4 x 12
+Dark curved engine cover -30,rear-engine,61068.dat,61068,Black,11,,,,BrickLink,Slope Brick Curved  2 x  4 without Underside Studs
+Dark curved engine cover 50,rear-engine,61068.dat,61068,Black,11,,,,BrickLink,Slope Brick Curved  2 x  4 without Underside Studs
+Engine rail silver inset,rear-engine,2431.dat,2431,Silver Metallic,95,,,,BrickLink,Tile  1 x  4 with Groove
+right blue pod undertray,right-pod,3035.dat,3035,Bright Blue,7,,,,BrickLink,Plate  4 x  8
+right blue sill floor,right-pod,3035.dat,3035,Bright Blue,7,,,,BrickLink,Plate  4 x  8
+right blue panel bottom stripe,right-pod,3009.dat,3009,Bright Blue,7,,,,BrickLink,Brick  1 x  6
+right white panel belt line,right-pod,3009.dat,3009,White,1,,,,BrickLink,Brick  1 x  6
+right black pod inner wall,right-pod,3001.dat,3001,Black,11,,,,BrickLink,Brick  2 x  4
+right black pod rear wall,right-pod,3001.dat,3001,Black,11,,,,BrickLink,Brick  2 x  4
+right red cover subframe,right-pod,3035.dat,3035,Bright Red,5,,,,BrickLink,Plate  4 x  8
+right red curved cover,right-pod,42918.dat,42918,Bright Red,5,,,,BrickLink,Slope Brick Curved  8 x  2
+right red trailing edge,right-pod,11477.dat,11477,Bright Red,5,,,,BrickLink,Slope Brick Curved  2 x  1
+right red leading edge,right-pod,11477.dat,11477,Bright Red,5,,,,BrickLink,Slope Brick Curved  2 x  1
+Column offset jumper,cockpit,15573.dat,15573,Dark Stone Grey,any,,,,BrickLink,"Plate  1 x  2 with Groove with 1 Centre Stud, without Understud"
+Column backing -86,cockpit,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+Column backing -110,cockpit,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+Column backing -134,cockpit,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+Column perforated anchor,cockpit,6541.dat,6541,Black,11,,,,BrickLink,Technic Brick  1 x  1 with Hole
+Decorative column anchor pin,cockpit,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+Column keyed sleeve,cockpit,6536.dat,6536,Dark Stone Grey,any,,,,BrickLink,Technic Cross Block 1 x 2 (Axle/Pin)
+One-piece steering wheel axle,cockpit,3737.dat,3737,Black,11,,,,BrickLink,Technic Axle 10
+Fairing motor pin -200,motor-fairing,61332.dat,2780,Black,11,6279875,,,donor,CONNECTOR PEG W. FRICTION
+Fairing top beam -200,motor-fairing,32523.dat,32523,Bright Red,5,,,,BrickLink,Technic Beam  3
+Fairing stud pin -200,motor-fairing,89678.dat,89678,Black,11,,,,BrickLink,Technic Pin  1/2 with Friction
+Fairing motor pin -160,motor-fairing,61332.dat,2780,Black,11,6279875,,,donor,CONNECTOR PEG W. FRICTION
+Fairing top beam -160,motor-fairing,32523.dat,32523,Bright Red,5,,,,BrickLink,Technic Beam  3
+Fairing stud pin -160,motor-fairing,89678.dat,89678,Black,11,,,,BrickLink,Technic Pin  1/2 with Friction
+Open back fairing cap,motor-fairing,3020.dat,3020,Bright Red,5,302021,,,donor,PLATE 2X4
+Fascia downward bracket,motor-fairing,44728.dat,44728,Bright Red,5,,,,BrickLink,Bracket  1 x  2 -  2 x  2 Down
+Steering fascia red panel,motor-fairing,3035.dat,3035,Bright Red,5,,,,BrickLink,Plate  4 x  8
+drive-left motor,drive-left,t1190c01.dat,,Medium Stone Grey,any,,,,electronics,| BuWizz Electric Motor
+drive-left motor rail -40,drive-left,40490.dat,40490,Dark Stone Grey,any,4645730,,,donor,TECHNIC 9M BEAM
+drive-left gearbox cage rail -40,drive-left,32525.dat,32525,Black,any,6029578,,,donor,TECHNIC 11M BEAM
+drive-left motor pin -40/0,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin -40/1,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin -40/2,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin -40/3,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor rail 40,drive-left,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+drive-left gearbox cage rail 40,drive-left,32278.dat,32278,Dark Stone Grey,any,,,,BrickLink,Technic Beam 15
+drive-left motor pin 40/0,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin 40/1,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin 40/2,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor pin 40/3,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left motor cage exit rail,drive-left,32316.dat,32316,Dark Stone Grey,any,4210686,,,donor,TECHNIC 5M BEAM
+drive-left cage exit pin 160,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left cage exit pin 180,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left cage exit pin 220,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left bearing rail 160,drive-left,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+drive-left bearing rail 200,drive-left,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+drive-left outer bearing T,drive-left,60484.dat,60484,Black,any,,,,BrickLink,Technic Beam  3 x  3 T-shaped
+drive-left outer bearing vertical spacer,drive-left,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+drive-left upper bearing web,drive-left,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+drive-left outer bearing round pin,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left outer bearing brace pin,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left outer bearing brace lower pin,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left outer bearing inner web pin,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left rear gearbox cross tie spacer,drive-left,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+drive-left gearbox rear cross tie -160,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left gearbox rear cross tie -140,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left box vertical web 40,drive-left,32316.dat,32316,Dark Stone Grey,any,4210686,,,donor,TECHNIC 5M BEAM
+drive-left web pin -40/40,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left web pin 40/40,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left gearbox front cross tie 40,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left box vertical web 60,drive-left,32316.dat,32316,Dark Stone Grey,any,4210686,,,donor,TECHNIC 5M BEAM
+drive-left web pin -40/60,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left web pin 40/60,drive-left,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-left gearbox front cross tie 60,drive-left,42924.dat,6558,Bright Blue,any,6299413,,,donor,CONNECTOR PEG W. FRICTION 3M
+drive-left input axle,drive-left,3706.dat,3706,Black,any,,,,BrickLink,Technic Axle  6
+drive-left input thrust inner,drive-left,32123b.dat,4265c,Bright Yellow,any,6271167,,,donor,1/2 BUSH
+drive-left pinion,drive-left,10928.dat,10928,Dark Stone Grey,any,,,,BrickLink,Technic Gear  8 Tooth Reinforced
+drive-left input outer collar,drive-left,32123b.dat,4265c,Bright Yellow,any,6271167,,,donor,1/2 BUSH
+drive-left wheel axle,drive-left,3708.dat,3708,Black,any,,,,BrickLink,Technic Axle 12
+drive-left wheel inner collar,drive-left,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-left driven gear,drive-left,3648b.dat,3648,Dark Stone Grey,any,,,,BrickLink,Technic Gear 24 Tooth with Single Axle Hole
+drive-left wheel outer collar,drive-left,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-left wheel cap thrust collar,drive-left,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+drive-left rim,drive-left,15038.dat,15038,Black,any,6284703,,,donor,RIM Ø 56 X 34
+drive-left tyre,drive-left,44771.dat,44771,Black,any,6062225,,,donor,"TYRE LOW WIDE Ø68,8 X 36"
+drive-left rear hubcap adapter,drive-left,6143.dat,3941,Dark Stone Grey,any,4249139,,,donor,BRICK Ø16 W. CROSS
+drive-right motor,drive-right,t1190c01.dat,,Medium Stone Grey,any,,,,electronics,| BuWizz Electric Motor
+drive-right motor rail -40,drive-right,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+drive-right gearbox cage rail -40,drive-right,32525.dat,32525,Black,any,6029578,,,donor,TECHNIC 11M BEAM
+drive-right motor pin -40/0,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin -40/1,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin -40/2,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin -40/3,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor rail 40,drive-right,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+drive-right gearbox cage rail 40,drive-right,32278.dat,32278,Dark Stone Grey,any,,,,BrickLink,Technic Beam 15
+drive-right motor pin 40/0,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin 40/1,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin 40/2,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor pin 40/3,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right motor cage exit rail,drive-right,32316.dat,32316,Dark Stone Grey,any,4210686,,,donor,TECHNIC 5M BEAM
+drive-right cage exit pin 160,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right cage exit pin 180,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right cage exit pin 220,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right bearing rail 160,drive-right,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+drive-right bearing rail 200,drive-right,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+drive-right outer bearing T,drive-right,60484.dat,60484,Black,any,,,,BrickLink,Technic Beam  3 x  3 T-shaped
+drive-right outer bearing vertical spacer,drive-right,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+drive-right upper bearing web,drive-right,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+drive-right outer bearing round pin,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right outer bearing brace pin,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right outer bearing brace lower pin,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right outer bearing inner web pin,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right rear gearbox cross tie spacer,drive-right,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+drive-right gearbox rear cross tie -160,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right gearbox rear cross tie -140,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right box vertical web 40,drive-right,32316.dat,32316,Black,any,4142135,,,donor,TECHNIC 5M BEAM
+drive-right web pin -40/40,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right web pin 40/40,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right gearbox front cross tie 40,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right box vertical web 60,drive-right,32316.dat,32316,Black,any,4142135,,,donor,TECHNIC 5M BEAM
+drive-right web pin -40/60,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right web pin 40/60,drive-right,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+drive-right gearbox front cross tie 60,drive-right,42924.dat,6558,Bright Blue,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+drive-right input axle,drive-right,3706.dat,3706,Black,any,,,,BrickLink,Technic Axle  6
+drive-right input thrust inner,drive-right,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-right pinion,drive-right,10928.dat,10928,Dark Stone Grey,any,,,,BrickLink,Technic Gear  8 Tooth Reinforced
+drive-right input outer collar,drive-right,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-right wheel axle,drive-right,3708.dat,3708,Black,any,,,,BrickLink,Technic Axle 12
+drive-right wheel inner collar,drive-right,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-right driven gear,drive-right,3648b.dat,3648,Dark Stone Grey,any,,,,BrickLink,Technic Gear 24 Tooth with Single Axle Hole
+drive-right wheel outer collar,drive-right,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+drive-right wheel cap thrust collar,drive-right,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+drive-right rim,drive-right,15038.dat,15038,Black,any,6284703,,,donor,RIM Ø 56 X 34
+drive-right tyre,drive-right,44771.dat,44771,Black,any,6062225,,,donor,"TYRE LOW WIDE Ø68,8 X 36"
+drive-right rear hubcap adapter,drive-right,6143.dat,3941,Dark Stone Grey,any,4249139,,,donor,BRICK Ø16 W. CROSS
+longitudinal rail -1,technic-chassis,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+upper side rail -1,technic-chassis,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+90-degree rear chassis joint -1,technic-chassis,39793.dat,39793,Dark Stone Grey,any,,,,BrickLink,Technic Connector Block  3 x  3 with  9 Perpendicular Holes
+rear chassis face pin -1/200,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+rear chassis face pin -1/240,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+lower chassis joint pin -1/220,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+longitudinal rail 1,technic-chassis,41239.dat,41239,Black,any,,,,BrickLink,Technic Beam 13
+upper side rail 1,technic-chassis,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+90-degree rear chassis joint 1,technic-chassis,39793.dat,39793,Dark Stone Grey,any,,,,BrickLink,Technic Connector Block  3 x  3 with  9 Perpendicular Holes
+rear chassis face pin 1/200,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+rear chassis face pin 1/240,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+lower chassis joint pin 1/220,technic-chassis,61332.dat,2780,Black,any,6279875,,,donor,CONNECTOR PEG W. FRICTION
+rear chassis tie -1/240,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+mid rail splice pin -1/280,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+mid rail splice pin -1/320,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+forward cross tie pin -1/400,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+forward cross tie pin -1/440,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+rear chassis tie 1/240,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+mid rail splice pin 1/280,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+mid rail splice pin 1/320,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+forward cross tie pin 1/400,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+forward cross tie pin 1/440,technic-chassis,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+pinned middle cross tie 400,technic-chassis,32525.dat,32525,Dark Stone Grey,any,,,,BrickLink,Technic Beam 11
+pinned middle cross tie 440,technic-chassis,32525.dat,32525,Dark Stone Grey,any,,,,BrickLink,Technic Beam 11
+crossbar -40,front-frame,32278.dat,32278,Dark Stone Grey,any,,,,BrickLink,Technic Beam 15
+left end bearing -20,front-frame,32316.dat,32316,Black,any,4142135,,,donor,TECHNIC 5M BEAM
+left end bearing 20,front-frame,32316.dat,32316,White,any,4249021,,,donor,TECHNIC 5M BEAM
+crossbox through-pin -1/100,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+crossbox through-pin -1/140,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+left stop carrier,front-frame,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+left stop carrier through-pin,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+left hard stop,front-frame,18654.dat,18654,Dark Stone Grey,any,6100030,,,donor,BEAM 1X1
+left stop carrier pin,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+right end bearing -20,front-frame,32316.dat,32316,Black,any,4142135,,,donor,TECHNIC 5M BEAM
+right end bearing 20,front-frame,32316.dat,32316,White,any,4249021,,,donor,TECHNIC 5M BEAM
+crossbox through-pin 1/100,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+crossbox through-pin 1/140,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+right stop carrier,front-frame,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+right stop carrier through-pin,front-frame,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+right hard stop,front-frame,18654.dat,18654,Dark Stone Grey,any,6100030,,,donor,BEAM 1X1
+right stop carrier pin,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+front outboard sandwich spacer -1,front-frame,18654.dat,18654,Dark Stone Grey,any,6100030,,,donor,BEAM 1X1
+front outboard sandwich spacer 1,front-frame,18654.dat,18654,Dark Stone Grey,any,6100030,,,donor,BEAM 1X1
+removable nose mount beam,front-frame,40490.dat,40490,Dark Stone Grey,any,,,,BrickLink,Technic Beam  9
+nose extension -80,front-frame,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+nose extension rear pin -80,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+nose extension front pin -80,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+nose extension 80,front-frame,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+nose extension rear pin 80,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+nose extension front pin 80,front-frame,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+left knuckle,front-steering,42003.dat,42003,Dark Stone Grey,any,,,,BrickLink,Technic Cross Block 1 x 3 (Axle/Pin/Pin)
+left kingpin,front-steering,3737.dat,3737,Black,any,,,,BrickLink,Technic Axle 10
+left lower kingpin bush,front-steering,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+left crank lower spacer -40,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left crank lower spacer -60,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left crank upper spacer -100,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left crank upper spacer -120,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left spindle,front-steering,44294.dat,44294,Bright Yellow,any,6130009,,,donor,CROSS AXLE 7M
+left spindle inner collar,front-steering,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+left spindle inner spacer,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left original rim,front-steering,56908.dat,56908,Black,any,6276858,,,donor,"RIM WIDE 43,2X26 W/ 6 HOL.Ø 4.8"
+left original tyre,front-steering,41897.dat,41897,Black,any,6518574,,,donor,TYRE LOW WIDE Ø56 X 28
+left outer thrust collar,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+left hubcap adapter,front-steering,6143.dat,3941,Dark Stone Grey,any,4249139,,,donor,BRICK Ø16 W. CROSS
+left keyed arm -85,front-steering,32056.dat,32056,Dark Stone Grey,any,6271814,,,donor,"TECHNIC LEVER 3X3M, 90°"
+left keyed arm -75,front-steering,32056.dat,32056,Dark Stone Grey,any,6271814,,,donor,"TECHNIC LEVER 3X3M, 90°"
+tie pivot left,front-steering,3673.dat,3673,Bright Yellow,any,6331822,,,donor,CONNECTOR PEG
+right knuckle,front-steering,42003.dat,42003,Dark Stone Grey,any,,,,BrickLink,Technic Cross Block 1 x 3 (Axle/Pin/Pin)
+right kingpin,front-steering,44294.dat,44294,Bright Yellow,any,6130009,,,donor,CROSS AXLE 7M
+right lower kingpin bush,front-steering,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+right crank lower spacer -40,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+right crank lower spacer -60,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+right upper kingpin bush,front-steering,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+right spindle,front-steering,44294.dat,44294,Black,any,,,,BrickLink,Technic Axle  7
+right spindle inner collar,front-steering,32123b.dat,4265c,Medium Stone Grey,any,,,,BrickLink,Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced
+right spindle inner spacer,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+right original rim,front-steering,56908.dat,56908,Black,any,6276858,,,donor,"RIM WIDE 43,2X26 W/ 6 HOL.Ø 4.8"
+right original tyre,front-steering,41897.dat,41897,Black,any,6518574,,,donor,TYRE LOW WIDE Ø56 X 28
+right outer thrust collar,front-steering,3713.dat,3713,Medium Stone Grey,any,,,,BrickLink,Technic Bush with Two Flanges
+right hubcap adapter,front-steering,6143.dat,3941,Dark Stone Grey,any,4249139,,,donor,BRICK Ø16 W. CROSS
+right keyed arm -85,front-steering,32056.dat,32056,Dark Stone Grey,any,6271814,,,donor,"TECHNIC LEVER 3X3M, 90°"
+right keyed arm -75,front-steering,32056.dat,32056,Dark Stone Grey,any,6271814,,,donor,"TECHNIC LEVER 3X3M, 90°"
+tie pivot right,front-steering,3673.dat,3673,Bright Yellow,any,6331822,,,donor,CONNECTOR PEG
+tie extension left,front-steering,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+tie splice left 120,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+tie splice left 140,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+tie extension right,front-steering,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+tie splice right 120,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+tie splice right 140,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+tie backbone,front-steering,32278.dat,32278,Dark Stone Grey,any,,,,BrickLink,Technic Beam 15
+motor tower crossbar -60,front-steering,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+motor tower crossbar -80,front-steering,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+motor tower crossbar -100,front-steering,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+motor tower crossbar -120,front-steering,32316.dat,32316,Dark Stone Grey,any,,,,BrickLink,Technic Beam  5
+motor face bridge,front-steering,32525.dat,32525,Dark Stone Grey,any,,,,BrickLink,Technic Beam 11
+motor tower pin -40/-60,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+motor tower pin -20/-60,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+motor tower pin 0/-100,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+motor tower pin 20/-100,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+motor tower pin -60/-120,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+motor tower pin -40/-120,front-steering,42924.dat,6558,Medium Stone Grey,any,,,,BrickLink,Technic Pin Long with Friction Type 2
+88013 motor,front-steering,22169.dat,bb0959c01,Dark Stone Grey,any,,,,electronics,Electric Control+ L Motor
+motor face pin -200,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+motor face pin -160,front-steering,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+removable 6x4 seat deck,hub-and-seat,3032.dat,3032,Medium Stone Grey,any,4211404,,,donor,PLATE 4X6
+seat transverse studded plate,hub-and-seat,3029.dat,3029,Dark Stone Grey,any,,,,BrickLink,Plate  4 x 12
+left setback plate,hub-and-seat,3032.dat,3032,Medium Stone Grey,any,4211404,,,donor,PLATE 4X6
+right setback plate,hub-and-seat,3795.dat,3795,Black,any,379526,,,donor,PLATE 2X6
+seat half pin -1/220,hub-and-seat,89678.dat,89678,Bright Red,any,6378120,,,donor,4.85 BUSH FRICTION W/ KNOB
+seat post -1/220,hub-and-seat,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+seat shim -1/220/-42,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat shim -1/220/-50,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat half pin -1/260,hub-and-seat,89678.dat,89678,Bright Red,any,6378120,,,donor,4.85 BUSH FRICTION W/ KNOB
+seat post -1/260,hub-and-seat,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+seat shim -1/260/-42,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat shim -1/260/-50,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat half pin 1/220,hub-and-seat,89678.dat,89678,Bright Red,any,6378120,,,donor,4.85 BUSH FRICTION W/ KNOB
+seat post 1/220,hub-and-seat,3005.dat,3005,White,any,300501,,,donor,BRICK 1X1
+seat shim 1/220/-42,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat shim 1/220/-50,hub-and-seat,3024.dat,3024,Bright Red,any,302421,,,donor,PLATE 1X1
+seat half pin 1/260,hub-and-seat,89678.dat,89678,Bright Red,any,6378120,,,donor,4.85 BUSH FRICTION W/ KNOB
+seat post 1/260,hub-and-seat,3005.dat,3005,White,any,,,,BrickLink,Brick  1 x  1
+seat shim 1/260/-42,hub-and-seat,3024.dat,3024,White,any,302401,,,donor,PLATE 1X1
+seat shim 1/260/-50,hub-and-seat,3024.dat,3024,Bright Red,any,302421,,,donor,PLATE 1X1
+BuWizz hub,hub-and-seat,t1116c01.dat,,Black,any,,,,electronics,| BuWizz 3.0 Pro Hub with 4 Powered Up and 2 Power Functions Ports
+hub vertical dock -1/180,hub-and-seat,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+hub pin -1/180,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub rear fork -1,hub-and-seat,32523.dat,32523,Dark Stone Grey,any,,,,BrickLink,Technic Beam  3
+hub rear integrated pin -1,hub-and-seat,15100.dat,15100,Dark Stone Grey,any,,,,BrickLink,Technic Pin with Friction with Perpendicular Pin Hole Type 1
+hub rear fork pin -1,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub rear rail pin -1,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub vertical dock -1/340,hub-and-seat,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+hub pin -1/340,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub right-angle dock -1/340,hub-and-seat,39793.dat,39793,Dark Stone Grey,any,,,,BrickLink,Technic Connector Block  3 x  3 with  9 Perpendicular Holes
+hub dock lower pin -1/340,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+controller rail anchor -1/360,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub vertical dock 1/180,hub-and-seat,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+hub pin 1/180,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub rear fork 1,hub-and-seat,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+hub rear integrated pin 1,hub-and-seat,15100.dat,15100,Dark Stone Grey,any,,,,BrickLink,Technic Pin with Friction with Perpendicular Pin Hole Type 1
+hub rear fork pin 1,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub rear rail pin 1,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub vertical dock 1/340,hub-and-seat,43857.dat,43857,Dark Stone Grey,any,,,,BrickLink,Technic Beam  2
+hub pin 1/340,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+hub right-angle dock 1/340,hub-and-seat,39793.dat,39793,Dark Stone Grey,any,,,,BrickLink,Technic Connector Block  3 x  3 with  9 Perpendicular Holes
+hub dock lower pin 1/340,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+controller rail anchor 1/360,hub-and-seat,61332.dat,2780,Black,any,,,,BrickLink,Technic Pin with Friction Type 2
+nose stud pin -40,retained-bodywork,4274.dat,4274,Medium Stone Grey,any,4211483,,,donor,CONNECTOR PEG W. KNOB
+nose stud pin 0,retained-bodywork,4274.dat,4274,Medium Stone Grey,any,4211483,,,donor,CONNECTOR PEG W. KNOB
+nose stud pin 40,retained-bodywork,4274.dat,4274,Medium Stone Grey,any,4211483,,,donor,CONNECTOR PEG W. KNOB
+nose lower donor layer,retained-bodywork,3035.dat,3035,Medium Stone Grey,any,4211407,,,donor,PLATE 4X8
+pod saddle stud pin -1/300,body-panels,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction
+pod saddle -1/300,body-panels,3022.dat,3022,Bright Red,any,302221,,,donor,PLATE 2X2
+pod saddle stud pin -1/340,body-panels,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction
+pod saddle -1/340,body-panels,3022.dat,3022,Bright Red,any,302221,,,donor,PLATE 2X2
+pod saddle stud pin 1/300,body-panels,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction
+pod saddle 1/300,body-panels,3022.dat,3022,Brick Yellow,any,4114084,,,donor,PLATE 2X2
+pod saddle stud pin 1/340,body-panels,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction
+pod saddle 1/340,body-panels,3022.dat,3022,Brick Yellow,any,4114084,,,donor,PLATE 2X2
+Engine platform integrated pin left,rear-engine-docks,15100.dat,15100,Black,any,,,,BrickLink,Technic Pin with Friction with Perpendicular Pin Hole Type 1
+Engine platform stud pin left,rear-engine-docks,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction
+Engine platform integrated pin right,rear-engine-docks,15100.dat,15100,Black,any,,,,BrickLink,Technic Pin with Friction with Perpendicular Pin Hole Type 1
+Engine platform stud pin right,rear-engine-docks,89678.dat,89678,Black,any,,,,BrickLink,Technic Pin  1/2 with Friction

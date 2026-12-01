@@ -56,7 +56,7 @@ class Renderer:
             colors[color_codes == code] = np.array(rgb) / 255
         return np.concatenate(faces), colors
 
-    def save(self, positions, path, forward, up, title):
+    def save(self, positions, path, forward, up, title, *, annotate=None):
         faces, colors = self.scene(positions)
         forward = np.asarray(forward, dtype=float)
         forward /= np.linalg.norm(forward)
@@ -88,6 +88,12 @@ class Renderer:
         draw = ImageDraw.Draw(image)
         draw.rectangle((0, 0, width, 34), fill=(23, 36, 52))
         draw.text((15, 10), title, fill=(255, 255, 255))
+        if annotate is not None:
+            def project(point):
+                x, y, _ = np.asarray(point) @ camera.T - (high + low) / 2
+                return width / 2 + x * height / scale, height / 2 + .0325 * height - y * height / scale
+
+            annotate(draw, project)
         image.save(path, optimize=True)
         vertices.release()
         buffer.release()
