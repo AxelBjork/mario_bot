@@ -1,0 +1,10 @@
+{
+  "fixture_placements": 105,
+  "tested_poses": 33,
+  "max_linkage_closure_error_mm": 0.0,
+  "rack_z_drift_mm": 0.0,
+  "ujoint_yoke_vs_yoke_clashes": 0,
+  "rack_vs_pinion_mesh_clashes": 0,
+  "ujoint_bend_deg": 44.33,
+  "standalone_fixture_passed": true
+}

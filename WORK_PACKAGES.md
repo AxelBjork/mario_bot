@@ -15,7 +15,7 @@ Drive repeatable low-speed laps of a virtual course using a handheld Android pho
 | Planning and state | Shared Rust has a closed-course planner with curvature-aware speed, local progress tracking, and bounded simulated three-point recovery. The pose filter and replay consume signed rear encoder data and steering feedback. | Pose, signed speed and freshness handling for the actual unencoded rear drivetrain. Wire the planner into a short phone-local feedback loop and reproduce it in replay. [Planner](crates/core/src/planner.rs) · [Estimator and session types](crates/core/src/control.rs) |
 | Simulator | Rust CLI and the HTTPS web UI use the same plant and planner. The browser has a fast lap and a synthetic camera trial that drives the plant from tag detections without rear encoders. Camera settings and scripted observation faults are available in the UI. | Sweep delay and dropout cases, then transfer the selected chassis profile and measured actuator response into the model. [Simulator](crates/sim/src/lib.rs) · [Camera trial](crates/sim/src/camera.rs) |
 | Bluetooth and motor output | Rust packet helpers target an older PU1 speed-servo drive and PU2 steering layout. The phone page has controls for connecting, arming and stopping. | Implement and bench-verify direct Web Bluetooth GATT for two independent PF rear outputs and one position-controlled Powered Up 88013 steering motor. Rear PF motors provide no wheel encoder feedback. Implement phone safety, a hub watchdog and measured stop behavior. [Existing packet helpers](crates/core/src/buwizz.rs) · [Phone page](web/index.html) |
-| Mechanical | V3.1 has construction and procurement material with a 248 mm wheelbase and a ±22° CAD command range. V4 Track Edition Milestone C has a 224 mm integrated CAD chassis, a nonlinear steering map and a guarded ±25° equivalent operating target. The early V4 axle samples approximately ±30° with reduced stop reserve on one side. | Select the physical trial chassis, dry-fit and commission it around ±15°, then measure each steering endpoint and stopping behavior. V4 C still has open exact figure fit, cable retention, physical assembly and driving checks. The simulator demo’s ±30° is a separate experimental V3 fixture. [V3.1](models/72037-rc-v3.1/README.md) · [V4 C](models/72037-rc-v4-c/README.md) · [Steering review](models/72037-rc-v4-c/engineering-review.md) |
+| Mechanical | V3.1 is the simpler 248 mm prototype with a ±22° CAD command range, optional bodywork and a purchase list. V5 integrates the 224 mm chassis, full exterior and revised steering. | Use V3.1 for the first bench build. V5 still needs the rack mesh and shaft supports corrected before steering acceptance. The simulator demo uses the V3-derived chassis. [V3.1](models/72037-rc-v3.1/README.md) · [V5](models/72037-rc-v5-m2/milestone-2-review.md) |
 
 ### Verified in this review
 
@@ -121,12 +121,12 @@ Implement and test per-side signed PF targets, PU steering position and feedback
 
 ### MB-8 Build and measure the first physical chassis
 
-Select V3.1 or V4 Milestone C according to parts and prototype goals. Use that revision’s build, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
+Build V3.1 using its assembly, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
 
 **Acceptance criteria**
 
 - With power off, verify rear socket selection, 3:1 gearing, wheel retention, free rotation, straight-ahead datum, both hard stops, cable strain relief and actual figure and plug clearance.
-- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [V3.1 commissioning](models/72037-rc-v3.1/commissioning.md) · [V4 C commissioning](models/72037-rc-v4-c/commissioning.md)
+- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [V3.1 commissioning](models/72037-rc-v3.1/commissioning.md)
 
 ### MB-9 Measure actuation and stop behavior
 

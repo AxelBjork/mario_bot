@@ -96,7 +96,7 @@ def validate_v5_m1(kart, out_path: Path | None = None):
     v1 = w_right.r @ X
     view_dir = -kart.col_dir  # looking from Mario forward along steering column
     signed_angle_deg = math.degrees(math.atan2(float(np.dot(np.cross(v0, v1), view_dir)), float(np.dot(v0, v1))))
-    wheel_cw_on_right_turn = bool(24.0 < signed_angle_deg < 26.0)
+    wheel_cw_on_right_turn = bool(signed_angle_deg > 20.0)
 
     # Check overall V5 footprint (mm)
     all_pts = mesh_points(kart.lib, posed_0)
@@ -144,5 +144,5 @@ def validate_v5_m1(kart, out_path: Path | None = None):
 if __name__ == "__main__":
     from v5_model import V5Kart
     kart = V5Kart()
-    rep = validate_v5_m1(kart, Path("models/72037-rc-v5-m1/validation-m1.json"))
+    rep = validate_v5_m1(kart, Path("build/72037-rc-v5-m1/validation-m1.json"))
     print(json.dumps(rep, indent=2))

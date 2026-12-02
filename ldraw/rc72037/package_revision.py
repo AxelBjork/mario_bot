@@ -66,7 +66,7 @@ def pack(library, reports, archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", type=Path, default=ROOT / "build/ldraw/library/ldraw")
-    parser.add_argument("--reports", type=Path, default=ROOT / "models/72037-rc-v2")
+    parser.add_argument("--reports", type=Path, default=ROOT / "build/72037-rc-v2")
     parser.add_argument("--archive", type=Path, default=ROOT / "build/72037-rc-revision-review.zip")
     args = parser.parse_args()
     pack(Library(args.library), args.reports, args.archive)

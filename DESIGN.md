@@ -85,48 +85,15 @@ The current software prototype uses a kinematic model and bounded-curvature rece
 | Android phone, desktop, and Wi-Fi | Available |
 | ArUco track anchors and kart marker | To print |
 
-### 72037 rolling chassis
-
-The [RC assembly](models/72037-rc/72037-rc.mpd) uses two independent 8:24 spur reductions, each between two bearing towers. The low central BuWizz hub sits under a removable 6×4 deck matching the bottom plate of the stock Mario assembly. The front axle uses two kingpins and a parallel-steering tie bar powered by the 88013. The conversion retains the original wheel, tire, hubcap and nose badge parts and uses a replacement floor, seat mount, and body trim. Manual operation uses the BuWizz app. The simulator and odometry still rely on drive encoder data.
-
-On 2026-11-30, the Python checks used official LDraw meshes to test pin and axle seats, keyed phase, fitted spur gears and distinct drive shafts. Both gear pairs completed a 181-sample sweep through one tooth period at a 40 LDU center distance. The steering sweep sampled 66 poses between modeled hard stops at approximately ±16.13°. The initial command limit is ±13°. The 208 mm wheelbase and 68.8 mm nominal rear tire imply a loaded motor speed of about 1,157–2,313 rpm for the 5–10 km/h target. No loaded speed, steering torque, or stopping distance has been measured. [Validation report](models/72037-rc/validation.json)
-
-Physical work starts with clamping and play checks on the raised chassis. Verify Mario’s fit and retention, forward and reverse axle and hubcap retention, cable routing, connector and charging access, center calibration and remote stop behavior. Then record vehicle mass, wheel loads, steering range, port current, motor temperature and speed on a level surface. The report records the modeled Mario mounting surface and the pending whole-figure clearance check. [Construction sequence](models/72037-rc/construction.html)
-
-### Pinned Technic chassis revision
-
-V2 retains the two independent drives and puts the gears in pinned cages at 16 mm centre distance. The three rear bearing stations span 24 mm, with 16 mm from the outer support to the stock tyre centre. The chassis uses longitudinal rails and pinned transverse members. The original steering and both rear transmissions can be reviewed in the [prototype comparison](models/72037-rc-v2/CHANGELOG.md).
-
-The horizontal 88013 drives a short rack and two equal tie rods. The equivalent angle is approximately ±25° at the command limits. The nominal mounting position shows modeled tooth contact between the steering rack and pinion. The two rear ratios completed full-rotation CAD checks. Mario foot clearance remains open because the figure is represented by padded estimates around the original base. The charging and power-button approaches clear the modeled chassis with the removable seat top lifted. Verified CAD measurements, mass and bearing-load estimates, and the unresolved bench checks are in the [8:24 validation report](models/72037-rc-v2/8-24/validation.json) and [12:20 validation report](models/72037-rc-v2/12-20/validation.json).
-
-### Active V3 donor-first conversion
-
-V3 retains V2's reinforced rear cages and uses a fixed 8T/24T reduction on the rear drives. The front uses three equal 40 LDU arms and one translating tie bar. The direct linkage removes the V2 steering gear intersection. Omitting the two skids also clears both front kingpin splice collisions without shortening the structural pins. The model extends the wheelbase to 248 mm and adds a detachable donor nose.
-
-V3 allocates all 795 Mario pieces and all twelve original wheel components before the remaining donor inventory. The CAD model includes partial lower-figure references and separate pose envelopes. The final parts list is pending exact figure clearance and confirmation of the selected rearward motor sockets on actual hardware. Bench commissioning starts with low PWM, independent motor direction and hand-tested steering stops. The [V3 decision report](models/72037-rc-v3/engineering-decisions.md) records the historical alternatives and the [commissioning checklist](models/72037-rc-v3/commissioning.md) records the test sequence.
-
 ### V3.1 physical prototype release
 
 V3.1 freezes the V3 drivetrain and direct steering geometry. Four donor 6541 Technic bricks replace the upper seat-column bricks and preserve both modeled seat load paths. The mechanical purchase list drops to 167 pieces across 22 lines, with the 88013 listed separately under electronics. Official LDraw inspection and the published motor photograph agree that the selected rounded-end socket is rearward on both mounted drive units. The [digital report](models/72037-rc-v3.1/validation.json) records the preserved ±22° command range, 10.402 mm nominal clearance and completed model checks.
 
 Physical assembly and driving remain pending. Start with both rear wheels raised, confirm the slower output on each actual motor and verify steering at approximately ±15° before the first floor run. Complete the bare-chassis checks before the stock Mario dry-fit and the optional donor bodywork trials. Record hardware results in an independent [commissioning record](models/72037-rc-v3.1/commissioning-record.template.json). [V3.1 assembly and purchasing package](models/72037-rc-v3.1/README.md)
 
-### V4 Track Edition
+### V5 integrated design
 
-The prototype axle uses double-supported kingpins, two inward-pointing keyed steering arms, a lapped tie beam and direct drive from an 88013. The sampled CAD command is ±30° equivalent. Asymmetric mechanical stops leave 11.03° and 3.08° of motor reserve and require neutral trim on the bench. Wheel-spin and spindle mating checks use the donor rims, tyres and yellow covers. Geometry tests and physical observations remain separate. [Axle design review](models/72037-rc-v4/engineering-decisions.md)
-
-Milestone C integrates the 224 mm layout with a mechanically pinned chassis, lowered controller and removable rearward seat. The original wheels, fixed 3:1 gearboxes and direct-link axle remain. The adapted exterior clears the sampled steering sweep. A validated CAD cable corridor runs to the controller, with USB-C and power-button access after the seat and exhaust wings are lifted. [Integrated engineering review](models/72037-rc-v4-c/engineering-review.md)
-
-The operating steering limit is ±25° equivalent to preserve at least 6° of motor travel before either mechanical stop. Initial physical calibration uses ±15° equivalent around true straight ahead. The nonlinear transfer drives the simulated servo in motor-angle coordinates. The remaining release gates cover exact stock figure geometry, actual cable routing and restraint, physical assembly and low-speed driving. [Integrated validation](models/72037-rc-v4-c/validation.json)
-
-
-The [V4 product integration candidate](models/72037-rc-v4-product/README.md)
-uses the same guarded front axle and rear drive cages. The stock reference
-contains 1,972 explicit donor placements. The product contains all 795 Mario
-placements and splits the hood, side pods, motor fascia, cockpit and rear deck
-for assembly and service. The source conversion leaves stock cap registration,
-several print projections and internal figure contacts open under the digital
-acceptance criteria. Bench assembly and driving are separate release steps.
+V5 retains the 224 mm wheelbase and two independent 3:1 rear drives. The bodywork surrounds a horizontal 88013 and a proposed guided-rack steering system. The model includes all 795 Mario pieces and removable service modules. The 8T pinion falls at least 0.62 mm short of the rack teeth, and three modeled shaft supports have perpendicular bores. Those issues block steering acceptance. Physical assembly, calibration and driving remain open. [V5 review](models/72037-rc-v5-m2/milestone-2-review.md) · [Historical CAD and review tags](models/README.md)
 
 ## Open decisions
 

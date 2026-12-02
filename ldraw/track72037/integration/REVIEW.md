@@ -36,7 +36,7 @@ python3 -m venv .venv
 .venv/bin/python ldraw/track72037/integration/generate_integrated.py --zip build/72037-v4-track-review.zip
 .venv/bin/python -m unittest discover -s ldraw/track72037/integration
 cargo test --locked -p kart-sim
-cargo run --locked -q -p kart-sim -- track-study models/72037-rc-v4-c/physics-config.json build/v4-driving.json
+cargo run --locked -q -p kart-sim -- track-study ldraw/baselines/v4-c/physics-config.json build/v4-driving.json
 ```
 
 With a full library, also run the existing baseline and axle suites with

@@ -177,7 +177,7 @@ running temperature and cable restraint require physical tests.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library",type=Path,default=ROOT/"build/ldraw/library/ldraw")
-    parser.add_argument("--output",type=Path,default=ROOT/VEHICLE)
+    parser.add_argument("--output",type=Path,default=ROOT/"build"/VEHICLE.name)
     parser.add_argument("--zip",type=Path)
     parser.add_argument("--skip-simulation",action="store_true")
     parser.add_argument("--with-tests",action="store_true")

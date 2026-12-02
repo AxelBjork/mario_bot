@@ -339,12 +339,12 @@ def classify_stock_parts(parts_raw, parts_kart, mario, cap):
     }
     column_ids = set(range(1294, 1303))
     exhaust_ids = set(range(872, 901))
-    hood_ids = (set(range(1393, 1471)) - {1398, 1399}) | {17, 18, 19, 20, 48}
-    # Include white side trim on hood (L22..39, L54..75, L1860..1864, L1913..1920)
+    hood_ids = set(range(1406, 1471)) | {10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 46, 47, 48, 49, 50, 51, 52, 53, 84, 1974}
+    # Include white side trim on hood (L22..39, L54..75, L1860..1864)
     hood_trim_ids = {
         i for i in parts_kart
         if i not in mario and (
-            22 <= i <= 39 or 54 <= i <= 75 or 1860 <= i <= 1864 or 1913 <= i <= 1920
+            22 <= i <= 39 or 54 <= i <= 75 or 1860 <= i <= 1864
         )
     }
     hood_all = (hood_ids | hood_trim_ids) & set(parts_kart)
@@ -474,7 +474,7 @@ def export_stock_reference(out_dir: Path):
 
 
 if __name__ == "__main__":
-    out = Path("models/72037-rc-v5-m1")
+    out = Path("build/72037-rc-v5-m1")
     lib, kart_parts, records, mario, sections, decomp = export_stock_reference(out)
     print("Exported stock reference. Subassembly counts:")
     for k, v in sections.items():

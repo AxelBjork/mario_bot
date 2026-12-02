@@ -15,7 +15,7 @@ TRACK=HERE.parent
 BASE=TRACK.parent/"rc72037"
 ROOT=HERE.parents[2]
 BASELINE=ROOT/"models/72037-rc-v3.1"
-MILESTONE=ROOT/"models/72037-rc-v4-c"
+MILESTONE=ROOT/"ldraw/baselines/v4-c"
 MODEL_ROOT=Path("models/72037-rc-v4-product")
 sys.path[:0]=[str(HERE),str(TRACK),str(TRACK/"integration"),str(BASE)]
 
@@ -179,7 +179,7 @@ def pack(out,target,library,seeds):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library",type=Path,default=ROOT/"build/ldraw/library/ldraw")
-    parser.add_argument("--output",type=Path,default=ROOT/MODEL_ROOT)
+    parser.add_argument("--output",type=Path,default=ROOT/"build"/MODEL_ROOT.name)
     parser.add_argument("--zip",type=Path)
     parser.add_argument("--with-tests", action="store_true")
     args=parser.parse_args()

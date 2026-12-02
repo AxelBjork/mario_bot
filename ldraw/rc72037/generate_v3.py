@@ -22,7 +22,7 @@ from v3 import DonorKart
 from v3_inventory import Allocation, baseline_metrics, catalog
 from v3_validate import report
 
-OUTPUT = ROOT / "models/72037-rc-v3"
+OUTPUT = ROOT / "build/72037-rc-v3"
 
 
 def editable(parts, path, title):
@@ -203,7 +203,7 @@ def package(kart, out, archive, reference, fixture_parts, *,
                   if p.suffix in (".py", ".md", ".csv", ".txt", ".html")
                   or p.name.endswith(".template.json")})
     for name in ("model-bom.csv", "additional-parts.csv"):
-        files[Path("models/72037-rc-v2/8-24")/name] = reference.with_name(name)
+        files[Path("ldraw/baselines/v2-8-24")/name] = reference.with_name(name)
     seeds = {"22169c01.dat", "58124c01.dat", "23816a.dat", "32270.dat", "3590.dat"}
     for rows in (*fixture_parts, kart.flat(), Kart(kart.lib).flat(), TechnicKart(kart.lib).flat()):
         seeds.update(p.part for p in rows)
@@ -228,7 +228,7 @@ def main():
     parser.add_argument("--library", type=Path, default=ROOT / "build/ldraw/library/ldraw")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--baseline", type=Path,
-                        default=ROOT / "models/72037-rc-v2/8-24/additional-parts.csv")
+                        default=ROOT / "ldraw/baselines/v2-8-24/additional-parts.csv")
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--no-render", action="store_true")
     parser.add_argument("--run-tests", action="store_true")

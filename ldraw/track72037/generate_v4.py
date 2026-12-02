@@ -23,7 +23,7 @@ from vehicle_layout import layouts
 from plots import steering_plots
 from steering_validation import report
 
-OUTPUT = ROOT / "models/72037-rc-v4"
+OUTPUT = ROOT / "build/72037-rc-v4"
 MPD = "front-axle.mpd"
 
 

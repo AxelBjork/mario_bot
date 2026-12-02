@@ -221,6 +221,6 @@ def run_concept_study(out_dir: Path):
 
 
 if __name__ == "__main__":
-    out = Path("models/72037-rc-v5-m1")
+    out = Path("build/72037-rc-v5-m1")
     rep = run_concept_study(out)
     print(json.dumps({k: rep[k] for k in ("concept_a", "concept_b", "selected_concept")}, indent=2))

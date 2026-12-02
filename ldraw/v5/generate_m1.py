@@ -14,7 +14,7 @@ from product_model import ProductKart
 from reference_model import read_stock, seated_pose
 
 
-OUT_DIR = Path("models/72037-rc-v5-m1")
+OUT_DIR = Path("build/72037-rc-v5-m1")
 
 
 def render_v4_product_front3q(lib, stock_sections, out_path: Path, anchor):

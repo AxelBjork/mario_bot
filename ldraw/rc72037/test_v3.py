@@ -67,7 +67,7 @@ class V3Tests(unittest.TestCase):
             self.assertGreaterEqual(allocated.remaining[element], 0)
         self.assertEqual(sum(allocated.metrics()["donor_by_assembly"].values()),
                          allocated.metrics()["donor_reused"])
-        old = baseline_metrics(ROOT / "models/72037-rc-v2/8-24/additional-parts.csv")
+        old = baseline_metrics(ROOT / "ldraw/baselines/v2-8-24/additional-parts.csv")
         self.assertLess(allocated.metrics()["additional_lego_pieces"], old["additional_lego_pieces"])
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)

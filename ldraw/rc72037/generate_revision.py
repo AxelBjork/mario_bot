@@ -68,7 +68,7 @@ def render_model(kart, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", type=Path, default=ROOT / "build/ldraw/library/ldraw")
-    parser.add_argument("--output", type=Path, default=ROOT / "models/72037-rc-v2")
+    parser.add_argument("--output", type=Path, default=ROOT / "build/72037-rc-v2")
     parser.add_argument("--ratio", choices=["all", *RATIOS], default="all")
     parser.add_argument("--steering-step", type=float, default=.5)
     parser.add_argument("--gear-step", type=float, default=6.)
