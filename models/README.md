@@ -1,23 +1,19 @@
 # LEGO 72037 models
 
-- [V3.1 prototype](72037-rc-v3.1/README.md) is the simpler chassis for bench assembly. Its bodywork is optional.
-- [V5 Milestone 2](72037-rc-v5-m2/milestone-2-review.md) is the active integrated design. Its steering still has CAD blockers and `build_ready=false`.
+- [Integrated kart](kart/review.md) is the active bodywork and steering design. The rack mesh and shaft supports still block steering acceptance. Physical build status remains open.
+- [Bench prototype](prototype/README.md) is the simpler donor-first chassis, with optional bodywork and a reconciled purchase list.
 
-Update the active V5 model and its parametric source in the same commit.
-Use Git commits or tags for review snapshots. Renders, PDFs and raw simulation
-traces are local build outputs. [Generator setup](../ldraw/README.md)
+Use Git commits for model revisions. The two directories identify distinct
+assemblies and are stable as their designs change. Update the CAD and its
+parametric source together. [Rebuild the models and review files](../ldraw/README.md)
 
-## Historical reviews
+## Historical files
 
-| Git tag | Files at that revision |
-| --- | --- |
-| `72037-pre-v5` (`c4c2d64`) | Initial layout, V2, V3, V4 axle, V4 Milestone C and V4 Product, including construction PDF source |
-| `72037-v5-m1` (`780e54d`) | V5 Milestone 1 CAD, review and its recorded source snapshot |
-
-Use a separate worktree to inspect an earlier model or regenerate its artifacts.
-The commit IDs also work when the corresponding tags are unavailable locally.
+Inspect an old package in a separate worktree. The older assembly PDF can be
+regenerated from the original source and inputs at `c4c2d64`. The earlier
+integrated concept is at `780e54d`. Both commits document the original working
+names for their model folders and tools.
 
 ```sh
-git worktree add --detach ../mario_bot-v4-review 72037-pre-v5
-git worktree add --detach ../mario_bot-v5-m1-review 72037-v5-m1
+git worktree add --detach ../mario-bot-archive c4c2d64
 ```

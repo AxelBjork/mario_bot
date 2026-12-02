@@ -41,7 +41,7 @@ pub struct SimulationCourse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub anchors: Option<Vec<Pixel>>,
     pub lane_width: f64,
-    /// Optional V3 physics overrides. Omission retains legacy rig geometry.
+    /// Optional physics overrides. Omission retains legacy rig geometry.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub physics: Option<PhysicsConfig>,
 }

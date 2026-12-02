@@ -55,9 +55,9 @@ pub fn track_study(
     ];
     let mut runs = Vec::new();
     for (name, config) in [
-        ("v3_1_shared", baseline),
-        ("v4_shared", candidate),
-        ("v4_open_loop", compensated),
+        ("bench_reference_shared", baseline),
+        ("candidate_shared", candidate),
+        ("candidate_open_loop", compensated),
     ] {
         config.validate()?;
         let results: Vec<_> = cases

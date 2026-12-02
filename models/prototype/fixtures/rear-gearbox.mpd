@@ -1,0 +1,104 @@
+0 FILE rear-gearbox.ldr
+0 Bench prototype right 3:1 gearbox; mirror left from full model
+0 BFC CERTIFY CCW
+0 // drive-right motor
+1 71 80 0 0 0 0 1 0 -1 0 1 0 0 t1190c01.dat
+0 // drive-right motor rail -40
+1 72 140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right gearbox cage rail -40
+1 72 160 -40 40 0 1 0 -1 0 0 0 0 1 32525.dat
+0 // drive-right motor pin -40/0
+1 1 140 -40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/1
+1 1 140 -40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/2
+1 1 140 -40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin -40/3
+1 1 140 -40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor rail 40
+1 72 140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right gearbox cage rail 40
+1 72 160 40 80 0 1 0 -1 0 0 0 0 1 32278.dat
+0 // drive-right motor pin 40/0
+1 1 140 40 0 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/1
+1 1 140 40 20 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/2
+1 1 140 40 100 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor pin 40/3
+1 1 140 40 120 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right motor cage exit rail
+1 72 140 40 200 0 1 0 -1 0 0 0 0 1 32316.dat
+0 // drive-right cage exit pin 160
+1 0 150 40 160 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right cage exit pin 180
+1 0 150 40 180 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right cage exit pin 220
+1 0 150 40 220 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right bearing rail 160
+1 0 160 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-right bearing rail 200
+1 0 200 0 -60 0 1 0 -1 0 0 0 0 1 41239.dat
+0 // drive-right outer bearing T
+1 0 220 -40 -60 0 1 0 0 0 1 1 0 0 60484.dat
+0 // drive-right outer bearing vertical spacer
+1 72 200 -30 -60 0 1 0 0 0 1 1 0 0 43857.dat
+0 // drive-right upper bearing web
+1 72 180 -40 -40 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-right outer bearing round pin
+1 0 210 0 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right outer bearing brace pin
+1 1 200 -40 -60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right outer bearing brace lower pin
+1 0 210 -20 -60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right outer bearing inner web pin
+1 0 170 -40 -40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right rear gearbox cross tie spacer
+1 72 180 0 -160 0 1 0 -1 0 0 0 0 1 32523.dat
+0 // drive-right gearbox rear cross tie -160
+1 1 180 0 -160 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right gearbox rear cross tie -140
+1 1 180 0 -140 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right box vertical web 40
+1 0 180 0 40 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right web pin -40/40
+1 0 170 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right web pin 40/40
+1 0 170 40 40 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right gearbox front cross tie 40
+1 1 180 0 40 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right box vertical web 60
+1 0 180 0 60 0 1 0 0 0 1 1 0 0 32316.dat
+0 // drive-right web pin -40/60
+1 0 170 -40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right web pin 40/60
+1 0 170 40 60 1 0 0 0 1 0 0 0 1 61332.dat
+0 // drive-right gearbox front cross tie 60
+1 1 180 0 60 1 0 0 0 1 0 0 0 1 42924.dat
+0 // drive-right input axle
+1 0 180 0 -40 1 0 0 0 1 0 0 0 1 3706.dat
+0 // drive-right input thrust inner
+1 71 145 0 -40 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // drive-right pinion
+1 72 180 0 -40 0 0 1 0 1 0 -1 0 0 10928.dat
+0 // drive-right input outer collar
+1 71 235 0 -40 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // drive-right wheel axle
+1 0 204.5 0 -80 1 0 0 0 0.9914449 -0.1305262 0 0.1305262 0.9914449 3708.dat
+0 // drive-right wheel inner collar
+1 71 145 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right driven gear
+1 72 180 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3648b.dat
+0 // drive-right wheel outer collar
+1 71 235 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 32123b.dat
+0 // drive-right wheel cap thrust collar
+1 71 290 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 3713.dat
+0 // drive-right rim
+1 0 263 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 15038.dat
+0 // drive-right tyre
+1 256 260 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 44771.dat
+0 // drive-right rear hubcap adapter
+1 72 324 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 6143.dat
+0 // drive-right stock rear hubcap (plain CAD geometry)
+1 14 332 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 44375b.dat
+0 NOFILE

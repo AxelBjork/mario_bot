@@ -13,9 +13,14 @@ const runTrack = byId('run-track');
 const limitsPanel = byId('planner-limits');
 const resetLimits = byId('reset-limits');
 const limitFields = [
-  { key: 'speed_mps', input: byId('speed-limit'), rangeLabel: byId('speed-limit-range'), decimals: 2 },
-  { key: 'corner_accel_g', input: byId('cornering-limit'), rangeLabel: byId('cornering-limit-range'), decimals: 3 },
-];
+  { key: 'speed_mps', name: 'speed-limit', decimals: 2, unit: 'm/s' },
+  { key: 'corner_accel_g', name: 'cornering-limit', decimals: 3, unit: 'g' },
+].map(field => ({
+  ...field,
+  input: byId(field.name),
+  reading: byId(field.name + '-value'),
+  rangeLabel: byId(field.name + '-range'),
+}));
 const coverage = byId('camera-coverage');
 const svgNamespace = 'http://www.w3.org/2000/svg';
 
@@ -104,8 +109,9 @@ function fitMap() {
   const scaleDistance = niceScale(68 * metresPerPixel);
   byId('scale-label').textContent = Number(scaleDistance.toPrecision(2)) + ' m';
   byId('scale-bar').style.width = (scaleDistance / metresPerPixel) + 'px';
+  const hitRadius = matchMedia('(pointer: coarse)').matches ? 17 : 12;
   for (const control of controls) {
-    control.hit.setAttribute('r', 12 * metresPerPixel);
+    control.hit.setAttribute('r', hitRadius * metresPerPixel);
     control.dot.setAttribute('r', 3.2 * metresPerPixel);
   }
   byId('detections').firstElementChild?.setAttribute('r', 3.3 * metresPerPixel);
@@ -256,8 +262,9 @@ function renderMotion(result, frame, next, fraction, finished) {
       : current;
   };
   const degrees = 180 / Math.PI;
+  const speed = values('actual_speed_mps');
   const steering = values('actual_steering_rad') * degrees;
-  byId('actual-speed').textContent = formatReading(values('actual_speed_mps'), 2, ' m/s');
+  byId('actual-speed').textContent = formatReading(speed, 2, ' m/s');
   byId('actual-steering').textContent = formatReading(steering, 1, '°');
   byId('speed').textContent = formatReading(finished ? undefined : frame.command.speed, 2, ' m/s');
   byId('steering').textContent = formatReading(finished ? undefined : frame.command.steering * degrees, 1, '°');
@@ -269,11 +276,22 @@ function renderMotion(result, frame, next, fraction, finished) {
   byId('lateral-accel').textContent = formatReading(lateral, 3, ' g');
   const warning = result.physics?.simulation?.lateral_acceleration_warning_g ?? 0.4;
   byId('lateral-reading').dataset.warn = lateral > warning;
+  const speedLimit = run.limits.speed_mps ?? course.rig.speed;
+  const corneringLimit = run.limits.corner_accel_g ??
+    course.rig.corner_accel_mps2 / (result.physics?.vehicle?.gravity ?? 9.81);
+  setMeter(byId('speed-meter'), Math.abs(speed) / speedLimit);
+  setMeter(byId('steering-meter'), 0.5 + 0.5 * steering / (course.rig.max_steer * degrees));
+  setMeter(byId('lateral-meter'), lateral / corneringLimit);
 
   const angle = Number.isFinite(steering) ? -steering : 0;
   for (const tire of frontTires) {
     tire.node.setAttribute('transform', 'rotate(' + angle + ' ' + tire.x + ' ' + tire.y + ')');
   }
+}
+
+function setMeter(element, ratio) {
+  const percent = Math.max(0, Math.min(100, ratio * 100)) || 0;
+  element.style.setProperty('--reading', percent.toFixed(2) + '%');
 }
 
 function playbackFrame(result) {
@@ -314,12 +332,15 @@ function renderRun() {
   if (detection) setAttributes(dot, { cx: detection.x, cy: -detection.y });
 
   timeline.value = Math.round(elapsed);
+  setMeter(timeline, elapsed / result.elapsed_ms);
+  setMeter(byId('trace-cursor'), elapsed / result.elapsed_ms);
   byId('elapsed').textContent = (elapsed / 1000).toFixed(1);
   timeline.setAttribute('aria-valuetext', (elapsed / 1000).toFixed(1) + ' seconds');
   const laps = finished
     ? result.metrics.completed_laps
     : mix(frame.course_progress_m / pathLength, next ? next.course_progress_m / pathLength : result.metrics.completed_laps);
   byId('lap-progress').textContent = Math.min(100, Math.max(0, laps * 100)).toFixed(0) + '%';
+  setMeter(byId('progress-meter'), laps);
   renderMotion(result, frame, next, fraction, finished);
   const capture = trial?.frames[Math.min(trial.frames.length - 1, Math.floor(elapsed / result.detection_period_ms))];
   if (capture !== shownCapture) {
@@ -342,7 +363,7 @@ function showCoverage(capture) {
 }
 
 function matchesDraft() {
-  return run && run.path === draftPath && draftLimits &&
+  return run && run.path === draftPath &&
     limitFields.every(({ key }) => run.limits[key] === draftLimits[key]);
 }
 
@@ -355,8 +376,8 @@ function renderPlaybackControls() {
   restartLap.disabled = !valid;
   restartLap.hidden = Boolean(needsRun);
   runTrack.hidden = !needsRun || (!run && Boolean(job));
-  runTrack.disabled = Boolean(job || drag || !draftLimits);
-  resetLimits.disabled = Boolean(draftLimits && Object.keys(draftLimits).length === 0);
+  runTrack.disabled = Boolean(job || drag);
+  resetLimits.disabled = Object.keys(draftLimits).length === 0;
   playback.dataset.playing = playing;
   byId('play-label').textContent = playing ? 'Pause' : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
 }
@@ -431,10 +452,33 @@ function renderRunMetadata() {
   byId('timeline-end').textContent = (result.elapsed_ms / 1000).toFixed(1) + ' s';
   byId('cross-track').textContent = (result.metrics.cross_track_rmse_m * 1000).toFixed(1) + ' mm';
   byId('command-count').textContent = result.metrics.command_count.toLocaleString();
+  renderSpeedProfile(result);
   const marker = byId('tracking-stop');
   const stop = run.trial?.tracking_stop;
   marker.hidden = !stop;
   if (stop) marker.style.left = (stop.requested_at_ms / result.elapsed_ms * 100) + '%';
+}
+
+function renderSpeedProfile(result) {
+  const speeds = result.commands.map(frame => frame.actual_speed_mps ?? 0);
+  speeds.push(result.final_state?.actual_speed_mps ?? 0);
+  const forward = speeds.reduce((max, value) => Math.max(max, value), 0);
+  const reverse = speeds.reduce((max, value) => Math.max(max, -value), 0);
+  const upper = Math.max(0.01, forward);
+  const y = speed => 2 + 40 * (upper - speed) / (upper + reverse);
+  const zero = y(0).toFixed(2);
+  const last = speeds.length - 1;
+  const stride = Math.max(1, Math.ceil(last / 300));
+  const points = [];
+  for (let i = 0; i < last; i += stride) {
+    points.push((300 * i / last).toFixed(2) + ' ' + y(speeds[i]).toFixed(2));
+  }
+  points.push('300 ' + y(speeds[last]).toFixed(2));
+  const line = 'M ' + points.join(' L ');
+  byId('speed-profile-line').setAttribute('d', line);
+  byId('speed-profile-zero').setAttribute('d', 'M 0 ' + zero + ' H 300');
+  byId('speed-profile-area').setAttribute('d', line + ' L 300 ' + zero + ' H 0 Z');
+  byId('peak-speed').textContent = 'Peak ' + formatReading(Math.max(forward, reverse), 2, ' m/s');
 }
 
 function installRun(request, result, trial) {
@@ -470,29 +514,42 @@ function initializeLimits(options) {
   for (const field of limitFields) {
     const { input, rangeLabel, decimals } = field;
     const { min, max, default: value } = options[field.key];
-    const rounded = value.toFixed(decimals);
-    field.defaultText = Number(rounded) >= min && Number(rounded) <= max ? rounded : String(value);
+    const rounded = Number(value.toFixed(decimals));
+    field.defaultValue = rounded >= min && rounded <= max ? rounded : value;
     input.min = min;
     input.max = max;
-    input.value = field.defaultText;
-    rangeLabel.textContent = min + '–' + max;
-    input.removeAttribute('aria-invalid');
+    input.step = [min, max, field.defaultValue].every(n => Number(n.toFixed(decimals)) === n)
+      ? String(10 ** -decimals) : 'any';
+    input.value = field.defaultValue;
+    rangeLabel.firstElementChild.textContent = formatLimit(min, field);
+    rangeLabel.lastElementChild.textContent = formatLimit(max, field);
+    renderLimit(field);
   }
   draftLimits = {};
   limitsPanel.disabled = false;
 }
 
+function formatLimit(value, { input, decimals }) {
+  return value.toFixed(input.step === 'any' ? decimals + 2 : decimals);
+}
+
+function renderLimit(field) {
+  const { input, reading, unit } = field;
+  const value = input.valueAsNumber;
+  const text = formatLimit(value, field) + ' ' + unit;
+  reading.textContent = text;
+  input.setAttribute('aria-valuetext', text);
+  setMeter(input, (value - Number(input.min)) / (Number(input.max) - Number(input.min)));
+  return value;
+}
+
 function previewLimits() {
   const limits = {};
-  let valid = true;
-  for (const { key, input, defaultText } of limitFields) {
-    const value = input.valueAsNumber;
-    const acceptable = Number.isFinite(value) && input.validity.valid;
-    input.setAttribute('aria-invalid', String(!acceptable));
-    valid &&= acceptable;
-    if (acceptable && value !== Number(defaultText)) limits[key] = value;
+  for (const field of limitFields) {
+    const value = renderLimit(field);
+    if (value !== field.defaultValue) limits[field.key] = value;
   }
-  draftLimits = valid ? limits : null;
+  draftLimits = limits;
   previewEdits();
 }
 
@@ -504,8 +561,7 @@ function previewEdits() {
     return;
   }
   stopPlayback();
-  if (!draftLimits) status('Check limits', 'Enter a value in each shown range.', 'error');
-  else status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track to use these edits.');
+  status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track to use these edits.', 'draft');
 }
 
 function cancelJob() {
@@ -514,7 +570,7 @@ function cancelJob() {
 }
 
 function recalculate(start = null) {
-  if (drag || !draftLimits) return;
+  if (drag) return;
   cancelJob();
   job = { id: ++nextJobId, path: draftPath, limits: draftLimits, start };
   stopPlayback();
@@ -773,7 +829,7 @@ resetTrack.addEventListener('click', () => {
 retry.addEventListener('click', () => course ? recalculate(retryStart) : load());
 for (const { input } of limitFields) input.addEventListener('input', previewLimits);
 resetLimits.addEventListener('click', () => {
-  for (const { input, defaultText } of limitFields) input.value = defaultText;
+  for (const { input, defaultValue } of limitFields) input.value = defaultValue;
   previewLimits();
 });
 timeline.addEventListener('input', () => {

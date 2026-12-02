@@ -119,7 +119,7 @@
           <div class="trace-heading"><span>Lap speed</span><span id="peak-speed">—</span></div>
           <div class="speed-trace" aria-hidden="true">
             <svg viewBox="0 0 300 44" preserveAspectRatio="none">
-              <path class="trace-baseline" d="M 0 34 H 300"/>
+              <path id="speed-profile-zero" class="trace-baseline" d="M 0 42 H 300"/>
               <path id="speed-profile-area" class="trace-area"/>
               <path id="speed-profile-line" class="trace-line"/>
             </svg>
@@ -149,7 +149,7 @@
             <div class="limit-field">
               <div class="limit-heading">
                 <label for="speed-limit">Speed limit <span class="sr-only">(m/s)</span></label>
-                <output id="speed-limit-value" for="speed-limit">—</output>
+                <output id="speed-limit-value" for="speed-limit" aria-live="off">—</output>
               </div>
               <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="0.8" step="0.01" value="0.60" aria-describedby="speed-limit-range">
               <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>0.80</span></div>
@@ -157,7 +157,7 @@
             <div class="limit-field">
               <div class="limit-heading">
                 <label for="cornering-limit">Cornering limit <span class="sr-only">(g)</span></label>
-                <output id="cornering-limit-value" for="cornering-limit">—</output>
+                <output id="cornering-limit-value" for="cornering-limit" aria-live="off">—</output>
               </div>
               <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.1" step="0.001" value="0.043" aria-describedby="cornering-limit-range">
               <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.100</span></div>

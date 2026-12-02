@@ -766,7 +766,7 @@ mod tests {
     }
 
     #[test]
-    fn v3_parameters_reproduce_motor_and_mechanical_checks() {
+    fn prototype_parameters_reproduce_motor_and_mechanical_checks() {
         let physics = PhysicsConfig::default();
         physics.validate().unwrap();
         let vehicle = physics.vehicle;

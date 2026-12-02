@@ -11,8 +11,12 @@ const scrub = (page, value) => page.locator('#timeline').evaluate((input, value)
     input.dispatchEvent(new Event('input'));
 }, value);
 const ready = page => page.waitForFunction(() => !document.querySelector('#restart-lap').disabled);
-const speedLimit = page => page.getByLabel('Speed limit (m/s)');
-const corneringLimit = page => page.getByLabel('Cornering limit (g)');
+const speedLimit = page => page.getByRole('slider', { name: 'Speed limit (m/s)' });
+const corneringLimit = page => page.getByRole('slider', { name: 'Cornering limit (g)' });
+const setLimit = (slider, value) => slider.evaluate((input, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+}, value);
 const runButton = page => page.getByRole('button', { name: 'Run track', exact: true });
 const targetSpeed = async (page, time) => {
     await scrub(page, time);
@@ -42,16 +46,23 @@ try {
     const draftRoute = () => page.locator('#ghost-center').getAttribute('d');
     const runTrack = runButton(page);
     const initialRoute = await route();
-    assert.equal(await speedLimit(page).inputValue(), '0.60');
-    assert.equal(await corneringLimit(page).inputValue(), '0.043');
+    assert.equal(await page.locator('#speed-limit-value').textContent(), '0.60 m/s');
+    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.043 g');
+    assert.equal(await page.locator('.map-stage #actual-speed').count(), 1);
+    assert.equal(await page.locator('.map-stage #lateral-accel').count(), 1);
+    assert.match(await page.locator('#speed-profile-line').getAttribute('d'), /^M 0\.00 /);
+    assert.match(await page.locator('#peak-speed').textContent(), /^Peak [0-9.]+ m\/s$/);
     assert(await runTrack.isHidden());
-    await speedLimit(page).fill('0.81');
-    assert.equal(await speedLimit(page).getAttribute('aria-invalid'), 'true');
-    assert(await runTrack.isDisabled());
-    await speedLimit(page).fill('');
-    assert(await runTrack.isDisabled());
-    await speedLimit(page).fill('0.32');
-    await corneringLimit(page).fill('0.030');
+    await speedLimit(page).press('End');
+    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '0.80 m/s');
+    await speedLimit(page).press('ArrowRight');
+    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '0.80 m/s');
+    await corneringLimit(page).press('Home');
+    assert.equal(await corneringLimit(page).getAttribute('aria-valuetext'), '0.015 g');
+    await corneringLimit(page).press('ArrowRight');
+    assert.equal(await corneringLimit(page).getAttribute('aria-valuetext'), '0.016 g');
+    await setLimit(speedLimit(page), '0.32');
+    await setLimit(corneringLimit(page), '0.030');
     assert.equal(await page.locator('#status').textContent(), 'Draft settings');
     const editTime = await page.locator('#elapsed').textContent();
     await page.waitForTimeout(200);
@@ -65,8 +76,8 @@ try {
     await ready(page);
     assert.equal(await targetSpeed(page, 400), 0.32);
     await page.getByRole('button', { name: 'Reset limits' }).click();
-    assert.equal(await speedLimit(page).inputValue(), '0.60');
-    assert.equal(await corneringLimit(page).inputValue(), '0.043');
+    assert.equal(await page.locator('#speed-limit-value').textContent(), '0.60 m/s');
+    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.043 g');
     await runTrack.click();
     await ready(page);
 
@@ -192,8 +203,22 @@ try {
     assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
     const mobileMap = await mobile.locator('#map').boundingBox();
     assert(mobileMap.x >= 0 && mobileMap.x + mobileMap.width <= mobile.viewportSize().width);
-    await speedLimit(mobile).tap();
-    await speedLimit(mobile).fill('0.32');
+    const mobileSlider = speedLimit(mobile);
+    await mobileSlider.scrollIntoViewIfNeeded();
+    const sliderBox = await mobileSlider.boundingBox();
+    const thumb = {
+        x: sliderBox.x + 8.5 + (sliderBox.width - 17) * (0.60 - 0.15) / (0.80 - 0.15),
+        y: sliderBox.y + sliderBox.height / 2,
+    };
+    const scrollBeforeSliderDrag = await mobile.evaluate(() => scrollY);
+    await sendTouch('touchStart', [thumb]);
+    for (let step = 1; step <= 5; step++) {
+        await sendTouch('touchMove', [{ x: thumb.x - 12 * step, y: thumb.y }]);
+    }
+    await sendTouch('touchEnd', []);
+    assert(Number(await mobileSlider.inputValue()) < 0.55);
+    assert.equal(await mobile.evaluate(() => scrollY), scrollBeforeSliderDrag);
+    await setLimit(speedLimit(mobile), '0.32');
     assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
     assert(await mobile.locator('#ghost-track').isVisible());
     await runButton(mobile).tap();
@@ -215,12 +240,12 @@ try {
         await resultGate;
         await route.fulfill({ response });
     }, { times: 1 });
-    await speedLimit(fallback).fill('0.28');
+    await setLimit(speedLimit(fallback), '0.28');
     const staleRequest = fallback.waitForRequest('**/api/simulate');
     await runButton(fallback).click();
     assert.equal((await staleRequest).postDataJSON().planner_limits.speed_mps, 0.28);
-    await speedLimit(fallback).fill('0.32');
-    await corneringLimit(fallback).fill('0.030');
+    await setLimit(speedLimit(fallback), '0.32');
+    await setLimit(corneringLimit(fallback), '0.030');
     const staleResponse = fallback.waitForResponse('**/api/simulate');
     releaseResult();
     await staleResponse;

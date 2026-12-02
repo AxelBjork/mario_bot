@@ -1,0 +1,459 @@
+{
+  "total_pieces": 1972,
+  "mario_pieces": 795,
+  "stand_pieces": 65,
+  "separator_pieces": 1,
+  "kart_pieces": 1111,
+  "subassemblies": {
+    "red-front-hood": {
+      "piece_count": 127,
+      "bbox_min_ldu": [
+        -144.0,
+        -176.4,
+        366.2
+      ],
+      "bbox_max_ldu": [
+        102.1,
+        25.9,
+        643.1
+      ],
+      "size_mm": [
+        98.4,
+        80.9,
+        110.8
+      ],
+      "official_steps": "Bag 7, steps 253-305 (135 pcs incl. white trim)",
+      "purpose": "Signature inclined red sculpted hood with white side trim, stepped nose, and 7212pr0001 M emblem.",
+      "interfaces": "Hinges/seats onto front bumper & bulkhead; upper cowl meets steering collar.",
+      "internal_space": "Hollow wedge underside ~60 mm wide x 45 mm tall near front, tapering toward cockpit.",
+      "rc_conflicts": "Stock length (144 mm WB) is too short for RC wheelbase (208 mm) and interferes slightly with 88013 top casing unless raised/extended.",
+      "conversion_status": "Expanded using original hood assembly + matching curved red slopes & white trim"
+    },
+    "front-axle": {
+      "piece_count": 42,
+      "bbox_min_ldu": [
+        -209.5,
+        -163.5,
+        230.0
+      ],
+      "bbox_max_ldu": [
+        209.5,
+        62.5,
+        550.0
+      ],
+      "size_mm": [
+        167.6,
+        90.4,
+        128.0
+      ],
+      "official_steps": "Bag 2, steps 43-65, 72-73",
+      "purpose": "Stock steering knuckles (15460/31794), front kingpins, and 5L/9L transverse axle bulkhead.",
+      "interfaces": "Pins to front chassis plates and 6536 cross-blocks at z=360 mm? (stock WB=144 mm, z=360 LDU); single-shear kingpin mount.",
+      "internal_space": "Tight 144 mm wheelbase places front tyres close to cockpit/feet; scrub radius & play unsuitable for RC torque.",
+      "rc_conflicts": "Single-shear kingpins and stock tie linkage lack mechanical end stops and sufficient steering-motor torque transfer.",
+      "conversion_status": "Replaced by track layout double-supported Ackermann front axle (wheel-ends, stops)"
+    },
+    "mario-head": {
+      "piece_count": 265,
+      "bbox_min_ldu": [
+        -129.6,
+        -372.5,
+        13.0
+      ],
+      "bbox_max_ldu": [
+        130.4,
+        -185.5,
+        306.4
+      ],
+      "size_mm": [
+        104.0,
+        74.8,
+        117.3
+      ]
+    },
+    "brick-separator": {
+      "piece_count": 1,
+      "bbox_min_ldu": [
+        340.0,
+        80.1,
+        100.0
+      ],
+      "bbox_max_ldu": [
+        380.0,
+        163.4,
+        270.0
+      ],
+      "size_mm": [
+        16.0,
+        33.3,
+        68.0
+      ]
+    },
+    "right-side-pod": {
+      "piece_count": 110,
+      "bbox_min_ldu": [
+        60.0,
+        -49.9,
+        110.0
+      ],
+      "bbox_max_ldu": [
+        230.0,
+        62.5,
+        280.0
+      ],
+      "size_mm": [
+        68.0,
+        44.9,
+        68.0
+      ],
+      "official_steps": "Bag 6, steps 213-245",
+      "purpose": "Chunky red-white-blue sculpted right side pod symmetric to left pod.",
+      "interfaces": "Pinned/studded laterally to chassis mid-rails.",
+      "internal_space": "Mostly solid SNOT core; sits outboard of track layout longitudinal rails.",
+      "rc_conflicts": "Must shift outward and lengthen symmetrically to bridge longer RC wheelbase.",
+      "conversion_status": "Expanded using original pod + matching rear/front extension section"
+    },
+    "original-structural-chassis": {
+      "piece_count": 193,
+      "bbox_min_ldu": [
+        -160.0,
+        -145.5,
+        -110.0
+      ],
+      "bbox_max_ldu": [
+        203.0,
+        62.5,
+        510.0
+      ],
+      "size_mm": [
+        145.2,
+        83.2,
+        248.0
+      ],
+      "official_steps": "Bags 1-2, steps 1-42, 74-95",
+      "purpose": "Central Technic beam + plate backbone carrying front bulkhead, cockpit floor, side-pod mounts, and rear axle box.",
+      "interfaces": "Pinned 11M center beams (64290), 4x8/2x16 studded floor plates, front 5M bulkhead, side-pod stud pins, rear engine floor.",
+      "internal_space": "2-stud wide central channel (x in [-20,+20] mm) occupied by steering shaft and structural bricks; insufficient width for BuWizz 3.0 Pro (32 mm).",
+      "rc_conflicts": "Blocks central BuWizz cradle, forward-reaching 88013 drive, and rear track layout motor cages.",
+      "conversion_status": "Partially reconstructed / replaced internally"
+    },
+    "internal-mounting-structures": {
+      "piece_count": 6,
+      "bbox_min_ldu": [
+        -80.0,
+        -5.5,
+        70.0
+      ],
+      "bbox_max_ldu": [
+        80.0,
+        54.5,
+        330.0
+      ],
+      "size_mm": [
+        64.0,
+        24.0,
+        104.0
+      ],
+      "official_steps": "Bags 1-3, steps 16-36, 95-115",
+      "purpose": "SNOT brackets, cross-pins, side-pod anchor trusses, and hood/bumper hinge blocks.",
+      "interfaces": "1x2 SNOT bricks and 89678/2780 pins linking chassis core to side pods, front bumper, and rear engine.",
+      "internal_space": "Solidly braced stud/pin grid; leaves zero enclosed electronics bay.",
+      "rc_conflicts": "Side-pod mounts sit inside track layout chassis rail footprint; front hinge brackets conflict with track layout double-supported front axle.",
+      "conversion_status": "Replaced / adapted to new RC mounts"
+    },
+    "blue-lower-bumper": {
+      "piece_count": 177,
+      "bbox_min_ldu": [
+        -188.0,
+        -82.0,
+        390.0
+      ],
+      "bbox_max_ldu": [
+        188.0,
+        62.5,
+        633.9
+      ],
+      "size_mm": [
+        150.4,
+        57.8,
+        97.6
+      ],
+      "official_steps": "Bag 8, steps 306-337",
+      "purpose": "Full-width rounded blue front wraparound bumper framing the lower nose.",
+      "interfaces": "SNOT-pinned to front chassis nose plates; supports white front shoulders on top studs.",
+      "internal_space": "Conceals front crossbeam and tie-bar nose.",
+      "rc_conflicts": "Must be widened (~2 studs each side) and braced to track layout front frame while preserving \u00b125 deg tyre sweep clearance.",
+      "conversion_status": "Expanded using original blue curved bumper halves + center filler"
+    },
+    "white-front-shoulders": {
+      "piece_count": 29,
+      "bbox_min_ldu": [
+        -190.0,
+        -17.9,
+        446.4
+      ],
+      "bbox_max_ldu": [
+        190.0,
+        62.5,
+        578.0
+      ],
+      "size_mm": [
+        152.0,
+        32.2,
+        52.6
+      ],
+      "official_steps": "Bag 8, steps 338-358",
+      "purpose": "Sculpted white rounded wing shoulders flanking the red hood ahead of the front tyres.",
+      "interfaces": "Stud-mounted onto the blue lower bumper top deck.",
+      "internal_space": "Covers front chassis corners and crossbeam ends.",
+      "rc_conflicts": "Stock width (150 mm track) clips \u00b125 deg steered 184 mm-track front tyres unless widened and pushed slightly forward.",
+      "conversion_status": "Expanded / widened around 184 mm track and \u00b125 deg wheel sweep"
+    },
+    "original-steering-mechanism": {
+      "piece_count": 28,
+      "bbox_min_ldu": [
+        -150.0,
+        -76.2,
+        290.5
+      ],
+      "bbox_max_ldu": [
+        150.0,
+        49.0,
+        470.0
+      ],
+      "size_mm": [
+        120.0,
+        50.1,
+        71.8
+      ],
+      "official_steps": "Bag 2, steps 66-71",
+      "purpose": "Central 5M bellcrank (32316), dual 6628 ball-joints, two 6M track rods (32005), and bevel/angle U-coupler to column.",
+      "interfaces": "Driven by angled steering shaft via 32039/59443/24316; drives front knuckles via ball-joint track rods.",
+      "internal_space": "Occupies center tunnel z=330..460 LDU at y=0..20 LDU.",
+      "rc_conflicts": "Direct conflict with 88013 actuator and track layout Ackermann tie bar; lacks servo centering.",
+      "conversion_status": "Replaced by powered 88013 steering + coupled steering-wheel U-joint train"
+    },
+    "left-side-pod": {
+      "piece_count": 110,
+      "bbox_min_ldu": [
+        -230.0,
+        -49.5,
+        110.0
+      ],
+      "bbox_max_ldu": [
+        -60.0,
+        62.5,
+        280.0
+      ],
+      "size_mm": [
+        68.0,
+        44.8,
+        68.0
+      ],
+      "official_steps": "Bag 6, steps 180-212",
+      "purpose": "Chunky red-white-blue sculpted left side pod between front and rear wheels.",
+      "interfaces": "Pinned/studded laterally to chassis mid-rails.",
+      "internal_space": "Mostly solid SNOT core; sits outboard of track layout longitudinal rails.",
+      "rc_conflicts": "Stock length (~10 studs) leaves gap in longer RC wheelbase; must shift outward and lengthen with matching slopes/plates.",
+      "conversion_status": "Expanded using original pod + matching rear/front extension section"
+    },
+    "rear-axle": {
+      "piece_count": 127,
+      "bbox_min_ldu": [
+        -239.5,
+        -49.5,
+        -70.0
+      ],
+      "bbox_max_ldu": [
+        239.5,
+        62.5,
+        70.0
+      ],
+      "size_mm": [
+        191.6,
+        44.8,
+        56.0
+      ],
+      "official_steps": "Bag 1-2 & Bag 3-4 steps 96-140 (incl. rear wheel arches)",
+      "purpose": "Solid 1-piece rear axle (154 mm track) and red rear brake/hub housings.",
+      "interfaces": "Transverse technic bricks/axles through rear chassis block.",
+      "internal_space": "No differential or motor gearboxes; occupies exact zone needed by dual BuWizz drive motors and 8T:24T cages.",
+      "rc_conflicts": "Incompatible with independent dual-motor drive.",
+      "conversion_status": "Replaced by track layout independent dual 3:1 rear gearbox cages (retains rear brake styling)"
+    },
+    "mario-body": {
+      "piece_count": 436,
+      "bbox_min_ldu": [
+        -128.0,
+        -225.5,
+        86.0
+      ],
+      "bbox_max_ldu": [
+        130.0,
+        14.5,
+        393.5
+      ],
+      "size_mm": [
+        103.2,
+        96.0,
+        123.0
+      ]
+    },
+    "engine-housing": {
+      "piece_count": 72,
+      "bbox_min_ldu": [
+        -120.0,
+        -147.2,
+        -114.0
+      ],
+      "bbox_max_ldu": [
+        120.0,
+        2.5,
+        10.0
+      ],
+      "size_mm": [
+        96.0,
+        59.9,
+        49.6
+      ],
+      "official_steps": "Bag 4, steps 141-158",
+      "purpose": "Black/dark-gray sculpted rear engine block, intake caps, and manifold mounts behind Mario.",
+      "interfaces": "Sits on rear chassis deck behind seat backrest; carries twin exhaust manifolds.",
+      "internal_space": "Sits directly over track layout motor cages and rear of BuWizz hub.",
+      "rc_conflicts": "Must be widened and raised slightly over dual BuWizz drive motors, incorporating hinged/removable USB-C service hatch.",
+      "conversion_status": "Expanded / adapted over BuWizz rear drive cages with service access hatch"
+    },
+    "wheel-assemblies": {
+      "piece_count": 12,
+      "bbox_min_ldu": [
+        -241.0,
+        -86.1,
+        -86.0
+      ],
+      "bbox_max_ldu": [
+        241.0,
+        90.0,
+        430.0
+      ],
+      "size_mm": [
+        192.8,
+        70.4,
+        206.4
+      ],
+      "official_steps": "Bag 9, steps 359-374",
+      "purpose": "Original 4 wheels, tyres, and printed yellow hubcaps (35394pr0006 front, 44375bpr0019 rear).",
+      "interfaces": "Mounted on front spindles and rear drive axles with 6143/4032 adapters.",
+      "internal_space": "N/A (external rolling stock).",
+      "rc_conflicts": "None \u2014 directly retained.",
+      "conversion_status": "Retained unchanged (installed on track layout axles)"
+    },
+    "exhaust-assemblies": {
+      "piece_count": 29,
+      "bbox_min_ldu": [
+        -168.2,
+        -207.8,
+        -187.4
+      ],
+      "bbox_max_ldu": [
+        168.3,
+        -53.5,
+        92.9
+      ],
+      "size_mm": [
+        134.6,
+        61.7,
+        112.1
+      ],
+      "official_steps": "Bag 5, steps 159-179",
+      "purpose": "Signature large angled twin exhausts (grey curved manifolds, 24593pr0014 black/yellow barrels, 79850 yellow domes).",
+      "interfaces": "Cross-axle manifolds plugged into engine housing sides at ~35 deg elevation.",
+      "internal_space": "External to chassis; must clear rear tyres and Mario's shoulders.",
+      "rc_conflicts": "Mount points widen slightly with track layout 208 mm rear track; otherwise fully compatible.",
+      "conversion_status": "Retained and repositioned onto expanded rear engine housing"
+    },
+    "cockpit-and-seat": {
+      "piece_count": 40,
+      "bbox_min_ldu": [
+        -120.0,
+        -154.1,
+        49.2
+      ],
+      "bbox_max_ldu": [
+        120.0,
+        -1.5,
+        170.0
+      ],
+      "size_mm": [
+        96.0,
+        61.0,
+        48.3
+      ],
+      "official_steps": "Bag 1, steps 25-27 & Bag 3-4 seat surround",
+      "purpose": "Sculpted black seat tub, side bolsters, and 6x4 mounting deck securing Mario.",
+      "interfaces": "Supports Mario's 3032 bottom plate (step 419); integrates into chassis mid-deck.",
+      "internal_space": "Directly above BuWizz 3.0 Pro hub location.",
+      "rc_conflicts": "Stock low floor drops into BuWizz space; must elevate slightly onto chassis side cradles while keeping Mario seated low.",
+      "conversion_status": "Partially reconstructed around lowered BuWizz cradle (retains original curved bolsters & backrest)"
+    },
+    "display-stand": {
+      "piece_count": 65,
+      "bbox_min_ldu": [
+        -120.0,
+        36.5,
+        70.0
+      ],
+      "bbox_max_ldu": [
+        120.0,
+        163.4,
+        350.0
+      ],
+      "size_mm": [
+        96.0,
+        50.8,
+        112.0
+      ]
+    },
+    "steering-wheel-and-column": {
+      "piece_count": 9,
+      "bbox_min_ldu": [
+        -49.1,
+        -217.3,
+        272.4
+      ],
+      "bbox_max_ldu": [
+        49.1,
+        -16.2,
+        527.1
+      ],
+      "size_mm": [
+        39.3,
+        80.4,
+        101.9
+      ],
+      "official_steps": "Bag 7, steps 246-252",
+      "purpose": "Original 2741 steering wheel on multi-piece 26287/32062 shaft inclined ~29 deg into cockpit.",
+      "interfaces": "93571 ball cup at hood collar (z~460 LDU); rear 2741 wheel sits at z~316 LDU, y~-163 LDU between Mario's hands.",
+      "internal_space": "Passes directly above central front hood cavity.",
+      "rc_conflicts": "Stock lower column passes through 88013 envelope unless shortened/coupled via U-joint at upper collar.",
+      "conversion_status": "Retained with modified lower linkage (functional U-joint coupling)"
+    },
+    "mario-cap": {
+      "piece_count": 94,
+      "bbox_min_ldu": [
+        -116.0,
+        -455.2,
+        15.7
+      ],
+      "bbox_max_ldu": [
+        116.0,
+        -290.4,
+        264.0
+      ],
+      "size_mm": [
+        92.8,
+        65.9,
+        99.3
+      ]
+    }
+  }
+}

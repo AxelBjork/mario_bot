@@ -15,7 +15,7 @@ Drive repeatable low-speed laps of a virtual course using a handheld Android pho
 | Planning and state | Shared Rust has a closed-course planner with curvature-aware speed, local progress tracking, and bounded simulated three-point recovery. The browser camera trial and desktop replay derive signed speed from timestamped absolute poses. | Connect live observations and actuation on the phone, then qualify signed speed and freshness handling with recordings. [Planner](crates/core/src/planner.rs) · [Estimator and session types](crates/core/src/control.rs) |
 | Simulator | Rust CLI and the HTTPS planner share the plant and planner. The browser drives from projected tag corners without rear encoders and overlays fixed camera coverage on the editable map. Automated trials cover pixel detection, delay and blackout. | Sweep delay and dropout cases, then transfer the selected chassis profile and measured actuator response into the model. [Simulator](crates/sim/src/lib.rs) · [Camera trial](crates/sim/src/camera.rs) |
 | Bluetooth and motor output | Rust can decode steering position from a configured Powered Up port. The phone page has controls for connecting, arming and stopping. | Implement and bench-verify direct Web Bluetooth GATT for two independent PF rear outputs and one position-controlled Powered Up 88013 steering motor. Rear PF motors provide no wheel encoder feedback. Implement phone safety, a hub watchdog and measured stop behavior. [Steering feedback decoder](crates/core/src/buwizz.rs) · [Phone page](web/index.html) |
-| Mechanical | V3.1 is the simpler 248 mm prototype with a ±22° CAD command range, optional bodywork and a purchase list. V5 integrates the 224 mm chassis, full exterior and revised steering. | Use V3.1 for the first bench build. V5 still needs the rack mesh and shaft supports corrected before steering acceptance. The simulator demo uses the V3-derived chassis. [V3.1](models/72037-rc-v3.1/README.md) · [V5](models/72037-rc-v5-m2/milestone-2-review.md) |
+| Mechanical | The bench prototype is the simpler 248 mm prototype with a ±22° CAD command range, optional bodywork and a purchase list. The integrated design uses the 224 mm chassis, full exterior and revised steering. | Use the bench prototype for the first bench build. The integrated design still needs the rack mesh and shaft supports corrected before steering acceptance. The simulator demo uses the prototype-derived chassis. [Bench prototype](models/prototype/README.md) · [Integrated design](models/kart/review.md) |
 
 ### Verified in this review
 
@@ -122,12 +122,12 @@ Implement and test per-side signed PF targets, PU steering position and feedback
 
 ### MB-8 Build and measure the first physical chassis
 
-Build V3.1 using its assembly, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
+Build the bench prototype using its assembly, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
 
 **Acceptance criteria**
 
 - With power off, verify rear socket selection, 3:1 gearing, wheel retention, free rotation, straight-ahead datum, both hard stops, cable strain relief and actual figure and plug clearance.
-- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [V3.1 commissioning](models/72037-rc-v3.1/commissioning.md)
+- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [Bench commissioning](models/prototype/commissioning.md)
 
 ### MB-9 Measure actuation and stop behavior
 

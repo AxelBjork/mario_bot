@@ -1,6 +1,6 @@
 # Mario Bot
 
-Mario Bot is a hardware-free Rust simulator for testing a LEGO kart controller on a virtual track. The CLI and fast HTTPS preview use the plant’s absolute pose and signed speed. The browser camera trial estimates motion from AprilTag pose observations. Both paths use the same V3-derived plant and trajectory planner. The hardware design targets Android Chrome and a BuWizz 3.0. [Plant model](DESIGN.md#plant-states-and-dynamics) · [Estimator and sensors](DESIGN.md#current-state-estimation-and-sensor-usage)
+Mario Bot is a hardware-free Rust simulator for testing a LEGO kart controller on a virtual track. The CLI and fast HTTPS preview use the plant’s absolute pose and signed speed. The browser camera trial estimates motion from AprilTag pose observations. Both paths use the same prototype-derived plant and trajectory planner. The hardware design targets Android Chrome and a BuWizz 3.0. [Plant model](DESIGN.md#plant-states-and-dynamics) · [Estimator and sensors](DESIGN.md#current-state-estimation-and-sensor-usage)
 
 See the [project review and work packages](WORK_PACKAGES.md) for what works today and the acceptance gates for a handheld autonomous lap.
 
@@ -16,7 +16,7 @@ The bundled compact loop has eight editable anchors and a shallow S-bend. The CL
 
 For the interactive UI, create a local certificate as described in the [technology stack guide](TECH_STACK.md) and run `cargo run --locked -- serve`. Open `https://localhost:8444/` to edit the closed track and play the resulting one-lap simulation.
 
-Run `scripts/build-web.sh` to enable camera feedback in the HTTPS simulator. The overhead editor shows the fixed camera footprint, visible floor tags, and estimated kart pose over the track. Drag an anchor to preview a ghost course. Set the speed and cornering limits beside the lap controls, then choose **Run track** to apply the draft. Scrub the current timeline and choose **Run from here** to start a new lap at that pose with the current limits. If the browser vision assets are missing, the editor labels the fast preview.
+Run `scripts/build-web.sh` to enable camera feedback in the HTTPS simulator. The overhead editor shows the fixed camera footprint, visible floor tags, and estimated kart pose. Speed, steering, lateral acceleration, and lap progress appear beside the track. Drag an anchor to preview a ghost course or adjust the speed and cornering sliders, then choose **Run track** to apply the draft. Scrub the lap speed trace with the timeline and choose **Run from here** to start at that pose with the current limits. If the browser vision assets are missing, the editor labels the fast preview.
 
 Run `cargo test --locked` for simulation tests. Run `cargo build --locked && python3 scripts/smoke-sim.py target/debug/kart-sim` for CLI and HTTPS checks using Python 3 and OpenSSL. [DESIGN.md](DESIGN.md) describes the model and validation limits.
 
@@ -26,13 +26,13 @@ Run the chassis benchmark with a physics profile to compare full-PWM response, s
 
 ```sh
 cargo run --locked -- benchmark \
-  models/72037-rc-v5-m2/physics-config.json runs/benchmark/v5.json \
-  --course models/72037-rc-v5-m2/tight-course.json \
-  --pose models/72037-rc-v5-m2/tight-course-start.json
+  models/kart/physics-config.json runs/benchmark/kart.json \
+  --course models/kart/tight-course.json \
+  --pose models/kart/tight-course-start.json
 ```
 
 Use the same course and turn fixtures when comparing profiles. [Benchmark inputs and results](DESIGN.md#chassis-performance-benchmark)
 
 The OpenCV calibration and mapping server, browser vision worker, and synthetic camera trials have toolchain checks in `scripts/smoke-toolchains.sh`. See the [technology stack guide](TECH_STACK.md) for setup.
 
-The [model index](models/README.md) lists the two CAD packages. Use the [V3.1 prototype](models/72037-rc-v3.1/README.md) for a simpler chassis with optional bodywork and a reconciled purchase list. The [V5 integrated design](models/72037-rc-v5-m2/milestone-2-review.md) is the active bodywork and steering development model. Earlier models are available through Git history.
+The [model index](models/README.md) lists the two CAD packages. Use the [bench prototype](models/prototype/README.md) for a simpler chassis with optional bodywork and a reconciled purchase list. The [Integrated design](models/kart/review.md) is the active bodywork and steering development model. Earlier models are available through Git history.

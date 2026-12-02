@@ -1,2 +1,0 @@
--r ../rc72037/requirements-lock.txt
-matplotlib==3.10.9

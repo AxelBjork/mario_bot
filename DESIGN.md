@@ -106,15 +106,15 @@ The current software prototype uses a kinematic model and bounded-curvature rece
 | Android phone, desktop, and Wi-Fi | Available |
 | ArUco track anchors and kart marker | To print |
 
-### V3.1 physical prototype release
+### Bench prototype
 
-V3.1 freezes the V3 drivetrain and direct steering geometry. Four donor 6541 Technic bricks replace the upper seat-column bricks and preserve both modeled seat load paths. The mechanical purchase list drops to 167 pieces across 22 lines, with the 88013 listed separately under electronics. Official LDraw inspection and the published motor photograph agree that the selected rounded-end socket is rearward on both mounted drive units. The [digital report](models/72037-rc-v3.1/validation.json) records the preserved ±22° command range, 10.402 mm nominal clearance and completed model checks.
+The bench prototype uses a fixed 3:1 drivetrain and direct steering geometry. Four donor 6541 Technic bricks replace the upper seat-column bricks and preserve both modeled seat load paths. The mechanical purchase list drops to 167 pieces across 22 lines, with the 88013 listed separately under electronics. Official LDraw inspection and the published motor photograph agree that the selected rounded-end socket is rearward on both mounted drive units. The [digital report](models/prototype/validation.json) records the preserved ±22° command range, 10.402 mm nominal clearance and completed model checks.
 
-Physical assembly and driving remain pending. Start with both rear wheels raised, confirm the slower output on each actual motor and verify steering at approximately ±15° before the first floor run. Complete the bare-chassis checks before the stock Mario dry-fit and the optional donor bodywork trials. Record hardware results in an independent [commissioning record](models/72037-rc-v3.1/commissioning-record.template.json). [V3.1 assembly and purchasing package](models/72037-rc-v3.1/README.md)
+Physical assembly and driving remain pending. Start with both rear wheels raised, confirm the slower output on each actual motor and verify steering at approximately ±15° before the first floor run. Complete the bare-chassis checks before the stock Mario dry-fit and the optional donor bodywork trials. Record hardware results in an independent [commissioning record](models/prototype/commissioning-record.template.json). [Bench assembly and purchasing package](models/prototype/README.md)
 
-### V5 integrated design
+### Integrated design
 
-V5 retains the 224 mm wheelbase and two independent 3:1 rear drives. The bodywork surrounds a horizontal 88013 and a proposed guided-rack steering system. The model includes all 795 Mario pieces and removable service modules. The 8T pinion falls at least 0.62 mm short of the rack teeth, and three modeled shaft supports have perpendicular bores. Those issues block steering acceptance. Physical assembly, calibration and driving remain open. [V5 review](models/72037-rc-v5-m2/milestone-2-review.md) · [Historical CAD and review tags](models/README.md)
+The integrated kart retains the 224 mm wheelbase and two independent 3:1 rear drives. The bodywork surrounds a horizontal 88013 and a proposed guided-rack steering system. The model includes all 795 Mario pieces and removable service modules. The 8T pinion falls at least 0.62 mm short of the rack teeth, and three modeled shaft supports have perpendicular bores. Those issues block steering acceptance. Physical assembly, calibration and driving remain open. [Integrated kart review](models/kart/review.md) · [Historical CAD and review tags](models/README.md)
 
 ## Open decisions
 
@@ -224,11 +224,11 @@ $$
 
 The plant integrates with RK4 at $\Delta t=1$ ms. It holds the duty slope fixed within each substep, using $d_k$ at the start of that substep. After integration it clamps the steering actuator, duty, and currents to their configured limits. A zero-speed guard prevents drag or residual current from reversing the kart. Commands update every 20 ms and are applied after an 80 ms transport delay. [Plant implementation](crates/sim/src/physics.rs)
 
-The V3-derived demo uses a 1.25 kg estimated mass, 248 mm wheelbase, 208 mm rear track, 34.4 mm rear wheel radius, 3:1 reduction, 0.80 gear efficiency, `μ = 0.65`, and `C_rr = 0.025`. With the centre of gravity 128.7 mm behind the front axle, the static rear traction cap is 4.14 N and rolling resistance is 0.307 N.
+The prototype-derived demo uses a 1.25 kg estimated mass, 248 mm wheelbase, 208 mm rear track, 34.4 mm rear wheel radius, 3:1 reduction, 0.80 gear efficiency, `μ = 0.65`, and `C_rr = 0.025`. With the centre of gravity 128.7 mm behind the front axle, the static rear traction cap is 4.14 N and rolling resistance is 0.307 N.
 
 The supply is fixed at 12 V. Motor resistance is 2.258 Ω, back-EMF constant 0.0611 V·s/rad, torque constant 0.0839 N·m/A, and friction current 0.24 A. Each motor has a 20 ms current response time and a 1.2 A cap. The demo uses coast at neutral, a 34% PWM cap, and a 0.5 s ramp from zero to that cap.
 
-The steering actuator uses a 120 ms time constant, a π rad/s rate limit, and zero backlash. The demo commands up to ±25° for a 0.532 m minimum rear-axle radius. V3 and V3.1 CAD give mechanical stops at ±29.36° and a nominal ±22° command range. [Demo course](examples/demo-course.json) · [Physics defaults and tests](crates/sim/src/physics.rs)
+The steering actuator uses a 120 ms time constant, a π rad/s rate limit, and zero backlash. The demo commands up to ±25° for a 0.532 m minimum rear-axle radius. The bench CAD gives mechanical stops at ±29.36° and a nominal ±22° command range. [Demo course](examples/demo-course.json) · [Physics defaults and tests](crates/sim/src/physics.rs)
 
 Bench-supplied no-load and stall measurements informed the motor constants. Mass and centre of gravity are estimates. Friction, gear efficiency, voltage under load, actuator response, and transport delay need validation on the built kart. The model assumes a level surface, a fixed supply, no lateral slip and static axle loads. The physical commissioning profile starts around ±15°, with ±30° a stretch target for the hardware.
 
@@ -256,7 +256,7 @@ Trials count steering and braking time, including the stop before reversing. Com
 
 These are comparisons of local turns with a bounded path and speed search. The plant's level surface, constant voltage and kinematic lateral motion make tight geometry and actuator comparisons repeatable. High-speed cornering, tyre scrub, and hardware thermal or battery limits need bench or driving measurements before using absolute results as design targets. [Benchmark implementation](crates/sim/src/benchmark.rs) · [Turn comparison](crates/sim/src/benchmark/turns.rs)
 
-With the V5 M2 profile, the bundled roomy 90° turn took 4.14 s forward-only and 6.16 s with reverse. The tight 90° fixture had a valid reversing run in 8.00 s with 102 mm of modeled footprint clearance. The forward-only search found no candidate that passed its geometry check there. The separate planner run on the V5 tight course took 15.68 s. These results use the profile's inherited 30% PWM cap and the default rectangular footprint.
+With the integrated kart profile, the bundled roomy 90° turn took 4.14 s forward-only and 6.16 s with reverse. The tight 90° fixture had a valid reversing run in 8.00 s with 102 mm of modeled footprint clearance. The forward-only search found no candidate that passed its geometry check there. The separate planner run on the integrated kart tight course took 15.68 s. These results use the profile's inherited 30% PWM cap and the default rectangular footprint.
 
 ## Synthetic camera trials
 
