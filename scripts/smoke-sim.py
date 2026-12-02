@@ -83,9 +83,9 @@ def check_api(base, tls, lap):
     assert baseline["result"] == lap
     assert set(baseline["course"]) == {"rig", "path", "anchors", "lane_width", "physics"}
     assert baseline["course"]["physics"] == lap["physics"]
-    assert math.isclose(math.degrees(lap["physics"]["steering"]["max_angle_rad"]), 30)
-    assert max(abs(x) for x, _ in baseline["course"]["path"]) <= 1.56
-    assert max(abs(y) for _, y in baseline["course"]["path"]) <= 0.82
+    assert math.isclose(math.degrees(lap["physics"]["steering"]["max_angle_rad"]), 25)
+    assert max(abs(x) for x, _ in baseline["course"]["path"]) <= 1.68
+    assert max(abs(y) for _, y in baseline["course"]["path"]) <= 0.84
     y_min = min(y for _, y in baseline["course"]["path"])
     y_max = max(y for _, y in baseline["course"]["path"])
     paper = baseline["floor"]["tag_size"] * 0.625 * math.sqrt(2)
@@ -98,6 +98,23 @@ def check_api(base, tls, lap):
 
     edit = {key: baseline["course"][key] for key in ("path", "lane_width")}
     assert json.loads(request("/api/simulate", edit)) == lap
+    bounds = baseline["planner_limit_options"]
+    assert bounds["speed_mps"] == {"default": 0.6, "min": 0.15, "max": 0.8}
+    assert bounds["corner_accel_g"]["default"] == 0.42 / 9.81
+    assert bounds["corner_accel_g"]["min"] == .015
+    assert bounds["corner_accel_g"]["max"] == .100
+    slow = json.loads(request("/api/simulate", {**edit, "planner_limits": {"speed_mps": .32}}))
+    assert_completed_lap(slow, min_speed_mps=.30)
+    assert max(abs(frame["command"]["speed"]) for frame in slow["commands"]) == .32
+    gentle = json.loads(request("/api/simulate", {**edit, "planner_limits": {"corner_accel_g": .022}}))
+    assert_completed_lap(gentle)
+    targets = [frame["command"]["speed"] for frame in gentle["commands"] if frame["command"]["speed"] > 0]
+    original = [frame["command"]["speed"] for frame in lap["commands"] if frame["command"]["speed"] > 0]
+    assert max(targets) == max(original)
+    assert min(targets) < min(original)
+    for limits, message in [({"speed_mps": .81}, b"Speed limit"), ({"corner_accel_g": 0}, b"Cornering limit")]:
+        assert message in request("/api/simulate", {**edit, "planner_limits": limits}, expected=422)
+
     edit["path"][3][1] += 0.04
     edited = json.loads(request("/api/simulate", edit))
     assert_completed_lap(edited)
@@ -143,7 +160,7 @@ def check_api(base, tls, lap):
     assert json.loads(request("/api/demo"))["result"] == lap
 
 
-def assert_completed_lap(result):
+def assert_completed_lap(result, min_speed_mps=.40):
     assert result["status"] == "completed"
     assert result["metrics"]["requested_laps"] == 1
     assert 1 <= result["metrics"]["completed_laps"] < 1.01
@@ -157,7 +174,8 @@ def assert_completed_lap(result):
     physics = result["physics"]
     assert step == physics["simulation"]["control_dt_s"] * 1000
     assert not result["disturbances"]
-    assert any(frame["actual_speed_mps"] > 0.4 for frame in commands)
+    assert any(frame["actual_speed_mps"] > min_speed_mps for frame in commands)
+    assert all(frame["estimated_pose"] == frame["actual_pose"] for frame in commands)
     assert any(abs(frame["left_current_a"] - frame["right_current_a"]) > 0.005
                for frame in commands)
     pwm_limit = physics["drive"]["max_pwm"]

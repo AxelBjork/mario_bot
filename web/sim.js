@@ -1,4 +1,3 @@
-import { cameraPanel } from './sim-camera.js';
 import { sampleLoop } from './sim-track.js';
 
 const byId = id => document.getElementById(id);
@@ -9,15 +8,15 @@ const playback = byId('playback-toggle');
 const replay = byId('replay');
 const resetTrack = byId('track-reset');
 const retry = byId('recalculate');
-const editMode = byId('mode-edit');
-const panMode = byId('mode-pan');
-const zoomIn = byId('zoom-in');
-const zoomOut = byId('zoom-out');
-const resetView = byId('view-reset');
-const motionIds = [
-  'actual-speed', 'actual-steering', 'speed', 'steering', 'left-pwm', 'right-pwm',
-  'left-current', 'right-current', 'lateral-accel',
+const restartLap = byId('restart-lap');
+const runTrack = byId('run-track');
+const limitsPanel = byId('planner-limits');
+const resetLimits = byId('reset-limits');
+const limitFields = [
+  { key: 'speed_mps', input: byId('speed-limit'), rangeLabel: byId('speed-limit-range'), decimals: 2 },
+  { key: 'corner_accel_g', input: byId('cornering-limit'), rangeLabel: byId('cornering-limit-range'), decimals: 3 },
 ];
+const coverage = byId('camera-coverage');
 const svgNamespace = 'http://www.w3.org/2000/svg';
 
 let initialPath;
@@ -25,20 +24,27 @@ let initialAnchors;
 let course;
 let draftPath;
 let draftAnchors;
+let draftLimits = {};
 let floor;
+let footprint;
+let referenceResult;
 let run;
-let fastRun;
-let calculating = false;
+let worker;
+let workerReady = false;
+let fallback = false;
+let fallbackBusy = false;
+let job;
+let nextJobId = 0;
+let retryStart = null;
+let floorTags = new Map();
+let shownCapture;
 let drag;
 let controls = [];
 let frontTires = [];
-let camera;
-let mode = 'edit';
 let playing = false;
 let elapsed = 0;
 let playbackStart;
 let animationId;
-let keyboardSolve;
 
 function setAttributes(element, attributes) {
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
@@ -52,9 +58,11 @@ function svg(tag, attributes = {}, parent) {
 }
 
 function status(label, message = '', kind = '') {
-  byId('status').textContent = label;
-  byId('status').dataset.kind = kind;
-  byId('run-message').textContent = message;
+  const badge = byId('status');
+  const detail = byId('run-message');
+  if (badge.textContent !== label) badge.textContent = label;
+  if (badge.dataset.kind !== kind) badge.dataset.kind = kind;
+  if (detail.textContent !== message) detail.textContent = message;
 }
 
 function pathData(points) {
@@ -69,37 +77,29 @@ function perimeter(path) {
   return path.reduce((total, point, index) => total + distance(point, path[(index + 1) % path.length]), 0);
 }
 
-function baseCamera() {
+function fitMap() {
+  if (!initialPath) return;
+  const { width, height } = map.getBoundingClientRect();
+  if (!width || !height) return;
   const floorPoints = Object.values(floor?.tags ?? {}).map(({ x, y }) => [x, y]);
-  const points = floorPoints.length ? floorPoints : initialPath;
+  // Keep the track large enough to edit. Include the near camera edge and let
+  // the distant part of its footprint extend beyond the viewport.
+  const points = [...initialPath, ...floorPoints, ...(footprint?.slice(2) ?? [])];
   const xs = points.map(point => point[0]);
   const ys = points.map(point => -point[1]);
-  const x = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const y = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const { width, height } = map.getBoundingClientRect();
-  const shorter = Math.min(width, height);
-  const padding = floorPoints.length ? 0.66 : course.lane_width + 0.30;
-  const span = Math.max(
-    (Math.max(...xs) - Math.min(...xs) + padding) * shorter / width,
-    (Math.max(...ys) - Math.min(...ys) + padding) * shorter / height,
-    1,
+  const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const metresPerPixel = Math.max(
+    (Math.max(...xs) - Math.min(...xs) + 0.45) / width,
+    (Math.max(...ys) - Math.min(...ys) + 0.45) / height,
   );
-  return { x, y, span };
-}
-
-function renderCamera() {
-  if (!camera) return;
-  const size = map.getBoundingClientRect();
-  const shorter = Math.min(size.width, size.height);
-  if (!shorter) return;
-  const metresPerPixel = camera.span / shorter;
-  const width = size.width * metresPerPixel;
-  const height = size.height * metresPerPixel;
-  const x = camera.x - width / 2;
-  const y = camera.y - height / 2;
-  map.setAttribute('viewBox', [x, y, width, height].join(' '));
-  setAttributes(byId('map-grid'), { x, y, width, height });
-  byId('map-axes').setAttribute('d', 'M ' + x + ' 0 H ' + (x + width) + ' M 0 ' + y + ' V ' + (y + height));
+  const spanX = width * metresPerPixel;
+  const spanY = height * metresPerPixel;
+  const x = centerX - spanX / 2;
+  const y = centerY - spanY / 2;
+  map.setAttribute('viewBox', [x, y, spanX, spanY].join(' '));
+  setAttributes(byId('map-grid'), { x, y, width: spanX, height: spanY });
+  byId('map-axes').setAttribute('d', 'M ' + x + ' 0 H ' + (x + spanX) + ' M 0 ' + y + ' V ' + (y + spanY));
 
   const scaleDistance = niceScale(68 * metresPerPixel);
   byId('scale-label').textContent = Number(scaleDistance.toPrecision(2)) + ' m';
@@ -117,33 +117,8 @@ function niceScale(distanceInView) {
   return (steps >= 5 ? 5 : steps >= 2 ? 2 : 1) * unit;
 }
 
-function zoom(factor, anchor = camera) {
-  if (!camera || drag) return;
-  const home = baseCamera();
-  const span = Math.max(home.span * 0.18, Math.min(home.span * 12, camera.span * factor));
-  const ratio = span / camera.span;
-  camera = {
-    x: anchor.x + (camera.x - anchor.x) * ratio,
-    y: anchor.y + (camera.y - anchor.y) * ratio,
-    span,
-  };
-  renderCamera();
-}
-
 function coordinates(event, inverse) {
   return new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse);
-}
-
-function setMode(nextMode) {
-  if (drag) return;
-  mode = nextMode;
-  map.dataset.mode = mode;
-  editMode.setAttribute('aria-pressed', mode === 'edit');
-  panMode.setAttribute('aria-pressed', mode === 'pan');
-  for (const control of controls) control.group.setAttribute('tabindex', mode === 'edit' ? 0 : -1);
-  byId('map-hint').textContent = mode === 'edit'
-    ? 'Drag an anchor to reshape the track, or drag the lane to move the whole loop.'
-    : 'Drag anywhere to pan the map. Scroll or use the buttons to zoom.';
 }
 
 function buildPoints() {
@@ -162,19 +137,21 @@ function buildPoints() {
       dot: svg('circle', { class: 'point-dot' }, group),
     };
   });
-  setMode(mode);
 }
 
 function renderTrack() {
-  const outline = pathData(draftPath) + ' Z';
-  for (const layer of ['track-edge', 'track-lane', 'track-center', 'track-hit']) {
+  const activePath = run?.path ?? initialPath;
+  const outline = pathData(activePath) + ' Z';
+  const draft = pathData(draftPath) + ' Z';
+  for (const layer of ['track-edge', 'track-lane', 'track-center']) {
     byId(layer).setAttribute('d', outline);
   }
+  byId('track-hit').setAttribute('d', draft);
   byId('track-edge').setAttribute('stroke-width', course.lane_width + 0.021);
   byId('track-lane').setAttribute('stroke-width', course.lane_width);
   byId('track-hit').setAttribute('stroke-width', course.lane_width);
 
-  const [start, next] = draftPath;
+  const [start, next] = activePath;
   const direction = Math.atan2(next[1] - start[1], next[0] - start[0]);
   setAttributes(byId('start-line'), { transform: poseTransform({ x: start[0], y: start[1], yaw: direction }) });
   setAttributes(byId('start-line').firstElementChild, {
@@ -185,11 +162,10 @@ function renderTrack() {
     group.setAttribute('transform', 'translate(' + x + ' ' + -y + ')');
   });
 
-  const solved = run?.path === draftPath;
-  const previous = byId('previous-track');
-  previous.setAttribute('visibility', run && !solved ? 'visible' : 'hidden');
-  if (run && !solved) previous.setAttribute('d', pathData(run.path) + ' Z');
-  byId('trajectory').setAttribute('visibility', solved ? 'visible' : 'hidden');
+  byId('ghost-track').setAttribute('visibility', activePath === draftPath ? 'hidden' : 'visible');
+  setAttributes(byId('ghost-lane'), { d: draft, 'stroke-width': course.lane_width });
+  byId('ghost-center').setAttribute('d', draft);
+  byId('trajectory').setAttribute('visibility', run ? 'visible' : 'hidden');
   resetTrack.disabled = draftPath === initialPath;
 }
 
@@ -206,14 +182,16 @@ const floorPatterns = {
 function buildFloor() {
   const root = byId('floor-tags');
   root.replaceChildren();
+  floorTags = new Map();
   if (!floor) return;
   for (const [id, pose] of Object.entries(floor.tags)) {
     const tag = svg('g', {
       transform: poseTransform(pose) + ' scale(' + floor.tag_size / 8 + ')',
       'data-tag': id,
     }, root);
+    floorTags.set(Number(id), tag);
     svg('title', {}, tag).textContent = 'Floor AprilTag ' + id;
-    svg('rect', { x: -5, y: -5, width: 10, height: 10, fill: '#fffef9' }, tag);
+    svg('rect', { x: -5, y: -5, width: 10, height: 10, fill: '#fffef9', class: 'floor-tag-border' }, tag);
     svg('rect', { x: -4, y: -4, width: 8, height: 8, fill: '#29362e' }, tag);
     const white = [];
     for (const [row, hex] of (floorPatterns[id]?.match(/../g) ?? []).entries()) {
@@ -247,7 +225,7 @@ function buildKart() {
   svg('rect', { x: -0.029, y: -0.014, width: 0.034, height: 0.028, rx: 0.011, class: 'kart-seat' }, kart);
 }
 
-function prepareRun(path, result, trial) {
+function prepareRun({ path, limits }, result, trial) {
   const poses = result.commands.map(frame => [frame.actual_pose.x, frame.actual_pose.y]);
   poses.push([result.final_pose.x, result.final_pose.y]);
   const sampleInterval = Math.ceil(poses.length / 1600);
@@ -258,16 +236,11 @@ function prepareRun(path, result, trial) {
   const trail = 'M ' + trailPoints.join(' L ') + ' L ' + last[0] + ' ' + -last[1];
 
   let latestDetection;
-  let latestCapture;
   const detections = result.commands.map(frame => {
     if (frame.detection_pose) latestDetection = frame.detection_pose;
     return latestDetection;
   });
-  const captures = trial ? result.commands.map(frame => {
-    latestCapture = frame.detection_captured_ms ?? latestCapture;
-    return latestCapture;
-  }) : undefined;
-  return { path, result, trial, detections, captures, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
+  return { path, limits, result, trial, detections, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
 }
 
 function formatReading(value, decimals, units) {
@@ -335,7 +308,7 @@ function renderRun() {
     }
     byId('driven-trail').setAttribute('d', run.trailPrefix + ' L ' + x + ' ' + -y);
   }
-  const detection = trial ? frame.estimated_pose : detections[index];
+  const detection = trial && !frame.estimated_pose ? undefined : detections[index];
   const dot = byId('detections').firstElementChild;
   dot.setAttribute('visibility', detection ? 'visible' : 'hidden');
   if (detection) setAttributes(dot, { cx: detection.x, cy: -detection.y });
@@ -348,14 +321,42 @@ function renderRun() {
     : mix(frame.course_progress_m / pathLength, next ? next.course_progress_m / pathLength : result.metrics.completed_laps);
   byId('lap-progress').textContent = Math.min(100, Math.max(0, laps * 100)).toFixed(0) + '%';
   renderMotion(result, frame, next, fraction, finished);
-  syntheticCamera.render();
+  const capture = trial?.frames[Math.min(trial.frames.length - 1, Math.floor(elapsed / result.detection_period_ms))];
+  if (capture !== shownCapture) {
+    showCoverage(capture);
+    shownCapture = capture;
+  }
+}
+
+function showCoverage(capture) {
+  const ids = new Set(capture?.ids);
+  let visible = 0;
+  for (const [id, tag] of floorTags) {
+    const seen = ids.has(id);
+    tag.dataset.visible = String(seen);
+    visible += Number(seen);
+  }
+  coverage.textContent = capture
+    ? visible + ' floor tags · ' + (ids.size - visible) + ' kart tags'
+    : fallback ? 'Fast preview · camera model unavailable' : 'Waiting for camera observations';
+}
+
+function matchesDraft() {
+  return run && run.path === draftPath && draftLimits &&
+    limitFields.every(({ key }) => run.limits[key] === draftLimits[key]);
 }
 
 function renderPlaybackControls() {
-  const valid = run && run.path === draftPath;
+  const valid = !drag && !job && matchesDraft();
+  const needsRun = course && !matchesDraft();
   timeline.disabled = !valid;
   replay.disabled = !valid;
   playback.disabled = !valid;
+  restartLap.disabled = !valid;
+  restartLap.hidden = Boolean(needsRun);
+  runTrack.hidden = !needsRun || (!run && Boolean(job));
+  runTrack.disabled = Boolean(job || drag || !draftLimits);
+  resetLimits.disabled = Boolean(draftLimits && Object.keys(draftLimits).length === 0);
   playback.dataset.playing = playing;
   byId('play-label').textContent = playing ? 'Pause' : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
 }
@@ -373,7 +374,7 @@ function indicateEnd() {
   if (result.status === 'completed') {
     status('Lap complete');
   } else if (result.status === 'tracking_lost') {
-    status('Tracking lost', 'Reposition the camera or change the observation faults, then run again.', 'error');
+    status('Tracking lost', trackingMessage(), 'error');
   } else if (result.status === 'stalled') {
     status('Kart stopped', 'Reshape the track to give the kart a wider turn.', 'error');
   } else {
@@ -381,17 +382,28 @@ function indicateEnd() {
   }
 }
 
+function trackingMessage() {
+  const at = (run.trial.tracking_stop.requested_at_ms / 1000).toFixed(2);
+  return 'Tracking expired at ' + at + ' s. Keep the track within camera coverage.';
+}
+
 function pause() {
   stopPlayback();
-  if (run?.path !== draftPath) return;
-  if (elapsed < run.result.elapsed_ms) status('Paused', 'Resume or scrub through the run.');
-  else indicateEnd();
+  if (!matchesDraft()) return;
+  if (elapsed >= run.result.elapsed_ms) indicateEnd();
+  else if (elapsed >= run.trial?.tracking_stop?.requested_at_ms) {
+    status('Tracking lost', trackingMessage(), 'error');
+  } else status('Paused', 'Resume or scrub through the run.');
 }
 
 function tick(timestamp) {
   if (!playing) return;
   if (playbackStart === undefined) playbackStart = timestamp - elapsed;
   elapsed = Math.min(timestamp - playbackStart, run.result.elapsed_ms);
+  const stop = run.trial?.tracking_stop?.requested_at_ms;
+  if (elapsed >= stop && byId('status').dataset.kind !== 'error') {
+    status('Stopping', trackingMessage(), 'error');
+  }
   renderRun();
   if (elapsed >= run.result.elapsed_ms) {
     stopPlayback();
@@ -402,7 +414,7 @@ function tick(timestamp) {
 }
 
 function play(fromStart = false) {
-  if (run?.path !== draftPath) return;
+  if (!matchesDraft()) return;
   stopPlayback();
   if (fromStart || elapsed >= run.result.elapsed_ms) elapsed = 0;
   playing = true;
@@ -419,63 +431,185 @@ function renderRunMetadata() {
   byId('timeline-end').textContent = (result.elapsed_ms / 1000).toFixed(1) + ' s';
   byId('cross-track').textContent = (result.metrics.cross_track_rmse_m * 1000).toFixed(1) + ' mm';
   byId('command-count').textContent = result.metrics.command_count.toLocaleString();
+  const marker = byId('tracking-stop');
+  const stop = run.trial?.tracking_stop;
+  marker.hidden = !stop;
+  if (stop) marker.style.left = (stop.requested_at_ms / result.elapsed_ms * 100) + '%';
 }
 
-function installRun(path, result, trial) {
+function installRun(request, result, trial) {
   if (!result.commands?.length || !Number.isFinite(result.step_ms) || result.step_ms <= 0 ||
       !Number.isFinite(result.elapsed_ms) || result.elapsed_ms <= 0) {
     throw new Error('The server returned an empty lap.');
   }
 
-  run = prepareRun(path, result, trial);
-  if (!trial) fastRun = { path, result };
+  run = prepareRun(request, result, trial);
+  shownCapture = undefined;
+  showCoverage(undefined);
+  coverage.dataset.source = trial ? 'projected' : 'fallback';
+  if (trial) coverage.dataset.computeMs = String(Math.round(trial.wall_ms));
   elapsed = 0;
   retry.hidden = true;
   renderRunMetadata();
   byId('planned-trail').setAttribute('d', run.trail);
   renderTrack();
-  play(true);
+  if (drag) {
+    pause();
+    renderRun();
+  } else play(true);
 }
 
 function previewPath(path, anchors) {
   draftPath = path;
   draftAnchors = anchors;
-  stopPlayback();
-  syntheticCamera.trackChanged();
   renderTrack();
-  retry.hidden = true;
-  byId('elapsed').textContent = '0.0';
-  timeline.value = 0;
-  byId('lateral-reading').dataset.warn = false;
-  for (const id of [...motionIds, 'lap-progress', 'cross-track', 'command-count', 'timeline-end']) {
-    byId(id).textContent = '—';
-  }
-  status('Track changed', 'Calculating a new lap after the edit.', 'busy');
+  previewEdits();
 }
 
-async function recalculate() {
-  if (calculating || drag?.kind === 'point' || drag?.kind === 'track' || run?.path === draftPath) return;
-  calculating = true;
+function initializeLimits(options) {
+  for (const field of limitFields) {
+    const { input, rangeLabel, decimals } = field;
+    const { min, max, default: value } = options[field.key];
+    const rounded = value.toFixed(decimals);
+    field.defaultText = Number(rounded) >= min && Number(rounded) <= max ? rounded : String(value);
+    input.min = min;
+    input.max = max;
+    input.value = field.defaultText;
+    rangeLabel.textContent = min + '–' + max;
+    input.removeAttribute('aria-invalid');
+  }
+  draftLimits = {};
+  limitsPanel.disabled = false;
+}
+
+function previewLimits() {
+  const limits = {};
+  let valid = true;
+  for (const { key, input, defaultText } of limitFields) {
+    const value = input.valueAsNumber;
+    const acceptable = Number.isFinite(value) && input.validity.valid;
+    input.setAttribute('aria-invalid', String(!acceptable));
+    valid &&= acceptable;
+    if (acceptable && value !== Number(defaultText)) limits[key] = value;
+  }
+  draftLimits = valid ? limits : null;
+  previewEdits();
+}
+
+function previewEdits() {
+  cancelJob();
   retry.hidden = true;
-  const path = draftPath;
-  status('Calculating', 'Finding commands for one lap.', 'busy');
+  if (matchesDraft()) {
+    pause();
+    return;
+  }
+  stopPlayback();
+  if (!draftLimits) status('Check limits', 'Enter a value in each shown range.', 'error');
+  else status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track to use these edits.');
+}
+
+function cancelJob() {
+  if (job?.sent && workerReady) worker.postMessage({ kind: 'cancel', id: job.id });
+  job = undefined;
+}
+
+function recalculate(start = null) {
+  if (drag || !draftLimits) return;
+  cancelJob();
+  job = { id: ++nextJobId, path: draftPath, limits: draftLimits, start };
+  stopPlayback();
+  retry.hidden = true;
+  status('Calculating', start ? 'Starting from the selected pose.' : 'Finding commands for one lap.', 'busy');
+  if (!worker && !fallback) startWorker();
+  sendJob();
+}
+
+function finishJob(request, result, trial) {
+  if (job !== request) return;
+  job = undefined;
   try {
+    installRun(request, result, trial);
+  } catch (error) {
+    showError(error.message, request.start);
+  }
+}
+
+function showError(message, start) {
+  job = undefined;
+  retryStart = start;
+  status('Calculation failed', message, 'error');
+  renderPlaybackControls();
+  retry.hidden = false;
+}
+
+function startWorker() {
+  const started = performance.now();
+  const useFallback = () => {
+    worker?.terminate();
+    worker = undefined;
+    workerReady = false;
+    fallback = true;
+    sendJob();
+  };
+  try {
+    worker = new Worker('/sim-camera-worker.js', { type: 'module' });
+  } catch {
+    useFallback();
+    return;
+  }
+  worker.onerror = useFallback;
+  worker.onmessage = ({ data }) => {
+    if (data.kind === 'ready') {
+      workerReady = true;
+      coverage.dataset.startupMs = String(Math.round(performance.now() - started));
+      sendJob();
+    } else if (job?.id === data.id) {
+      if (data.kind === 'result') finishJob(job, data.result, data);
+      else if (data.kind === 'error') showError(data.message, job.start);
+    }
+  };
+}
+
+function sendJob() {
+  if (!job) return;
+  if (fallback) {
+    if (!fallbackBusy) calculateFallback(job);
+  } else if (workerReady && !job.sent) {
+    const { id, path, limits, start: pose } = job;
+    job.sent = true;
+    worker.postMessage({
+      kind: 'run', id, pose,
+      setup: {
+        course: { ...course, path },
+        planner_limits: limits,
+        anchor_path: initialPath,
+        seed: referenceResult.initial_detection,
+        skip_clearance: true,
+      },
+    });
+  }
+}
+
+async function calculateFallback(request) {
+  fallbackBusy = true;
+  const { path, limits, start } = request;
+  try {
+    if (path === initialPath && !start && Object.keys(limits).length === 0) {
+      finishJob(request, referenceResult);
+      return;
+    }
     const response = await fetch('/api/simulate', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ path, lane_width: course.lane_width }),
+      body: JSON.stringify({ path, lane_width: course.lane_width, start, planner_limits: limits }),
     });
     if (!response.ok) throw new Error((await response.text()) || 'The lap could not be calculated.');
-    const result = await response.json();
-    if (draftPath === path) installRun(path, result);
+    finishJob(request, await response.json());
   } catch (error) {
-    if (draftPath === path) {
-      status('Calculation failed', error.message, 'error');
-      retry.hidden = false;
-    }
+    if (job === request) showError(error.message, request.start);
   } finally {
-    calculating = false;
-    if (draftPath !== path && run?.path !== draftPath) recalculate();
+    fallbackBusy = false;
+    sendJob();
   }
 }
 
@@ -541,27 +675,33 @@ function nearestPoint(point) {
   return nearest;
 }
 
+function dragTarget(target) {
+  return target.closest('[data-point], #track-hit');
+}
+
+map.addEventListener('touchstart', event => {
+  // Mobile browsers can begin scrolling through an SVG hit area even when
+  // pointer capture is active. Reserve touch gestures on the track for edits.
+  if (course && dragTarget(event.target) && event.cancelable) event.preventDefault();
+}, { passive: false });
+
 map.addEventListener('pointerdown', event => {
   if (!course || drag || event.button !== 0) return;
+  const target = dragTarget(event.target);
+  if (!target) return;
+  const onPoint = target.hasAttribute('data-point');
   const inverse = map.getScreenCTM().inverse();
   const point = coordinates(event, inverse);
-  let kind = 'pan';
-  let index;
-  if (mode === 'edit') {
-    if (event.target.closest('[data-point]')) {
-      kind = 'point';
-      index = nearestPoint(point);
-      controls[index].group.classList.add('active-point');
-    } else if (event.target.id === 'track-hit') {
-      kind = 'track';
-    }
-  }
+  const kind = onPoint ? 'point' : 'track';
+  const index = onPoint ? nearestPoint(point) : undefined;
+  if (index !== undefined) controls[index].group.classList.add('active-point');
   drag = {
-    kind, index, inverse, point, path: draftPath, anchors: draftAnchors, camera, wasPlaying: playing,
+    kind, index, inverse, point, path: draftPath, anchors: draftAnchors,
     previewed: false, pointerId: event.pointerId,
   };
   map.setPointerCapture(event.pointerId);
   map.classList.add('is-dragging');
+  pause();
   event.preventDefault();
 });
 
@@ -570,11 +710,6 @@ map.addEventListener('pointermove', event => {
   const point = coordinates(event, drag.inverse);
   const dx = point.x - drag.point.x;
   const dy = point.y - drag.point.y;
-  if (drag.kind === 'pan') {
-    camera = { ...drag.camera, x: drag.camera.x - dx, y: drag.camera.y - dy };
-    renderCamera();
-    return;
-  }
   const round = n => Math.round(n * 1000) / 1000;
   const shiftX = round(dx);
   const shiftY = round(dy);
@@ -608,30 +743,8 @@ function finishDrag(event) {
   drag = undefined;
   map.classList.remove('is-dragging');
   if (edit.index !== undefined) controls[edit.index].group.classList.remove('active-point');
-  if (edit.kind === 'pan') {
-    if (cancelled) {
-      camera = edit.camera;
-      renderCamera();
-    }
-    return;
-  }
-  if (!edit.previewed) return;
-  if (cancelled) {
-    draftPath = edit.path;
-    draftAnchors = edit.anchors;
-  }
-  if (run?.path === draftPath) {
-    renderTrack();
-    renderRunMetadata();
-    if (edit.wasPlaying) play();
-    else {
-      pause();
-      renderRun();
-    }
-  } else {
-    renderTrack();
-    recalculate();
-  }
+  if (cancelled && edit.previewed) previewPath(edit.path, edit.anchors);
+  renderPlaybackControls();
 }
 
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -642,7 +755,7 @@ pointsLayer.addEventListener('keydown', event => {
   const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] };
   const direction = directions[event.key];
   const point = event.target.closest('[data-point]');
-  if (!direction || !point || mode !== 'edit') return;
+  if (!direction || !point || drag) return;
   event.preventDefault();
   const index = Number(point.dataset.point);
   const [x, y] = draftAnchors[index];
@@ -651,85 +764,33 @@ pointsLayer.addEventListener('keydown', event => {
   const changed = anchors && smoothPath(anchors);
   if (!changed) return;
   previewPath(changed, anchors);
-  clearTimeout(keyboardSolve);
-  keyboardSolve = setTimeout(recalculate, 180);
 });
 
-map.addEventListener('wheel', event => {
-  if (!camera || drag) return;
-  event.preventDefault();
-  const anchor = coordinates(event, map.getScreenCTM().inverse());
-  zoom(event.deltaY < 0 ? 0.85 : 1.18, anchor);
-}, { passive: false });
-
-editMode.addEventListener('click', () => {
-  syntheticCamera.close();
-  setMode('edit');
-});
-panMode.addEventListener('click', () => {
-  syntheticCamera.close();
-  setMode('pan');
-});
-zoomIn.addEventListener('click', () => zoom(0.8));
-zoomOut.addEventListener('click', () => zoom(1.25));
-resetView.addEventListener('click', () => {
-  if (drag) return;
-  camera = baseCamera();
-  renderCamera();
-});
 resetTrack.addEventListener('click', () => {
   if (!course || drag || draftPath === initialPath) return;
   previewPath(initialPath, initialAnchors);
-  if (run?.path === initialPath) installRun(initialPath, run.result);
-  else recalculate();
 });
-retry.addEventListener('click', () => course ? recalculate() : load());
+retry.addEventListener('click', () => course ? recalculate(retryStart) : load());
+for (const { input } of limitFields) input.addEventListener('input', previewLimits);
+resetLimits.addEventListener('click', () => {
+  for (const { input, defaultText } of limitFields) input.value = defaultText;
+  previewLimits();
+});
 timeline.addEventListener('input', () => {
-  if (run?.path !== draftPath) return;
+  if (!matchesDraft()) return;
   elapsed = Number(timeline.value);
   pause();
   renderRun();
 });
 playback.addEventListener('click', () => playing ? pause() : play());
 replay.addEventListener('click', () => play(true));
-new ResizeObserver(renderCamera).observe(map);
-
-const syntheticCamera = cameraPanel({
-  selection: () => {
-    if (!run || run.path !== draftPath) return null;
-    const { pose, index, frame } = playbackFrame(run.result);
-    const captured = run.captures?.[index];
-    return {
-      course: { ...course, path: draftPath },
-      anchorPath: initialPath,
-      path: draftPath,
-      pose,
-      poseAge: frame.estimated_pose && captured !== undefined ? Math.round(elapsed - captured) : undefined,
-      at_ms: elapsed,
-      trial: run.trial,
-      playing,
-      detectionPeriod: run.result.detection_period_ms,
-    };
-  },
-  pause,
-  install: (path, result, trial) => {
-    if (draftPath === path) installRun(path, result, trial);
-  },
-  showFastLap: () => {
-    if (fastRun?.path === draftPath) installRun(fastRun.path, fastRun.result);
-  },
-  displayCamera: visible => {
-    map.parentElement.classList.toggle('camera-view', visible);
-    byId('map-title').textContent = visible ? 'Track through camera' : 'Track map';
-    if (visible) {
-      editMode.setAttribute('aria-pressed', 'false');
-      panMode.setAttribute('aria-pressed', 'false');
-      byId('map-hint').textContent = 'Scrub the timeline to choose a starting pose. Adjust the camera below.';
-    } else {
-      setMode(mode);
-    }
-  },
+restartLap.addEventListener('click', () => {
+  if (matchesDraft() && !job) recalculate(playbackFrame(run.result).pose);
 });
+runTrack.addEventListener('click', () => {
+  if (course && !job && !matchesDraft()) recalculate();
+});
+new ResizeObserver(fitMap).observe(map);
 
 async function load() {
   status('Loading', 'Preparing the first lap.', 'busy');
@@ -740,8 +801,11 @@ async function load() {
     const data = await response.json();
     course = data.course;
     floor = data.floor;
+    footprint = data.camera_footprint;
+    referenceResult = data.result;
     initialPath = course.path;
     draftPath = initialPath;
+    initializeLimits(data.planner_limit_options);
     if (course.anchors?.length < 3 || course.anchors?.length > 64) course.anchors = undefined;
     initialAnchors = course.anchors ?? initialPath;
     draftAnchors = initialAnchors;
@@ -749,13 +813,13 @@ async function load() {
     buildPoints();
     buildKart();
     svg('circle', { class: 'detection-dot' }, byId('detections'));
-    camera = baseCamera();
-    renderCamera();
-    installRun(draftPath, data.result);
-    syntheticCamera.loaded();
-    for (const button of [editMode, panMode, zoomIn, zoomOut, resetView]) button.disabled = false;
+    if (footprint) byId('camera-footprint').setAttribute('d', pathData(footprint) + ' Z');
+    fitMap();
+    renderTrack();
+    recalculate();
   } catch (error) {
     course = undefined;
+    limitsPanel.disabled = true;
     status('Could not load', error.message, 'error');
     retry.hidden = false;
   }

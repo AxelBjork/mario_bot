@@ -1,4 +1,4 @@
-// One pixel-to-observation path for a live frame or a rendered frame.
+// Share the pose fit between camera images and synthetic corner observations.
 export function createFrameVision(cv, analyze) {
     const capacity = 128;
     const detections = cv._malloc(capacity * 9 * 8);
@@ -50,10 +50,6 @@ export function createFrameVision(cv, analyze) {
         }
     }
 
-    function copyPixels() {
-        return new Uint8ClampedArray(cv.HEAPU8.subarray(rgba, rgba + imageBytes));
-    }
-
     return {
         observeImage({ data, width, height }, captured, course) {
             cv.HEAPU8.set(data, imageBuffer(width, height));
@@ -63,10 +59,15 @@ export function createFrameVision(cv, analyze) {
             render(frame);
             return observe(frame.width, frame.height, frame.at_ms, course);
         },
-        renderPixels(frame) {
-            render(frame);
-            return copyPixels();
+        observeProjected(frame, course) {
+            const { width, height, tags, at_ms } = frame;
+            const visible = tags.filter(({ corners }) => corners.every(([x, y], i) => {
+                const [nextX, nextY] = corners[(i + 1) % 4];
+                return x >= 3 && x < width - 3 && y >= 3 && y < height - 3
+                    && Math.hypot(nextX - x, nextY - y) >= 12;
+            }));
+            const corners = Float64Array.from(visible.flatMap(({ id, corners }) => [id, ...corners.flat()]));
+            return JSON.parse(analyze(corners, at_ms, width, height, course, fit));
         },
-        copyPixels,
     };
 }

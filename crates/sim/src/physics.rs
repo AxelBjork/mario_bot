@@ -495,7 +495,6 @@ pub(crate) struct Plant {
     applied: Actuation,
     queued: VecDeque<(usize, Actuation)>,
     pub distance_m: f64,
-    pub signed_distance_m: f64,
 }
 
 impl Plant {
@@ -513,7 +512,6 @@ impl Plant {
             },
             queued: VecDeque::new(),
             distance_m: 0.0,
-            signed_distance_m: 0.0,
         }
     }
 
@@ -645,7 +643,6 @@ impl Plant {
             }
             dt * (previous[SPEED] + self.state[SPEED]) * 0.5
         };
-        self.signed_distance_m += ds;
         self.distance_m += ds.abs();
     }
 }

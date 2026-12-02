@@ -8,7 +8,7 @@ use axum::{
 };
 use axum_server::tls_rustls::RustlsConfig;
 use kart_core::{
-    control::{Event, Odometry, Session, Tracker, TrajectoryPlanner},
+    control::{Event, PoseTracker, Session, TrajectoryPlanner, POSE_DEADLINE_MS},
     vision, Scan,
 };
 use std::{env, fs, net::SocketAddr};
@@ -79,27 +79,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn replay(file: &str) -> Result<(), Box<dyn std::error::Error>> {
     let session: Session = serde_json::from_slice(&fs::read(file)?)?;
     session.course.validate()?;
-    let mut tracker = Tracker::default();
+    let mut tracker = PoseTracker::default();
     let mut planner = TrajectoryPlanner::default();
     for event in session.events {
         match event {
-            Event::Vision { at, captured, tags } if (0.0..=180.).contains(&(at - captured)) => {
+            Event::Vision { at, captured, tags }
+                if (0.0..POSE_DEADLINE_MS).contains(&(at - captured)) =>
+            {
                 if let Some(pose) = vision::locate(&session.course, &tags, geometry::fit) {
-                    tracker.observe(pose, captured)
+                    tracker.observe(pose, captured, at, session.course.rig.drive);
                 }
             }
-            Event::Feedback { at, data } => tracker.update(
-                Odometry {
-                    drive_ticks: data.drive,
-                    steering_ticks: data.steering.wrapping_sub(session.centre),
-                    healthy: data.healthy,
-                },
-                at,
-                &session.course.rig.drive,
-            ),
             Event::Tick { at, target } => {
-                let computed = tracker.estimate(at, &session.course.rig.drive).map(|pose| {
-                    planner.command(session.course.track(), pose, tracker.velocity_mps(), at)
+                let computed = tracker.estimate(at).map(|pose| {
+                    planner.command(session.course.track(), pose, Some(tracker.speed_mps()), at)
                 });
                 println!(
                     "{}",
@@ -107,7 +100,7 @@ fn replay(file: &str) -> Result<(), Box<dyn std::error::Error>> {
                 );
             }
             Event::Stop { at, reason } => {
-                tracker = Tracker::default();
+                tracker = PoseTracker::default();
                 planner = TrajectoryPlanner::default();
                 eprintln!("{at:.1}ms stop {reason}");
             }
