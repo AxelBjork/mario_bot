@@ -139,7 +139,7 @@ def geometry_report(kart, step):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", type=Path, default=ROOT / "build/ldraw/library/ldraw")
-    parser.add_argument("--output", type=Path, default=ROOT / "models/72037-rc")
+    parser.add_argument("--output", type=Path, default=ROOT / "build/72037-rc")
     parser.add_argument("--no-render", action="store_true")
     args = parser.parse_args()
     kart = Kart(Library(args.library))

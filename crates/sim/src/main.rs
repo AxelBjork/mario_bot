@@ -1,6 +1,6 @@
 mod https;
 
-use kart_sim::{render_svg, simulate, PoseSeed, SimulationCourse, SimulationOptions};
+use kart_sim::{benchmark, render_svg, simulate, PoseSeed, SimulationCourse, SimulationOptions};
 use serde::de::DeserializeOwned;
 use std::{
     env,
@@ -17,6 +17,9 @@ const DEFAULT_CERTIFICATE: &str = "certs/server.pem";
 const DEFAULT_KEY: &str = "certs/server-key.pem";
 const DEFAULT_COURSE: &str = include_str!("../../../examples/demo-course.json");
 const DEFAULT_POSE: &str = include_str!("../../../examples/demo-pose.json");
+const DEFAULT_TURNS: &str = include_str!("../../../examples/benchmark-turns.json");
+const BENCHMARK_USAGE: &str =
+    "kart-sim benchmark PHYSICS_JSON OUT_JSON [--course FILE] [--pose FILE] [--turns FILE]";
 
 struct TlsOptions {
     address: SocketAddr,
@@ -97,9 +100,13 @@ async fn main() -> ExitCode {
 
 async fn run() -> AppResult<()> {
     let mut input = env::args().skip(1).peekable();
+    if input.peek().is_some_and(|arg| arg == "benchmark") {
+        return run_benchmark(input.skip(1));
+    }
     if input.peek().is_some_and(|arg| arg == "track-study") {
         input.next();
-        const USAGE: &str = "Usage: kart-sim track-study PHYSICS_JSON OUT_JSON [COURSE_JSON POSE_JSON]";
+        const USAGE: &str =
+            "Usage: kart-sim track-study PHYSICS_JSON OUT_JSON [COURSE_JSON POSE_JSON]";
         let input_path = input.next().ok_or(USAGE)?;
         let output_path = input.next().ok_or(USAGE)?;
         let course_path = input.next();
@@ -118,6 +125,7 @@ async fn run() -> AppResult<()> {
         println!(
             "kart-sim [--course FILE] [--pose FILE] [--output-dir DIR] [--laps N] [--seed N]\n\
              kart-sim serve [--address IP:PORT] [--cert FILE] [--key FILE] [--course FILE] [--pose FILE] [--laps N] [--seed N]\n\
+             {BENCHMARK_USAGE}\n\
              Defaults include the bundled stadium course and seed pose, 3 batch laps or 1 interactive lap, and seed 1.\n\
              The server listens on {DEFAULT_ADDRESS} with {DEFAULT_CERTIFICATE} and {DEFAULT_KEY}."
         );
@@ -151,6 +159,41 @@ async fn run() -> AppResult<()> {
     println!("Commands: {}", result.metrics.command_count);
     println!("Driving command trace: {}", trace_path.display());
     println!("SVG result: {}", report_path.display());
+    Ok(())
+}
+
+fn run_benchmark(mut args: impl Iterator<Item = String>) -> AppResult<()> {
+    let profile = args.next().ok_or(BENCHMARK_USAGE)?;
+    if profile == "--help" || profile == "-h" {
+        println!("{BENCHMARK_USAGE}");
+        return Ok(());
+    }
+    let output = args.next().ok_or(BENCHMARK_USAGE)?;
+    let (mut course, mut pose, mut turns) = (None, None, None);
+    while let Some(flag) = args.next() {
+        let destination = match flag.as_str() {
+            "--course" => &mut course,
+            "--pose" => &mut pose,
+            "--turns" => &mut turns,
+            _ => return Err(format!("unknown benchmark option {flag:?}").into()),
+        };
+        *destination = Some(PathBuf::from(args.next().ok_or(BENCHMARK_USAGE)?));
+    }
+    let report = benchmark(
+        load_input(Some(Path::new(&profile)), "")?,
+        &load_input(course.as_deref(), DEFAULT_COURSE)?,
+        load_input(pose.as_deref(), DEFAULT_POSE)?,
+        load_input(turns.as_deref(), DEFAULT_TURNS)?,
+    )?;
+    let path = Path::new(&output);
+    if let Some(parent) = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(path, serde_json::to_vec_pretty(&report)?)?;
+    println!("Chassis benchmark report: {}", path.display());
     Ok(())
 }
 

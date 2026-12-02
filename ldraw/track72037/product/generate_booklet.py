@@ -17,6 +17,8 @@ from construction_pdf import booklet
 from geometry import Library, Placement
 
 MODEL = ROOT / "models/72037-rc-v4-product"
+if not (MODEL / "72037-v4-product.mpd").is_file():
+    MODEL = ROOT / "build/72037-rc-v4-product"
 
 
 class InstructionLibrary(Library):

@@ -22,7 +22,7 @@ const positionError = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const headingError = (a, b) => Math.abs(Math.atan2(Math.sin(a.yaw - b.yaw), Math.cos(a.yaw - b.yaw)));
 
 const { view } = preview(setup, start);
-const oblique = { ...view, x: view.x + 0.3, heading_deg: 97, tilt_deg: 64 };
+const oblique = { ...view, x: view.x + 0.3, heading_deg: 97, tilt_deg: 62 };
 const fixture = { x: 0.41, y: start.y, yaw: 0.18 };
 const projected = preview({ ...setup, view: oblique }, fixture);
 const observed = vision.observeSynthetic(projected.frame, JSON.stringify(projected.course));
@@ -41,19 +41,21 @@ assert(positionError(observed.pose, fixture) < 0.02, 'Oblique pose position erro
 assert(headingError(observed.pose, fixture) < 0.06, 'Oblique pose yaw error exceeded 0.06 rad');
 console.log('Synthetic oblique frame: decoded tags and corner order, fit position within 20 mm and yaw within 0.06 rad.');
 
-function run(settings, pose = start) {
+function run(settings, pose = start, source = 'observeSynthetic') {
     const trial = new SyntheticTrial(JSON.stringify(settings), JSON.stringify(pose));
     const calibration = trial.course();
     for (let frameNumber = 0; frameNumber < 3000; frameNumber += 1) {
         const frame = JSON.parse(trial.frame());
-        const observation = vision.observeSynthetic(frame, calibration);
+        const observation = vision[source](frame, calibration);
         if (trial.advance(JSON.stringify(observation.pose))) return JSON.parse(trial.finish());
     }
     trial.free();
     throw new Error('Synthetic camera run exceeded its frame budget');
 }
 
+let explicitStart = performance.now();
 const nominal = run(setup);
+const pixelsMs = performance.now() - explicitStart;
 assert.equal(nominal.result.status, 'completed', JSON.stringify(nominal.result.metrics));
 assert(nominal.min_clearance_m > 0, 'Modeled footprint left the lane');
 assert(nominal.result.metrics.completed_laps >= 1);
@@ -99,3 +101,68 @@ assert.equal(restarted.result.commands[0].actual_steering_rad, 0);
 assert(positionError(restarted.result.commands[0].actual_pose, selected) < 1e-12);
 assert(headingError(restarted.result.commands[0].actual_pose, selected) < 1e-12);
 console.log('Synthetic restart: a panned camera completed a new lap from the selected rear-axle pose at rest.');
+
+explicitStart = performance.now();
+const editorRun = run({ ...setup, skip_clearance: true }, start, 'observeProjected');
+const projectedMs = performance.now() - explicitStart;
+assert.equal(editorRun.result.status, 'completed');
+assert.equal(editorRun.min_clearance_m, null);
+assert(editorRun.result.commands.every(frame => frame.estimated_pose), 'Nominal course lost tracking');
+explicitStart = performance.now();
+const scored = run(setup, start, 'observeProjected');
+const scoredMs = performance.now() - explicitStart;
+assert(scored.min_clearance_m > 0);
+assert.deepEqual(scored.result, editorRun.result);
+console.log('Projected editor lap: ' + (editorRun.result.elapsed_ms / 1000).toFixed(2) + ' s simulated, '
+    + pixelsMs.toFixed(0) + ' ms rendered vs ' + projectedMs.toFixed(0) + ' ms projected in warmed Node/WASM.');
+console.log('Projected with full footprint scoring: ' + scoredMs.toFixed(0) + ' ms.');
+
+const runWithLimits = planner_limits => run({ ...setup, skip_clearance: true, planner_limits },
+    start, 'observeProjected').result;
+assert.deepEqual(runWithLimits({}), editorRun.result);
+const speedLimited = runWithLimits({ speed_mps: 0.32 });
+assert.equal(speedLimited.status, 'completed');
+assert.equal(Math.max(...speedLimited.commands.map(frame => Math.abs(frame.command.speed))), 0.32);
+const cornerLimited = runWithLimits({ corner_accel_g: 0.022 });
+assert.equal(cornerLimited.status, 'completed');
+const movingTargets = result => result.commands.map(frame => frame.command.speed).filter(speed => speed > 0);
+assert.equal(Math.max(...movingTargets(cornerLimited)), Math.max(...movingTargets(editorRun.result)));
+assert(Math.min(...movingTargets(cornerLimited)) < Math.min(...movingTargets(editorRun.result)));
+for (const [limits, message] of [
+    [{ speed_mps: 0 }, /Speed limit/],
+    [{ corner_accel_g: 0.101 }, /Cornering limit/],
+]) {
+    assert.throws(() => runWithLimits(limits), message);
+}
+console.log('Projected planner limits verified for straight speed, corner speed, and validation.');
+
+const sharp = [[0, 0], [.65, 0], [1.3, 0], [1.3, 1.3], [0, 1.3], [-1.3, 1.3], [-1.3, 0], [-.65, 0]];
+const recovery = run({ ...setup, course: { ...course, path: sharp, lane_width: 0.42 } },
+    { x: 0, y: 0, yaw: 0 }, 'observeProjected').result;
+assert.equal(recovery.status, 'completed');
+assert.equal(recovery.metrics.recoveries_completed, 4);
+assert(recovery.commands.some(frame => frame.estimated_pose && frame.recovery_active && frame.command.speed < -0.05));
+const shiftPauses = [];
+let previousDrive;
+for (const frame of recovery.commands) {
+    if (frame.command.speed === 0) continue;
+    if (previousDrive && Math.sign(previousDrive.command.speed) !== Math.sign(frame.command.speed)) {
+        assert(Math.abs(frame.actual_speed_mps) <= 0.025, 'Direction changed before the kart stopped');
+        shiftPauses.push(frame.at_ms - previousDrive.at_ms - recovery.step_ms);
+    }
+    previousDrive = frame;
+}
+assert.equal(shiftPauses.length, 8);
+assert(shiftPauses.every(ms => ms <= 720), 'Recovery pause exceeded 720 ms: ' + shiftPauses.join(', '));
+console.log('Projected editor lap completed four three-point turns with '
+    + Math.min(...shiftPauses) + '–' + Math.max(...shiftPauses) + ' ms pauses at direction changes.');
+
+const stretched = { ...course, path: course.path.map(([x, y]) => [x > 0 ? x * 3 : x, y]) };
+const lost = run({ ...setup, course: stretched, skip_clearance: true, seed: { at_ms: 0, pose: start } },
+    null, 'observeProjected');
+assert.equal(lost.result.status, 'tracking_lost');
+assert(lost.result.metrics.distance_m > 0.5);
+assert(lost.tracking_stop.settled);
+assert(lost.result.commands.filter(frame => frame.at_ms >= lost.tracking_stop.requested_at_ms)
+    .every(frame => frame.command.speed === 0));
+console.log('An edited track started with visual feedback and stopped when it left the fixed camera view.');

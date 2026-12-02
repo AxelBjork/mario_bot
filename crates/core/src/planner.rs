@@ -7,8 +7,6 @@ const MIN_SHIFT_SPEED_MPS: f64 = 0.025;
 const SHIFT_STOP_HOLD_MS: f64 = 180.0;
 const FORWARD_BLOCK_HOLD_MS: f64 = 240.0;
 const FORWARD_CLEAR_HOLD_MS: f64 = 180.0;
-// Conservative simulation profile. This is separate from the plant's rollover warning.
-const CORNER_ACCEL_MPS2: f64 = 0.22;
 const APPROACH_DECEL_MPS2: f64 = 0.48;
 const DEFAULT_COMMAND_DELAY_S: f64 = 0.08;
 
@@ -253,6 +251,10 @@ fn target(model: &DriveModel, speed: f64, curvature: f64) -> Target {
     }
 }
 
+fn corner_speed_limit(model: &DriveModel, curvature: f64) -> f64 {
+    (model.corner_accel_mps2 / curvature.abs().max(1e-8)).sqrt()
+}
+
 fn forward_target(
     path: &ClosedPath,
     course: Track<'_>,
@@ -267,6 +269,7 @@ fn forward_target(
     let curvature_window = (course.drive.wheelbase * 0.75)
         .clamp(0.09, 0.20)
         .min(path.length / 8.0);
+    let corner_speed = |curvature| corner_speed_limit(course.drive, curvature);
     let mut limit = course.drive.speed.min(corner_speed(curvature));
     // Braking envelope from the nearest section to the farthest preview sample.
     for sample in 0..=8 {
@@ -279,10 +282,6 @@ fn forward_target(
         limit = limit.min(approach_speed);
     }
     Some(target(course.drive, limit, curvature))
-}
-
-fn corner_speed(curvature: f64) -> f64 {
-    (CORNER_ACCEL_MPS2 / curvature.abs().max(1e-8)).sqrt()
 }
 
 fn pursuit(
@@ -539,12 +538,10 @@ mod tests {
         DriveModel {
             wheelbase: 0.248,
             kart_width: 0.277,
-            metres_per_tick: 0.0005,
-            steering_rad_per_tick: 0.001,
             speed: 0.53,
+            corner_accel_mps2: DriveModel::default_corner_accel_mps2(),
             max_steer: 22.0_f64.to_radians(),
             lookahead: 0.30,
-            max_blind_distance: 0.20,
         }
     }
 

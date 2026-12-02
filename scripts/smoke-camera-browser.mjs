@@ -5,23 +5,83 @@ const require = createRequire(import.meta.url);
 const { chromium, devices } = require(process.env.MARIO_PLAYWRIGHT_MODULE || 'playwright');
 const url = process.argv[2] || 'https://localhost:8444/';
 const browser = await chromium.launch();
+const selector = '#camera-coverage[data-source="projected"]';
+const scrub = (page, value) => page.locator('#timeline').evaluate((input, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+}, value);
+const ready = page => page.waitForFunction(() => !document.querySelector('#restart-lap').disabled);
+const speedLimit = page => page.getByLabel('Speed limit (m/s)');
+const corneringLimit = page => page.getByLabel('Cornering limit (g)');
+const runButton = page => page.getByRole('button', { name: 'Run track', exact: true });
+const targetSpeed = async (page, time) => {
+    await scrub(page, time);
+    return parseFloat(await page.locator('#speed').textContent());
+};
 try {
     const page = await browser.newPage({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(url);
-    await page.locator('#track-points [data-point]').first().waitFor();
+    const coverage = page.locator(selector);
+    await coverage.waitFor();
+    assert.match(await coverage.textContent(), /[1-9] floor tags · [1-9] kart tags/);
+    assert.equal(await page.locator('#map canvas, #camera-panel, #mode-pan, #zoom-in, #camera-toggle').count(), 0);
     assert.equal(await page.locator('#track-points [data-point]').count(), 8);
     const floor = async () => page.locator('#floor-tags [data-tag]').evaluateAll(nodes =>
         nodes.map(node => node.getAttribute('transform')));
     const anchors = await floor();
     assert.equal(anchors.length, 6);
+    const map = page.locator('#map');
+    const viewport = await map.getAttribute('viewBox');
+    const footprint = () => page.locator('#camera-footprint').getAttribute('d');
+    const initialFootprint = await footprint();
+    assert.match(initialFootprint, /^M .+ Z$/);
     const route = () => page.locator('#track-center').getAttribute('d');
+    const ghost = page.locator('#ghost-track');
+    const draftRoute = () => page.locator('#ghost-center').getAttribute('d');
+    const runTrack = runButton(page);
     const initialRoute = await route();
+    assert.equal(await speedLimit(page).inputValue(), '0.60');
+    assert.equal(await corneringLimit(page).inputValue(), '0.043');
+    assert(await runTrack.isHidden());
+    await speedLimit(page).fill('0.81');
+    assert.equal(await speedLimit(page).getAttribute('aria-invalid'), 'true');
+    assert(await runTrack.isDisabled());
+    await speedLimit(page).fill('');
+    assert(await runTrack.isDisabled());
+    await speedLimit(page).fill('0.32');
+    await corneringLimit(page).fill('0.030');
+    assert.equal(await page.locator('#status').textContent(), 'Draft settings');
+    const editTime = await page.locator('#elapsed').textContent();
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('#elapsed').textContent(), editTime);
+    assert(await ghost.isHidden());
+    await runTrack.click();
+    await ready(page);
+    assert.equal(await route(), initialRoute);
+    assert.equal(await targetSpeed(page, 1000), 0.32);
+    await page.getByRole('button', { name: 'Run from here' }).click();
+    await ready(page);
+    assert.equal(await targetSpeed(page, 400), 0.32);
+    await page.getByRole('button', { name: 'Reset limits' }).click();
+    assert.equal(await speedLimit(page).inputValue(), '0.60');
+    assert.equal(await corneringLimit(page).inputValue(), '0.043');
+    await runTrack.click();
+    await ready(page);
+
+    await scrub(page, 1800);
+    const heldTime = await page.locator('#elapsed').textContent();
     await page.locator('#track-points [data-point="2"]').press('ArrowUp');
-    assert.notEqual(await route(), initialRoute);
+    assert.equal(await route(), initialRoute);
+    assert(await ghost.isVisible());
+    assert.notEqual(await draftRoute(), initialRoute);
+    await page.waitForTimeout(240);
+    assert.equal(await page.locator('#elapsed').textContent(), heldTime);
+    assert.equal(await page.locator('#status').textContent(), 'Draft track');
     assert.deepEqual(await floor(), anchors);
     await page.getByRole('button', { name: 'Reset track' }).click();
+    assert(await ghost.isHidden());
     assert.equal(await route(), initialRoute);
     const handle = await page.locator('#track-points [data-point="5"] .point-hit').boundingBox();
     const xHandle = handle.x + handle.width / 2;
@@ -30,57 +90,159 @@ try {
     await page.mouse.down();
     await page.mouse.move(xHandle - 8, yHandle - 12, { steps: 4 });
     await page.mouse.up();
-    assert.notEqual(await route(), initialRoute);
-    assert.deepEqual(await floor(), anchors);
-    await page.getByRole('button', { name: 'Reset track' }).click();
     assert.equal(await route(), initialRoute);
-    await page.getByRole('button', { name: 'Synthetic camera', exact: true }).click();
-    await page.locator('#camera-pose-label').filter({ hasText: 'Pose fit' }).waitFor();
-    assert(await page.locator('.map-surface #camera-image').isVisible());
-    assert(await page.locator('.map-surface #map').isHidden());
-    assert.equal(await page.locator('#playback-toggle').getAttribute('data-playing'), 'false');
+    const editedRoute = await draftRoute();
+    assert.notEqual(editedRoute, initialRoute);
+    assert.deepEqual(await floor(), anchors);
+    assert.equal(await map.getAttribute('viewBox'), viewport);
+    assert.equal(await footprint(), initialFootprint);
+    await runTrack.click();
+    await ready(page);
+    assert(await ghost.isHidden());
+    assert.equal(await route(), editedRoute);
+    await scrub(page, 0);
+    assert.match(await page.locator('#elapsed').textContent(), /^0\.0$/);
 
-    await page.getByRole('button', { name: 'Run from here' }).click();
-    await page.locator('#camera-status[data-outcome="completed"]').waitFor();
-    await page.locator('#camera-frame-label').filter({ hasText: 'Captured at' }).waitFor();
-    const scrub = value => page.locator('#timeline').evaluate((input, value) => {
-        input.value = value;
-        input.dispatchEvent(new Event('input'));
-    }, value);
-    await scrub(8300);
+    await page.getByRole('button', { name: 'Reset track' }).click();
+    assert.equal(await route(), editedRoute);
+    assert.equal(await draftRoute(), initialRoute);
+    await runTrack.click();
+    await ready(page);
+    assert.equal(await route(), initialRoute);
+    const blank = await map.evaluate(svg => new DOMPoint(0, 0).matrixTransform(svg.getScreenCTM()).toJSON());
+    await page.mouse.move(blank.x, blank.y);
+    await page.mouse.down();
+    await page.mouse.move(blank.x + 10, blank.y + 10);
+    await page.mouse.up();
+    assert.equal(await map.getAttribute('viewBox'), viewport);
+    assert.equal(await route(), initialRoute);
+
+    await scrub(page, 8300);
     const kartPose = async () => (await page.locator('#kart').getAttribute('transform'))
         .match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
     const selected = await kartPose();
-    const x = Number(await page.locator('#camera-x').inputValue());
-    await page.locator('#camera-x').fill(String(x + 0.15));
-    await page.locator('#camera-frame-label').filter({ hasText: 'Start pose at 8.30 s' }).waitFor();
     await page.getByRole('button', { name: 'Run from here' }).click();
-    await page.locator('#camera-status[data-outcome="completed"]').waitFor();
-    await scrub(0);
+    await ready(page);
+    await scrub(page, 0);
     assert.equal(await page.locator('#actual-speed').textContent(), '0.00 m/s');
     assert((await kartPose()).every((value, i) => Math.abs(value - selected[i]) < 1e-10));
 
-    await page.getByText('Observation faults', { exact: true }).click();
-    await page.locator('#camera-delay').fill('300');
-    await page.getByRole('button', { name: 'Run from here' }).click();
-    await page.locator('#camera-status[data-outcome="tracking_lost"]').waitFor();
-    assert.match(await page.locator('#camera-status').textContent(), /0\.0 cm travelled before stopping/);
-    await page.getByRole('button', { name: 'Show fast lap' }).click();
-    assert(await page.getByRole('button', { name: 'Show fast lap' }).isHidden());
-    await page.getByRole('button', { name: 'Edit track' }).click();
-    assert(await page.locator('.map-surface #map').isVisible());
-    assert(await page.locator('.map-surface #camera-image').isHidden());
+    const timing = await coverage.evaluate(node => ({ ...node.dataset }));
+    console.log('Chromium worker startup ' + timing.startupMs + ' ms, warm lap ' + timing.computeMs + ' ms.');
+
+    const [onLane, translated] = await map.evaluate(svg => [0.3, 1.65].map(x =>
+        new DOMPoint(x, 0.78).matrixTransform(svg.getScreenCTM()).toJSON()));
+    await page.mouse.move(onLane.x, onLane.y);
+    await page.mouse.down();
+    await page.mouse.move(translated.x, translated.y, { steps: 4 });
+    await page.mouse.up();
+    assert(await ghost.isVisible());
+    assert.equal(await route(), initialRoute);
+    await runTrack.click();
+    await ready(page);
+    assert(await page.locator('#tracking-stop').isVisible());
+    await scrub(page, await page.locator('#timeline').getAttribute('max'));
+    assert.equal(await page.locator('#status').textContent(), 'Tracking lost');
+    assert.deepEqual(await floor(), anchors);
+    assert.equal(await footprint(), initialFootprint);
+    assert.equal(await map.getAttribute('viewBox'), viewport);
     assert.deepEqual(errors, []);
     await page.close();
 
     const mobile = await browser.newPage({ ...devices['Pixel 7'], ignoreHTTPSErrors: true });
-    await mobile.goto(url);
-    await mobile.getByRole('button', { name: 'Synthetic camera', exact: true }).click();
-    await mobile.locator('#camera-pose-label').filter({ hasText: 'Pose fit' }).waitFor();
-    const canvas = await mobile.locator('#camera-image').boundingBox();
-    assert(canvas.x >= 0 && canvas.x + canvas.width <= mobile.viewportSize().width);
+    // Hold the initial calculation until a touch drag is already active.
+    let releaseWorker;
+    const workerGate = new Promise(resolve => { releaseWorker = resolve; });
+    await mobile.route('**/sim-pkg/kart_phone_bg.wasm', async route => {
+        await workerGate;
+        await route.continue();
+    });
+    await mobile.goto(url, { waitUntil: 'domcontentloaded' });
+    const touch = await mobile.context().newCDPSession(mobile);
+    const sendTouch = (type, touchPoints) => touch.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const mobileHandle = mobile.locator('#track-points [data-point="4"] .point-hit');
+    await mobileHandle.waitFor();
+    const handleBox = await mobileHandle.boundingBox();
+    const finger = { x: handleBox.x + handleBox.width / 2, y: handleBox.y + handleBox.height / 2 };
+    const mobileRoute = await mobile.locator('#track-center').getAttribute('d');
+    await sendTouch('touchStart', [finger]);
+    releaseWorker();
+    await mobile.locator(selector).waitFor();
+    assert.equal(await mobile.locator('#playback-toggle').getAttribute('data-playing'), 'false');
+    for (let step = 1; step <= 5; step++) {
+        await sendTouch('touchMove', [{ x: finger.x + 2 * step, y: finger.y + 8 * step }]);
+    }
+    await sendTouch('touchEnd', []);
+    assert(await mobile.locator('#ghost-track').isVisible());
+    assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
+    assert.equal(await mobile.locator('#status').textContent(), 'Draft track');
+    assert.equal(await mobile.locator('#playback-toggle').getAttribute('data-playing'), 'false');
+    assert.equal(await mobile.evaluate(() => scrollY), 0);
+
+    const lanePoint = await mobile.locator('#map').evaluate(svg =>
+        new DOMPoint(0.3, 0.78).matrixTransform(svg.getScreenCTM()).toJSON());
+    const beforeLaneDrag = await mobile.locator('#ghost-center').getAttribute('d');
+    await sendTouch('touchStart', [{ x: lanePoint.x, y: lanePoint.y }]);
+    for (let step = 1; step <= 5; step++) {
+        await sendTouch('touchMove', [{ x: lanePoint.x + 4 * step, y: lanePoint.y + 5 * step }]);
+    }
+    await sendTouch('touchEnd', []);
+    const movedDraft = await mobile.locator('#ghost-center').getAttribute('d');
+    assert.notEqual(movedDraft, beforeLaneDrag);
+    assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
+    const mobileMap = await mobile.locator('#map').boundingBox();
+    assert(mobileMap.x >= 0 && mobileMap.x + mobileMap.width <= mobile.viewportSize().width);
+    await speedLimit(mobile).tap();
+    await speedLimit(mobile).fill('0.32');
+    assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
+    assert(await mobile.locator('#ghost-track').isVisible());
+    await runButton(mobile).tap();
+    await ready(mobile);
+    assert.equal(await mobile.locator('#track-center').getAttribute('d'), movedDraft);
+    assert(await mobile.locator('#ghost-track').isHidden());
+    assert.equal(await targetSpeed(mobile, 1000), 0.32);
     await mobile.close();
-    console.log('Chromium verified anchor editing, fixed tags, the merged viewport, camera trials, and mobile preview.');
+
+    const fallback = await browser.newPage({ ignoreHTTPSErrors: true });
+    await fallback.route('**/sim-pkg/kart_phone.js', route => route.abort());
+    await fallback.goto(url);
+    await fallback.locator('#camera-coverage[data-source="fallback"]').waitFor();
+    assert.match(await fallback.locator('#camera-coverage').textContent(), /Fast preview/);
+    let releaseResult;
+    const resultGate = new Promise(resolve => { releaseResult = resolve; });
+    await fallback.route('**/api/simulate', async route => {
+        const response = await route.fetch();
+        await resultGate;
+        await route.fulfill({ response });
+    }, { times: 1 });
+    await speedLimit(fallback).fill('0.28');
+    const staleRequest = fallback.waitForRequest('**/api/simulate');
+    await runButton(fallback).click();
+    assert.equal((await staleRequest).postDataJSON().planner_limits.speed_mps, 0.28);
+    await speedLimit(fallback).fill('0.32');
+    await corneringLimit(fallback).fill('0.030');
+    const staleResponse = fallback.waitForResponse('**/api/simulate');
+    releaseResult();
+    await staleResponse;
+    await fallback.waitForTimeout(150);
+    assert.equal(await fallback.locator('#status').textContent(), 'Draft settings');
+
+    const fallbackRequest = fallback.waitForRequest('**/api/simulate');
+    await runButton(fallback).click();
+    assert.deepEqual((await fallbackRequest).postDataJSON().planner_limits,
+        { speed_mps: 0.32, corner_accel_g: 0.03 });
+    await ready(fallback);
+    assert.equal(await targetSpeed(fallback, 1000), 0.32);
+    await scrub(fallback, 2000);
+    const restartRequest = fallback.waitForRequest('**/api/simulate');
+    await fallback.getByRole('button', { name: 'Run from here' }).click();
+    assert.deepEqual((await restartRequest).postDataJSON().planner_limits,
+        { speed_mps: 0.32, corner_accel_g: 0.03 });
+    await ready(fallback);
+    await scrub(fallback, 0);
+    assert.equal(await fallback.locator('#actual-speed').textContent(), '0.00 m/s');
+    await fallback.close();
+    console.log('Chromium verified track and planner limit edits, explicit runs, scrubbed restart and fallback.');
 } finally {
     await browser.close();
 }

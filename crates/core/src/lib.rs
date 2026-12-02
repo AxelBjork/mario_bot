@@ -85,7 +85,6 @@ pub struct FloorMap {
 pub struct Rig {
     /// Survey corners in decoded clockwise order, in the rear-axle frame.
     pub markers: BTreeMap<u16, [Point; 4]>,
-    pub speed_ref_per_mps: f64,
     #[serde(flatten)]
     pub drive: DriveModel,
 }
@@ -94,37 +93,34 @@ pub struct Rig {
 pub struct DriveModel {
     pub wheelbase: f64,
     pub kart_width: f64,
-    pub metres_per_tick: f64,
-    pub steering_rad_per_tick: f64,
     pub speed: f64,
+    #[serde(default = "DriveModel::default_corner_accel_mps2")]
+    pub corner_accel_mps2: f64,
     pub max_steer: f64,
     pub lookahead: f64,
-    pub max_blind_distance: f64,
 }
 impl DriveModel {
+    pub(crate) const fn default_corner_accel_mps2() -> f64 {
+        0.22
+    }
+
     pub fn valid(&self) -> bool {
         [
             self.wheelbase,
             self.kart_width,
             self.speed,
+            self.corner_accel_mps2,
             self.lookahead,
             self.max_steer,
         ]
         .into_iter()
         .all(|x| x.is_finite() && x > 0.)
             && self.max_steer < 1.5
-            && [self.metres_per_tick, self.steering_rad_per_tick]
-                .into_iter()
-                .all(|x| x.is_finite() && x != 0.)
-            && self.max_blind_distance.is_finite()
-            && self.max_blind_distance >= 0.
     }
 }
 impl Rig {
     pub fn valid(&self) -> bool {
         self.drive.valid()
-            && self.speed_ref_per_mps.is_finite()
-            && self.speed_ref_per_mps != 0.
             && !self.markers.is_empty()
             && self
                 .markers

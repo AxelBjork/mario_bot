@@ -1,19 +1,18 @@
 //! A pinhole camera fixture and a vision-only driver for the simulator plant.
 use super::{
-    actuation_for_target, run_limits, wrap_angle, CommandFrame, CourseProgress, Plant, PoseSeed,
-    RunLimits, RunStatus, SimulationCourse, SimulationMetrics, SimulationResult, Target,
-    DETECTION_PERIOD_MS,
+    actuation_for_target, run_limits, CommandFrame, CourseProgress, Plant, PoseSeed, RunLimits,
+    RunStatus, SimulationCourse, SimulationMetrics, SimulationResult, Target, DETECTION_PERIOD_MS,
+    SIMULATED_RECOVERY_ENVELOPE_M,
 };
 use kart_core::{
-    control::TrajectoryPlanner, square, vision, Camera, Course, DriveModel, FloorMap, Pixel, Point,
-    Pose, Rig, Tag,
+    control::{PoseTracker, TrajectoryPlanner, POSE_DEADLINE_MS},
+    square, vision, Camera, Course, DriveModel, FloorMap, Pixel, Point, Pose, Rig, Tag,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, VecDeque};
 
 const WIDTH: u32 = 960;
 const HEIGHT: u32 = 720;
-const POSE_DEADLINE_MS: f64 = 250.0;
 const FLOOR_TAG_SIZE: f64 = 0.16;
 const STOP: Target = Target {
     speed: 0.0,
@@ -100,6 +99,29 @@ pub fn floor_layout(path: &[Pixel], lane_width: f64) -> Result<FloorMap, String>
 }
 
 impl Scene {
+    /// The intersection of the four image edge rays with the flat course.
+    pub fn ground_footprint(&self) -> Option<[Pixel; 4]> {
+        let lens = &self.course.camera;
+        let width = f64::from(lens.width);
+        let height = f64::from(lens.height);
+        let [right, down, forward] = self.view.axes();
+        let mut footprint = [[0.0; 2]; 4];
+        for (i, [u, v]) in [[0.0, 0.0], [width, 0.0], [width, height], [0.0, height]]
+            .into_iter()
+            .enumerate()
+        {
+            let x = (u - lens.cx) / lens.fx;
+            let y = (v - lens.cy) / lens.fy;
+            let ray: Point = std::array::from_fn(|i| right[i] * x + down[i] * y + forward[i]);
+            if ray[2] >= 0.0 {
+                return None;
+            }
+            let scale = -self.view.height / ray[2];
+            footprint[i] = [self.view.x + scale * ray[0], self.view.y + scale * ray[1]];
+        }
+        Some(footprint)
+    }
+
     pub fn new(
         course: &SimulationCourse,
         anchor_path: &[Pixel],
@@ -182,7 +204,6 @@ impl Scene {
             floor: floor_layout(anchor_path, course.lane_width)?,
             rig: Rig {
                 markers,
-                speed_ref_per_mps: 1.0,
                 drive: course.rig,
             },
             path: course.path.clone(),
@@ -230,7 +251,7 @@ pub struct CameraFrame {
     pub at_ms: f64,
     pub width: u32,
     pub height: u32,
-    /// Projected black marker boundaries, in decoded corner order. For rendering only.
+    /// Projected black marker boundaries before visibility filtering or rasterization.
     pub tags: Vec<Tag>,
 }
 
@@ -243,6 +264,16 @@ fn difference(a: Point, b: Point) -> Point {
 }
 
 impl View {
+    fn axes(self) -> [Point; 3] {
+        let (sin, cos) = self.heading_deg.to_radians().sin_cos();
+        let (down, forward) = self.tilt_deg.to_radians().sin_cos();
+        [
+            [sin, -cos, 0.0],
+            [-down * cos, -down * sin, -forward],
+            [forward * cos, forward * sin, -down],
+        ]
+    }
+
     fn project(self, lens: &Camera, id: u16, corners: [Point; 4]) -> Option<(f64, Tag)> {
         let origin = [self.x, self.y, self.height];
         let right = difference(corners[1], corners[0]);
@@ -255,13 +286,7 @@ impl View {
         if dot(normal, difference(origin, corners[0])) <= 0.0 {
             return None;
         }
-        let (sin, cos) = self.heading_deg.to_radians().sin_cos();
-        let (down, forward) = self.tilt_deg.to_radians().sin_cos();
-        let axes = [
-            [sin, -cos, 0.0],
-            [-down * cos, -down * sin, -forward],
-            [forward * cos, forward * sin, -down],
-        ];
+        let axes = self.axes();
         let mut pixels = [[0.0; 2]; 4];
         let mut depth = 0.0;
         for (i, point) in corners.into_iter().enumerate() {
@@ -298,63 +323,6 @@ impl View {
     }
 }
 
-#[derive(Default)]
-struct VisualState {
-    last: Option<PoseSeed>,
-    speed_mps: f64,
-    turn_rad_s: f64,
-}
-
-impl VisualState {
-    fn observe(&mut self, measurement: PoseSeed, rig: DriveModel, now: f64) -> bool {
-        let PoseSeed { pose, at_ms } = measurement;
-        if !(0.0..POSE_DEADLINE_MS).contains(&(now - at_ms))
-            || ![pose.x, pose.y, pose.yaw].into_iter().all(f64::is_finite)
-        {
-            return false;
-        }
-        if let Some(last) = self.last {
-            let dt = (at_ms - last.at_ms) / 1000.0;
-            if dt <= 0.0 {
-                return false;
-            }
-            let dx = pose.x - last.pose.x;
-            let dy = pose.y - last.pose.y;
-            let turn = wrap_angle(pose.yaw - last.pose.yaw);
-            let max_turn_rate = rig.speed * rig.max_steer.tan() / rig.wheelbase;
-            if dx.hypot(dy) > 0.025 + 2.0 * rig.speed * dt
-                || turn.abs() > 0.18 + 2.0 * max_turn_rate * dt
-            {
-                return false;
-            }
-            let (sin, cos) = (last.pose.yaw + turn / 2.0).sin_cos();
-            let raw_speed = ((dx * cos + dy * sin) / dt).clamp(-1.5 * rig.speed, 1.5 * rig.speed);
-            self.speed_mps = (self.speed_mps + raw_speed) / 2.0;
-            self.turn_rad_s =
-                (self.turn_rad_s + (turn / dt).clamp(-max_turn_rate, max_turn_rate)) / 2.0;
-        }
-        self.last = Some(measurement);
-        true
-    }
-
-    fn estimate(&self, now: f64) -> Option<Pose> {
-        let last = self.last?;
-        let age_ms = now - last.at_ms;
-        if age_ms >= POSE_DEADLINE_MS {
-            return None;
-        }
-        let dt = age_ms.min(DETECTION_PERIOD_MS) / 1000.0;
-        let turn = self.turn_rad_s * dt;
-        let distance = self.speed_mps * dt;
-        let (sin, cos) = (last.pose.yaw + turn * 0.5).sin_cos();
-        Some(Pose {
-            x: last.pose.x + distance * cos,
-            y: last.pose.y + distance * sin,
-            yaw: wrap_angle(last.pose.yaw + turn),
-        })
-    }
-}
-
 #[derive(Serialize)]
 pub struct TrackingStop {
     pub requested_at_ms: f64,
@@ -371,14 +339,15 @@ pub struct Trial {
     plant: Plant,
     planner: TrajectoryPlanner,
     progress: CourseProgress,
-    visual: VisualState,
+    visual: PoseTracker,
     pending: VecDeque<(f64, PoseSeed)>,
     commands: Vec<CommandFrame>,
     status: Option<RunStatus>,
     cross_track: f64,
-    min_clearance: f64,
+    min_clearance: Option<f64>,
     stop: Option<(f64, f64)>,
     stalled_ticks: usize,
+    follow_ticks: usize,
 }
 
 impl Trial {
@@ -387,6 +356,7 @@ impl Trial {
         start: Pose,
         scene: Scene,
         faults: Faults,
+        score_clearance: bool,
     ) -> Result<Self, String> {
         if faults.delay_ms > 1_000 {
             return Err("Simulated observation delay must be at most 1000 ms".into());
@@ -400,21 +370,23 @@ impl Trial {
         let mut trial = Self {
             plant: Plant::new(physics, start),
             planner: TrajectoryPlanner::default()
-                .with_command_delay_s(physics.simulation.command_delay_s),
+                .with_command_delay_s(physics.simulation.command_delay_s)
+                .with_simulated_recovery(SIMULATED_RECOVERY_ENVELOPE_M),
             progress: CourseProgress::new(limits.initial_station, limits.perimeter),
             commands: Vec::with_capacity(limits.expected_ticks),
             cross_track: limits.initial_error,
-            min_clearance: f64::INFINITY,
+            min_clearance: score_clearance.then_some(f64::INFINITY),
             course,
             initial,
             limits,
             scene,
             faults,
-            visual: VisualState::default(),
+            visual: PoseTracker::default(),
             pending: VecDeque::new(),
             status: None,
             stop: None,
             stalled_ticks: 0,
+            follow_ticks: 0,
         };
         trial.score_footprint(start);
         Ok(trial)
@@ -450,6 +422,9 @@ impl Trial {
     }
 
     fn score_footprint(&mut self, pose: Pose) {
+        let Some(min_clearance) = &mut self.min_clearance else {
+            return;
+        };
         let (sin, cos) = pose.yaw.sin_cos();
         let length = self.course.rig.wheelbase + 0.175;
         let width = self.course.rig.kart_width;
@@ -473,9 +448,8 @@ impl Trial {
                     None,
                 )
                 .1;
-                self.min_clearance = self
-                    .min_clearance
-                    .min(self.course.lane_width / 2.0 - error - unsampled_m);
+                *min_clearance =
+                    min_clearance.min(self.course.lane_width / 2.0 - error - unsampled_m);
             }
         }
     }
@@ -489,14 +463,15 @@ impl Trial {
                 break;
             }
             self.pending.pop_front();
-            if self.stop.is_none() && self.visual.observe(measurement, self.course.rig, now) {
+            if self.stop.is_none()
+                && self
+                    .visual
+                    .observe(measurement.pose, measurement.at_ms, now, self.course.rig)
+            {
                 accepted = Some(measurement);
             }
         }
-        let latest_at = self
-            .visual
-            .last
-            .map_or(0.0, |measurement| measurement.at_ms);
+        let latest_at = self.visual.captured_ms().unwrap_or(0.0);
         if now - latest_at >= POSE_DEADLINE_MS && self.stop.is_none() {
             self.stop = Some((now, self.plant.distance_m));
         }
@@ -506,26 +481,40 @@ impl Trial {
             .then(|| self.visual.estimate(now))
             .flatten();
         let command = estimated_pose.map_or(STOP, |pose| {
-            self.planner
-                .command(self.course.track(), pose, Some(self.visual.speed_mps), now)
+            self.planner.command(
+                self.course.track(),
+                pose,
+                Some(self.visual.speed_mps()),
+                now,
+            )
         });
+        let recovery_active = self.planner.recovering();
+        let actual_pose = self.plant.pose();
+        if let Some(station_m) = self.planner.take_rejoined_station() {
+            self.progress.rejoin(
+                actual_pose,
+                &self.course.path,
+                self.course.lane_width,
+                station_m,
+            );
+        }
         self.commands.push(CommandFrame {
             at_ms: now,
-            actual_pose: self.plant.pose(),
+            actual_pose,
             course_progress_m: self.progress.distance_m,
             estimated_pose,
             detection_pose: accepted.map(|measurement| measurement.pose),
             detection_captured_ms: accepted.map(|measurement| measurement.at_ms),
             command,
             cross_track_error_m: self.cross_track,
-            recovery_active: false,
+            recovery_active,
             plant: self.plant.sample(),
         });
         let previous_distance = self.plant.distance_m;
         self.plant.advance(actuation_for_target(
             physics,
             command,
-            self.visual.speed_mps,
+            self.visual.speed_mps(),
         ));
         let pose = self.plant.pose();
         let next = self.plant.sample();
@@ -547,10 +536,11 @@ impl Trial {
             &self.course.path,
             travelled,
             next.actual_speed_mps,
-            false,
+            recovery_active,
         );
         self.score_footprint(pose);
 
+        self.follow_ticks += usize::from(!recovery_active);
         self.stalled_ticks = if travelled < 1e-8 {
             self.stalled_ticks + 1
         } else {
@@ -568,7 +558,9 @@ impl Trial {
             self.status = Some(RunStatus::Completed);
         } else if self.stalled_ticks >= self.limits.stall_ticks {
             self.status = Some(RunStatus::Stalled);
-        } else if self.commands.len() >= self.limits.follow_tick_budget {
+        } else if self.follow_ticks >= self.limits.follow_tick_budget
+            || self.commands.len() >= self.limits.tick_budget
+        {
             self.status = Some(RunStatus::TimeLimit);
         }
         Ok(())
@@ -610,7 +602,7 @@ impl Trial {
                 cross_track_rmse_m: (sum / count as f64).sqrt(),
                 cross_track_max_m: max,
                 command_count: count,
-                recoveries_completed: 0,
+                recoveries_completed: self.progress.recoveries_completed,
             },
             commands: self.commands,
         };
@@ -629,6 +621,36 @@ impl Trial {
 #[derive(Serialize)]
 pub struct TrialResult {
     pub result: SimulationResult,
-    pub min_clearance_m: f64,
+    pub min_clearance_m: Option<f64>,
     pub tracking_stop: Option<TrackingStop>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tracking_deadline_latches_neutral_after_a_blackout() {
+        let course: SimulationCourse =
+            serde_json::from_str(include_str!("../../../examples/demo-course.json")).unwrap();
+        let start: PoseSeed =
+            serde_json::from_str(include_str!("../../../examples/demo-pose.json")).unwrap();
+        let scene = Scene::new(&course, &course.path, None).unwrap();
+        let mut trial = Trial::new(course, start.pose, scene, Faults::default(), false).unwrap();
+        while trial.status.is_none() {
+            let pose = (!(2000.0..2300.0).contains(&trial.now())).then(|| trial.plant.pose());
+            trial.advance(pose).unwrap();
+        }
+        let stopped = trial.finish().unwrap();
+        let stop = stopped.tracking_stop.unwrap();
+        assert!(stop.settled);
+        assert_eq!(stop.requested_at_ms, 2160.0);
+        assert!(stopped.result.elapsed_ms > 2300.0);
+        assert!(stopped
+            .result
+            .commands
+            .iter()
+            .filter(|frame| frame.at_ms >= stop.requested_at_ms)
+            .all(|frame| frame.command.speed == 0.0));
+    }
 }

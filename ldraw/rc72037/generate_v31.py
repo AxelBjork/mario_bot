@@ -19,7 +19,7 @@ from v31_procurement import reconcile_procurement, release_purchasing
 
 RELEASE = "72037-rc-v3.1"
 OUTPUT = ROOT / "models" / RELEASE
-BASELINE = ROOT / "models/72037-rc-v2/8-24/additional-parts.csv"
+BASELINE = ROOT / "ldraw/baselines/v2-8-24/additional-parts.csv"
 DOCS = {
     "README.md": "v31_readme.md",
     "engineering-decisions.md": "v31_notes.md",

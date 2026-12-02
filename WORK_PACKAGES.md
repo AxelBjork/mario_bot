@@ -12,18 +12,19 @@ Drive repeatable low-speed laps of a virtual course using a handheld Android pho
 | --- | --- | --- |
 | Desktop services | Rust, Tokio, Axum and rustls serve the camera app and the HTTPS calibration, floor-map and printable AprilTag endpoints. Native OpenCV handles planar board calibration. Rust with nalgebra and Levenberg–Marquardt fits floor tags in a single metric map across overlapping 3D camera views. | Phone setup workflow, scan quality feedback, and measured map accuracy across a full handheld walk. [Server](crates/server/src/main.rs) · [Calibration and mapping](crates/server/src/geometry.rs) |
 | Phone vision | Android Chrome is the target. The shared browser vision worker detects AprilTag 36h11 in generated pixels. It fits the camera against floor anchors and solves the rear-axle pose on the floor using measured tag-corner heights. | Live camera capture and calibration workflow, and measurements of usable pose rate and accuracy on the target phone. [Vision bridge](vision/bridge.cpp) · [Shared vision](crates/core/src/vision.rs) · [Phone entry points](crates/phone/src/lib.rs) |
-| Planning and state | Shared Rust has a closed-course planner with curvature-aware speed, local progress tracking, and bounded simulated three-point recovery. The pose filter and replay consume signed rear encoder data and steering feedback. | Pose, signed speed and freshness handling for the actual unencoded rear drivetrain. Wire the planner into a short phone-local feedback loop and reproduce it in replay. [Planner](crates/core/src/planner.rs) · [Estimator and session types](crates/core/src/control.rs) |
-| Simulator | Rust CLI and the HTTPS web UI use the same plant and planner. The browser has a fast lap and a synthetic camera trial that drives the plant from tag detections without rear encoders. Camera settings and scripted observation faults are available in the UI. | Sweep delay and dropout cases, then transfer the selected chassis profile and measured actuator response into the model. [Simulator](crates/sim/src/lib.rs) · [Camera trial](crates/sim/src/camera.rs) |
-| Bluetooth and motor output | Rust packet helpers target an older PU1 speed-servo drive and PU2 steering layout. The phone page has controls for connecting, arming and stopping. | Implement and bench-verify direct Web Bluetooth GATT for two independent PF rear outputs and one position-controlled Powered Up 88013 steering motor. Rear PF motors provide no wheel encoder feedback. Implement phone safety, a hub watchdog and measured stop behavior. [Existing packet helpers](crates/core/src/buwizz.rs) · [Phone page](web/index.html) |
-| Mechanical | V3.1 has construction and procurement material with a 248 mm wheelbase and a ±22° CAD command range. V4 Track Edition Milestone C has a 224 mm integrated CAD chassis, a nonlinear steering map and a guarded ±25° equivalent operating target. The early V4 axle samples approximately ±30° with reduced stop reserve on one side. | Select the physical trial chassis, dry-fit and commission it around ±15°, then measure each steering endpoint and stopping behavior. V4 C still has open exact figure fit, cable retention, physical assembly and driving checks. The simulator demo’s ±30° is a separate experimental V3 fixture. [V3.1](models/72037-rc-v3.1/README.md) · [V4 C](models/72037-rc-v4-c/README.md) · [Steering review](models/72037-rc-v4-c/engineering-review.md) |
+| Planning and state | Shared Rust has a closed-course planner with curvature-aware speed, local progress tracking, and bounded simulated three-point recovery. The browser camera trial and desktop replay derive signed speed from timestamped absolute poses. | Connect live observations and actuation on the phone, then qualify signed speed and freshness handling with recordings. [Planner](crates/core/src/planner.rs) · [Estimator and session types](crates/core/src/control.rs) |
+| Simulator | Rust CLI and the HTTPS planner share the plant and planner. The browser drives from projected tag corners without rear encoders and overlays fixed camera coverage on the editable map. Automated trials cover pixel detection, delay and blackout. | Sweep delay and dropout cases, then transfer the selected chassis profile and measured actuator response into the model. [Simulator](crates/sim/src/lib.rs) · [Camera trial](crates/sim/src/camera.rs) |
+| Bluetooth and motor output | Rust can decode steering position from a configured Powered Up port. The phone page has controls for connecting, arming and stopping. | Implement and bench-verify direct Web Bluetooth GATT for two independent PF rear outputs and one position-controlled Powered Up 88013 steering motor. Rear PF motors provide no wheel encoder feedback. Implement phone safety, a hub watchdog and measured stop behavior. [Steering feedback decoder](crates/core/src/buwizz.rs) · [Phone page](web/index.html) |
+| Mechanical | V3.1 is the simpler 248 mm prototype with a ±22° CAD command range, optional bodywork and a purchase list. V5 integrates the 224 mm chassis, full exterior and revised steering. | Use V3.1 for the first bench build. V5 still needs the rack mesh and shaft supports corrected before steering acceptance. The simulator demo uses the V3-derived chassis. [V3.1](models/72037-rc-v3.1/README.md) · [V5](models/72037-rc-v5-m2/milestone-2-review.md) |
 
 ### Verified in this review
 
-- `cargo test --locked --workspace` passed 23 tests in the development container. Three cover the shared planner and 20 cover the simulator. The phone stub still emits two unused-dependency warnings.
+- `cargo test --locked --workspace --all-features` passed 25 tests in the development container, including the visual tracking deadline test.
 - `scripts/smoke-toolchains.sh` passed. Native HTTPS generated AprilTag 23. The Emscripten module detected it and recovered a 0.500 m synthetic planar depth. The Rust/WASM stub initialized and handled dummy observations. The simulator completed its one- and three-lap fixtures and passed the HTTPS edited-track check.
 - A separate local HTTPS check used ideal generated corners. Calibration recovered the supplied intrinsics from 12 board views within 0.001 px. The mapper recovered five tags from three overlapping views within 0.1 mm of the supplied positions and returned HTTP 422 for a disconnected scan. MB-3 adds repeatable endpoint coverage and validates real images.
 - The code and smoke results establish the simulator and build baseline. Live phone camera performance, survey-relative map accuracy, actual motor behavior, and physical laps remain unverified. CAD clearances and synthetic path errors are recorded under their own conditions.
-- The eight-anchor synthetic-camera fixture completed an 18.60 s lap with a 2.1 cm conservative modeled clearance bound. The same fixture verified a neutral stop on a kart-tag blackout, no motion with 300 ms of observation delay, and a fresh lap from a selected pose with the camera panned. [Camera smoke check](scripts/smoke-camera.mjs)
+- The eight-anchor pixel fixture completed a 15.44 s lap with a 3.6 cm conservative modeled clearance bound. The projected-corner editor lap completed in 15.46 simulated seconds with 3.1 cm of clearance in the scored run. The tests also cover three-point recovery, a stop after leaving the fixed camera view, a kart-tag blackout and a 300 ms observation delay. [Camera smoke check](scripts/smoke-camera.mjs)
+- The warmed Node/WASM benchmark took 1.53 s for the rendered-pixel lap, 472 ms for projected corners with footprint scoring, and 51 ms for the editor configuration. Chromium also verified that ghost edits pause the lap until **Run track**. Browser startup is measured separately. [Camera smoke check](scripts/smoke-camera.mjs) · [Browser check](scripts/smoke-camera-browser.mjs)
 
 ### Design review
 
@@ -56,16 +57,16 @@ IDs are local references. P0 items gate the first powered lap. P1 items extend t
 
 ### MB-1 Establish the runtime and replay contract
 
-Align the architecture and stack guides with phone-local control and the dual-PF plus PU-steering target. Specify course and profile identity, units and frames, monotonic observation and command timestamps, pose validity, and actuator feedback. Preserve the existing simulator scenarios with synthetic odometry.
+Align the architecture and stack guides with phone-local control and the dual-PF plus PU-steering target. Specify course and profile identity, units and frames, monotonic observation and command timestamps, pose validity, and actuator feedback. Preserve the existing simulator scenarios with absolute pose feedback.
 
 **Acceptance criteria**
 
-- A versioned fixture round-trips timestamped observations, optional steering feedback, and expected drive and stop events. It handles missing rear encoders explicitly. MB-5 and MB-6 exercise it through the implemented loop and mock motor sink.
+- A versioned fixture round-trips timestamped observations, optional steering feedback, and expected drive and stop events. MB-5 and MB-6 exercise it through the implemented loop and mock motor sink.
 - Measurements distinguish capture or earliest observable frame time, pose availability, command issue and write completion. The session identifies phone, camera profile, course, firmware when present, and chassis config. Raw captures remain in ignored storage.
 
 ### MB-2 Feed synthetic and Android Chrome camera frames into the vision worker
 
-Start with generated AprilTag images and the shared worker. The simulator now projects floor and kart tags into a configurable fixed view and lets the user inspect the raw frame and detected corners. Connect the rear camera, local preview and latest-frame-only processing worker next. Add recorded input for bench and desktop debugging.
+The simulated source projects floor and kart tags into a fixed camera and shows their coverage on the planner map. Automated tests feed generated AprilTag pixels into the shared vision implementation. Connect the rear camera and latest-frame-only processing worker next. Add recorded input for bench and desktop debugging.
 
 **Acceptance criteria**
 
@@ -93,7 +94,7 @@ Measure top and side tags on a rigid box in rear-axle coordinates and call the s
 
 ### MB-5 Run encoder-free feedback control and dropout replay
 
-First exercise the forward controller in a browser trial using decoded tag pixels, timestamped vision for position and speed, and the simulated plant. The camera trial can inject observation delay or a tag blackout and start a fresh run from a scrubbed pose. Carry the loop over to live phone input and replay, with a mock actuator as its first external output. Use measured steering feedback when available.
+The browser planner uses projected tag corners and timestamped visual positions to drive the simulated plant. The timeline supports a restart from the selected pose, and automated trials inject observation delay and tag blackouts. Carry the loop over to live phone input and replay, with a mock actuator as its first external output. Use measured steering feedback when available.
 
 **Acceptance criteria**
 
@@ -121,12 +122,12 @@ Implement and test per-side signed PF targets, PU steering position and feedback
 
 ### MB-8 Build and measure the first physical chassis
 
-Select V3.1 or V4 Milestone C according to parts and prototype goals. Use that revision’s build, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
+Build V3.1 using its assembly, dry-fit and evidence checklist. Record final vehicle and tag dimensions and initially limit steering to the commissioning range.
 
 **Acceptance criteria**
 
 - With power off, verify rear socket selection, 3:1 gearing, wheel retention, free rotation, straight-ahead datum, both hard stops, cable strain relief and actual figure and plug clearance.
-- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [V3.1 commissioning](models/72037-rc-v3.1/commissioning.md) · [V4 C commissioning](models/72037-rc-v4-c/commissioning.md)
+- Export a named simulation and controller profile with measured wheelbase, rear-axle tag transforms, left and right steering maps or measured limits, and reserve at both stops. Keep the trial course inside its measured turning radius and swept footprint. [V3.1 commissioning](models/72037-rc-v3.1/commissioning.md)
 
 ### MB-9 Measure actuation and stop behavior
 

@@ -8,9 +8,10 @@ use axum::{
     Json, Router,
 };
 use axum_server::tls_rustls::RustlsConfig;
-use kart_core::{DriveModel, FloorMap, Pixel};
+use kart_core::{DriveModel, FloorMap, Pixel, Pose};
 use kart_sim::{
-    simulate, PhysicsConfig, PoseSeed, SimulationCourse, SimulationOptions, SimulationResult,
+    remap_start, simulate, PhysicsConfig, PlannerLimitOptions, PlannerLimits, PoseSeed,
+    SimulationCourse, SimulationOptions, SimulationResult,
 };
 use serde::{Deserialize, Serialize};
 use std::{net::TcpListener, sync::Arc};
@@ -55,13 +56,17 @@ fn router(
     let demo = Bytes::from(serde_json::to_vec(&DemoPayload {
         course: &course,
         result: &result,
+        planner_limit_options: PlannerLimitOptions::new(course.rig, result.physics.vehicle.gravity),
         floor: kart_sim::camera::floor_layout(&course.path, course.lane_width).ok(),
+        camera_footprint: kart_sim::camera::Scene::new(&course, &course.path, None)
+            .ok()
+            .and_then(|scene| scene.ground_footprint()),
     })?);
     let state = Arc::new(ServerState {
         rig: course.rig,
         physics: course.physics,
         initial,
-        start: TrackStart::from_path(&course.path).expect("validated course"),
+        original_path: course.path,
         options,
         demo,
         worker: Arc::new(Semaphore::new(1)),
@@ -99,10 +104,6 @@ fn router(
         .route(
             "/sim-track.js",
             get(|| async { javascript(include_str!("../../../web/sim-track.js")) }),
-        )
-        .route(
-            "/sim-camera.js",
-            get(|| async { javascript(include_str!("../../../web/sim-camera.js")) }),
         )
         .route(
             "/sim-camera-worker.js",
@@ -163,56 +164,28 @@ struct ServerState {
     rig: DriveModel,
     physics: Option<PhysicsConfig>,
     initial: PoseSeed,
-    start: TrackStart,
+    original_path: Vec<Pixel>,
     options: SimulationOptions,
     demo: Bytes,
     worker: Arc<Semaphore>,
-}
-
-#[derive(Clone, Copy, PartialEq)]
-struct TrackStart {
-    point: Pixel,
-    heading: f64,
-}
-
-impl TrackStart {
-    fn from_path(path: &[Pixel]) -> Option<Self> {
-        let [first, second, ..] = path else {
-            return None;
-        };
-        Some(Self {
-            point: *first,
-            heading: (second[1] - first[1]).atan2(second[0] - first[0]),
-        })
-    }
-
-    fn move_seed(self, mut seed: PoseSeed, edited: Self) -> PoseSeed {
-        if self == edited {
-            return seed;
-        }
-        // Preserve the configured offset and orientation in the start segment's frame.
-        let delta = edited.heading - self.heading;
-        let (sin, cos) = delta.sin_cos();
-        let x = seed.pose.x - self.point[0];
-        let y = seed.pose.y - self.point[1];
-        seed.pose.x = edited.point[0] + cos * x - sin * y;
-        seed.pose.y = edited.point[1] + sin * x + cos * y;
-        seed.pose.yaw += delta;
-        seed
-    }
 }
 
 #[derive(Serialize)]
 struct DemoPayload<'a> {
     course: &'a SimulationCourse,
     result: &'a SimulationResult,
+    planner_limit_options: PlannerLimitOptions,
     floor: Option<FloorMap>,
+    camera_footprint: Option<[Pixel; 4]>,
 }
 
 #[derive(Deserialize)]
 struct TrackEdit {
     path: Vec<Pixel>,
     lane_width: f64,
+    start: Option<Pose>,
+    #[serde(default)]
+    planner_limits: PlannerLimits,
 }
 
 async fn demo_response(State(state): State<Arc<ServerState>>) -> impl IntoResponse {
@@ -226,24 +199,28 @@ async fn recalculate(
     State(state): State<Arc<ServerState>>,
     Json(edit): Json<TrackEdit>,
 ) -> Result<Response, (StatusCode, String)> {
-    let permit = Arc::clone(&state.worker).try_acquire_owned().map_err(|_| {
-        (
-            StatusCode::SERVICE_UNAVAILABLE,
-            "A simulation is already running. Try again shortly.".into(),
-        )
-    })?;
-    let course = SimulationCourse {
+    let mut course = SimulationCourse {
         rig: state.rig,
         path: edit.path,
         anchors: None,
         lane_width: edit.lane_width,
         physics: state.physics,
     };
+    edit.planner_limits
+        .apply(&mut course)
+        .map_err(|error| (StatusCode::UNPROCESSABLE_ENTITY, error))?;
+    let permit = Arc::clone(&state.worker).try_acquire_owned().map_err(|_| {
+        (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "A simulation is already running. Try again shortly.".into(),
+        )
+    })?;
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
-        let initial = TrackStart::from_path(&course.path).map_or(state.initial, |start| {
-            state.start.move_seed(state.initial, start)
-        });
+        let initial = edit.start.map_or_else(
+            || remap_start(&state.original_path, &course.path, state.initial),
+            |pose| PoseSeed { at_ms: 0.0, pose },
+        );
         simulate(&course, initial, state.options)
             .map(|result| Json(result).into_response())
             .map_err(|error| (StatusCode::UNPROCESSABLE_ENTITY, error))

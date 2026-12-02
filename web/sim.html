@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ea">
+  <meta name="theme-color" content="#f2f0e9">
   <title>Kart simulation</title>
   <link rel="stylesheet" href="/app.css">
   <script type="module" src="/app.js"></script>
@@ -12,137 +12,124 @@
   <main>
     <header class="page-header">
       <div class="page-mark" aria-hidden="true"><span></span></div>
-      <div>
+      <div class="page-title">
+        <p>Mario Bot</p>
         <h1>Kart simulator</h1>
-        <p>Shape a closed track and watch the controller drive one lap.</p>
       </div>
+      <div id="status" class="status" data-kind="busy" role="status">Loading</div>
     </header>
 
     <div class="workspace">
       <section class="map-card" aria-labelledby="map-title">
         <header class="map-toolbar">
-          <h2 id="map-title">Track map</h2>
-          <div class="map-tools">
-            <div class="editor-mode" role="group" aria-label="Map controls">
-              <button id="mode-edit" type="button" aria-pressed="true" disabled>Edit track</button>
-              <button id="mode-pan" type="button" aria-pressed="false" disabled>Pan map</button>
-              <button id="camera-toggle" type="button" aria-expanded="false" aria-controls="camera-panel" disabled>
-                Synthetic camera
-              </button>
-            </div>
+          <h2 id="map-title">Track editor</h2>
+          <div class="map-actions">
+            <span id="camera-coverage" class="camera-coverage">Loading camera model</span>
+            <button id="track-reset" type="button" class="map-button" disabled>Reset track</button>
           </div>
         </header>
 
-        <div class="map-surface">
-          <svg id="map" viewBox="-1.25 -0.8 2.5 1.6" role="group" aria-labelledby="map-title" aria-describedby="map-hint">
-            <defs>
-              <pattern id="grid-minor" width=".1" height=".1" patternUnits="userSpaceOnUse">
-                <path d="M .1 0 H 0 V .1" fill="none" stroke="#c6d1bc" stroke-width=".004"/>
-              </pattern>
-              <pattern id="grid-major" width=".5" height=".5" patternUnits="userSpaceOnUse">
-                <rect width=".5" height=".5" fill="url(#grid-minor)"/>
-                <path d="M .5 0 H 0 V .5" fill="none" stroke="#a9baa1" stroke-width=".006"/>
-              </pattern>
-              <pattern id="start-checker" width=".033" height=".033" patternUnits="userSpaceOnUse">
-                <rect width=".033" height=".033" fill="#f3f5e8"/>
-                <path d="M .0165 0 H .033 V .0165 H .0165 Z M 0 .0165 H .0165 V .033 H 0 Z" fill="#202c26"/>
-              </pattern>
-            </defs>
-            <rect id="map-grid" class="map-grid" x="-4" y="-3" width="8" height="6" fill="url(#grid-major)"/>
-            <g id="axes" class="map-axes" aria-hidden="true">
-              <path id="map-axes"/>
-              <path d="M -.017 0 H .017 M 0 -.017 V .017" class="map-origin"/>
-            </g>
-            <g id="floor-tags" aria-label="Fixed floor tags"/>
-            <path id="previous-track" class="previous-track" aria-hidden="true" visibility="hidden"/>
-            <path id="track-edge" class="track-edge" aria-hidden="true"/>
-            <path id="track-lane" class="track-lane" aria-hidden="true"/>
-            <path id="track-center" class="track-center" aria-hidden="true"/>
-            <g id="start-line" aria-hidden="true"><rect fill="url(#start-checker)"/></g>
-            <g id="trajectory" class="trajectory" aria-hidden="true" visibility="hidden">
-              <path id="planned-trail" class="planned-trail"/>
-              <path id="driven-trail" class="driven-trail"/>
-              <g id="detections"/>
-              <g id="kart"/>
-            </g>
-            <path id="track-hit" class="track-hit" aria-hidden="true"/>
-            <g id="track-points" aria-label="Editable track points"/>
-          </svg>
-          <canvas id="camera-image" width="960" height="720" aria-label="Track over the synthetic detector frame" hidden></canvas>
-
-          <div class="view-controls" role="group" aria-label="Map view">
-            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
-            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-            <button id="view-reset" type="button" aria-label="Reset map view" title="Reset map view" disabled>⌂</button>
+        <div class="map-stage">
+          <dl class="map-instruments" aria-label="Driving telemetry">
+            <div class="instrument instrument-speed">
+              <dt>Speed</dt>
+              <dd id="actual-speed">—</dd>
+              <dd class="command-value">Target <span id="speed">—</span></dd>
+              <dd id="speed-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
+            </div>
+            <div class="instrument instrument-steering">
+              <dt>Steering</dt>
+              <dd id="actual-steering">—</dd>
+              <dd class="command-value">Target <span id="steering">—</span></dd>
+              <dd id="steering-meter" class="reading-meter steering-meter" aria-hidden="true"><span></span></dd>
+            </div>
+            <div id="lateral-reading" class="instrument">
+              <dt>Lateral g</dt>
+              <dd id="lateral-accel">—</dd>
+              <dd id="lateral-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
+            </div>
+            <div class="instrument instrument-progress">
+              <dt>Lap progress</dt>
+              <dd id="lap-progress">—</dd>
+              <dd id="progress-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
+            </div>
+          </dl>
+          <div class="map-surface">
+            <svg id="map" viewBox="-1.25 -0.8 2.5 1.6" role="group" aria-labelledby="map-title" aria-describedby="map-hint">
+              <defs>
+                <pattern id="grid-minor" width=".1" height=".1" patternUnits="userSpaceOnUse">
+                  <path d="M .1 0 H 0 V .1" fill="none" stroke="#2b3944" stroke-width=".004"/>
+                </pattern>
+                <pattern id="grid-major" width=".5" height=".5" patternUnits="userSpaceOnUse">
+                  <rect width=".5" height=".5" fill="url(#grid-minor)"/>
+                  <path d="M .5 0 H 0 V .5" fill="none" stroke="#40515c" stroke-width=".006"/>
+                </pattern>
+                <pattern id="start-checker" width=".033" height=".033" patternUnits="userSpaceOnUse">
+                  <rect width=".033" height=".033" fill="#edf2eb"/>
+                  <path d="M .0165 0 H .033 V .0165 H .0165 Z M 0 .0165 H .0165 V .033 H 0 Z" fill="#202a30"/>
+                </pattern>
+              </defs>
+              <rect id="map-grid" class="map-grid" x="-4" y="-3" width="8" height="6" fill="url(#grid-major)"/>
+              <g id="axes" class="map-axes" aria-hidden="true">
+                <path id="map-axes"/>
+                <path d="M -.017 0 H .017 M 0 -.017 V .017" class="map-origin"/>
+              </g>
+              <path id="camera-footprint" class="camera-footprint" aria-hidden="true"/>
+              <g id="floor-tags" aria-label="Fixed floor tags"/>
+              <path id="track-edge" class="track-edge" aria-hidden="true"/>
+              <path id="track-lane" class="track-lane" aria-hidden="true"/>
+              <path id="track-center" class="track-center" aria-hidden="true"/>
+              <g id="start-line" aria-hidden="true"><rect fill="url(#start-checker)"/></g>
+              <g id="trajectory" class="trajectory" aria-hidden="true" visibility="hidden">
+                <path id="planned-trail" class="planned-trail"/>
+                <path id="driven-trail" class="driven-trail"/>
+                <g id="kart"/>
+                <g id="detections"/>
+              </g>
+              <g id="ghost-track" aria-hidden="true" visibility="hidden">
+                <path id="ghost-lane" class="ghost-lane"/>
+                <path id="ghost-center" class="ghost-center"/>
+              </g>
+              <path id="track-hit" class="track-hit" aria-hidden="true"/>
+              <g id="track-points" aria-label="Editable track points"/>
+            </svg>
+            <div class="scale" aria-hidden="true"><span id="scale-label"></span><span id="scale-bar"></span></div>
           </div>
-          <div class="scale" aria-hidden="true"><span id="scale-label"></span><span id="scale-bar"></span></div>
         </div>
 
         <div class="map-details">
-          <p id="map-hint">Drag an anchor to reshape the track, or drag the lane to move the whole loop.</p>
+          <p id="map-hint">Drag the anchors to reshape the track. Drag the lane to move the loop.</p>
           <div class="legend" aria-label="Map legend">
             <span><i class="swatch loop"></i>Track</span>
             <span><i class="swatch driven"></i>Driven path</span>
             <span><i class="swatch detection"></i>Pose reading</span>
-            <span><i class="swatch anchor"></i>Floor tag</span>
+            <span><i class="swatch anchor"></i>Visible floor tag</span>
+            <span><i class="swatch footprint"></i>Camera footprint</span>
           </div>
         </div>
-        <section id="camera-panel" class="camera-panel" aria-labelledby="camera-title" hidden>
-          <div class="camera-heading">
-            <h2 id="camera-title">Camera settings</h2>
-            <label class="camera-overlay"><input id="camera-overlay" type="checkbox" checked> Detected corners</label>
-          </div>
-          <div class="camera-readouts">
-            <span id="camera-frame-label">Loading the vision worker</span>
-            <span id="camera-pose-label"></span>
-            <span id="camera-feedback-label"></span>
-          </div>
-          <fieldset id="camera-settings" disabled>
-            <legend>Fixed view</legend>
-            <div class="camera-fields">
-              <label>Map X (m)<input id="camera-x" type="number" step="any" required></label>
-              <label>Map Y (m)<input id="camera-y" type="number" step="any" required></label>
-              <label>Height (m)<input id="camera-height" type="number" min="0.2" max="100" step="any" required></label>
-              <label>Heading (°)<input id="camera-heading" type="number" step="any" required></label>
-              <label>Tilt down (°)<input id="camera-tilt" type="number" min="5" max="90" step="any" required></label>
-            </div>
-            <details class="camera-faults">
-              <summary>Observation faults</summary>
-              <div class="camera-fields">
-                <label>Delay (ms)<input id="camera-delay" type="number" min="0" max="1000" step="1" value="0" required></label>
-                <label>Hide tags
-                  <select id="camera-hide">
-                    <option value="">None</option><option value="floor">Floor</option><option value="kart">Kart</option>
-                  </select>
-                </label>
-                <label>From (s)<input id="camera-from" type="number" min="0" max="600" step="any" value="2" required></label>
-                <label>For (s)<input id="camera-duration" type="number" min="0" max="600" step="any" value="0.5" required></label>
-              </div>
-            </details>
-          </fieldset>
-          <div class="camera-actions">
-            <button id="camera-run" type="button" disabled>Run from here</button>
-            <button id="camera-reset" type="button" disabled>Reset view</button>
-            <button id="camera-fast" type="button" hidden>Show fast lap</button>
-            <button id="camera-cancel" type="button" hidden>Cancel calculation</button>
-          </div>
-          <p id="camera-status" role="status">Starting pose comes from the timeline. Each trial starts from rest.</p>
-        </section>
       </section>
 
-      <aside class="run-column" aria-label="Lap playback and telemetry">
+      <aside class="run-column" aria-label="Lap and planner controls">
         <section class="lap-card" aria-labelledby="lap-title">
-          <div class="lap-heading">
-            <h2 id="lap-title">Lap playback</h2>
-            <div id="status" class="status" data-kind="busy" role="status">Loading</div>
-          </div>
-
+          <h2 id="lap-title">Lap playback</h2>
           <div class="lap-clock">
             <output id="elapsed" for="timeline" aria-live="off">0.0</output><span> s</span>
           </div>
 
+          <div class="trace-heading"><span>Lap speed</span><span id="peak-speed">—</span></div>
+          <div class="speed-trace" aria-hidden="true">
+            <svg viewBox="0 0 300 44" preserveAspectRatio="none">
+              <path class="trace-baseline" d="M 0 34 H 300"/>
+              <path id="speed-profile-area" class="trace-area"/>
+              <path id="speed-profile-line" class="trace-line"/>
+            </svg>
+            <i id="trace-cursor"></i>
+          </div>
           <label for="timeline" class="sr-only">Lap playback position</label>
-          <input id="timeline" class="timeline" type="range" min="0" max="0" step="1" value="0" disabled>
+          <div class="timeline-track">
+            <input id="timeline" class="timeline slider" type="range" min="0" max="0" step="1" value="0" disabled>
+            <span id="tracking-stop" class="tracking-stop" aria-hidden="true" hidden></span>
+          </div>
           <div class="timeline-ends"><span>0 s</span><span id="timeline-end">—</span></div>
 
           <div class="playback-actions">
@@ -151,24 +138,40 @@
             </button>
             <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled>↺</button>
           </div>
-          <p id="run-message" class="run-message">Preparing the first lap.</p>
         </section>
 
-        <section class="telemetry-card" aria-labelledby="telemetry-title">
-          <h2 id="telemetry-title">Telemetry</h2>
-          <dl class="motion-readouts">
-            <div>
-              <dt>Actual speed</dt>
-              <dd id="actual-speed">—</dd>
-              <dd class="command-value">Target <span id="speed">—</span></dd>
+        <section class="tuning-card" aria-labelledby="tuning-title">
+          <header class="tuning-heading">
+            <h2 id="tuning-title">Planner limits</h2>
+            <button id="reset-limits" class="reset-limits" type="button" disabled>Reset limits</button>
+          </header>
+          <fieldset id="planner-limits" aria-labelledby="tuning-title" disabled>
+            <div class="limit-field">
+              <div class="limit-heading">
+                <label for="speed-limit">Speed limit <span class="sr-only">(m/s)</span></label>
+                <output id="speed-limit-value" for="speed-limit">—</output>
+              </div>
+              <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="0.8" step="0.01" value="0.60" aria-describedby="speed-limit-range">
+              <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>0.80</span></div>
             </div>
-            <div>
-              <dt>Actual steering</dt>
-              <dd id="actual-steering">—</dd>
-              <dd class="command-value">Target <span id="steering">—</span></dd>
+            <div class="limit-field">
+              <div class="limit-heading">
+                <label for="cornering-limit">Cornering limit <span class="sr-only">(g)</span></label>
+                <output id="cornering-limit-value" for="cornering-limit">—</output>
+              </div>
+              <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.1" step="0.001" value="0.043" aria-describedby="cornering-limit-range">
+              <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.100</span></div>
             </div>
-          </dl>
+          </fieldset>
+          <button id="restart-lap" type="button" class="restart-lap" disabled>Run from here</button>
+          <button id="run-track" type="button" class="restart-lap run-track" hidden>Run track</button>
+          <button id="recalculate" type="button" class="restart-lap retry-button" hidden>Try again</button>
+          <p id="run-message" class="run-message">Preparing the first lap.</p>
+        </section>
+      </aside>
 
+      <section class="diagnostics" aria-label="Motor and tracking diagnostics">
+        <div class="diagnostics-motors">
           <table class="motor-readouts">
             <thead>
               <tr><th scope="col">Rear motor</th><th scope="col">PWM</th><th scope="col">Current</th></tr>
@@ -178,20 +181,12 @@
               <tr><th scope="row">Right</th><td id="right-pwm">—</td><td id="right-current">—</td></tr>
             </tbody>
           </table>
-
-          <dl class="telemetry">
-            <div id="lateral-reading"><dt>Lateral acceleration</dt><dd id="lateral-accel">—</dd></div>
-            <div><dt>Lap progress</dt><dd id="lap-progress">—</dd></div>
-            <div title="Root mean square distance from the track centerline"><dt>Cross-track RMS</dt><dd id="cross-track">—</dd></div>
-            <div><dt>Commands</dt><dd id="command-count">—</dd></div>
-          </dl>
-        </section>
-
-        <div class="track-actions">
-          <button id="track-reset" type="button" disabled>Reset track</button>
-          <button id="recalculate" type="button" hidden>Try again</button>
         </div>
-      </aside>
+        <dl class="run-stats">
+          <div title="Root mean square distance from the track centerline"><dt>Cross-track RMS</dt><dd id="cross-track">—</dd></div>
+          <div><dt>Drive commands</dt><dd id="command-count">—</dd></div>
+        </dl>
+      </section>
     </div>
   </main>
 </body>

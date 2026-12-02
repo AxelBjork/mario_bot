@@ -1,4 +1,4 @@
-use super::{target, ClosedPath, Projection, STOP};
+use super::{corner_speed_limit, target, ClosedPath, Projection, STOP};
 use crate::{control::Target, DriveModel, Pose, Track};
 
 const FULL_REVERSE_DISTANCE_M: f64 = 0.28;
@@ -7,8 +7,11 @@ const MIN_LEG_DISTANCE_M: f64 = 0.062;
 const REJOIN_HEADING_ERROR_RAD: f64 = 0.23;
 const RECOVERY_SPEED_MPS: f64 = 0.22;
 const RECOVERY_DECEL_MPS2: f64 = 0.52;
-const STEERING_SETTLE_MS: f64 = 460.0;
+const STEERING_SETTLE_MS: f64 = 320.0;
+const BRAKE_HOLD_MS: f64 = 60.0;
+const PRESTEER_SPEED_MPS: f64 = 0.06;
 const STATIONARY_SPEED_MPS: f64 = 0.022;
+const STATIONARY_HOLD_MS: f64 = 60.0;
 const REACHED_LEG_END_M: f64 = 0.021;
 
 #[derive(Clone, Copy)]
@@ -157,7 +160,9 @@ impl Maneuver {
                     *stationary_since = None;
                 } else {
                     let since = *stationary_since.get_or_insert(now_ms);
-                    if now_ms - since >= STEERING_SETTLE_MS + delay_s * 1000.0 {
+                    // The steering and subsequent drive commands share the
+                    // same transport delay, so their spacing sets the dwell.
+                    if elapsed_ms >= STEERING_SETTLE_MS && now_ms - since >= STATIONARY_HOLD_MS {
                         self.stage = Stage::Driving;
                         self.stage_started_ms = now_ms;
                     }
@@ -165,7 +170,10 @@ impl Maneuver {
                 Step::Moving(parked)
             }
             Stage::Driving => {
-                let cap = RECOVERY_SPEED_MPS.min(model.speed);
+                let bound = 0.99 * steering_bound(model);
+                let cap = RECOVERY_SPEED_MPS
+                    .min(model.speed)
+                    .min(corner_speed_limit(model, bound.max(leg.curvature.abs())));
                 if elapsed_ms / 1000.0 > 1.6 + 2.4 * leg.length / cap {
                     return Step::Blocked;
                 }
@@ -177,7 +185,6 @@ impl Maneuver {
                 }
                 let brake_distance = (remaining - speed.abs() * delay_s).max(0.004);
                 let safe_speed = (2.0 * RECOVERY_DECEL_MPS2 * brake_distance).sqrt();
-                let bound = 0.99 * steering_bound(model);
                 let curvature = leg.steering(pose, progress.max(0.0), bound);
                 Step::Moving(target(
                     model,
@@ -189,17 +196,25 @@ impl Maneuver {
                 if elapsed_ms > 3000.0 + delay_s * 1000.0 {
                     return Step::Blocked;
                 }
-                if speed.abs() > STATIONARY_SPEED_MPS || elapsed_ms < 200.0 + delay_s * 1000.0 {
+                if elapsed_ms < delay_s * 1000.0 + BRAKE_HOLD_MS {
                     return Step::Moving(parked);
                 }
                 if self.leg_index + 1 < self.route.legs.len() {
+                    if speed.abs() > PRESTEER_SPEED_MPS {
+                        return Step::Moving(parked);
+                    }
+                    // Set up the next steering angle while coasting to a stop.
+                    // Settling keeps drive at zero until standstill is confirmed.
                     self.leg_index += 1;
                     self.stage = Stage::Settling {
-                        stationary_since: Some(now_ms),
+                        stationary_since: (speed.abs() <= STATIONARY_SPEED_MPS).then_some(now_ms),
                     };
                     self.stage_started_ms = now_ms;
                     let upcoming = self.route.legs[self.leg_index];
                     return Step::Moving(target(model, 0.0, upcoming.curvature));
+                }
+                if speed.abs() > STATIONARY_SPEED_MPS {
+                    return Step::Moving(parked);
                 }
 
                 let clearance = (course.lane_width - model.kart_width) * 0.5;
@@ -390,12 +405,10 @@ mod tests {
         DriveModel {
             wheelbase: 0.248,
             kart_width: 0.277,
-            metres_per_tick: 0.0005,
-            steering_rad_per_tick: 0.001,
             speed: 0.53,
+            corner_accel_mps2: DriveModel::default_corner_accel_mps2(),
             max_steer: 30.0_f64.to_radians(),
             lookahead: 0.27,
-            max_blind_distance: 0.2,
         }
     }
 

@@ -20,7 +20,7 @@ from geometry import Library, Placement, X, Y, Z
 from render import Renderer
 from revision import TechnicKart
 
-REPORTS = ROOT / "models/72037-rc-v2"
+REPORTS = ROOT / "build/72037-rc-v2"
 STOCK_GUIDE = "https://www.lego.com/en-us/service/building-instructions/72037"
 DONOR = {"15038.dat", "44771.dat", "56908.dat", "41897.dat",
          "44375b.dat", "35394.dat"}

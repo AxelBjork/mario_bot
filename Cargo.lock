@@ -600,6 +600,7 @@ dependencies = [
  "rustls",
  "serde",
  "serde_json",
+ "steering-functions-dubins-rs",
  "tokio",
 ]
 
@@ -1106,6 +1107,12 @@ dependencies = [
  "libc",
  "windows-sys 0.61.2",
 ]
+
+[[package]]
+name = "steering-functions-dubins-rs"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "723ea51f5a29f31e2f1b2fce1838310bc3df8773864366e0fed4ec482003fc63"
 
 [[package]]
 name = "subtle"
