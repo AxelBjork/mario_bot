@@ -9,8 +9,8 @@ Grazing contacts `<= 0.4 mm` are **never** auto-accepted.
 | Stage | Pcs | Pairs Evaluated | Severe (>1.5mm) | Moderate (0.4-1.5mm) | Grazing (<=0.4mm) | Contain | Total Interf. | Phys Comps | Floating | Bearings | Gears |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
 | M2 Baseline (Unmodified Pre-M3 Archive) | 1,936 | 1,873,080 | **671** | **269** | **124** | 0 | **1064** | 22 | 14 | 24/28 | 3/4 |
-| Stage A+B (Chassis, Electronics & Dual 3:1 Rear Gearboxes) | 207 | 21,321 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 16/16 | 2/2 |
-| Stage C Standalone Powered Steering Fixture | 148 | 10,878 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
+| Stage A+B (Stacked Chassis, BuWizz Cradle & Dual 3:1 Rear Gearboxes) | 207 | 21,321 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 16/16 | 2/2 |
+| Stage C Standalone Powered Steering Fixture (Option C + 45-deg Column) | 148 | 10,878 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
 | Stage A+B+C Integrated Rolling Chassis | 343 | 58,653 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 | Stage D+E Final (Complete V5 Milestone 3 Hybrid Vehicle) | 1,996 | 1,991,010 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 

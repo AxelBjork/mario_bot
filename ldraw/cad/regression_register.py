@@ -2,11 +2,8 @@
 import json
 from pathlib import Path
 
-from ldraw.cad.paths import ROOT
-
-# Recorded verified snapshots from build/kart-m2-baseline and build/kart-stages/ used as fallback
-# if a clean checkout does not contain prior build/ stage directories.
-FALLBACK_STAGES = [
+# Recorded audit summaries keep report generation independent of local build artifacts.
+HISTORICAL_STAGES = [
     {
         "stage_id": "m2_baseline",
         "label": "M2 Baseline (Unmodified Pre-M3 Archive)",
@@ -26,7 +23,7 @@ FALLBACK_STAGES = [
         "bad_dofs": 6,
         "bearings": "24/28",
         "gears": "3/4",
-        "notes": "Archived baseline from build/kart-m2-baseline/ before any M3 mechanical edits.",
+        "notes": "Archived penetration and connection audit before the later chassis and bodywork revisions.",
     },
     {
         "stage_id": "stage_ab",
@@ -93,46 +90,9 @@ FALLBACK_STAGES = [
     },
 ]
 
-
-def _extract_stage_from_dir(stage_id: str, label: str, folder: Path, notes: str) -> dict | None:
-    pen_p = folder / "penetration-audit.json"
-    con_p = folder / "connectivity-audit.json"
-    mec_p = folder / "mechanical-audit.json"
-    if not pen_p.is_file():
-        return None
-    pen = json.loads(pen_p.read_text(encoding="utf-8"))
-    con = json.loads(con_p.read_text(encoding="utf-8")) if con_p.is_file() else None
-    mec = json.loads(mec_p.read_text(encoding="utf-8")) if mec_p.is_file() else None
-    t = pen["interference_tiers"]
-    row = {
-        "stage_id": stage_id,
-        "label": label,
-        "placements": pen["placements_checked"],
-        "pairs_evaluated": pen["total_pairs_evaluated"],
-        "raw_intersections": pen["raw_geometric_intersections"],
-        "containment_pairs": pen.get("narrow_phase_containment_pairs", 0),
-        "severe_gt_1_5mm": t["severe_gt_1_5mm"],
-        "moderate_0_4_to_1_5mm": t["moderate_0_4_to_1_5mm"],
-        "grazing_le_0_4mm": t["grazing_le_0_4mm"],
-        "total_interferences": t["total"],
-        "section_clusters": len(pen.get("interference_by_section_pair_all", [])),
-        "notes": notes,
-    }
-    if con:
-        pg = con["physical_contact_graph"]
-        defects = con.get("defects", {})
-        row.update({
-            "physical_components": pg["component_count"],
-            "floating_parts": pg["floating_brick_count"],
-            "bad_pins": defects.get("incorrectly_oriented_pins_count", 0),
-            "bad_axles": defects.get("axles_outside_intended_bores_count", 0),
-            "bad_dofs": defects.get("unintended_degrees_of_freedom_count", 0),
-        })
-    if mec:
-        sb, ge = mec["shaft_bearings"], mec["gear_engagement"]
-        row["bearings"] = f"{sb['passed_checks']}/{sb['total_checks']}"
-        row["gears"] = f"{ge['passed_checks']}/{ge['total_checks']}"
-    return row
+BASELINE_CONTACTS = json.loads(
+    (Path(__file__).parent / "data/regression-baseline.json").read_text(encoding="utf-8")
+)["clusters"]
 
 
 def write_unresolved_contact_register(
@@ -143,24 +103,7 @@ def write_unresolved_contact_register(
     current_stock_audit: dict,
 ) -> dict:
     """Write machine-readable and Markdown stage-by-stage contact regression register (Sections 6, 15, 16)."""
-    stage_dirs = [
-        ("m2_baseline", "M2 Baseline (Unmodified Pre-M3 Archive)", ROOT / "build/kart-m2-baseline", FALLBACK_STAGES[0]["notes"]),
-        ("stage_ab", "Stage A+B (Chassis, Electronics & Dual 3:1 Rear Gearboxes)", ROOT / "build/kart-stages/stage-ab", FALLBACK_STAGES[1]["notes"]),
-        ("stage_c_fixture", "Stage C Standalone Powered Steering Fixture", ROOT / "build/kart-stages/stage-c-fixture/audit-neutral", FALLBACK_STAGES[2]["notes"]),
-        ("stage_abc", "Stage A+B+C Integrated Rolling Chassis", ROOT / "build/kart-stages/stage-abc", FALLBACK_STAGES[3]["notes"]),
-    ]
-
-    progression = []
-    for idx, (sid, lbl, folder, notes) in enumerate(stage_dirs):
-        loaded = _extract_stage_from_dir(sid, lbl, folder, notes)
-        if loaded is not None:
-            # Preserve fallback bearing/gear labels for sub-stage folders that did not write mechanical-audit.json
-            for k in ("bearings", "gears", "bad_pins", "bad_axles", "bad_dofs"):
-                if k not in loaded or (sid == "m2_baseline" and k in ("bad_pins", "bad_axles", "bad_dofs") and loaded[k] == 0):
-                    loaded[k] = FALLBACK_STAGES[idx][k]
-            progression.append(loaded)
-        else:
-            progression.append(dict(FALLBACK_STAGES[idx]))
+    progression = [dict(stage) for stage in HISTORICAL_STAGES]
 
     # Live Stage D+E M3 Final entry
     t = current_pen["interference_tiers"]
@@ -190,24 +133,21 @@ def write_unresolved_contact_register(
     }
     progression.append(m3_row)
 
-    # Compare M2 baseline interference clusters against M3 Final
-    m2_pen_path = ROOT / "build/kart-m2-baseline/penetration-audit.json"
+    # Compare the recorded baseline interference clusters against the current model.
     m3_cluster_map = {
         c["sections"]: c["count"] for c in current_pen.get("interference_by_section_pair_all", [])
     }
     cluster_resolution = []
-    if m2_pen_path.is_file():
-        m2_pen = json.loads(m2_pen_path.read_text(encoding="utf-8"))
-        for c in m2_pen.get("interference_by_section_pair_all", []):
-            sec_pair = c["sections"]
-            now_cnt = m3_cluster_map.get(sec_pair, 0)
-            cluster_resolution.append({
-                "section_pair": sec_pair,
-                "m2_baseline_count": c["count"],
-                "m2_max_penetration_mm": c["max_penetration_mm"],
-                "m3_final_count": now_cnt,
-                "status": "RESOLVED" if now_cnt == 0 else "OPEN",
-            })
+    for c in BASELINE_CONTACTS:
+        sec_pair = c["section_pair"]
+        now_cnt = m3_cluster_map.get(sec_pair, 0)
+        cluster_resolution.append({
+            "section_pair": sec_pair,
+            "m2_baseline_count": c["count"],
+            "m2_max_penetration_mm": c["max_penetration_mm"],
+            "m3_final_count": now_cnt,
+            "status": "RESOLVED" if now_cnt == 0 else "OPEN",
+        })
 
     unresolved_contacts = [
         {

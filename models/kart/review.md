@@ -3,7 +3,7 @@
 ## 1. Status, Integrity & Consistent Revision Baseline
 
 - **Scoped CAD Gates**: `scoped_cad_checks_passed = true` | **Physical Commissioning Status**: **`build_ready = false`** (physical bench build, steering calibration under load, cable strain relief, and track driving validation remain open).
-- **Source Git Revision**: `feature/prune_files@8e231d0 (8e231d06f946d8d18d2f3681c2a3e267dc1271a3)` (`ldraw/cad/` source-tree SHA-256: `e4b14dddbfcd2fff3b519fc5c1bc8baaf42c4b8cc2dc1bc55fb40b6874711f7c`)
+- **Source Git Revision**: `feature/prune_files@09a3b66 (09a3b662762ec2f3218d0d94a9a9602bfeb07d2c)` (`ldraw/cad/` source-tree SHA-256: `a4fcd82c90af795a75452e4ca635a2ca9fd77e2d8116ef6ffd26cfb6786f6bf2`)
 - **Consistent Export**: Every MPD, `.ldr` subassembly, validation JSON, deep audit report, stock-reference audit, stage regression register, styling study, swept-envelope report, provisional procurement CSV/XML, draft conversion guide, Rust dynamics run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.
 - **Exported CAD Placement Count**: **1,996** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).
 
@@ -29,8 +29,8 @@
 | Stage | Pcs | Severe | Moderate | Grazing | Contain | Total Interf. | Phys Comps | Floating | Bearings | Gears |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
 | M2 Baseline (Unmodified Pre-M3 Archive) | 1,936 | 671 | 269 | 124 | 0 | **1064** | 22 | 14 | 24/28 | 3/4 |
-| Stage A+B (Chassis, Electronics & Dual 3:1 Rear Gearboxes) | 207 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 16/16 | 2/2 |
-| Stage C Standalone Powered Steering Fixture | 148 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
+| Stage A+B (Stacked Chassis, BuWizz Cradle & Dual 3:1 Rear Gearboxes) | 207 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 16/16 | 2/2 |
+| Stage C Standalone Powered Steering Fixture (Option C + 45-deg Column) | 148 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
 | Stage A+B+C Integrated Rolling Chassis | 343 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 | Stage D+E Final (Complete V5 Milestone 3 Hybrid Vehicle) | 1,996 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 

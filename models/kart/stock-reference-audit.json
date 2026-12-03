@@ -1,6 +1,6 @@
 {
   "audit": "Stock-Reference Contact Audit (Original LEGO 72037 subassemblies & Mario)",
-  "runtime_seconds": 0.005,
+  "runtime_seconds": 0.004,
   "total_stock_relative_contacts_audited": 1483,
   "counts_by_disposition": {
     "source_reconstruction_defect": 461,

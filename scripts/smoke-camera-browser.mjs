@@ -239,6 +239,19 @@ try {
     assert(await mobile.locator('#ghost-track').isHidden());
     assert.equal(await targetSpeed(mobile, 1000), 0.32);
     assert.match(await mobile.locator('.map-stage #forward-accel').textContent(), /^-?[0-9.]+ g$/);
+    for (const width of [320, 390, 540]) {
+        await mobile.setViewportSize({ width, height: 800 });
+        const overflowing = await mobile.locator('.motor-readouts th').evaluateAll(cells => cells
+            .filter(cell => {
+                const bounds = cell.getBoundingClientRect();
+                const text = document.createRange();
+                text.selectNodeContents(cell);
+                return Array.from(text.getClientRects()).some(line =>
+                    line.left < bounds.left - 1 || line.right > bounds.right + 1);
+            })
+            .map(cell => cell.textContent));
+        assert.deepEqual(overflowing, [], 'Motor labels must fit at ' + width + ' px');
+    }
     await mobile.close();
 
     const sharp = [[0, 0], [.65, 0], [1.3, 0], [1.3, 1.3], [0, 1.3], [-1.3, 1.3], [-1.3, 0], [-.65, 0]];
@@ -267,6 +280,15 @@ try {
     await scrub(reversing, brakingFrame.at_ms);
     assert.match(await reversing.locator('#requested-pwm').textContent(), /^-[0-9.]+%$/);
     assert.match(await reversing.locator('#forward-accel').textContent(), /^-[0-9.]+ g$/);
+    const spike = result.commands.find(frame =>
+        frame.requested_pwm < -0.02 && frame.actual_speed_mps > 0.05 && frame.longitudinal_accel_g < -0.10);
+    assert(spike);
+    await scrub(reversing, spike.at_ms);
+    const reading = await reversing.locator('#forward-accel').textContent();
+    assert(Number.parseFloat(reading) < 0 && Number.parseFloat(reading) > spike.longitudinal_accel_g / 2);
+    await scrub(reversing, 0);
+    await scrub(reversing, spike.at_ms);
+    assert.equal(await reversing.locator('#forward-accel').textContent(), reading);
     await reversing.close();
 
     const fallback = await browser.newPage({ ignoreHTTPSErrors: true });

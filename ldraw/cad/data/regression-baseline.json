@@ -1,0 +1,211 @@
+{
+  "description": "Compact historical baseline contact counts retained so current review generation does not depend on local build snapshots.",
+  "source": "Pre-integration full-vehicle penetration audit",
+  "clusters": [
+    {
+      "section_pair": "front-hood <-> front-hood",
+      "count": 191,
+      "max_penetration_mm": 4.785
+    },
+    {
+      "section_pair": "front-bumper-shoulders <-> front-bumper-shoulders",
+      "count": 155,
+      "max_penetration_mm": 7.301
+    },
+    {
+      "section_pair": "left-pod <-> left-pod",
+      "count": 94,
+      "max_penetration_mm": 7.802
+    },
+    {
+      "section_pair": "right-pod <-> right-pod",
+      "count": 94,
+      "max_penetration_mm": 7.802
+    },
+    {
+      "section_pair": "front-bumper-shoulders <-> front-frame",
+      "count": 79,
+      "max_penetration_mm": 8.901
+    },
+    {
+      "section_pair": "drive-left <-> left-pod",
+      "count": 51,
+      "max_penetration_mm": 8.402
+    },
+    {
+      "section_pair": "drive-right <-> right-pod",
+      "count": 51,
+      "max_penetration_mm": 8.402
+    },
+    {
+      "section_pair": "rear-engine <-> technic-chassis",
+      "count": 49,
+      "max_penetration_mm": 4.0
+    },
+    {
+      "section_pair": "technic-chassis <-> technic-chassis",
+      "count": 26,
+      "max_penetration_mm": 7.902
+    },
+    {
+      "section_pair": "cockpit <-> cockpit",
+      "count": 25,
+      "max_penetration_mm": 7.902
+    },
+    {
+      "section_pair": "cockpit <-> steering-wheel-linkage",
+      "count": 24,
+      "max_penetration_mm": 6.3
+    },
+    {
+      "section_pair": "front-frame <-> front-frame",
+      "count": 21,
+      "max_penetration_mm": 7.902
+    },
+    {
+      "section_pair": "rear-engine <-> rear-engine",
+      "count": 20,
+      "max_penetration_mm": 9.501
+    },
+    {
+      "section_pair": "left-pod <-> technic-chassis",
+      "count": 19,
+      "max_penetration_mm": 3.5
+    },
+    {
+      "section_pair": "right-pod <-> technic-chassis",
+      "count": 19,
+      "max_penetration_mm": 3.5
+    },
+    {
+      "section_pair": "front-steering <-> front-steering",
+      "count": 13,
+      "max_penetration_mm": 14.0
+    },
+    {
+      "section_pair": "exhaust-assemblies <-> rear-engine",
+      "count": 13,
+      "max_penetration_mm": 4.241
+    },
+    {
+      "section_pair": "drive-left <-> technic-chassis",
+      "count": 11,
+      "max_penetration_mm": 9.202
+    },
+    {
+      "section_pair": "drive-right <-> technic-chassis",
+      "count": 11,
+      "max_penetration_mm": 9.2
+    },
+    {
+      "section_pair": "drive-right <-> rear-engine",
+      "count": 11,
+      "max_penetration_mm": 5.121
+    },
+    {
+      "section_pair": "drive-left <-> rear-engine",
+      "count": 11,
+      "max_penetration_mm": 4.402
+    },
+    {
+      "section_pair": "steering-wheel-linkage <-> steering-wheel-linkage",
+      "count": 10,
+      "max_penetration_mm": 5.511
+    },
+    {
+      "section_pair": "cockpit <-> hub-and-electronics",
+      "count": 8,
+      "max_penetration_mm": 5.9
+    },
+    {
+      "section_pair": "cockpit <-> right-pod",
+      "count": 7,
+      "max_penetration_mm": 3.224
+    },
+    {
+      "section_pair": "cockpit <-> left-pod",
+      "count": 6,
+      "max_penetration_mm": 3.219
+    },
+    {
+      "section_pair": "cockpit <-> front-frame",
+      "count": 6,
+      "max_penetration_mm": 1.84
+    },
+    {
+      "section_pair": "cockpit <-> drive-left",
+      "count": 4,
+      "max_penetration_mm": 4.3
+    },
+    {
+      "section_pair": "cockpit <-> drive-right",
+      "count": 4,
+      "max_penetration_mm": 4.3
+    },
+    {
+      "section_pair": "cockpit <-> technic-chassis",
+      "count": 4,
+      "max_penetration_mm": 3.5
+    },
+    {
+      "section_pair": "hub-and-electronics <-> left-pod",
+      "count": 4,
+      "max_penetration_mm": 2.856
+    },
+    {
+      "section_pair": "hub-and-electronics <-> hub-and-electronics",
+      "count": 3,
+      "max_penetration_mm": 6.701
+    },
+    {
+      "section_pair": "front-frame <-> front-steering",
+      "count": 3,
+      "max_penetration_mm": 6.3
+    },
+    {
+      "section_pair": "front-frame <-> steering-wheel-linkage",
+      "count": 3,
+      "max_penetration_mm": 6.3
+    },
+    {
+      "section_pair": "hub-and-electronics <-> technic-chassis",
+      "count": 3,
+      "max_penetration_mm": 2.856
+    },
+    {
+      "section_pair": "front-frame <-> technic-chassis",
+      "count": 2,
+      "max_penetration_mm": 7.1
+    },
+    {
+      "section_pair": "hub-and-electronics <-> right-pod",
+      "count": 2,
+      "max_penetration_mm": 2.856
+    },
+    {
+      "section_pair": "cockpit <-> front-steering",
+      "count": 2,
+      "max_penetration_mm": 1.5
+    },
+    {
+      "section_pair": "mario-body <-> steering-wheel-linkage",
+      "count": 2,
+      "max_penetration_mm": 1.404
+    },
+    {
+      "section_pair": "drive-left <-> drive-left",
+      "count": 1,
+      "max_penetration_mm": 4.002
+    },
+    {
+      "section_pair": "drive-right <-> drive-right",
+      "count": 1,
+      "max_penetration_mm": 4.002
+    },
+    {
+      "section_pair": "cockpit <-> rear-engine",
+      "count": 1,
+      "max_penetration_mm": 0.39
+    }
+  ]
+}

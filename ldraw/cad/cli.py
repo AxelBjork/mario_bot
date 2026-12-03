@@ -116,7 +116,7 @@ def cmd_status(args) -> int:
         pen_p = d / "penetration-audit.json"
         if pen_p.is_file():
             pen = json.loads(pen_p.read_text(encoding="utf-8"))
-            t = pen.get("interference_tiers") or pen.get("v5_interference_tiers", {})
+            t = pen.get("interference_tiers", {})
             cont = pen.get("narrow_phase_containment_pairs", 0)
             clean_all = pen.get("clean_of_all_interferences", t.get("total", 1) == 0) and cont == 0
             print(f"  BVH N x N : clean(all)={clean_all} | severe={t.get('severe_gt_1_5mm', '?')} moderate={t.get('moderate_0_4_to_1_5mm', '?')} grazing={t.get('grazing_le_0_4mm', '?')} contain={cont}")

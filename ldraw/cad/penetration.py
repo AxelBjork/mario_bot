@@ -607,10 +607,10 @@ def run_penetration_audit(
         sb = stock_by_name.get(pb.name)
         if sa is None or sb is None:
             return False
-        rel_v5 = pa.r.T @ (pb.p - pa.p)
+        relative_translation = pa.r.T @ (pb.p - pa.p)
         rel_st = sa.r.T @ (sb.p - sa.p)
         rot_err = np.linalg.norm((pa.r.T @ pb.r) - (sa.r.T @ sb.r))
-        return float(np.linalg.norm(rel_v5 - rel_st)) < 0.25 and float(rot_err) < 0.01
+        return float(np.linalg.norm(relative_translation - rel_st)) < 0.25 and float(rot_err) < 0.01
 
     core_mesh_fn = build_core_mesh_cache(lib)
     core_world, bvhs, bounds_lo, bounds_hi = [], [], [], []

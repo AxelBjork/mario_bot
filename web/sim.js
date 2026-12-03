@@ -22,6 +22,7 @@ const limitFields = [
 }));
 const coverage = byId('camera-coverage');
 const svgNamespace = 'http://www.w3.org/2000/svg';
+const forwardAccelTimeConstantMs = 250;
 
 let initialPath;
 let initialAnchors;
@@ -245,14 +246,27 @@ function prepareRun({ path, limits }, result, trial) {
     if (frame.detection_pose) latestDetection = frame.detection_pose;
     return latestDetection;
   });
-  return { path, limits, result, trial, detections, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
+
+  // Filter in lap time so seeking and playback show the same reading.
+  const weight = 1 - Math.exp(-result.step_ms / forwardAccelTimeConstantMs);
+  let filteredAccel;
+  const smoothAccel = sample => {
+    const raw = sample?.longitudinal_accel_g;
+    filteredAccel = Number.isFinite(filteredAccel) && Number.isFinite(raw)
+      ? filteredAccel + weight * (raw - filteredAccel)
+      : raw;
+    return filteredAccel;
+  };
+  const forwardAccel = result.commands.map(smoothAccel);
+  forwardAccel.push(smoothAccel(result.final_state));
+  return { path, limits, result, trial, detections, forwardAccel, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
 }
 
 function formatReading(value, decimals, units) {
   return Number.isFinite(value) ? value.toFixed(decimals) + units : '—';
 }
 
-function renderMotion(result, frame, next, fraction, finished) {
+function renderMotion(result, frame, next, fraction, finished, forward) {
   const values = field => {
     const current = finished ? result.final_state?.[field] : frame?.[field];
     const end = next?.[field] ?? result.final_state?.[field];
@@ -272,17 +286,16 @@ function renderMotion(result, frame, next, fraction, finished) {
   byId('left-current').textContent = formatReading(values('left_current_a'), 2, ' A');
   byId('right-current').textContent = formatReading(values('right_current_a'), 2, ' A');
   byId('requested-pwm').textContent = formatReading(finished ? undefined : frame.requested_pwm * 100, 1, '%');
-  const forward = values('longitudinal_accel_g');
   byId('forward-accel').textContent = formatReading(forward, 3, ' g');
-  byId('forward-accel').title = formatReading(values('longitudinal_accel_mps2'), 2, ' m/s²');
+  const gravity = result.physics?.vehicle?.gravity ?? 9.81;
+  byId('forward-accel').title = formatReading(forward * gravity, 2, ' m/s²');
   setMeter(byId('forward-accel-meter'), 0.5 + forward);
   const lateral = Math.abs(values('lateral_accel_g'));
   byId('lateral-accel').textContent = formatReading(lateral, 3, ' g');
   const warning = result.physics?.simulation?.lateral_acceleration_warning_g ?? 0.4;
   byId('lateral-reading').dataset.warn = lateral > warning;
   const speedLimit = run.limits.speed_mps ?? course.rig.speed;
-  const corneringLimit = run.limits.corner_accel_g ??
-    course.rig.corner_accel_mps2 / (result.physics?.vehicle?.gravity ?? 9.81);
+  const corneringLimit = run.limits.corner_accel_g ?? course.rig.corner_accel_mps2 / gravity;
   setMeter(byId('speed-meter'), Math.abs(speed) / speedLimit);
   setMeter(byId('steering-meter'), 0.5 + 0.5 * steering / (course.rig.max_steer * degrees));
   setMeter(byId('lateral-meter'), lateral / corneringLimit);
@@ -315,7 +328,7 @@ function playbackFrame(result) {
 
 function renderRun() {
   if (run?.path !== draftPath) return;
-  const { result, trial, detections, pathLength, trail, sampleInterval, trailPoints } = run;
+  const { result, trial, detections, forwardAccel, pathLength, trail, sampleInterval, trailPoints } = run;
   const { pose, finished, index, frame, next, fraction, mix } = playbackFrame(result);
   const { x, y } = pose;
   byId('kart').setAttribute('transform', poseTransform(pose));
@@ -345,7 +358,8 @@ function renderRun() {
     : mix(frame.course_progress_m / pathLength, next ? next.course_progress_m / pathLength : result.metrics.completed_laps);
   byId('lap-progress').textContent = Math.min(100, Math.max(0, laps * 100)).toFixed(0) + '%';
   setMeter(byId('progress-meter'), laps);
-  renderMotion(result, frame, next, fraction, finished);
+  const forward = mix(forwardAccel[index], forwardAccel[index + 1]);
+  renderMotion(result, frame, next, fraction, finished, forward);
   const capture = trial?.frames[Math.min(trial.frames.length - 1, Math.floor(elapsed / result.detection_period_ms))];
   if (capture !== shownCapture) {
     showCoverage(capture);
