@@ -12,11 +12,11 @@ Use the repository's Rust toolchain and a native C compiler. The CLI and fast HT
 cargo run --locked
 ```
 
-The bundled compact loop has eight editable anchors and a shallow S-bend. The CLI drives its sampled centerline for a deterministic three-lap run with a ±25° steering limit and 34% PWM cap. It saves commanded and applied motion, motor telemetry, and an SVG report under `runs/demo/`. Use `--course`, `--pose`, `--output-dir`, `--laps`, and `--seed` to change the scenario.
+The bundled compact loop has eight editable anchors and a shallow S-bend. The CLI drives its sampled centerline for a deterministic three-lap run with a ±25° steering limit, 75% PWM cap, 1.50 m/s speed target, and 0.30 g cornering target. It saves commanded and applied motion, motor telemetry, and an SVG report under `runs/demo/`. Use `--course`, `--pose`, `--output-dir`, `--laps`, and `--seed` to change the scenario.
 
 For the interactive UI, create a local certificate as described in the [technology stack guide](TECH_STACK.md) and run `cargo run --locked -- serve`. Open `https://localhost:8444/` to edit the closed track and play the resulting one-lap simulation.
 
-Run `scripts/build-web.sh` to enable camera feedback in the HTTPS simulator. The overhead editor shows the fixed camera footprint, visible floor tags, and estimated kart pose. Speed, steering, lateral acceleration, and lap progress appear beside the track. Drag an anchor to preview a ghost course or adjust the speed and cornering sliders, then choose **Run track** to apply the draft. Scrub the lap speed trace with the timeline and choose **Run from here** to start at that pose with the current limits. If the browser vision assets are missing, the editor labels the fast preview.
+Run `scripts/build-web.sh` to enable camera feedback in the HTTPS simulator. The overhead editor shows the fixed camera footprint, visible floor tags, and estimated kart pose. Speed, steering, lateral acceleration, and lap progress appear beside the track. Drag an anchor to preview a ghost course or adjust the speed and cornering sliders. The playback button beside **Reset track** reads **Run track** when there are edits to apply. Scrub the lap speed trace with the timeline and choose **Run from here** to start at that pose with the current limits. If the browser vision assets are missing, the editor labels the fast preview.
 
 Run `cargo test --locked` for simulation tests. Run `cargo build --locked && python3 scripts/smoke-sim.py target/debug/kart-sim` for CLI and HTTPS checks using Python 3 and OpenSSL. [DESIGN.md](DESIGN.md) describes the model and validation limits.
 

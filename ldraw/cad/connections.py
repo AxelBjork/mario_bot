@@ -120,7 +120,7 @@ class Inspection:
                     or part == "22169.dat" and "47157.dat" not in path and path[-1] != "connhol3.dat"
                     or rim and primitive != "axlehole.dat"):
                 continue
-            if part in STUD_PARTS and part not in ("3700.dat", "3701.dat", "3702.dat", "3894.dat", "39789.dat"):
+            if part in STUD_PARTS and part not in ("3700.dat", "3701.dat", "3702.dat", "3703.dat", "3894.dat", "6541.dat", "32000.dat", "32064a.dat", "39789.dat"):
                 continue
             if part == "39789.dat" and primitive != "axl3hol8.dat":
                 continue

@@ -1,0 +1,33 @@
+# LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
+
+- **Placements checked**: **172** (`1.17 s`)
+- **LDCad shadow library**: `9b1131f` (`31/39` direct files + `8` manual connection specs)
+- **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `172`, floating bricks: **`0`**, detached islands: **`0`**)
+- **Verified LEGO snap graph**: **1** component(s) (main: `172`, touching without recognized snap: **`0`**)
+- **Single-connection custom parts**: **`5`**
+
+## Kinematic & Connection Breakdown
+
+| Kinematic Class | Edges |
+|---|---:|
+| `rigid` | 133 |
+| `surface_contact_only` | 109 |
+| `keyed_torque` | 68 |
+| `sliding_joint` | 25 |
+| `rotational_joint` | 13 |
+
+## Mechanical Connectivity Defects
+
+| Defect Category | Count |
+|---|---:|
+| Floating parts (zero contact <= 0.25 mm) | **0** |
+| Physically detached groups / islands | **0** |
+| Incorrectly oriented pins (>5 deg vs bore) | **0** |
+| Axles outside intended bores | **0** |
+| Axles / pins inserted too deeply into blind housings | **0** |
+| Insufficient axle engagement (< 2.0 mm) | **0** |
+| Unsupported rotating shafts (< 2 verified supports) | **0** |
+| Invalid stud orientations | **0** |
+| Coincident but mechanically unconnected parts | **0** |
+| Unsupported decorative clusters (detached in snap graph) | **0** |
+| Structural beams with unintended pivot DOF (< 2 pin locks) | **0** |

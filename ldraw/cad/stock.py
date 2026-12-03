@@ -232,6 +232,21 @@ def fix_stock_pose(raw, mario):
         p = parts[n]
         parts[n] = replace(p, p=piv + roll @ (p.p - piv) + seat_shift, r=roll @ p.r)
 
+    # 1d. Mario neck ball-socket connector L1604 (93571.dat) & neck axle L1174 (24316.dat):
+    #     DBIX placed 93571 horizontally at the ball origin so its axle end missed head axle L1605 by 40 LDU
+    #     (detaching the 351-piece head assembly). Seat 93571 vertically at midpoint y=-398.4 so its ball cup
+    #     (local z=-20) seats concentrically on ball L1181 (-378.4) and its end axlehole (local z=+20, axis Y)
+    #     engages head axle L1605 (-418.4, axis X); pull L1174 1.0 LDU flush with L1181 ball outer surface.
+    parts[1604] = replace(
+        parts[1604],
+        p=np.array([0.0, -398.4, -110.0]),
+        r=axes(-Z, X, -Y),
+    )
+    parts[1174] = replace(
+        parts[1174],
+        p=parts[1174].p + np.array([0.0, 1.0, 0.0]),
+    )
+
     # 2. Front and rear wheels + printed yellow hubcaps:
     for side, front, rear in (
         (-1, (776, 777, 778), (807, 803, 801)),
@@ -340,12 +355,17 @@ def classify_stock_parts(parts_raw, parts_kart, mario, cap):
     column_ids = set(range(1294, 1303))
     exhaust_ids = set(range(872, 901))
     hood_ids = set(range(1406, 1471)) | {10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 46, 47, 48, 49, 50, 51, 52, 53, 84, 1974}
-    # Include white side trim on hood (L22..39, L54..75, L1860..1864)
+    # Include white side trim on hood (L22..39, L54..75, L1860..1863; L1864 is a blue bumper 1x1 plate)
     hood_trim_ids = {
         i for i in parts_kart
         if i not in mario and (
-            22 <= i <= 39 or 54 <= i <= 75 or 1860 <= i <= 1864
+            22 <= i <= 39 or 54 <= i <= 75 or 1860 <= i <= 1863
         )
+    }
+    engine_intake_ids = {
+        495, 496, 497, 568, 569, 570, 573, 579, 580, 581, 582, 583, 584, 585, 586,
+        596, 597, 598, 599, 600, 901, 902, 903, 906, 908, 909, 913, 914, 916, 917,
+        918, 920, 926, 927,
     }
     hood_all = (hood_ids | hood_trim_ids) & set(parts_kart)
 
@@ -387,7 +407,7 @@ def classify_stock_parts(parts_raw, parts_kart, mario, cap):
                 sec = "front-axle" if kp[2] < 430 else "blue-lower-bumper"
         elif abs(kp[0]) > 115 and 95 <= kp[2] <= 325:
             sec = "left-side-pod" if kp[0] < 0 else "right-side-pod"
-        elif kp[2] < -15 and kp[1] < -20 and abs(kp[0]) <= 125:
+        elif idx in engine_intake_ids or (kp[2] < -15 and kp[1] < -20 and abs(kp[0]) <= 125):
             sec = "engine-housing"
         elif -50 <= kp[2] <= 55 and abs(kp[0]) > 95:
             sec = "rear-axle"

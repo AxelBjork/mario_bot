@@ -1,6 +1,6 @@
 use super::*;
 use crate::buwizz::Feedback;
-pub use crate::planner::{follow, TrajectoryPlanner};
+pub use crate::planner::{follow, RecoveryDistances, TrajectoryPlanner};
 
 pub const POSE_DEADLINE_MS: f64 = 250.0;
 const MAX_PREDICTION_MS: f64 = 100.0;
@@ -19,6 +19,7 @@ pub struct PoseTracker {
     last: Option<(Pose, f64)>,
     speed_mps: f64,
     turn_rad_s: f64,
+    observed_motion_mps: Option<f64>,
 }
 
 impl PoseTracker {
@@ -37,13 +38,15 @@ impl PoseTracker {
             let dy = pose.y - last.y;
             let turn = wrap_angle(pose.yaw - last.yaw);
             let max_turn_rate = rig.speed * rig.max_steer.tan() / rig.wheelbase;
-            if dx.hypot(dy) > 0.025 + 2.0 * rig.speed * dt
+            let displacement = dx.hypot(dy);
+            if displacement > 0.025 + 2.0 * rig.speed * dt
                 || turn.abs() > 0.18 + 2.0 * max_turn_rate * dt
             {
                 return false;
             }
             let (sin, cos) = (last.yaw + turn / 2.0).sin_cos();
             let raw_speed = ((dx * cos + dy * sin) / dt).clamp(-1.5 * rig.speed, 1.5 * rig.speed);
+            self.observed_motion_mps = (dt <= 0.2).then_some(displacement / dt);
             self.speed_mps = (self.speed_mps + raw_speed) / 2.0;
             self.turn_rad_s =
                 (self.turn_rad_s + (turn / dt).clamp(-max_turn_rate, max_turn_rate)) / 2.0;
@@ -58,6 +61,14 @@ impl PoseTracker {
 
     pub fn speed_mps(&self) -> f64 {
         self.speed_mps
+    }
+
+    /// Recent displacement magnitude for confirming a stop without the signed
+    /// speed filter's settling lag.
+    pub fn observed_motion_mps(&self, now_ms: f64) -> Option<f64> {
+        let age_ms = now_ms - self.captured_ms()?;
+        self.observed_motion_mps
+            .filter(|_| (0.0..=120.0).contains(&age_ms))
     }
 
     pub fn estimate(&self, now_ms: f64) -> Option<Pose> {

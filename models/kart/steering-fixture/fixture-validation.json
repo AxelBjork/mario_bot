@@ -1,10 +1,36 @@
 {
-  "fixture_placements": 105,
+  "fixture_placements": 172,
   "tested_poses": 33,
   "max_linkage_closure_error_mm": 0.0,
   "rack_z_drift_mm": 0.0,
-  "ujoint_yoke_vs_yoke_clashes": 0,
+  "pinion_to_rack_tooth_overlap_mm": 1.772,
+  "pinion_to_rack_positive_mesh_passed": true,
   "rack_vs_pinion_mesh_clashes": 0,
-  "ujoint_bend_deg": 44.33,
+  "neutral_interferences_all_tiers": 0,
+  "neutral_phys_components": 1,
+  "neutral_floating_parts": 0,
+  "dynamic_pose_interferences": {
+    "op_left_-25eq": {
+      "motor_deg": -92.22,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "op_right_+25eq": {
+      "motor_deg": 92.22,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "stop_left_-29eq": {
+      "motor_deg": -103.13,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "stop_right_+29eq": {
+      "motor_deg": 103.13,
+      "interference_count": 0,
+      "interferences": []
+    }
+  },
+  "all_dynamic_poses_clear": true,
   "standalone_fixture_passed": true
 }

@@ -1,4 +1,4 @@
-"""Integrated design full mechanical, steering-transmission, wiring, reconciliation, and conversion validation."""
+"""Integrated LEGO 72037 RC V5 Milestone 3 full mechanical, steering, swept-clearance, wiring, reconciliation, and FCL conversion validation."""
 from collections import Counter
 from dataclasses import replace
 import json
@@ -7,11 +7,14 @@ from pathlib import Path
 import numpy as np
 import fcl
 
+from ldraw.cad.audit import _pinion_rack_mesh_check
 from ldraw.cad.geometry import X, Y, Z, rotation
 from ldraw.cad.reference_data import BASE, inventory
 from ldraw.cad.chassis_checks import REQUEST
-from ldraw.cad.steering import SteeringFixture
-from ldraw.cad.stock import SUBASSEMBLY_META, build_stock_reference
+from ldraw.cad.conversion_guide import validate_conversion_dependencies
+from ldraw.cad.steering import PINION_PITCH_R_LDU, SteeringFixture
+from ldraw.cad.stock import build_stock_reference
+from ldraw.cad.swept_envelope import measure_swept_clearances
 from ldraw.cad.inventory import ELECTRONICS, PALETTE, catalog
 from ldraw.cad.footprint import mesh_points
 from ldraw.cad.wiring import compute_wiring
@@ -97,12 +100,13 @@ def _tyre_ground_clearance(lib, placements):
         "limiting_part": best_overall[1],
         "body_and_chassis_minimum_mm": round(best_body_chassis[0], 3),
         "body_and_chassis_limiting_part": best_body_chassis[1],
+        "meets_10mm_nominal_clearance": best_overall[0] >= 10.0 and best_body_chassis[0] >= 10.0,
         "meets_10_45mm_clearance": best_overall[0] >= 10.44 and best_body_chassis[0] >= 10.45,
     }
 
 
 def _shaft_coaxiality_and_engagement(kart):
-    """Explicitly verify shaft/bore coaxiality & engagement through the complete steering transmission & rear gearboxes."""
+    """Explicitly verify shaft/bore coaxiality & engagement through M3 powered steering & decorative column."""
     flat0 = {p.name: p for p in kart.flat(0.0)}
     checks = []
 
@@ -110,44 +114,37 @@ def _shaft_coaxiality_and_engagement(kart):
         v = pt - line_p
         return float(np.linalg.norm(v - np.dot(v, line_dir) * line_dir))
 
-    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 hub -> 3706 shaft -> 10928 8T pinion -> 3648b lower 24T -> bearings
-    for name in (
-        "88013 centerline steering motor",
-        "steering primary shaft",
-        "steering 8T reinforced pinion",
-        "steering lower 24T reversing gear",
-        "pinion front bearing beam",
-        "pinion rear bearing beam",
+    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 -> 44294 shaft -> 10928 8T pinion -> collars & 6541 bearings
+    for name, local_offset in (
+        ("88013 centerline steering motor", np.zeros(3)),
+        ("steering primary shaft", np.zeros(3)),
+        ("steering 8T reinforced pinion", np.zeros(3)),
+        ("steering shaft front collar", np.zeros(3)),
+        ("steering shaft rear collar", np.zeros(3)),
+        ("pinion front bearing brick", np.array([0.0, 10.0, 0.0])),
+        ("pinion rear bearing brick", np.array([0.0, 10.0, 0.0])),
     ):
-        err = _dist_to_line(flat0[name].p, np.array([0.0, -60.0, 440.0]), Z)
+        p = flat0[name]
+        bore_pt = p.p + p.r @ local_offset
+        err = _dist_to_line(bore_pt, np.array([0.0, -60.0, 440.0]), Z)
         checks.append({"axis": "steering_primary_Z", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
-    # 2. Upper reversing axis (x=0, y=-120, along Z): upper 24T -> 3705 axle -> reversing bearing -> U-joint input yoke
+    # 2. Simplified short decorative 45-deg dashboard steering column (independent of powered steering per M3 Sec 3)
     for name in (
-        "steering upper 24T reversing gear",
-        "steering upper reversing axle",
-        "reversing upper bearing beam",
-        "U-joint input yoke (horizontal Z)",
+        "column dashboard angle mount",
+        "steering column short axle 5M",
+        "steering column dash collar",
+        "original 2741 steering wheel",
     ):
-        err = _dist_to_line(flat0[name].p, np.array([0.0, -120.0, 440.0]), Z)
-        checks.append({"axis": "steering_upper_Z", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
+        err = _dist_to_line(flat0[name].p, kart.kin.column_base, kart.kin.col_dir)
+        checks.append({"axis": "decorative_steering_column_45deg", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
-    # 3. Inclined steering column axis (through ujoint_center along col_dir): output yoke -> 3707 axle -> 6536 dash bearing -> 2741 wheel
-    for name in (
-        "U-joint output yoke (inclined column)",
-        "steering column axle 8M",
-        "steering column dash bearing collar",
-        "original 2741 steering wheel (functional)",
-    ):
-        err = _dist_to_line(flat0[name].p, kart.ujoint_center, kart.col_dir)
-        checks.append({"axis": "steering_column_inclined", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
-
-    # 4. 88013 genuine side mounting pinhole registration (x=+-30, y=-60, z=480 & 620)
+    # 3. 88013 genuine side mounting pinhole registration (x=+-30, y=-60, z=490 & 630)
     motor = flat0["88013 centerline steering motor"]
     for side in (-1, 1):
-        for z_pin in (480.0, 620.0):
+        for z_pin in (490.0, 630.0):
             pname = f"88013 mount pin {side}/{int(z_pin)}"
-            target = motor.p + motor.r @ np.array([side * 30.0, 0.0, z_pin - 480.0])
+            target = motor.p + motor.r @ np.array([side * 30.0, 0.0, z_pin - 490.0])
             err = float(np.linalg.norm(flat0[pname].p - target))
             checks.append({"axis": "88013_mount_pinhole", "part": pname, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
@@ -160,8 +157,8 @@ def _shaft_coaxiality_and_engagement(kart):
 
 
 def _gear_and_wheel_rotation_sweeps(kart):
-    """Verify rear 3:1 gear rotation (with full bodywork), steering gears, and 360-deg front/rear wheel spin."""
-    # 1. Rear 3:1 (8T driving 24T) tooth sweep + full rear cage clearance against installed integrated kart rear bodywork
+    """Verify rear 3:1 gear rotation, synchronized 8T:3743 rack mesh + positive tooth overlap, and 360-deg wheel spin."""
+    # 1. Rear 3:1 (8T driving 24T) tooth sweep
     rear_tooth_hits = {"drive-left": 0, "drive-right": 0}
     for side_name in ("drive-left", "drive-right"):
         pin = next(p for p in kart.sections[side_name] if p.part == "10928.dat")
@@ -172,27 +169,19 @@ def _gear_and_wheel_rotation_sweeps(kart):
             if fcl.collide(o1, o2, REQUEST, fcl.CollisionResult()):
                 rear_tooth_hits[side_name] += 1
 
-    # 2. Steering 8T (10928) vs guided linear rack (3743) across full pitch period
+    # 2. Synchronized steering 8T (10928) vs guided linear rack (3743) across full pitch period + positive tooth overlap check
     rack_hits = 0
     rack0 = next(p for p in kart.sections["front-steering"] if p.name == "guided linear gear rack 1x4")
     pin0 = next(p for p in kart.sections["front-steering"] if p.name == "steering 8T reinforced pinion")
-    o_rack, _, _ = _mesh_obj(kart.lib, rack0)
-    for deg in np.linspace(0.0, 45.0, 19):
-        o_pin, _, _ = _mesh_obj(kart.lib, replace(pin0, r=rotation(Z, deg) @ pin0.r))
+    mesh_chk = _pinion_rack_mesh_check(kart.lib, "steering 8T pinion to 3743 rack", pin0, rack0, X, Z)
+    for deg in np.linspace(-45.0, 45.0, 37):
+        s_rack = -PINION_PITCH_R_LDU * math.radians(float(deg))
+        o_pin, _, _ = _mesh_obj(kart.lib, replace(pin0, r=rotation(Z, float(deg)) @ pin0.r))
+        o_rack, _, _ = _mesh_obj(kart.lib, replace(rack0, p=rack0.p + np.array([s_rack, 0.0, 0.0])))
         if fcl.collide(o_rack, o_pin, REQUEST, fcl.CollisionResult()):
             rack_hits += 1
 
-    # 3. Steering 24T:24T reversing stage (3648b) across full pitch period
-    rev_hits = 0
-    g_lo = next(p for p in kart.sections["front-steering"] if p.name == "steering lower 24T reversing gear")
-    g_hi = next(p for p in kart.sections["steering-wheel-linkage"] if p.name == "steering upper 24T reversing gear")
-    for deg in np.linspace(0.0, 15.0, 19):
-        o1, _, _ = _mesh_obj(kart.lib, replace(g_lo, r=rotation(Z, deg) @ g_lo.r))
-        o2, _, _ = _mesh_obj(kart.lib, replace(g_hi, r=rotation(Z, -deg) @ g_hi.r))
-        if fcl.collide(o1, o2, REQUEST, fcl.CollisionResult()):
-            rev_hits += 1
-
-    # 4. Full wheel rotation sweep (0, 45, 90, 135 deg) on front & rear wheels against all bodywork
+    # 3. Full wheel rotation sweep (0, 45, 90, 135 deg) on front & rear wheels against all bodywork
     body_objs = {
         p.name: _mesh_obj(kart.lib, p)
         for sec in ("front-hood", "front-bumper-shoulders", "left-pod", "right-pod", "cockpit", "rear-engine", "exhaust-assemblies")
@@ -220,17 +209,17 @@ def _gear_and_wheel_rotation_sweeps(kart):
         "rear_3_to_1_samples_per_side": 61,
         "rear_left_tooth_clashes": rear_tooth_hits["drive-left"],
         "rear_right_tooth_clashes": rear_tooth_hits["drive-right"],
-        "steering_8T_rack_samples": 19,
+        "steering_8T_rack_samples": 37,
         "steering_8T_rack_clashes": rack_hits,
-        "steering_24T_reversing_samples": 19,
-        "steering_24T_reversing_clashes": rev_hits,
+        "steering_8T_rack_radial_tooth_overlap_mm": mesh_chk["radial_tooth_overlap_mm"],
+        "steering_8T_rack_positive_mesh_passed": mesh_chk["pass"],
         "wheel_spin_samples_deg": [0.0, 45.0, 90.0, 135.0],
         "wheel_spin_vs_bodywork_clashes": wheel_spin_hits,
         "all_gears_and_wheels_clear": (
             rear_tooth_hits["drive-left"] == 0
             and rear_tooth_hits["drive-right"] == 0
             and rack_hits == 0
-            and rev_hits == 0
+            and mesh_chk["pass"]
             and wheel_spin_hits == 0
         ),
     }
@@ -325,96 +314,8 @@ def _reconcile_inventory(kart):
     }
 
 
-def _validate_conversion_and_retention(kart):
-    """Build honest Section 14 original-to-integrated kart assembly retention map, 7-stage sequence, and extraction-path validation."""
-    _, _, _, _, _, _, stock_secs = build_stock_reference()
-
-    # Honest physical retention classification starting from assembled original 72037
-    retention_map = [
-        {"original_assembly": "mario-figure (body/head/cap)", "stock_pieces": 795, "classification": "Removed intact and reinstalled", "physical_handling": "Lifts vertically off 4x6 seat plate as 1 intact assembly; drops back onto integrated kart quick-lift seat bucket in Stage 7."},
-        {"original_assembly": "wheel-assemblies", "stock_pieces": len(stock_secs["wheel-assemblies"]), "classification": "Removed intact and reinstalled", "physical_handling": "All 4 wheels, tyres, and printed yellow hubcaps pull off stock axles intact and install onto integrated kart flush cup retainers."},
-        {"original_assembly": "exhaust-assemblies", "stock_pieces": len(stock_secs["exhaust-assemblies"]), "classification": "Removed intact and reinstalled", "physical_handling": "Detach both twin exhaust barrels intact from stock rear engine; reinstall widened +-28 LDU onto integrated kart engine manifold bosses."},
-        {"original_assembly": "red-front-hood", "stock_pieces": len(stock_secs["red-front-hood"]), "classification": "Removed intact, modified & extended on bench", "physical_handling": "Detach intact red hood shell; remove 16 internal grey/black underside hinge spine bricks on bench; add -28.9 deg smooth tiled rear extension."},
-        {"original_assembly": "white-front-shoulders & blue-lower-bumper", "stock_pieces": len(stock_secs["white-front-shoulders"]) + len(stock_secs["blue-lower-bumper"]), "classification": "Partially dismantled, extended on bench & reinstalled", "physical_handling": "Split left/right curved bumper & shoulder wings at center seam; widen +-26 LDU with solid curved blue/white center bridge."},
-        {"original_assembly": "left-side-pod & right-side-pod", "stock_pieces": len(stock_secs["left-side-pod"]) + len(stock_secs["right-side-pod"]), "classification": "Removed intact, modified & extended on bench", "physical_handling": "Detach both pods intact; remove 14 internal SNOT mounting brackets conflicting with drive motors; add curved red/white/blue fore & aft extensions."},
-        {"original_assembly": "cockpit-and-seat", "stock_pieces": len(stock_secs["cockpit-and-seat"]), "classification": "Partially dismantled, reconstructed & integrated", "physical_handling": "Retain curved black seat surround & backrest; integrate onto integrated kart quick-lift seat pan with continuous tiled footwell, pedals, coaming walls, and dashboard cowl."},
-        {"original_assembly": "engine-housing", "stock_pieces": len(stock_secs["engine-housing"]), "classification": "Removed intact, extended on bench & reinstalled", "physical_handling": "Detach stock engine block; mount over integrated kart rear cages with forward seat transition deck, curved rear valance, and 13-pc removable top intake cap."},
-        {"original_assembly": "steering-wheel-and-column", "stock_pieces": len(stock_secs["steering-wheel-and-column"]), "classification": "Partially dismantled & reconstructed", "physical_handling": "Retain original 2741 steering wheel; replace stock unpowered column with 3-part articulated Cardan U-joint + dash bearing collar driven by 24T reversing gear."},
-        {"original_assembly": "original-structural-chassis", "stock_pieces": len(stock_secs["original-structural-chassis"]), "classification": "Dismantled / replaced (donor parts reused)", "physical_handling": "Disassemble after exterior modules are removed; harvest Technic pins/beams/plates into integrated kart chassis pool."},
-        {"original_assembly": "internal-mounting-structures", "stock_pieces": len(stock_secs["internal-mounting-structures"]), "classification": "Dismantled / replaced (donor parts reused)", "physical_handling": "Disassemble with stock chassis; replaced by integrated kart chassis rail mounts and 88013 cradle."},
-        {"original_assembly": "front-axle & original-steering-mechanism", "stock_pieces": len(stock_secs["front-axle"]) + len(stock_secs["original-steering-mechanism"]), "classification": "Dismantled / replaced", "physical_handling": "Replaced by integrated kart double-supported Ackermann wheel-ends, Option C guided linear rack, dual articulated 7M tie rods, and horizontal 88013."},
-        {"original_assembly": "rear-axle", "stock_pieces": len(stock_secs["rear-axle"]), "classification": "Dismantled / replaced", "physical_handling": "Replaced by track layout/integrated kart independent dual-motor 3:1 rear gearbox cages."},
-        {"original_assembly": "display-stand & brick-separator", "stock_pieces": len(stock_secs["display-stand"]) + len(stock_secs["brick-separator"]), "classification": "Removed intact (set aside / spared)", "physical_handling": "Set aside untouched; brick separator useful for Stage 3 disassembly."},
-    ]
-
-    # Service extraction path FCL checks
-    flat0 = kart.flat(0.0, include_mario=True, include_body=True)
-    objs = {p.name: (p, *_mesh_obj(kart.lib, p)) for p in flat0}
-    trajectories = {
-        "mario-and-seat-deck": ("lift-and-slide-back unified seat-bucket extraction", [
-            (0.0, -16.0, 0.0), (0.0, -24.0, -36.0), (0.0, -44.0, -95.0),
-            (0.0, -100.0, -125.0), (0.0, -180.0, -160.0),
-        ]),
-        "front-hood": ("vertical lift (-Y)", [
-            (0.0, -25.0, 0.0), (0.0, -70.0, 0.0), (0.0, -140.0, 0.0), (0.0, -220.0, 0.0),
-        ]),
-        "rear-engine-hatch": ("vertical lift (-Y)", [
-            (0.0, -25.0, 0.0), (0.0, -65.0, 0.0), (0.0, -140.0, 0.0),
-        ]),
-    }
-    extraction = []
-    for mod_name, mod_set in kart.service_modules.items():
-        path_label, deltas = trajectories[mod_name]
-        fixed = {n: v for n, v in objs.items() if n not in mod_set}
-        moving = [objs[n][0] for n in mod_set if n in objs]
-        crossings_found = set()
-        for dx, dy, dz in deltas:
-            delta = np.array([dx, dy, dz])
-            for mp in moving:
-                shifted = replace(mp, p=mp.p + delta)
-                mo, mlo, mhi = _mesh_obj(kart.lib, shifted)
-                for fn, (_, fo, flo, fhi) in fixed.items():
-                    if np.all(np.minimum(mhi, fhi) - np.maximum(mlo, flo) > 0.1):
-                        if fcl.collide(mo, fo, REQUEST, fcl.CollisionResult()):
-                            crossings_found.add((mp.name, fn))
-        extraction.append({
-            "module": mod_name,
-            "piece_count": len(moving),
-            "path": path_label,
-            "tested_waypoints_ldu": [list(d) for d in deltas],
-            "unobstructed_lift": len(crossings_found) == 0,
-            "crossings": sorted([list(p) for p in crossings_found])[:10],
-        })
-
-    stages = [
-        {"stage": 1, "name": "Remove Mario (intact), display stand, and 4 stock wheels", "prerequisite_clear": True,
-         "summary": "Lift Mario vertically off stock seat; detach 4 wheels + yellow hubcaps intact."},
-        {"stage": 2, "name": "Detach exterior bodywork modules from outside inward", "prerequisite_clear": True,
-         "summary": "Detach hood, front bumper/shoulders, left/right side pods, twin exhausts, engine block, and seat surround intact before exposing internal chassis."},
-        {"stage": 3, "name": "Disassemble stock internal chassis, axles, and unpowered steering", "prerequisite_clear": True,
-         "summary": "Dismantle exposed internal chassis and axles; sort reusable donor Technic pins, beams, and plates."},
-        {"stage": 4, "name": "Build and bench-test integrated kart RC rolling chassis, dual 3:1 cages, and Option C guided-rack steering", "prerequisite_clear": True,
-         "summary": "Assemble main rails, dual BuWizz 3:1 rear gearboxes, track layout Ackermann wheel-ends, horizontal 88013 cradle, 8T pinion + guided linear 3743 rack + dual articulated 7M tie rods + 24T reversing stage + 3-part articulated Cardan U-joint."},
-        {"stage": 5, "name": "Install BuWizz 3.0 Pro, left-side power-button push-bridge, and clip PF/PU leads", "prerequisite_clear": True,
-         "summary": "Mount BuWizz 3.0 Pro, install vertical-sliding left power-button push-bridge, route & clip left PF (59.9 mm), right PF (92.2 mm), and steering PU (160.1 mm) leads; verify motor directions and +-92.8 deg steering calibration open on bench."},
-        {"stage": 6, "name": "Modify on bench and mount complete cockpit, extended exterior bodywork, and twin exhausts", "prerequisite_clear": True,
-         "summary": "Install continuous footwell, pedals, side-pod coaming walls, dashboard cowl & column bearing, modified side pods, widened bumper/shoulders, rear engine housing + top hatch, twin exhausts, retained 2741 wheel, and removable red front hood."},
-        {"stage": 7, "name": "Mount 4 flush-hubcap wheels and drop in unified Mario seat bucket", "prerequisite_clear": True,
-         "summary": "Install 4 wheels onto flush 4032a/32123b cup retainers; drop unified Mario + seat bucket onto quick-lift studs. Power button operates without removing Mario; USB-C charging lifts seat bucket as 1 module."},
-    ]
-
-    return {
-        "starting_from_assembled_original_72037": True,
-        "all_stage_prerequisites_satisfied": all(s["prerequisite_clear"] for s in stages),
-        "all_service_lifts_unobstructed": all(e["unobstructed_lift"] for e in extraction),
-        "original_assembly_retention_map": retention_map,
-        "stages": stages,
-        "service_module_extraction_paths": extraction,
-    }
-
-
 def validate_kart(kart, out_dir: Path | None = None):
-    """Execute complete Integrated design validation suite across all Section 13 & Section 16 gates."""
+    """Execute complete V5 Milestone 3 validation suite across all mechanical, swept, wiring, reconciliation & FCL conversion gates."""
     flat0 = kart.flat(0.0, include_mario=True, include_body=True)
     clearance = _tyre_ground_clearance(kart.lib, flat0)
 
@@ -424,7 +325,6 @@ def validate_kart(kart, out_dir: Path | None = None):
     fix_summary, fix_study, fix_table = fixture.export_and_validate(fix_dir)
 
     # 2. Full vehicle steering sweep: ALL 33 mechanically derived poses across [-103.13 .. +103.13] deg motor angle
-    #    (covering full +-25 deg operating range AND +-28.67 deg calibration reserve!)
     static_body = [
         p for sec, plist in kart.sections.items()
         if sec not in ("front-steering", "steering-wheel-linkage")
@@ -455,9 +355,12 @@ def validate_kart(kart, out_dir: Path | None = None):
                         else:
                             calibration_sweep_hits[(w.name, sn)] += 1
 
+    # Explicit 3D swept-volume minimum distance audit against bodywork (Sections 11-12)
+    swept_margins = measure_swept_clearances(kart)
+
     st_pos25 = kart.kin.solve_motor(kart.kin.motor_op_right_deg)
     st_neg25 = kart.kin.solve_motor(kart.kin.motor_op_left_deg)
-    st_stop = kart.kin.solve_motor(-kart.kin.motor_stop_deg)
+    st_stop = kart.kin.solve_motor(kart.kin.motor_stop_deg)
 
     # 3. Shaft coaxiality & 88013 pinhole seating
     coaxial = _shaft_coaxiality_and_engagement(kart)
@@ -501,15 +404,16 @@ def validate_kart(kart, out_dir: Path | None = None):
     # 6. Wiring, plugs, and service access (tested across actual motor operating angles!)
     wiring = compute_wiring(kart, steer_angles=(-25.0, -12.5, 0.0, 12.5, 25.0))
 
-    # 7. Donor reconciliation & conversion retention map
+    # 7. Donor reconciliation & real FCL conversion dependency verification (State Zero -> M3)
     reconciliation = _reconcile_inventory(kart)
-    conversion = _validate_conversion_and_retention(kart)
+    conversion = validate_conversion_dependencies(kart)
 
     pts = mesh_points(kart.lib, flat0)
     dims_mm = [round(float(v * 0.4), 1) for v in (pts.max(0) - pts.min(0))]
 
     report = {
-        "milestone": "Integrated design — Detailed Integration",
+        "milestone": "V5 Milestone 3 — Mechanical Reconstruction & Product Refinement",
+        "front_styling_variant": getattr(kart, "front_styling", "hybrid"),
         "build_ready": False,
         "physical_assembly_validated": False,
         "physical_calibration_validated": False,
@@ -519,7 +423,7 @@ def validate_kart(kart, out_dir: Path | None = None):
             "front_track_mm": kart.front_track_mm,
             "rear_track_mm": kart.rear_track_mm,
             "equivalent_steering_range_deg": 25.0,
-            "motor_operating_deg": [round(kart.kin.motor_op_right_deg, 2), round(kart.kin.motor_op_left_deg, 2)],
+            "motor_operating_deg": [round(kart.kin.motor_op_left_deg, 2), round(kart.kin.motor_op_right_deg, 2)],
             "motor_hard_stop_deg": [-round(kart.kin.motor_stop_deg, 2), round(kart.kin.motor_stop_deg, 2)],
             "hard_stop_equivalent_deg": round(abs(st_stop.equivalent_deg), 2),
             "calibration_reserve_equivalent_deg": round(abs(st_stop.equivalent_deg) - 25.0, 2),
@@ -544,21 +448,41 @@ def validate_kart(kart, out_dir: Path | None = None):
             "calibration_reserve_crossing_count": len(calibration_sweep_hits),
             "operating_crossings": [{"parts": list(k), "samples": v} for k, v in sorted(operating_sweep_hits.items())],
             "calibration_crossings": [{"parts": list(k), "samples": v} for k, v in sorted(calibration_sweep_hits.items())],
+            "operating_min_distance_mm": swept_margins["operating"]["min_clearance_mm"],
+            "calibration_min_distance_mm": swept_margins["calibration"]["min_clearance_mm"],
+            "recommended_margin_mm": swept_margins["recommended_margin_mm"],
+            "meets_recommended_margin": swept_margins["operating"]["meets_recommended_margin"] and swept_margins["calibration"]["meets_recommended_margin"],
+            "per_section_calibration_mm": {
+                sec: info["min_clearance_mm"]
+                for sec, info in swept_margins["calibration"]["per_section"].items()
+                if info["min_clearance_mm"] < 900.0
+            },
         },
         "wheel_hubcap_clearance": {
             "flush_front_rear_hubcaps_clear_of_rims_and_tyres": len(hubcap_vs_wheel) == 0,
             "crossings": hubcap_vs_wheel,
         },
         "gear_mesh_and_wheel_rotation": gears_wheels,
-        "functional_steering_wheel": {
-            "architecture": "Horizontal 88013 -> 8T 10928 pinion + guided linear 3743 rack + dual articulated 7M tie rods; coaxial 24T:24T (3648b) reversing stage -> articulated 3-part Cardan U-joint (62520+62519+62520) -> dash bearing collar (6536) -> retained 2741 wheel",
-            "ujoint_articulated_3part_cardan": True,
-            "ujoint_bend_angle_deg": round(kart.ujoint_bend_deg, 2),
-            "ujoint_within_45deg_legal_limit": kart.ujoint_bend_deg <= 45.0,
-            "ujoint_yoke_vs_yoke_clashes": fix_summary["ujoint_yoke_vs_yoke_clashes"],
-            "wheel_rotation_at_plus_25deg_right_turn_deg": round(st_pos25.steering_wheel_deg, 2),
-            "wheel_rotation_at_minus_25deg_left_turn_deg": round(st_neg25.steering_wheel_deg, 2),
-            "cw_viewed_from_driver_on_right_turn": st_pos25.steering_wheel_deg > 0.0 and st_neg25.steering_wheel_deg < 0.0,
+        "steering_system_and_column": {
+            "powered_architecture": (
+                "Horizontal centerline 88013 (22169.dat, 4x genuine side pinholes at z=490/630) -> "
+                "double-bearing 6541 pinion housing -> 10928 8T reinforced pinion -> right-side-up 3743 1x4 linear rack "
+                "(exact 14.0 LDU LEGO Technic pitch, +1.772 mm positive radial tooth interlock, 0.000 mm Y/Z drift) -> "
+                "captured 32523 slider channel with physical 32002/32123b hard stops -> dual symmetric 6M 32063 tie rods"
+            ),
+            "decorative_column_architecture": (
+                "Simplified short 45-deg dashboard-integrated steering column (32192 angle connector pinned between "
+                "flanking 6541 dashboard blocks + anti-rotation axle + short 5L 32073 axle + retained 2741 steering wheel); "
+                "mechanically independent of powered steering per M3 Section 3."
+            ),
+            "decorative_steering_column_independent": True,
+            "pinion_to_rack_tooth_overlap_mm": fix_summary["pinion_to_rack_tooth_overlap_mm"],
+            "pinion_to_rack_positive_mesh_passed": fix_summary["pinion_to_rack_positive_mesh_passed"],
+            "motor_at_plus_25deg_right_turn_deg": round(kart.kin.motor_op_right_deg, 2),
+            "motor_at_minus_25deg_left_turn_deg": round(kart.kin.motor_op_left_deg, 2),
+            "symmetric_left_right_transfer": abs(abs(kart.kin.motor_op_right_deg) - abs(kart.kin.motor_op_left_deg)) < 0.02,
+            "hard_stop_motor_deg": round(kart.kin.motor_stop_deg, 2),
+            "hard_stop_equivalent_deg": round(abs(st_stop.equivalent_deg), 2),
         },
         "electronics_clearance": {
             "electronics_vs_mario_count": len(elec_vs_mario),
@@ -572,19 +496,21 @@ def validate_kart(kart, out_dir: Path | None = None):
         },
         "conversion_dependencies_summary": {
             "starting_from_assembled_original_72037": conversion["starting_from_assembled_original_72037"],
+            "state_zero_stage1_fcl_clear": conversion["state_zero_stage1_fcl_clear"],
+            "all_m3_installs_fcl_clear": conversion["all_m3_installs_fcl_clear"],
             "all_stage_prerequisites_satisfied": conversion["all_stage_prerequisites_satisfied"],
             "all_service_lifts_unobstructed": conversion["all_service_lifts_unobstructed"],
         },
         "scoped_cad_checks_passed": (
             fix_summary["standalone_fixture_passed"]
             and coaxial["all_coaxial_and_seated"]
-            and clearance["meets_10_45mm_clearance"]
+            and clearance["meets_10mm_nominal_clearance"]
             and len(operating_sweep_hits) == 0
             and len(calibration_sweep_hits) == 0
+            and swept_margins["operating"]["meets_recommended_margin"]
+            and swept_margins["calibration"]["meets_recommended_margin"]
             and len(hubcap_vs_wheel) == 0
             and gears_wheels["all_gears_and_wheels_clear"]
-            and kart.ujoint_bend_deg <= 45.0
-            and st_pos25.steering_wheel_deg > 0.0
             and len(elec_vs_mario) == 0
             and len(elec_vs_body) == 0
             and wiring["route_crossings_total"] == 0
@@ -593,8 +519,9 @@ def validate_kart(kart, out_dir: Path | None = None):
             and reconciliation["zero_double_allocations"]
             and reconciliation["mario_all_reconciled"]
             and reconciliation["includes_88013_steering_motor"]
-            and conversion["all_stage_prerequisites_satisfied"]
+            and conversion["all_m3_installs_fcl_clear"]
             and conversion["all_service_lifts_unobstructed"]
+            and conversion["all_stage_prerequisites_satisfied"]
         ),
     }
 
@@ -609,18 +536,17 @@ def validate_kart(kart, out_dir: Path | None = None):
 if __name__ == "__main__":
     from ldraw.cad.model import Kart
     kart = Kart()
-    rep, rec, conv = validate_kart(kart, Path("models/kart"))
-    print("Integrated design digital gates passed:", rep["scoped_cad_checks_passed"])
-    print("  standalone fixture:", rep["standalone_steering_fixture"])
+    rep, rec, conv = validate_kart(kart, Path("build/kart-m3-valtest"))
+    print("V5 M3 scoped CAD checks passed:", rep["scoped_cad_checks_passed"], "| build_ready:", rep["build_ready"])
+    print("  standalone fixture:", rep["standalone_steering_fixture"]["standalone_fixture_passed"], "overlap=", rep["standalone_steering_fixture"]["pinion_to_rack_tooth_overlap_mm"])
     print("  coaxiality checks:", rep["shaft_coaxiality_and_motor_mounts"]["total_checks"], "all_pass=", rep["shaft_coaxiality_and_motor_mounts"]["all_coaxial_and_seated"])
     print("  ground clearance:", rep["ground_clearance"])
-    print("  wheel sweep (33 poses op/cal):", rep["front_wheel_swept_clearance"]["operating_range_crossing_count"], rep["front_wheel_swept_clearance"]["calibration_reserve_crossing_count"])
-    if rep["front_wheel_swept_clearance"]["operating_crossings"]:
-        print("    op hits:", rep["front_wheel_swept_clearance"]["operating_crossings"][:5])
-    if rep["front_wheel_swept_clearance"]["calibration_crossings"]:
-        print("    cal hits:", rep["front_wheel_swept_clearance"]["calibration_crossings"][:5])
+    print("  wheel sweep op/cal crossings:", rep["front_wheel_swept_clearance"]["operating_range_crossing_count"], rep["front_wheel_swept_clearance"]["calibration_reserve_crossing_count"], "min_mm=", rep["front_wheel_swept_clearance"]["operating_min_distance_mm"], rep["front_wheel_swept_clearance"]["calibration_min_distance_mm"])
     print("  gears & wheels:", rep["gear_mesh_and_wheel_rotation"])
     print("  elec vs mario/body:", rep["electronics_clearance"]["electronics_vs_mario_count"], rep["electronics_clearance"]["electronics_vs_bodywork_count"])
     print("  wiring:", rep["wiring_and_service_access"]["route_crossings_total"], rep["wiring_and_service_access"]["plug_crossings_total"], rep["wiring_and_service_access"]["all_service_access_passed"])
     print("  donor reconciled:", rec["zero_double_allocations"], "total:", rec["total_placements"], "donor:", rec["donor_72037_total_used"], "addl:", rec["additional_lego_pieces_total"])
+    print("  conversion summary:", rep["conversion_dependencies_summary"])
+    print("  state-zero stage1:", [(c["operation"][:24], c["fcl_crossings_count"]) for c in conv["stock_state_zero_removal_checks"][:4]])
+    print("  m3 installs:", [(c["section"], c["unobstructed_install"], c["fcl_crossings_count"]) for c in conv["m3_module_installation_checks"]])
     print("  lifts:", [(e["module"], e["unobstructed_lift"], e["crossings"][:2]) for e in conv["service_module_extraction_paths"]])

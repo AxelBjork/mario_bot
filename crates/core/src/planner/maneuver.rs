@@ -1,18 +1,17 @@
-use super::{corner_speed_limit, target, ClosedPath, Projection, STOP};
+use super::{corner_speed_limit, target, ClosedPath, Projection};
 use crate::{control::Target, DriveModel, Pose, Track};
 
 const FULL_REVERSE_DISTANCE_M: f64 = 0.28;
 const MIN_REALIGN_REVERSE_DISTANCE_M: f64 = 0.21;
 const MIN_LEG_DISTANCE_M: f64 = 0.062;
 const REJOIN_HEADING_ERROR_RAD: f64 = 0.23;
-const RECOVERY_SPEED_MPS: f64 = 0.22;
+const RECOVERY_SPEED_MPS: f64 = 0.28;
+const REJOIN_SPEED_MPS: f64 = 0.16;
 const RECOVERY_DECEL_MPS2: f64 = 0.52;
-const STEERING_SETTLE_MS: f64 = 320.0;
-const BRAKE_HOLD_MS: f64 = 60.0;
-const PRESTEER_SPEED_MPS: f64 = 0.06;
+pub(super) const REVERSAL_SPEED_MPS: f64 = 0.15;
 const STATIONARY_SPEED_MPS: f64 = 0.022;
-const STATIONARY_HOLD_MS: f64 = 60.0;
 const REACHED_LEG_END_M: f64 = 0.021;
+const RECOVERY_LOOKAHEAD_M: f64 = 0.15;
 
 #[derive(Clone, Copy)]
 struct Arc {
@@ -42,8 +41,7 @@ impl Arc {
         self.direction * wrap_angle(current_angle - start_angle) / self.curvature
     }
 
-    fn steering(self, pose: Pose, progress: f64, bound: f64) -> f64 {
-        let checkpoint = self.at(progress + 0.15);
+    fn steering(self, pose: Pose, checkpoint: Pose, bound: f64) -> f64 {
         let dx = checkpoint.x - pose.x;
         let dy = checkpoint.y - pose.y;
         let (sin, cos) = pose.yaw.sin_cos();
@@ -75,9 +73,30 @@ struct Route {
     goal_station: f64,
 }
 
+impl Route {
+    fn same_direction_legs(&self, index: usize) -> impl Iterator<Item = &Arc> {
+        let direction = self.legs[index].direction;
+        self.legs[index..]
+            .iter()
+            .take_while(move |leg| leg.direction == direction)
+    }
+
+    fn checkpoint(&self, index: usize, progress: f64) -> Pose {
+        let mut distance = progress + RECOVERY_LOOKAHEAD_M;
+        let mut legs = self.same_direction_legs(index).peekable();
+        while let Some(leg) = legs.next() {
+            if distance <= leg.length || legs.peek().is_none() {
+                return leg.at(distance);
+            }
+            distance -= leg.length;
+        }
+        unreachable!("the current leg is included");
+    }
+}
+
 enum Stage {
-    Settling { stationary_since: Option<f64> },
     Driving,
+    Reversing { next: usize, steering: f64 },
     Braking,
 }
 
@@ -96,6 +115,12 @@ pub(super) enum Step {
     Blocked,
 }
 
+#[derive(Clone, Copy)]
+pub(super) struct Motion {
+    pub signed_speed_mps: f64,
+    pub observed_speed_mps: f64,
+}
+
 impl Maneuver {
     pub(super) fn plan(
         path: &ClosedPath,
@@ -105,19 +130,43 @@ impl Maneuver {
         clearance_radius: f64,
         require_full_turn: bool,
         now_ms: f64,
+        lead: Option<(f64, f64)>,
+        reverse_first: bool,
     ) -> Option<Self> {
         // The envelope is the caller's declared obstacle-free disk. Leave
         // room for the rest of the vehicle around the rear-axle state.
         let radius = clearance_radius - (model.wheelbase + model.kart_width * 0.5);
-        let route = best_route(path, model, start, station, radius, require_full_turn)?;
+        let (lead_length, lead_curvature) = lead.unwrap_or((0.0, 0.0));
+        let entry = follow_arc(start, lead_length, lead_curvature);
+        let mut route = best_route(
+            path,
+            model,
+            entry,
+            station + lead_length,
+            radius,
+            require_full_turn,
+            reverse_first,
+        )?;
+        if lead_length > 0.0 {
+            route.legs.insert(
+                0,
+                Arc {
+                    start,
+                    length: lead_length,
+                    direction: 1.0,
+                    curvature: lead_curvature,
+                },
+            );
+        }
+        if !inside_envelope(&route.legs, start, radius) {
+            return None;
+        }
         Some(Self {
             route,
             origin: start,
             radius,
             leg_index: 0,
-            stage: Stage::Settling {
-                stationary_since: None,
-            },
+            stage: Stage::Driving,
             stage_started_ms: now_ms,
         })
     }
@@ -127,22 +176,57 @@ impl Maneuver {
         path: &ClosedPath,
         course: Track<'_>,
         pose: Pose,
-        speed: Option<f64>,
+        motion: Option<Motion>,
         delay_s: f64,
+        reversal_distance_m: f64,
         now_ms: f64,
     ) -> Step {
         let model = course.drive;
         if distance(self.origin, pose) > self.radius {
             return Step::Blocked;
         }
-        let Some(speed) = speed else {
+        let Some(Motion {
+            signed_speed_mps: speed,
+            observed_speed_mps: observed,
+        }) = motion
+        else {
             // With stale speed, a direction change is never allowed.
-            self.stage = Stage::Settling {
-                stationary_since: None,
-            };
-            self.stage_started_ms = now_ms;
-            return Step::Moving(STOP);
+            return Step::Blocked;
         };
+        if let Stage::Reversing { next, steering } = self.stage {
+            let upcoming = self.route.legs[next];
+            let elapsed = now_ms - self.stage_started_ms;
+            if elapsed > 2000.0 + delay_s * 1000.0 {
+                return Step::Blocked;
+            }
+            // Commit through the zero crossing. Start steering before the
+            // new direction takes up drive, while limiting departure speed.
+            if elapsed >= delay_s * 1000.0 && speed * upcoming.direction >= 0.01 {
+                self.leg_index = next;
+                self.stage = Stage::Driving;
+                self.stage_started_ms = now_ms;
+            } else {
+                let next_angle = target(model, 0.0, upcoming.curvature).steering;
+                let blend = ((0.55 - observed) / 0.25).clamp(0.0, 1.0);
+                return Step::Moving(Target {
+                    speed: upcoming.direction * REVERSAL_SPEED_MPS.min(model.speed),
+                    steering: steering + (next_angle - steering) * blend,
+                });
+            }
+        }
+        if matches!(self.stage, Stage::Driving) {
+            while let [leg, next, ..] = &self.route.legs[self.leg_index..] {
+                if next.direction != leg.direction
+                    || leg.progress(pose) < leg.length - REACHED_LEG_END_M
+                    || distance(pose, leg.at(leg.length)) > 0.13
+                {
+                    break;
+                }
+                self.leg_index += 1;
+                self.stage_started_ms = now_ms;
+            }
+        }
+
         let leg = self.route.legs[self.leg_index];
         let parked = target(model, 0.0, leg.curvature);
         let progress = leg.progress(pose);
@@ -151,24 +235,7 @@ impl Maneuver {
             return Step::Blocked;
         }
         let elapsed_ms = now_ms - self.stage_started_ms;
-        match &mut self.stage {
-            Stage::Settling { stationary_since } => {
-                if elapsed_ms > 3000.0 + delay_s * 1000.0 {
-                    return Step::Blocked;
-                }
-                if speed.abs() > STATIONARY_SPEED_MPS {
-                    *stationary_since = None;
-                } else {
-                    let since = *stationary_since.get_or_insert(now_ms);
-                    // The steering and subsequent drive commands share the
-                    // same transport delay, so their spacing sets the dwell.
-                    if elapsed_ms >= STEERING_SETTLE_MS && now_ms - since >= STATIONARY_HOLD_MS {
-                        self.stage = Stage::Driving;
-                        self.stage_started_ms = now_ms;
-                    }
-                }
-                Step::Moving(parked)
-            }
+        match self.stage {
             Stage::Driving => {
                 let bound = 0.99 * steering_bound(model);
                 let cap = RECOVERY_SPEED_MPS
@@ -178,58 +245,87 @@ impl Maneuver {
                     return Step::Blocked;
                 }
                 let remaining = leg.length - progress.max(0.0);
-                if remaining <= REACHED_LEG_END_M {
-                    self.stage = Stage::Braking;
-                    self.stage_started_ms = now_ms;
-                    return Step::Moving(parked);
+                let mut same_direction = self.route.same_direction_legs(self.leg_index).skip(1);
+                let (length_after, count_after) = same_direction
+                    .by_ref()
+                    .fold((0.0, 0), |(length, count), next| {
+                        (length + next.length, count + 1)
+                    });
+                let next = self.leg_index + 1 + count_after;
+                let distance_to_change = remaining + length_after;
+                let checkpoint = self.route.checkpoint(self.leg_index, progress.max(0.0));
+                let curvature = leg.steering(pose, checkpoint, bound);
+                if let Some(upcoming) = self.route.legs.get(next) {
+                    if distance_to_change <= reversal_distance_m.max(REACHED_LEG_END_M) {
+                        let steering = target(model, 0.0, curvature).steering;
+                        self.stage = Stage::Reversing { next, steering };
+                        self.stage_started_ms = now_ms;
+                        return Step::Moving(Target {
+                            speed: upcoming.direction * REVERSAL_SPEED_MPS.min(model.speed),
+                            steering: if speed.abs() <= 0.30 {
+                                target(model, 0.0, upcoming.curvature).steering
+                            } else {
+                                steering
+                            },
+                        });
+                    }
+                } else if remaining <= REACHED_LEG_END_M && next == self.leg_index + 1 {
+                    if let Some(projection) = self.verified_rejoin(path, course, pose) {
+                        return Step::Rejoined(projection);
+                    }
+                    if remaining <= -0.07 {
+                        self.stage = Stage::Braking;
+                        self.stage_started_ms = now_ms;
+                        return Step::Moving(parked);
+                    }
                 }
-                let brake_distance = (remaining - speed.abs() * delay_s).max(0.004);
-                let safe_speed = (2.0 * RECOVERY_DECEL_MPS2 * brake_distance).sqrt();
-                let curvature = leg.steering(pose, progress.max(0.0), bound);
-                Step::Moving(target(
-                    model,
-                    leg.direction * cap.min(safe_speed),
-                    curvature,
-                ))
+                let can_roll_through = self.route.legs[self.leg_index..]
+                    .iter()
+                    .all(|leg| leg.direction > 0.0);
+                let end_speed = if can_roll_through {
+                    REJOIN_SPEED_MPS
+                } else {
+                    0.0
+                };
+                let brake_distance = (distance_to_change - speed.abs() * delay_s).max(0.004);
+                let safe_speed = (end_speed * end_speed
+                    + 2.0 * RECOVERY_DECEL_MPS2 * brake_distance)
+                    .sqrt()
+                    .min(cap);
+                Step::Moving(target(model, leg.direction * safe_speed, curvature))
             }
             Stage::Braking => {
                 if elapsed_ms > 3000.0 + delay_s * 1000.0 {
                     return Step::Blocked;
                 }
-                if elapsed_ms < delay_s * 1000.0 + BRAKE_HOLD_MS {
+                if elapsed_ms < delay_s * 1000.0 {
                     return Step::Moving(parked);
                 }
-                if self.leg_index + 1 < self.route.legs.len() {
-                    if speed.abs() > PRESTEER_SPEED_MPS {
-                        return Step::Moving(parked);
-                    }
-                    // Set up the next steering angle while coasting to a stop.
-                    // Settling keeps drive at zero until standstill is confirmed.
-                    self.leg_index += 1;
-                    self.stage = Stage::Settling {
-                        stationary_since: (speed.abs() <= STATIONARY_SPEED_MPS).then_some(now_ms),
-                    };
-                    self.stage_started_ms = now_ms;
-                    let upcoming = self.route.legs[self.leg_index];
-                    return Step::Moving(target(model, 0.0, upcoming.curvature));
-                }
-                if speed.abs() > STATIONARY_SPEED_MPS {
+                if observed > STATIONARY_SPEED_MPS {
                     return Step::Moving(parked);
                 }
 
-                let clearance = (course.lane_width - model.kart_width) * 0.5;
-                let rejoined = path.project(pose, Some(self.route.goal_station), 0.0);
-                if let Some(projection) = rejoined.filter(|projection| {
-                    projection.error <= clearance
-                        && (projection.station - self.route.goal_station).abs() <= 0.12
-                        && wrap_angle(pose.yaw - path.heading(projection.station)).abs()
-                            <= REJOIN_HEADING_ERROR_RAD
-                }) {
-                    return Step::Rejoined(projection);
-                }
-                Step::Blocked
+                self.verified_rejoin(path, course, pose)
+                    .map_or(Step::Blocked, Step::Rejoined)
             }
+            Stage::Reversing { .. } => unreachable!("reversal handled before tracking"),
         }
+    }
+
+    fn verified_rejoin(
+        &self,
+        path: &ClosedPath,
+        course: Track<'_>,
+        pose: Pose,
+    ) -> Option<Projection> {
+        let clearance = (course.lane_width - course.drive.kart_width) * 0.5;
+        path.project(pose, Some(self.route.goal_station), 0.0)
+            .filter(|projection| {
+                projection.error <= clearance
+                    && (projection.station - self.route.goal_station).abs() <= 0.12
+                    && wrap_angle(pose.yaw - path.heading(projection.station)).abs()
+                        <= REJOIN_HEADING_ERROR_RAD
+            })
     }
 }
 
@@ -240,6 +336,7 @@ fn best_route(
     station: f64,
     radius: f64,
     require_full_turn: bool,
+    reverse_first: bool,
 ) -> Option<Route> {
     if radius <= 0.0 {
         return None;
@@ -279,13 +376,16 @@ fn best_route(
         for curvature_fraction in [0.98, 0.90, 0.82] {
             let curve = curvature_fraction * steering_bound(model);
             for first in -8..=26 {
+                if (first == 0) != reverse_first {
+                    continue;
+                }
                 let first = f64::from(first) * 0.065 * handedness;
                 for middle in 5..=22 {
                     let middle = f64::from(middle) * 0.065 * handedness;
                     let last = heading_delta - first - middle;
                     let angles = [first, middle, last];
                     let lengths = angles.map(|angle| angle.abs() / curve);
-                    if lengths[0] < MIN_LEG_DISTANCE_M
+                    if (!reverse_first && lengths[0] < MIN_LEG_DISTANCE_M)
                         || !(minimum_reverse_distance..=0.68).contains(&lengths[1])
                         || lengths[2] < MIN_LEG_DISTANCE_M
                         || angles.iter().any(|angle| angle.abs() > 1.7)
@@ -301,7 +401,9 @@ fn best_route(
                             gears[index] * angles[index].signum() * curve,
                         );
                     }
-                    let Some((approach, exit)) = line_offsets(origin, end, destination) else {
+                    let Some((approach, exit)) =
+                        line_offsets(origin, end, destination, gears[usize::from(reverse_first)])
+                    else {
                         continue;
                     };
                     let cost = approach
@@ -318,9 +420,15 @@ fn best_route(
                     let mut legs = Vec::with_capacity(5);
                     let mut start = origin;
                     if approach > 1e-8 {
-                        push_leg(&mut legs, &mut start, approach, 1.0, 0.0);
+                        push_leg(
+                            &mut legs,
+                            &mut start,
+                            approach,
+                            gears[usize::from(reverse_first)],
+                            0.0,
+                        );
                     }
-                    for index in 0..3 {
+                    for index in usize::from(reverse_first)..3 {
                         push_leg(
                             &mut legs,
                             &mut start,
@@ -332,14 +440,7 @@ fn best_route(
                     if exit > 1e-8 {
                         push_leg(&mut legs, &mut start, exit, 1.0, 0.0);
                     }
-                    // Sample the arcs themselves, reserving some slack for
-                    // the physical plant's settling error during execution.
-                    if legs.iter().any(|leg| {
-                        (0..=12).any(|i| {
-                            distance(origin, leg.at(leg.length * f64::from(i) / 12.0))
-                                > radius - 0.05
-                        })
-                    }) {
+                    if !inside_envelope(&legs, origin, radius) {
                         continue;
                     }
                     best_cost = cost;
@@ -351,7 +452,14 @@ fn best_route(
     best
 }
 
-fn line_offsets(origin: Pose, end: Pose, destination: Pose) -> Option<(f64, f64)> {
+fn inside_envelope(legs: &[Arc], origin: Pose, radius: f64) -> bool {
+    legs.iter().all(|leg| {
+        (0..=12)
+            .all(|i| distance(origin, leg.at(leg.length * f64::from(i) / 12.0)) <= radius - 0.05)
+    })
+}
+
+fn line_offsets(origin: Pose, end: Pose, destination: Pose, entry_dir: f64) -> Option<(f64, f64)> {
     let x = destination.x - end.x;
     let y = destination.y - end.y;
     let (a_sin, a_cos) = origin.yaw.sin_cos();
@@ -360,7 +468,7 @@ fn line_offsets(origin: Pose, end: Pose, destination: Pose) -> Option<(f64, f64)
     if determinant.abs() < 0.1 {
         return None;
     }
-    let approach = (x * b_sin - y * b_cos) / determinant;
+    let approach = entry_dir * (x * b_sin - y * b_cos) / determinant;
     let exit = (a_cos * y - a_sin * x) / determinant;
     // Very short extensions add a stop for negligible improvement. In these
     // cases keep the trajectory endpoint within the bounded rejoin tolerance.
@@ -442,7 +550,8 @@ mod tests {
             };
             let path = ClosedPath::new(course).unwrap();
             let station = path.project(origin, None, 0.0).unwrap().station;
-            let turn = Maneuver::plan(&path, &model, origin, station, 1.25, true, 0.0).unwrap();
+            let turn = Maneuver::plan(&path, &model, origin, station, 1.25, true, 0.0, None, false)
+                .unwrap();
             let changes = turn
                 .route
                 .legs
@@ -465,7 +574,10 @@ mod tests {
             for leg in turn.route.legs {
                 assert!(leg.curvature.abs() <= steering_bound(&model));
             }
-            assert!(Maneuver::plan(&path, &model, origin, station, 0.42, true, 0.0).is_none());
+            assert!(
+                Maneuver::plan(&path, &model, origin, station, 0.42, true, 0.0, None, false)
+                    .is_none()
+            );
         }
     }
 }

@@ -99,20 +99,25 @@ def check_api(base, tls, lap):
     edit = {key: baseline["course"][key] for key in ("path", "lane_width")}
     assert json.loads(request("/api/simulate", edit)) == lap
     bounds = baseline["planner_limit_options"]
-    assert bounds["speed_mps"] == {"default": 0.6, "min": 0.15, "max": 0.8}
-    assert bounds["corner_accel_g"]["default"] == 0.42 / 9.81
+    assert bounds["speed_mps"] == {"default": 1.5, "min": 0.15, "max": 1.58}
+    assert math.isclose(bounds["corner_accel_g"]["default"], 2.943 / 9.81)
     assert bounds["corner_accel_g"]["min"] == .015
-    assert bounds["corner_accel_g"]["max"] == .100
+    assert bounds["corner_accel_g"]["max"] == .6
     slow = json.loads(request("/api/simulate", {**edit, "planner_limits": {"speed_mps": .32}}))
     assert_completed_lap(slow, min_speed_mps=.30)
     assert max(abs(frame["command"]["speed"]) for frame in slow["commands"]) == .32
-    gentle = json.loads(request("/api/simulate", {**edit, "planner_limits": {"corner_accel_g": .022}}))
+    gentle = json.loads(request("/api/simulate", {**edit, "planner_limits": {"corner_accel_g": .15}}))
     assert_completed_lap(gentle)
     targets = [frame["command"]["speed"] for frame in gentle["commands"] if frame["command"]["speed"] > 0]
     original = [frame["command"]["speed"] for frame in lap["commands"] if frame["command"]["speed"] > 0]
     assert max(targets) == max(original)
     assert min(targets) < min(original)
-    for limits, message in [({"speed_mps": .81}, b"Speed limit"), ({"corner_accel_g": 0}, b"Cornering limit")]:
+    very_gentle = json.loads(request("/api/simulate", {**edit, "planner_limits": {"corner_accel_g": .022}}))
+    assert_completed_lap(very_gentle)
+    fast = json.loads(request("/api/simulate", {**edit, "planner_limits": {"speed_mps": 1.58, "corner_accel_g": .6}}))
+    assert_completed_lap(fast, min_speed_mps=1.50)
+    assert fast["metrics"]["recoveries_completed"] == 0
+    for limits, message in [({"speed_mps": 1.59}, b"Speed limit"), ({"corner_accel_g": .601}, b"Cornering limit")]:
         assert message in request("/api/simulate", {**edit, "planner_limits": limits}, expected=422)
 
     edit["path"][3][1] += 0.04

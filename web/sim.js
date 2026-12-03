@@ -9,7 +9,6 @@ const replay = byId('replay');
 const resetTrack = byId('track-reset');
 const retry = byId('recalculate');
 const restartLap = byId('restart-lap');
-const runTrack = byId('run-track');
 const limitsPanel = byId('planner-limits');
 const resetLimits = byId('reset-limits');
 const limitFields = [
@@ -272,6 +271,11 @@ function renderMotion(result, frame, next, fraction, finished) {
   byId('right-pwm').textContent = formatReading(values('right_pwm') * 100, 1, '%');
   byId('left-current').textContent = formatReading(values('left_current_a'), 2, ' A');
   byId('right-current').textContent = formatReading(values('right_current_a'), 2, ' A');
+  byId('requested-pwm').textContent = formatReading(finished ? undefined : frame.requested_pwm * 100, 1, '%');
+  const forward = values('longitudinal_accel_g');
+  byId('forward-accel').textContent = formatReading(forward, 3, ' g');
+  byId('forward-accel').title = formatReading(values('longitudinal_accel_mps2'), 2, ' m/s²');
+  setMeter(byId('forward-accel-meter'), 0.5 + forward);
   const lateral = Math.abs(values('lateral_accel_g'));
   byId('lateral-accel').textContent = formatReading(lateral, 3, ' g');
   const warning = result.physics?.simulation?.lateral_acceleration_warning_g ?? 0.4;
@@ -368,18 +372,18 @@ function matchesDraft() {
 }
 
 function renderPlaybackControls() {
-  const valid = !drag && !job && matchesDraft();
-  const needsRun = course && !matchesDraft();
+  const ready = Boolean(course && !drag && !job);
+  const needsRun = Boolean(course && !matchesDraft());
+  const valid = ready && !needsRun;
   timeline.disabled = !valid;
   replay.disabled = !valid;
-  playback.disabled = !valid;
+  playback.disabled = !ready;
   restartLap.disabled = !valid;
-  restartLap.hidden = Boolean(needsRun);
-  runTrack.hidden = !needsRun || (!run && Boolean(job));
-  runTrack.disabled = Boolean(job || drag);
+  restartLap.hidden = needsRun;
   resetLimits.disabled = Object.keys(draftLimits).length === 0;
   playback.dataset.playing = playing;
-  byId('play-label').textContent = playing ? 'Pause' : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
+  byId('play-label').textContent = playing ? 'Pause' : needsRun ? 'Run track'
+    : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
 }
 
 function stopPlayback() {
@@ -427,9 +431,15 @@ function tick(timestamp) {
   }
   renderRun();
   if (elapsed >= run.result.elapsed_ms) {
-    stopPlayback();
-    indicateEnd();
-    return;
+    if (run.result.status !== 'completed') {
+      stopPlayback();
+      indicateEnd();
+      return;
+    }
+    // Loop a completed lap: replay the same computed trace from the start.
+    elapsed = 0;
+    playbackStart = timestamp;
+    status('Playing', 'Lap complete in ' + (run.result.elapsed_ms / 1000).toFixed(2) + ' s. Looping.');
   }
   animationId = requestAnimationFrame(tick);
 }
@@ -478,6 +488,18 @@ function renderSpeedProfile(result) {
   byId('speed-profile-line').setAttribute('d', line);
   byId('speed-profile-zero').setAttribute('d', 'M 0 ' + zero + ' H 300');
   byId('speed-profile-area').setAttribute('d', line + ' L 300 ' + zero + ' H 0 Z');
+  const markers = byId('reversal-markers');
+  markers.replaceChildren();
+  let previousPwm = 0;
+  for (const [index, frame] of result.commands.entries()) {
+    const pwm = Math.sign(frame.requested_pwm);
+    if (frame.recovery_active && pwm && previousPwm && pwm !== previousPwm) {
+      const x = 300 * index / last;
+      svg('line', { x1: x, x2: x, y1: 0, y2: 44 }, markers);
+    }
+    previousPwm = pwm;
+  }
+  byId('reversal-legend').hidden = markers.childElementCount === 0;
   byId('peak-speed').textContent = 'Peak ' + formatReading(Math.max(forward, reverse), 2, ' m/s');
 }
 
@@ -561,7 +583,7 @@ function previewEdits() {
     return;
   }
   stopPlayback();
-  status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track to use these edits.', 'draft');
+  status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track above the map.', 'draft');
 }
 
 function cancelJob() {
@@ -838,13 +860,15 @@ timeline.addEventListener('input', () => {
   pause();
   renderRun();
 });
-playback.addEventListener('click', () => playing ? pause() : play());
+playback.addEventListener('click', () => {
+  if (!course || drag || job) return;
+  if (!matchesDraft()) recalculate();
+  else if (playing) pause();
+  else play();
+});
 replay.addEventListener('click', () => play(true));
 restartLap.addEventListener('click', () => {
   if (matchesDraft() && !job) recalculate(playbackFrame(run.result).pose);
-});
-runTrack.addEventListener('click', () => {
-  if (course && !job && !matchesDraft()) recalculate();
 });
 new ResizeObserver(fitMap).observe(map);
 

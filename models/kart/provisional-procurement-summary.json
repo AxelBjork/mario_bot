@@ -1,0 +1,36 @@
+{
+  "procurement_status": "PROVISIONAL \u2014 NOT FINAL PROTOTYPE PROCUREMENT CLOSURE",
+  "previous_mechanical_boms_assumed_purchased": false,
+  "owner_already_ordered": [
+    "LEGO 72037 Donor Set",
+    "BuWizz 3.0 Pro",
+    "2x BuWizz Motors"
+  ],
+  "electronics_still_to_source": [
+    "1x LEGO Technic Large Motor 88013 (22169.dat)"
+  ],
+  "total_model_placements": 1996,
+  "zero_double_allocations": true,
+  "double_allocations": [],
+  "donor_72037_total_stock": 1972,
+  "donor_72037_used_explicit": 1461,
+  "donor_72037_used_repurposed": 98,
+  "donor_72037_total_used": 1559,
+  "donor_72037_unused_remaining": 413,
+  "rc_electronics_placements": 4,
+  "additional_lego_total_pieces": 433,
+  "additional_mechanical_pieces": 268,
+  "additional_mechanical_unique_bl_ids": 32,
+  "additional_cosmetic_pieces": 165,
+  "additional_cosmetic_unique_lots": 39,
+  "optional_spares_total_pieces": 48,
+  "bricklink_xml_items": 71,
+  "files": {
+    "mechanical_csv": "provisional-bom-mechanical.csv",
+    "cosmetic_csv": "provisional-bom-cosmetic.csv",
+    "electronics_csv": "provisional-electronics.csv",
+    "spares_csv": "provisional-optional-spares.csv",
+    "unused_donor_csv": "unused-donor-parts.csv",
+    "bricklink_xml": "bricklink-wanted-provisional.xml"
+  }
+}

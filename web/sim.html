@@ -25,7 +25,12 @@
           <h2 id="map-title">Track editor</h2>
           <div class="map-actions">
             <span id="camera-coverage" class="camera-coverage">Loading camera model</span>
-            <button id="track-reset" type="button" class="map-button" disabled>Reset track</button>
+            <div class="map-buttons">
+              <button id="track-reset" type="button" class="map-button" disabled>Reset track</button>
+              <button id="playback-toggle" type="button" class="playback-toggle" disabled>
+                <span id="play-icon" aria-hidden="true"></span><span id="play-label">Play</span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -47,6 +52,11 @@
               <dt>Lateral g</dt>
               <dd id="lateral-accel">—</dd>
               <dd id="lateral-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
+            </div>
+            <div class="instrument">
+              <dt>Forward g</dt>
+              <dd id="forward-accel">—</dd>
+              <dd id="forward-accel-meter" class="reading-meter steering-meter" aria-hidden="true"><span></span></dd>
             </div>
             <div class="instrument instrument-progress">
               <dt>Lap progress</dt>
@@ -111,7 +121,10 @@
 
       <aside class="run-column" aria-label="Lap and planner controls">
         <section class="lap-card" aria-labelledby="lap-title">
-          <h2 id="lap-title">Lap playback</h2>
+          <div class="lap-heading">
+            <h2 id="lap-title">Lap playback</h2>
+            <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled>↺</button>
+          </div>
           <div class="lap-clock">
             <output id="elapsed" for="timeline" aria-live="off">0.0</output><span> s</span>
           </div>
@@ -122,6 +135,7 @@
               <path id="speed-profile-zero" class="trace-baseline" d="M 0 42 H 300"/>
               <path id="speed-profile-area" class="trace-area"/>
               <path id="speed-profile-line" class="trace-line"/>
+              <g id="reversal-markers" class="reversal-markers"/>
             </svg>
             <i id="trace-cursor"></i>
           </div>
@@ -130,14 +144,8 @@
             <input id="timeline" class="timeline slider" type="range" min="0" max="0" step="1" value="0" disabled>
             <span id="tracking-stop" class="tracking-stop" aria-hidden="true" hidden></span>
           </div>
-          <div class="timeline-ends"><span>0 s</span><span id="timeline-end">—</span></div>
+          <div class="timeline-ends"><span>0 s</span><span id="reversal-legend" hidden>┆ Reversal request</span><span id="timeline-end">—</span></div>
 
-          <div class="playback-actions">
-            <button id="playback-toggle" type="button" class="playback-toggle" disabled>
-              <span id="play-icon" aria-hidden="true"></span><span id="play-label">Play</span>
-            </button>
-            <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled>↺</button>
-          </div>
         </section>
 
         <section class="tuning-card" aria-labelledby="tuning-title">
@@ -151,20 +159,19 @@
                 <label for="speed-limit">Speed limit <span class="sr-only">(m/s)</span></label>
                 <output id="speed-limit-value" for="speed-limit" aria-live="off">—</output>
               </div>
-              <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="0.8" step="0.01" value="0.60" aria-describedby="speed-limit-range">
-              <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>0.80</span></div>
+              <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="1.58" step="0.01" value="1.50" aria-describedby="speed-limit-range">
+              <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>1.58</span></div>
             </div>
             <div class="limit-field">
               <div class="limit-heading">
                 <label for="cornering-limit">Cornering limit <span class="sr-only">(g)</span></label>
                 <output id="cornering-limit-value" for="cornering-limit" aria-live="off">—</output>
               </div>
-              <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.1" step="0.001" value="0.043" aria-describedby="cornering-limit-range">
-              <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.100</span></div>
+              <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.6" step="0.001" value="0.300" aria-describedby="cornering-limit-range">
+              <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.600</span></div>
             </div>
           </fieldset>
           <button id="restart-lap" type="button" class="restart-lap" disabled>Run from here</button>
-          <button id="run-track" type="button" class="restart-lap run-track" hidden>Run track</button>
           <button id="recalculate" type="button" class="restart-lap retry-button" hidden>Try again</button>
           <p id="run-message" class="run-message">Preparing the first lap.</p>
         </section>
@@ -174,11 +181,12 @@
         <div class="diagnostics-motors">
           <table class="motor-readouts">
             <thead>
-              <tr><th scope="col">Rear motor</th><th scope="col">PWM</th><th scope="col">Current</th></tr>
+              <tr><th scope="col">Rear motor</th><th scope="col">Applied PWM</th><th scope="col">Motor current</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Left</th><td id="left-pwm">—</td><td id="left-current">—</td></tr>
               <tr><th scope="row">Right</th><td id="right-pwm">—</td><td id="right-current">—</td></tr>
+              <tr><th scope="row">Requested PWM</th><td id="requested-pwm" colspan="2">—</td></tr>
             </tbody>
           </table>
         </div>

@@ -26,7 +26,8 @@ class Chassis:
             self.sections[name] = donor.sections[name].copy()
         frame = self.sections["technic-chassis"]
         self.sections["technic-chassis"] = [
-            replace(p, part="41239.dat", p=p.p+20*Z) if p.name.startswith("longitudinal rail ") else p
+            # Keep 13L 41239 centered at z=320 (spans z=191..449: clears hub rear fork z<=189 AND front crossbar z>=451!)
+            replace(p, part="41239.dat", p=p.p.copy()) if p.name.startswith("longitudinal rail ") else p
             for p in frame if not (p.name.startswith("pinned transverse crossmember") or
                                    p.name.startswith("lower chassis joint pin") and p.p[2] != 220 or
                                    p.name.startswith("longitudinal splice pin") and p.p[2] in (200, 260, 280, 320))]

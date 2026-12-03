@@ -45,18 +45,27 @@ try {
     const ghost = page.locator('#ghost-track');
     const draftRoute = () => page.locator('#ghost-center').getAttribute('d');
     const runTrack = runButton(page);
+    const toolbarPlayback = page.locator('.map-buttons #track-reset + #playback-toggle');
     const initialRoute = await route();
-    assert.equal(await page.locator('#speed-limit-value').textContent(), '0.60 m/s');
-    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.043 g');
+    assert.equal(await page.locator('#speed-limit-value').textContent(), '1.50 m/s');
+    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.300 g');
     assert.equal(await page.locator('.map-stage #actual-speed').count(), 1);
     assert.equal(await page.locator('.map-stage #lateral-accel').count(), 1);
+    assert.match(await page.locator('.map-stage #forward-accel').textContent(), /^-?[0-9.]+ g$/);
+    assert.match(await page.locator('#requested-pwm').textContent(), /^-?[0-9.]+%$/);
+    assert(await page.locator('#reversal-legend').isHidden());
     assert.match(await page.locator('#speed-profile-line').getAttribute('d'), /^M 0\.00 /);
     assert.match(await page.locator('#peak-speed').textContent(), /^Peak [0-9.]+ m\/s$/);
     assert(await runTrack.isHidden());
+    assert.equal(await toolbarPlayback.textContent().then(text => text.trim()), 'Pause');
+    await toolbarPlayback.click();
+    assert.equal(await toolbarPlayback.textContent().then(text => text.trim()), 'Play');
+    await toolbarPlayback.click();
+    assert.equal(await toolbarPlayback.textContent().then(text => text.trim()), 'Pause');
     await speedLimit(page).press('End');
-    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '0.80 m/s');
+    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '1.58 m/s');
     await speedLimit(page).press('ArrowRight');
-    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '0.80 m/s');
+    assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '1.58 m/s');
     await corneringLimit(page).press('Home');
     assert.equal(await corneringLimit(page).getAttribute('aria-valuetext'), '0.015 g');
     await corneringLimit(page).press('ArrowRight');
@@ -68,6 +77,8 @@ try {
     await page.waitForTimeout(200);
     assert.equal(await page.locator('#elapsed').textContent(), editTime);
     assert(await ghost.isHidden());
+    assert.equal(await runTrack.getAttribute('id'), 'playback-toggle');
+    assert(await toolbarPlayback.isEnabled());
     await runTrack.click();
     await ready(page);
     assert.equal(await route(), initialRoute);
@@ -76,8 +87,8 @@ try {
     await ready(page);
     assert.equal(await targetSpeed(page, 400), 0.32);
     await page.getByRole('button', { name: 'Reset limits' }).click();
-    assert.equal(await page.locator('#speed-limit-value').textContent(), '0.60 m/s');
-    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.043 g');
+    assert.equal(await page.locator('#speed-limit-value').textContent(), '1.50 m/s');
+    assert.equal(await page.locator('#cornering-limit-value').textContent(), '0.300 g');
     await runTrack.click();
     await ready(page);
 
@@ -128,7 +139,7 @@ try {
     assert.equal(await map.getAttribute('viewBox'), viewport);
     assert.equal(await route(), initialRoute);
 
-    await scrub(page, 8300);
+    await scrub(page, 3000);
     const kartPose = async () => (await page.locator('#kart').getAttribute('transform'))
         .match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
     const selected = await kartPose();
@@ -207,7 +218,7 @@ try {
     await mobileSlider.scrollIntoViewIfNeeded();
     const sliderBox = await mobileSlider.boundingBox();
     const thumb = {
-        x: sliderBox.x + 8.5 + (sliderBox.width - 17) * (0.60 - 0.15) / (0.80 - 0.15),
+        x: sliderBox.x + 8.5 + (sliderBox.width - 17) * (1.50 - 0.15) / (1.58 - 0.15),
         y: sliderBox.y + sliderBox.height / 2,
     };
     const scrollBeforeSliderDrag = await mobile.evaluate(() => scrollY);
@@ -216,17 +227,47 @@ try {
         await sendTouch('touchMove', [{ x: thumb.x - 12 * step, y: thumb.y }]);
     }
     await sendTouch('touchEnd', []);
-    assert(Number(await mobileSlider.inputValue()) < 0.55);
+    assert(Number(await mobileSlider.inputValue()) < 1.45);
     assert.equal(await mobile.evaluate(() => scrollY), scrollBeforeSliderDrag);
     await setLimit(speedLimit(mobile), '0.32');
     assert.equal(await mobile.locator('#track-center').getAttribute('d'), mobileRoute);
     assert(await mobile.locator('#ghost-track').isVisible());
+    assert.equal(await runButton(mobile).getAttribute('id'), 'playback-toggle');
     await runButton(mobile).tap();
     await ready(mobile);
     assert.equal(await mobile.locator('#track-center').getAttribute('d'), movedDraft);
     assert(await mobile.locator('#ghost-track').isHidden());
     assert.equal(await targetSpeed(mobile, 1000), 0.32);
+    assert.match(await mobile.locator('.map-stage #forward-accel').textContent(), /^-?[0-9.]+ g$/);
     await mobile.close();
+
+    const sharp = [[0, 0], [.65, 0], [1.3, 0], [1.3, 1.3], [0, 1.3], [-1.3, 1.3], [-1.3, 0], [-.65, 0]];
+    const reversing = await browser.newPage({ ignoreHTTPSErrors: true });
+    const sharpLap = await reversing.request.post(new URL('/api/simulate', url).href, {
+        data: { path: sharp, lane_width: 0.42, start: { x: 0, y: 0, yaw: 0 } },
+    });
+    assert(sharpLap.ok());
+    const result = await sharpLap.json();
+    assert.equal(result.status, 'completed');
+    await reversing.route('**/sim-camera-worker.js*', route => route.abort());
+    await reversing.route('**/api/demo', async route => {
+        const response = await route.fetch();
+        const data = await response.json();
+        await route.fulfill({
+            response,
+            json: { ...data, course: { ...data.course, path: sharp, anchors: sharp, lane_width: 0.42 }, result },
+        });
+    });
+    await reversing.goto(url);
+    await reversing.locator('#reversal-legend').waitFor();
+    assert.equal(await reversing.locator('#reversal-markers line').count(), 8);
+    const brakingFrame = result.commands.find(frame =>
+        frame.requested_pwm < -0.02 && frame.actual_speed_mps > 0.05 && frame.longitudinal_accel_g < -0.01);
+    assert(brakingFrame);
+    await scrub(reversing, brakingFrame.at_ms);
+    assert.match(await reversing.locator('#requested-pwm').textContent(), /^-[0-9.]+%$/);
+    assert.match(await reversing.locator('#forward-accel').textContent(), /^-[0-9.]+ g$/);
+    await reversing.close();
 
     const fallback = await browser.newPage({ ignoreHTTPSErrors: true });
     await fallback.route('**/sim-pkg/kart_phone.js', route => route.abort());
@@ -267,7 +308,7 @@ try {
     await scrub(fallback, 0);
     assert.equal(await fallback.locator('#actual-speed').textContent(), '0.00 m/s');
     await fallback.close();
-    console.log('Chromium verified track and planner limit edits, explicit runs, scrubbed restart and fallback.');
+    console.log('Chromium verified track and limit edits, restart, fallback, longitudinal g and reversal markers.');
 } finally {
     await browser.close();
 }

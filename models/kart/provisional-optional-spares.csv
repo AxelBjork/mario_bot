@@ -1,0 +1,15 @@
+procurement_stage,bricklink_id,ldraw_part,qty,color_requirement,nominal_color,purpose
+OPTIONAL_SPARES_M3,10928,10928.dat,2,Flexible,Dark Stone Grey,Steering & drivetrain 8T reinforced spur pinion spare
+OPTIONAL_SPARES_M3,3743,3743.dat,1,Flexible,Black,Steering 1x4 linear gear rack spare
+OPTIONAL_SPARES_M3,3648,3648b.dat,2,Flexible,Dark Stone Grey,Rear 3:1 driven 24T spur gear spare
+OPTIONAL_SPARES_M3,32063,32063.dat,2,Flexible,Medium Stone Grey,Steering articulated 6M thin tie-rod spare
+OPTIONAL_SPARES_M3,3738,3738.dat,1,Flexible,Black,Steering 2x8 Technic rack carrier plate spare
+OPTIONAL_SPARES_M3,2780,61332.dat,10,Flexible,Black,Standard 2L friction pin spares
+OPTIONAL_SPARES_M3,6558,42924.dat,6,Flexible,Bright Blue,3L long friction pin spares
+OPTIONAL_SPARES_M3,3673,3673.dat,4,Flexible,Medium Stone Grey,Frictionless steering pivot pin spares
+OPTIONAL_SPARES_M3,32002,32002.dat,4,Flexible,Medium Stone Grey,3/4 frictionless rack pivot & hard-stop pin spares
+OPTIONAL_SPARES_M3,4265c,32123b.dat,6,Flexible,Medium Stone Grey,Half-bush thrust collar spares
+OPTIONAL_SPARES_M3,3713,3713.dat,4,Flexible,Medium Stone Grey,Full-bush spacer spares
+OPTIONAL_SPARES_M3,44294,44294.dat,2,Flexible,Black,7L steering shaft / kingpin axle spares
+OPTIONAL_SPARES_M3,3706,3706.dat,2,Flexible,Black,6L front spindle / drive input axle spares
+OPTIONAL_SPARES_M3,3737,3737.dat,2,Flexible,Black,10L rear wheel drive axle spares

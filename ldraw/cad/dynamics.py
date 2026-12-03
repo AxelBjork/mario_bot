@@ -113,8 +113,8 @@ def run_dynamics(kart, clearance, out_dir: Path, root: Path = Path(".")):
     # Rust requires hard_stops_motor_rad strictly outside [motor_rad[0], motor_rad[20]] and |eq_end| >= max_angle_rad (25 deg).
     sample_limit_deg = 98.0  # -> +-26.8 deg eq (> 25 deg operating), strictly inside +-103.13 deg mechanical hard stops!
     motor_grid = np.linspace(-sample_limit_deg, sample_limit_deg, 21)
-    states = [kart.kin.solve_motor(float(-m)) for m in motor_grid]
-    stop_state = kart.kin.solve_motor(-kart.kin.motor_stop_deg)
+    states = [kart.kin.solve_motor(float(m)) for m in motor_grid]
+    stop_state = kart.kin.solve_motor(kart.kin.motor_stop_deg)
     config["steering_transfer"] = {
         "motor_rad": [0.0 if abs(m) < 1e-9 else round(float(np.radians(m)), 6) for m in motor_grid],
         "equivalent_rad": [0.0 if abs(st.equivalent_deg) < 1e-9 else round(float(np.radians(st.equivalent_deg)), 6) for st in states],

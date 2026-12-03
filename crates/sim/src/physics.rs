@@ -1,4 +1,7 @@
-use kart_core::{control::Target, Pose};
+use kart_core::{
+    control::{RecoveryDistances, Target},
+    Pose,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 
@@ -40,7 +43,7 @@ impl Default for VehicleConfig {
             cg_height_m: 0.0847,
             cg_to_front_m: 0.1287,
             cg_to_rear_m: 0.1193,
-            friction_coefficient: 0.65,
+            friction_coefficient: 1.0,
             rolling_resistance: 0.025,
             gravity: 9.81,
             ground_clearance_m: 0.0104,
@@ -98,7 +101,7 @@ impl Default for DriveConfig {
             friction_current_a: 0.24,
             current_time_constant_s: 0.02,
             current_limit_a: 1.2,
-            max_pwm: 0.30,
+            max_pwm: 0.75,
             pwm_ramp_s: 0.5,
             neutral_mode: NeutralMode::Coast,
             electronic_differential: false,
@@ -264,6 +267,18 @@ impl PhysicsConfig {
             / drive.gear_ratio
     }
 
+    pub fn steady_speed_mps(self) -> f64 {
+        let drive = self.drive;
+        let vehicle = self.vehicle;
+        let rolling_torque = vehicle.rolling_force_n() * vehicle.rear_wheel_radius_m
+            / (f64::from(drive.motor_count) * drive.gear_ratio * drive.gear_efficiency);
+        let load_current = drive.friction_current_a + rolling_torque / drive.torque_constant;
+        let omega = (drive.supply_voltage * drive.max_pwm - drive.resistance_ohm * load_current)
+            .max(0.0)
+            / drive.back_emf_constant;
+        omega * vehicle.rear_wheel_radius_m / drive.gear_ratio
+    }
+
     pub fn minimum_radius_m(self) -> f64 {
         self.vehicle.wheelbase_m / self.steering.max_angle_rad.tan()
     }
@@ -397,6 +412,15 @@ pub(crate) fn actuation_for_target(
     target: Target,
     velocity_mps: f64,
 ) -> Actuation {
+    actuation_for_motion(config, target, velocity_mps, false)
+}
+
+pub(crate) fn actuation_for_motion(
+    config: PhysicsConfig,
+    target: Target,
+    velocity_mps: f64,
+    recovery: bool,
+) -> Actuation {
     let drive = config.drive;
     let vehicle = config.vehicle;
     let neutral_mode = drive.neutral_mode;
@@ -416,10 +440,19 @@ pub(crate) fn actuation_for_target(
         + drive.resistance_ohm * load_current * sign(target.speed))
         / drive.supply_voltage;
     // At small tracking errors use feedback to offset load or gearing changes.
-    let pwm = feedforward + 0.30 * (target.speed - velocity_mps);
+    let speed_gain = if recovery { 0.12 } else { 0.30 };
+    let pwm = feedforward + speed_gain * (target.speed - velocity_mps);
 
     Actuation {
-        pwm: sign(target.speed) * (sign(target.speed) * pwm).clamp(0.0, drive.max_pwm),
+        pwm: sign(target.speed)
+            * (sign(target.speed) * pwm).clamp(
+                if recovery {
+                    drive.max_pwm.min(0.01)
+                } else {
+                    0.0
+                },
+                drive.max_pwm,
+            ),
         steering: target.steering / config.steering.max_angle_rad,
         neutral_mode,
     }
@@ -428,6 +461,8 @@ pub(crate) fn actuation_for_target(
 #[derive(Clone, Copy, Debug, Default, Serialize)]
 pub struct PlantSample {
     pub actual_speed_mps: f64,
+    pub longitudinal_accel_mps2: f64,
+    pub longitudinal_accel_g: f64,
     pub actual_steering_rad: f64,
     pub left_pwm: f64,
     pub right_pwm: f64,
@@ -468,7 +503,7 @@ struct ModelOutput {
 
 #[derive(Clone, Copy)]
 enum MotorMode {
-    Powered,
+    Powered { direction: f64 },
     Coast,
     Brake,
 }
@@ -476,7 +511,9 @@ enum MotorMode {
 impl MotorMode {
     fn for_command(command: Actuation) -> Self {
         if command.pwm != 0.0 {
-            Self::Powered
+            Self::Powered {
+                direction: command.pwm.signum(),
+            }
         } else {
             match command.neutral_mode {
                 NeutralMode::Coast => Self::Coast,
@@ -486,6 +523,7 @@ impl MotorMode {
     }
 }
 
+#[derive(Clone)]
 pub(crate) struct Plant {
     config: PhysicsConfig,
     state: State,
@@ -495,6 +533,7 @@ pub(crate) struct Plant {
     applied: Actuation,
     queued: VecDeque<(usize, Actuation)>,
     pub distance_m: f64,
+    longitudinal_accel_mps2: f64,
 }
 
 impl Plant {
@@ -512,6 +551,7 @@ impl Plant {
             },
             queued: VecDeque::new(),
             distance_m: 0.0,
+            longitudinal_accel_mps2: 0.0,
         }
     }
 
@@ -527,13 +567,15 @@ impl Plant {
         let output = model_output(self.config, self.state);
         let lateral_accel_g = self.state[SPEED] * output.yaw_rate / self.config.vehicle.gravity;
         let applied_duty = match MotorMode::for_command(self.applied) {
-            MotorMode::Powered => self.state[DUTY],
+            MotorMode::Powered { .. } => self.state[DUTY],
             MotorMode::Coast | MotorMode::Brake => 0.0,
         };
         let equivalent = self.config.wheel_angle(self.state[STEER]);
         let [left_pwm, right_pwm] = self.config.axle_pwm(applied_duty, equivalent);
         PlantSample {
             actual_speed_mps: self.state[SPEED],
+            longitudinal_accel_mps2: self.longitudinal_accel_mps2,
+            longitudinal_accel_g: self.longitudinal_accel_mps2 / self.config.vehicle.gravity,
             actual_steering_rad: equivalent,
             left_pwm,
             right_pwm,
@@ -553,6 +595,7 @@ impl Plant {
     }
 
     pub(crate) fn advance(&mut self, input: Actuation) {
+        let previous_speed = self.state[SPEED];
         self.queued
             .push_back((self.time_step + self.delay_steps, input));
         for _ in 0..self.substeps {
@@ -566,6 +609,8 @@ impl Plant {
             self.step();
             self.time_step += 1;
         }
+        self.longitudinal_accel_mps2 =
+            (self.state[SPEED] - previous_speed) / self.config.simulation.control_dt_s;
     }
 
     fn step(&mut self) {
@@ -688,22 +733,34 @@ fn derivative(
     let duties = config.axle_pwm(state[DUTY], config.wheel_angle(state[STEER]));
     let current_reference = |index: usize| {
         let voltage = match mode {
-            MotorMode::Powered => duties[index] * drive.supply_voltage,
+            MotorMode::Powered { .. } => duties[index] * drive.supply_voltage,
             MotorMode::Coast => return 0.0,
             MotorMode::Brake => 0.0,
         };
         ((voltage - drive.back_emf_constant * output.motor_omega[index]) / drive.resistance_ohm)
             .clamp(-drive.current_limit_a, drive.current_limit_a)
     };
-    let rolling = config.vehicle.rolling_force_n();
+    let vehicle = config.vehicle;
+    let mut drive_force = output.drive_force_n;
+    if matches!(mode, MotorMode::Powered { direction } if state[SPEED] * direction < 0.0)
+        && drive_force * state[SPEED] < 0.0
+    {
+        let rear_share = vehicle.cg_to_front_m / vehicle.wheelbase_m;
+        let lateral_force = vehicle.mass_kg * (state[SPEED] * output.yaw_rate).abs() * rear_share;
+        let grip = (vehicle.rear_traction_limit_n().powi(2) - lateral_force.powi(2))
+            .max(0.0)
+            .sqrt();
+        drive_force = drive_force.clamp(-grip, grip);
+    }
+    let rolling = vehicle.rolling_force_n();
     let dv = if state[SPEED].abs() <= 1e-7 {
-        if matches!(mode, MotorMode::Powered) {
-            sign(output.drive_force_n) * (output.drive_force_n.abs() - rolling).max(0.0)
+        if matches!(mode, MotorMode::Powered { .. }) {
+            sign(drive_force) * (drive_force.abs() - rolling).max(0.0)
         } else {
             0.0
         }
     } else {
-        output.drive_force_n - rolling * sign(state[SPEED])
+        drive_force - rolling * sign(state[SPEED])
     } / config.vehicle.mass_kg;
 
     let steering = config.steering;
@@ -726,6 +783,57 @@ fn derivative(
         (current_reference(0) - state[LEFT_CURRENT]) / drive.current_time_constant_s,
         (current_reference(1) - state[RIGHT_CURRENT]) / drive.current_time_constant_s,
     ]
+}
+
+pub(crate) fn recovery_distances(config: PhysicsConfig) -> RecoveryDistances {
+    let speed_step_mps = config.no_load_speed_mps().max(0.30) * 1.10 / 20.0;
+    let distance = |bin: usize| {
+        let speed = bin as f64 * speed_step_mps;
+        if bin == 0 {
+            return 0.0;
+        }
+        let mut plant = Plant::new(config, Pose::default());
+        let steady = actuation_for_target(
+            config,
+            Target {
+                speed,
+                steering: 0.0,
+            },
+            speed,
+        );
+        plant.state[SPEED] = speed;
+        plant.state[DUTY] = steady.pwm;
+        plant.applied = steady;
+        let current = config.drive.friction_current_a
+            + config.vehicle.rolling_force_n() * config.vehicle.rear_wheel_radius_m
+                / (2.0
+                    * config.drive.gear_ratio
+                    * config.drive.gear_efficiency
+                    * config.drive.torque_constant);
+        plant.state[LEFT_CURRENT] = current.min(config.drive.current_limit_a);
+        plant.state[RIGHT_CURRENT] = plant.state[LEFT_CURRENT];
+        let target = Target {
+            speed: -0.15,
+            steering: 0.0,
+        };
+        let steps = (3.0 / config.simulation.control_dt_s).ceil() as usize;
+        for _ in 0..steps.min(300) {
+            plant.advance(actuation_for_motion(
+                config,
+                target,
+                plant.state[SPEED],
+                true,
+            ));
+            if plant.state[SPEED] <= 0.005 {
+                break;
+            }
+        }
+        plant.pose().x.max(0.0)
+    };
+    RecoveryDistances {
+        speed_step_mps,
+        reversal_m: std::array::from_fn(distance),
+    }
 }
 
 fn offset(state: State, derivative: State, dt: f64) -> State {
@@ -780,9 +888,10 @@ mod tests {
         close(physics.minimum_radius_m(), 0.614, 0.001);
         close(vehicle.front_normal_force_n(), 5.90, 0.01);
         close(vehicle.rear_normal_force_n(), 6.36, 0.01);
-        close(vehicle.rear_traction_limit_n(), 4.14, 0.01);
+        close(vehicle.rear_traction_limit_n(), 6.36, 0.01);
         close(vehicle.rolling_force_n(), 0.307, 0.001);
-        close(physics.no_load_speed_mps() * 3.6, 2.07, 0.01);
+        close(physics.no_load_speed_mps() * 3.6, 5.71, 0.01);
+        close(physics.steady_speed_mps(), 1.576, 0.001);
     }
 
     #[test]
@@ -850,11 +959,11 @@ mod tests {
         close(plant.sample().left_pwm, 0.0, 0.0);
         close(plant.sample().actual_steering_rad, 0.0, 0.0);
         plant.advance(steer);
-        close(plant.sample().left_pwm, 0.012, 1e-12);
+        close(plant.sample().left_pwm, 0.030, 1e-12);
         let angle = plant.sample().actual_steering_rad;
         assert!(angle > 0.0 && angle <= physics.steering.max_rate_rad_s * 0.02);
         run(&mut plant, steer, 100);
-        close(plant.sample().left_pwm, 0.30, 1e-12);
+        close(plant.sample().left_pwm, 0.75, 1e-12);
         close(plant.sample().actual_steering_rad, 0.383972, 1e-6);
         run(&mut plant, Actuation::default(), 100);
         close(plant.sample().actual_steering_rad, 0.0, 1e-6);
@@ -867,7 +976,7 @@ mod tests {
         let mut plant = Plant::new(physics, Pose::default());
         run(&mut plant, forward, 300);
         let moving = plant.sample();
-        close(moving.actual_speed_mps, 0.5629, 0.003);
+        close(moving.actual_speed_mps, 1.5762, 0.003);
         close(plant.pose().y, 0.0, 1e-12);
         close(plant.pose().yaw, 0.0, 1e-12);
         close(moving.left_current_a, moving.right_current_a, 1e-12);
@@ -961,7 +1070,13 @@ mod tests {
             physics.vehicle.rear_traction_limit_n(),
             1e-12,
         );
-        let derivative = derivative(physics, state, MotorMode::Powered, 0.0, 0.0);
+        let derivative = derivative(
+            physics,
+            state,
+            MotorMode::Powered { direction: 1.0 },
+            0.0,
+            0.0,
+        );
         close(derivative[LEFT_CURRENT], 0.0, 1e-12);
         close(derivative[RIGHT_CURRENT], 0.0, 1e-12);
         close(
@@ -969,5 +1084,31 @@ mod tests {
             physics.vehicle.rear_traction_limit_n() - physics.vehicle.rolling_force_n(),
             1e-12,
         );
+    }
+
+    #[test]
+    fn opposing_pwm_shares_rear_grip_with_lateral_force() {
+        let physics = PhysicsConfig::default();
+        let vehicle = physics.vehicle;
+        for direction in [-1.0, 1.0] {
+            let mut state = [0.0; 8];
+            state[SPEED] = direction * 1.3;
+            state[STEER] = physics.steering.max_angle_rad;
+            state[LEFT_CURRENT] = -direction * physics.drive.current_limit_a;
+            state[RIGHT_CURRENT] = state[LEFT_CURRENT];
+            let ay = state[SPEED] * model_output(physics, state).yaw_rate;
+            let lateral_force = vehicle.mass_kg * ay * vehicle.cg_to_front_m / vehicle.wheelbase_m;
+            let mode = MotorMode::Powered {
+                direction: -direction,
+            };
+            let acceleration = derivative(physics, state, mode, state[STEER], 0.0)[SPEED];
+            assert!(acceleration * direction < 0.0);
+            close(
+                (vehicle.mass_kg * acceleration.abs() - vehicle.rolling_force_n())
+                    .hypot(lateral_force),
+                vehicle.rear_traction_limit_n(),
+                1e-12,
+            );
+        }
     }
 }

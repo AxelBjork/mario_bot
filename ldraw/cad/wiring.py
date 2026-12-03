@@ -68,19 +68,20 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
         "right PF lead": [
             right_exit,
             (52.0, -4.0, 158.0),
-            (72.0, -22.0, 174.0),
-            (74.0, -34.0, 220.0),
-            (66.0, -34.0, 286.0),
+            (60.0, -22.0, 174.0),
+            (60.0, -34.0, 220.0),
+            (60.0, -34.0, 286.0),
             (40.0, -32.0, 300.0),
             (10.0, -31.0, 300.0),
         ],
         "steering PU lead": [
             pu_exit,
             (0.0, -12.0, 565.0),
-            (0.0, 4.0, 540.0),
-            (28.0, 4.0, 470.0),
-            (28.0, 4.0, 368.0),
-            (66.0, 4.0, 368.0),
+            (0.0, 0.0, 540.0),
+            (22.0, 0.0, 460.0),
+            (22.0, 16.0, 430.0),
+            (22.0, 16.0, 368.0),
+            (66.0, 16.0, 368.0),
             (66.0, -34.0, 355.0),
             (31.0, -36.0, 344.0),
             pu_tip,
@@ -101,9 +102,9 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
     service_zones = [
         box(
             "Power button external fingertip actuator (Mario seated)",
-            np.array([-132.0, -82.0, 260.0]),
-            (28.0, 72.0, 28.0),
-            "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-132,-40,260) in open cockpit-pod channel; zero Mario removal.",
+            np.array([-120.0, -96.0, 260.0]),
+            (24.0, 72.0, 24.0),
+            "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-60,260) in open left cockpit pocket; zero Mario removal.",
         ),
         box(
             "USB-C charging plug insertion and grip",
@@ -180,7 +181,16 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
 
     # Service access audit (as-assembled vs after removing ONE module)
     seat_module = kart.service_modules["mario-and-seat-deck"]
-    actuator_parts = {"power button thumb pad", "power button bridge bar", "power button rocker bar", "power button plunger cap"}
+    actuator_parts = {
+        "power button thumb pad",
+        "power button thumb axle",
+        "power button bridge bar",
+        "power button rocker bar",
+        "power button plunger cap",
+        "power button plunger axle",
+        "power button guide shaft",
+        "power button guide retainer",
+    }
     access_reports = {}
     for zone in service_zones:
         all_hits = set(_box_hits(zone, static_objs, ignore={hub.name} | actuator_parts))

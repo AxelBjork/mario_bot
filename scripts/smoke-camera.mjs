@@ -123,39 +123,78 @@ assert.deepEqual(runWithLimits({}), editorRun.result);
 const speedLimited = runWithLimits({ speed_mps: 0.32 });
 assert.equal(speedLimited.status, 'completed');
 assert.equal(Math.max(...speedLimited.commands.map(frame => Math.abs(frame.command.speed))), 0.32);
-const cornerLimited = runWithLimits({ corner_accel_g: 0.022 });
+const cornerLimited = runWithLimits({ corner_accel_g: 0.15 });
 assert.equal(cornerLimited.status, 'completed');
 const movingTargets = result => result.commands.map(frame => frame.command.speed).filter(speed => speed > 0);
 assert.equal(Math.max(...movingTargets(cornerLimited)), Math.max(...movingTargets(editorRun.result)));
 assert(Math.min(...movingTargets(cornerLimited)) < Math.min(...movingTargets(editorRun.result)));
+assert.equal(runWithLimits({ corner_accel_g: 0.022 }).status, 'completed');
+const fullPace = runWithLimits({ speed_mps: 1.58, corner_accel_g: 0.6 });
+assert.equal(fullPace.status, 'completed');
+assert.equal(fullPace.metrics.recoveries_completed, 0);
 for (const [limits, message] of [
     [{ speed_mps: 0 }, /Speed limit/],
-    [{ corner_accel_g: 0.101 }, /Cornering limit/],
+    [{ corner_accel_g: 0.601 }, /Cornering limit/],
 ]) {
     assert.throws(() => runWithLimits(limits), message);
 }
 console.log('Projected planner limits verified for straight speed, corner speed, and validation.');
 
 const sharp = [[0, 0], [.65, 0], [1.3, 0], [1.3, 1.3], [0, 1.3], [-1.3, 1.3], [-1.3, 0], [-.65, 0]];
-const recovery = run({ ...setup, course: { ...course, path: sharp, lane_width: 0.42 } },
-    { x: 0, y: 0, yaw: 0 }, 'observeProjected').result;
-assert.equal(recovery.status, 'completed');
-assert.equal(recovery.metrics.recoveries_completed, 4);
-assert(recovery.commands.some(frame => frame.estimated_pose && frame.recovery_active && frame.command.speed < -0.05));
-const shiftPauses = [];
-let previousDrive;
-for (const frame of recovery.commands) {
-    if (frame.command.speed === 0) continue;
-    if (previousDrive && Math.sign(previousDrive.command.speed) !== Math.sign(frame.command.speed)) {
-        assert(Math.abs(frame.actual_speed_mps) <= 0.025, 'Direction changed before the kart stopped');
-        shiftPauses.push(frame.at_ms - previousDrive.at_ms - recovery.step_ms);
+for (const planner_limits of [{}, { speed_mps: 1.58, corner_accel_g: 0.60 }]) {
+    const crossingTimes = [];
+    for (const side of [1, -1]) {
+        const path = sharp.map(([x, y]) => [x, side * y]);
+        const recovery = run({ ...setup, course: { ...course, path, lane_width: 0.42 }, planner_limits },
+            { x: 0, y: 0, yaw: 0 }, 'observeProjected').result;
+        const frames = recovery.commands;
+        assert.equal(recovery.status, 'completed');
+        assert.equal(recovery.metrics.recoveries_completed, 4);
+        assert(recovery.elapsed_ms < 25000);
+        const rollingRejoins = frames.filter((frame, i) =>
+            frames[i - 1]?.recovery_active && !frame.recovery_active
+            && frame.actual_speed_mps > 0.10 && frame.command.speed > 0);
+        assert.equal(rollingRejoins.length, 4, 'Recovery should rejoin while moving forward');
+
+        let approach;
+        let direction = 1;
+        for (const [i, frame] of frames.entries()) {
+            if (frame.recovery_active && !frames[i - 1]?.recovery_active) approach = i;
+            if (!frame.recovery_active || frame.command.speed * direction >= 0) continue;
+            assert(frames[i - 1].requested_pwm * direction > 0 && frame.requested_pwm * direction < 0,
+                'Reversal must command opposing PWM in the next control tick');
+            assert(frame.actual_speed_mps * direction > 0, 'Command should lead the physical reversal');
+            if (direction === 1) {
+                assert(Number.isInteger(approach));
+                assert(frames.slice(approach, i).every(sample => sample.actual_speed_mps > 0.02),
+                    'Kart stopped before committing to reverse');
+                approach = undefined;
+            }
+
+            let firstSlow = i;
+            while (firstSlow > 0 && frames[firstSlow - 1].actual_speed_mps * direction < 0.02) firstSlow--;
+            const movingOpposite = frames.findIndex((sample, j) => j >= i
+                && sample.actual_speed_mps * direction <= -0.02);
+            assert(movingOpposite > i && movingOpposite - i <= 25, 'Expected one prompt physical reversal');
+            const crossing = frames.slice(firstSlow, movingOpposite + 1);
+            assert(crossing.some(sample => sample.longitudinal_accel_g * direction < 0),
+                'Expected measured braking acceleration through the crossing');
+            const signs = crossing.map(sample => Math.sign(sample.actual_speed_mps)).filter(Boolean);
+            assert.equal(signs.filter((sign, j) => j > 0 && sign !== signs[j - 1]).length, 1,
+                'Physical speed must cross zero once per reversal');
+            crossingTimes.push(crossing.filter(sample => Math.abs(sample.actual_speed_mps) <= 0.02).length
+                * recovery.step_ms);
+            direction = -direction;
+        }
     }
-    previousDrive = frame;
+    crossingTimes.sort((a, b) => a - b);
+    assert.equal(crossingTimes.length, 16);
+    const median = (crossingTimes[7] + crossingTimes[8]) / 2;
+    // The former neutral-first native planner spent a median 370–380 ms in this band.
+    assert(median <= 185, 'Reversal must halve time spent near standstill: ' + median + ' ms');
+    console.log('Projected mirrored laps rejoined while moving and spent '
+        + median + ' ms median within ±0.02 m/s per reversal.');
 }
-assert.equal(shiftPauses.length, 8);
-assert(shiftPauses.every(ms => ms <= 720), 'Recovery pause exceeded 720 ms: ' + shiftPauses.join(', '));
-console.log('Projected editor lap completed four three-point turns with '
-    + Math.min(...shiftPauses) + '–' + Math.max(...shiftPauses) + ' ms pauses at direction changes.');
 
 const stretched = { ...course, path: course.path.map(([x, y]) => [x > 0 ? x * 3 : x, y]) };
 const lost = run({ ...setup, course: stretched, skip_clearance: true, seed: { at_ms: 0, pose: start } },

@@ -1,5 +1,11 @@
 {
-  "selected_option": "Option C \u2014 Guided Linear Rack + Dual Symmetric Articulated Steering Links",
+  "selected_option": "Option C (M3 Reconstructed) \u2014 Double-Bearing 8T Pinion + 14.0 LDU Positive-Mesh Guided 3743 Rack + 6M Articulated Links",
+  "backlash_assumptions": {
+    "spur_to_rack_nominal_deg": 2.0,
+    "pin_joint_clearance_equivalent_deg": 1.0,
+    "estimated_total_wheel_deadband_deg": 3.0,
+    "physical_bench_measurement_required": true
+  },
   "options": [
     {
       "id": "Option A",
@@ -9,63 +15,37 @@
       "rack_mesh_drift_mm": 0.0,
       "symmetry": "Symmetric",
       "packaging_under_hood": "Moderate \u2014 requires vertical bellcrank bearing stack + bevel housing in center tunnel",
-      "pros": [
-        "Symmetric left/right throw",
-        "Familiar stock 72037 kinematics"
-      ],
-      "cons": [
-        "Adds 90-deg bevel backlash and axial thrust under stall",
-        "Tighter vertical stack under hood & steering column"
-      ],
       "selected": false
     },
     {
       "id": "Option B",
-      "name": "Concealed centerline motor driving one existing track layout kingpin (retaining track layout DirectLink)",
+      "name": "Concealed centerline motor driving one kingpin (retaining DirectLink 4-bar)",
       "gear_stages_to_wheels": 3,
       "requires_90deg_bevel": true,
       "rack_mesh_drift_mm": 0.0,
       "symmetry": "Asymmetric (-29.09 deg left vs +21.87 deg right for +-25 deg equivalent)",
-      "packaging_under_hood": "Complex \u2014 requires bevel transfer + transverse shaft across left suspension bay to x=-180",
-      "pros": [
-        "Reuses track layout DirectLink 4-bar tie bar unchanged"
-      ],
-      "cons": [
-        "Multiple bevel/spur gear meshes increase backlash",
-        "Asymmetric motor-to-equivalent steering transfer",
-        "Transverse drive shaft crowds front wheel envelope"
-      ],
+      "packaging_under_hood": "Complex \u2014 transverse drive shaft crowds front wheel envelope",
       "selected": false
     },
     {
       "id": "Option C",
-      "name": "Properly guided linear rack (8T 10928 -> 3743 on linear slider) + dual symmetric articulated 120-LDU links",
+      "name": "Double-bearing 8T 10928 pinion + right-side-up 3743 rack at exact 14.0 LDU brick mesh + 3738/32523 guided channel + dual 6M 32063 links",
       "gear_stages_to_wheels": 1,
       "requires_90deg_bevel": false,
       "rack_mesh_drift_mm": 0.0,
-      "symmetry": "Exact 100% left/right symmetric (motor +-92.82 deg -> eq +-25.00 deg)",
+      "radial_tooth_overlap_mm": 1.772,
+      "symmetry": "Exact 100% left/right symmetric (motor +-92.22 deg -> eq +-25.00 deg)",
       "equivalent_range_deg": 25.0,
-      "mechanical_stop_equivalent_deg": 28.67,
-      "calibration_reserve_equivalent_deg": 3.67,
+      "mechanical_stop_equivalent_deg": 29.13,
+      "calibration_reserve_equivalent_deg": 4.13,
       "ackermann_at_25deg_outer_inner_deg": [
-        21.57,
-        29.61
+        21.42,
+        29.88
       ],
-      "ackermann_error_at_25deg_deg": -0.75,
+      "ackermann_error_at_25deg_deg": -0.19,
       "mechanical_advantage_at_neutral": 4.0,
-      "steering_wheel_at_plus_25deg_cw_deg": 93.9,
-      "ujoint_bend_deg": 44.33,
-      "packaging_under_hood": "Cleanest \u2014 single horizontal 88013 pinned directly on 20-LDU grid under hollow red hood",
-      "pros": [
-        "Zero gear-mesh drift (0.000 mm Y/Z/yaw on linear slider channel)",
-        "Single spur-to-rack stage minimizes backlash",
-        "3.6x mechanical advantage vs direct kingpin drive (high torque & fine encoder resolution)",
-        "Exact left/right symmetry and -0.75 deg Ackermann accuracy at +-25 deg",
-        "Coaxial 24T:24T reversing gear + real 3-part articulated Cardan U-joint drives 2741 wheel CW on right turn"
-      ],
-      "cons": [
-        "Requires rigid linear slider guide rails and two frictionless pivot pins per link"
-      ],
+      "decorative_column": "Independent short 45-deg dashboard column (32192.dat + 32073.dat + 2741.dat); zero auxiliary gear train or U-joint",
+      "packaging_under_hood": "Clean monolithic 88013 + 6541 bearing spine on exact LEGO grid; zero interference",
       "selected": true
     }
   ]

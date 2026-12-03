@@ -1,5 +1,6 @@
 {
-  "milestone": "Integrated design \u2014 Detailed Integration",
+  "milestone": "V5 Milestone 3 \u2014 Mechanical Reconstruction & Product Refinement",
+  "front_styling_variant": "hybrid",
   "build_ready": false,
   "physical_assembly_validated": false,
   "physical_calibration_validated": false,
@@ -10,24 +11,24 @@
     "rear_track_mm": 208.0,
     "equivalent_steering_range_deg": 25.0,
     "motor_operating_deg": [
-      -92.79,
-      92.79
+      -92.22,
+      92.22
     ],
     "motor_hard_stop_deg": [
       -103.13,
       103.13
     ],
-    "hard_stop_equivalent_deg": 28.67,
-    "calibration_reserve_equivalent_deg": 3.67,
+    "hard_stop_equivalent_deg": 29.13,
+    "calibration_reserve_equivalent_deg": 4.13,
     "ackermann_at_plus_25deg_left_right_deg": [
-      21.57,
-      29.61
+      21.42,
+      29.88
     ],
     "ackermann_at_minus_25deg_left_right_deg": [
-      -29.61,
-      -21.57
+      -29.88,
+      -21.42
     ],
-    "ackermann_error_at_25deg_deg": -0.75,
+    "ackermann_error_at_25deg_deg": -0.19,
     "mechanical_advantage_at_neutral": 4.0,
     "nominal_turning_radius_mm": 481.0,
     "scrub_radius_mm": 20.0,
@@ -35,24 +36,50 @@
     "rear_bearing_span_mm": 24.0,
     "rear_wheel_overhang_mm": 16.0,
     "overall_bbox_width_height_length_mm": [
-      243.2,
-      231.0,
-      389.2
+      244.8,
+      229.8,
+      404.4
     ],
-    "total_cad_placements": 1936
+    "total_cad_placements": 1996
   },
   "standalone_steering_fixture": {
-    "fixture_placements": 105,
+    "fixture_placements": 172,
     "tested_poses": 33,
     "max_linkage_closure_error_mm": 0.0,
     "rack_z_drift_mm": 0.0,
-    "ujoint_yoke_vs_yoke_clashes": 0,
+    "pinion_to_rack_tooth_overlap_mm": 1.772,
+    "pinion_to_rack_positive_mesh_passed": true,
     "rack_vs_pinion_mesh_clashes": 0,
-    "ujoint_bend_deg": 44.33,
+    "neutral_interferences_all_tiers": 0,
+    "neutral_phys_components": 1,
+    "neutral_floating_parts": 0,
+    "dynamic_pose_interferences": {
+      "op_left_-25eq": {
+        "motor_deg": -92.22,
+        "interference_count": 0,
+        "interferences": []
+      },
+      "op_right_+25eq": {
+        "motor_deg": 92.22,
+        "interference_count": 0,
+        "interferences": []
+      },
+      "stop_left_-29eq": {
+        "motor_deg": -103.13,
+        "interference_count": 0,
+        "interferences": []
+      },
+      "stop_right_+29eq": {
+        "motor_deg": 103.13,
+        "interference_count": 0,
+        "interferences": []
+      }
+    },
+    "all_dynamic_poses_clear": true,
     "standalone_fixture_passed": true
   },
   "shaft_coaxiality_and_motor_mounts": {
-    "total_checks": 18,
+    "total_checks": 15,
     "all_coaxial_and_seated": true,
     "max_radial_error_mm": 0.0,
     "checks": [
@@ -76,91 +103,73 @@
       },
       {
         "axis": "steering_primary_Z",
-        "part": "steering lower 24T reversing gear",
+        "part": "steering shaft front collar",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "steering_primary_Z",
-        "part": "pinion front bearing beam",
+        "part": "steering shaft rear collar",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "steering_primary_Z",
-        "part": "pinion rear bearing beam",
+        "part": "pinion front bearing brick",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
-        "axis": "steering_upper_Z",
-        "part": "steering upper 24T reversing gear",
+        "axis": "steering_primary_Z",
+        "part": "pinion rear bearing brick",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
-        "axis": "steering_upper_Z",
-        "part": "steering upper reversing axle",
+        "axis": "decorative_steering_column_45deg",
+        "part": "column dashboard angle mount",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
-        "axis": "steering_upper_Z",
-        "part": "reversing upper bearing beam",
+        "axis": "decorative_steering_column_45deg",
+        "part": "steering column short axle 5M",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
-        "axis": "steering_upper_Z",
-        "part": "U-joint input yoke (horizontal Z)",
+        "axis": "decorative_steering_column_45deg",
+        "part": "steering column dash collar",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
-        "axis": "steering_column_inclined",
-        "part": "U-joint output yoke (inclined column)",
-        "radial_error_mm": 0.0,
-        "pass": true
-      },
-      {
-        "axis": "steering_column_inclined",
-        "part": "steering column axle 8M",
-        "radial_error_mm": 0.0,
-        "pass": true
-      },
-      {
-        "axis": "steering_column_inclined",
-        "part": "steering column dash bearing collar",
-        "radial_error_mm": 0.0,
-        "pass": true
-      },
-      {
-        "axis": "steering_column_inclined",
-        "part": "original 2741 steering wheel (functional)",
+        "axis": "decorative_steering_column_45deg",
+        "part": "original 2741 steering wheel",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "88013_mount_pinhole",
-        "part": "88013 mount pin -1/480",
+        "part": "88013 mount pin -1/490",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "88013_mount_pinhole",
-        "part": "88013 mount pin -1/620",
+        "part": "88013 mount pin -1/630",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "88013_mount_pinhole",
-        "part": "88013 mount pin 1/480",
+        "part": "88013 mount pin 1/490",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "88013_mount_pinhole",
-        "part": "88013 mount pin 1/620",
+        "part": "88013 mount pin 1/630",
         "radial_error_mm": 0.0,
         "pass": true
       }
@@ -171,6 +180,7 @@
     "limiting_part": "drive-left stock rear hubcap (plain CAD geometry)",
     "body_and_chassis_minimum_mm": 11.919,
     "body_and_chassis_limiting_part": "left lower kingpin bush",
+    "meets_10mm_nominal_clearance": true,
     "meets_10_45mm_clearance": true
   },
   "front_wheel_swept_clearance": {
@@ -178,7 +188,18 @@
     "operating_range_crossing_count": 0,
     "calibration_reserve_crossing_count": 0,
     "operating_crossings": [],
-    "calibration_crossings": []
+    "calibration_crossings": [],
+    "operating_min_distance_mm": 10.34,
+    "calibration_min_distance_mm": 8.24,
+    "recommended_margin_mm": 2.5,
+    "meets_recommended_margin": true,
+    "per_section_calibration_mm": {
+      "front-bumper-shoulders": 9.72,
+      "front-hood": 53.98,
+      "left-pod": 8.24,
+      "right-pod": 8.24,
+      "cockpit": 28.21
+    }
   },
   "wheel_hubcap_clearance": {
     "flush_front_rear_hubcaps_clear_of_rims_and_tyres": true,
@@ -188,10 +209,10 @@
     "rear_3_to_1_samples_per_side": 61,
     "rear_left_tooth_clashes": 0,
     "rear_right_tooth_clashes": 0,
-    "steering_8T_rack_samples": 19,
+    "steering_8T_rack_samples": 37,
     "steering_8T_rack_clashes": 0,
-    "steering_24T_reversing_samples": 19,
-    "steering_24T_reversing_clashes": 0,
+    "steering_8T_rack_radial_tooth_overlap_mm": 1.772,
+    "steering_8T_rack_positive_mesh_passed": true,
     "wheel_spin_samples_deg": [
       0.0,
       45.0,
@@ -201,15 +222,17 @@
     "wheel_spin_vs_bodywork_clashes": 0,
     "all_gears_and_wheels_clear": true
   },
-  "functional_steering_wheel": {
-    "architecture": "Horizontal 88013 -> 8T 10928 pinion + guided linear 3743 rack + dual articulated 7M tie rods; coaxial 24T:24T (3648b) reversing stage -> articulated 3-part Cardan U-joint (62520+62519+62520) -> dash bearing collar (6536) -> retained 2741 wheel",
-    "ujoint_articulated_3part_cardan": true,
-    "ujoint_bend_angle_deg": 44.33,
-    "ujoint_within_45deg_legal_limit": true,
-    "ujoint_yoke_vs_yoke_clashes": 0,
-    "wheel_rotation_at_plus_25deg_right_turn_deg": 93.9,
-    "wheel_rotation_at_minus_25deg_left_turn_deg": -93.9,
-    "cw_viewed_from_driver_on_right_turn": true
+  "steering_system_and_column": {
+    "powered_architecture": "Horizontal centerline 88013 (22169.dat, 4x genuine side pinholes at z=490/630) -> double-bearing 6541 pinion housing -> 10928 8T reinforced pinion -> right-side-up 3743 1x4 linear rack (exact 14.0 LDU LEGO Technic pitch, +1.772 mm positive radial tooth interlock, 0.000 mm Y/Z drift) -> captured 32523 slider channel with physical 32002/32123b hard stops -> dual symmetric 6M 32063 tie rods",
+    "decorative_column_architecture": "Simplified short 45-deg dashboard-integrated steering column (32192 angle connector pinned between flanking 6541 dashboard blocks + anti-rotation axle + short 5L 32073 axle + retained 2741 steering wheel); mechanically independent of powered steering per M3 Section 3.",
+    "decorative_steering_column_independent": true,
+    "pinion_to_rack_tooth_overlap_mm": 1.772,
+    "pinion_to_rack_positive_mesh_passed": true,
+    "motor_at_plus_25deg_right_turn_deg": 92.22,
+    "motor_at_minus_25deg_left_turn_deg": -92.22,
+    "symmetric_left_right_transfer": true,
+    "hard_stop_motor_deg": 103.13,
+    "hard_stop_equivalent_deg": 29.13
   },
   "electronics_clearance": {
     "electronics_vs_mario_count": 0,
@@ -342,7 +365,7 @@
       },
       {
         "name": "right PF lead",
-        "length_mm": 92.2,
+        "length_mm": 87.6,
         "min_bend_radius_mm": 4.0,
         "waypoints_ldu": [
           [
@@ -351,127 +374,127 @@
             138.2
           ],
           [
-            50.3,
-            -3.6,
-            156.2
+            49.6,
+            -3.5,
+            155.4
           ],
           [
-            51.2,
+            50.7,
             -3.9,
-            157.1
+            156.7
           ],
           [
-            52.0,
-            -4.3,
+            51.7,
+            -4.5,
             157.9
           ],
           [
-            52.8,
-            -4.8,
-            158.6
-          ],
-          [
-            53.6,
+            52.5,
             -5.4,
-            159.3
+            159.1
           ],
           [
-            69.1,
-            -19.4,
-            171.7
+            53.1,
+            -6.5,
+            160.2
           ],
           [
-            70.4,
-            -20.6,
+            58.9,
+            -19.6,
+            171.8
+          ],
+          [
+            59.4,
+            -20.7,
             173.0
           ],
           [
-            71.3,
+            59.7,
             -21.6,
-            174.5
+            174.3
           ],
           [
-            71.9,
-            -22.5,
-            176.3
+            59.9,
+            -22.3,
+            175.8
           ],
           [
-            72.2,
-            -23.1,
-            178.3
+            60.0,
+            -22.9,
+            177.3
           ],
           [
-            73.9,
-            -33.6,
-            218.5
+            60.0,
+            -33.7,
+            218.8
           ],
           [
-            74.0,
+            60.0,
             -33.8,
-            219.3
+            219.4
           ],
           [
-            73.9,
+            60.0,
             -33.9,
             220.0
           ],
           [
-            73.9,
+            60.0,
             -34.0,
-            220.8
+            220.6
           ],
           [
-            73.8,
+            60.0,
             -34.0,
-            221.5
+            221.3
           ],
           [
-            66.6,
+            60.0,
             -34.0,
             280.8
           ],
           [
-            66.1,
+            59.7,
             -34.0,
             283.2
           ],
           [
-            65.0,
+            58.9,
             -33.9,
-            285.3
+            285.4
           ],
           [
-            63.4,
+            57.5,
             -33.8,
-            287.1
+            287.4
           ],
           [
-            61.4,
+            55.7,
             -33.6,
-            288.5
+            289.0
           ],
           [
-            42.2,
-            -32.2,
-            298.8
+            42.6,
+            -32.3,
+            298.2
           ],
           [
-            41.1,
+            41.3,
             -32.1,
-            299.3
+            299.0
           ],
           [
             39.9,
             -32.0,
-            299.7
+            299.5
           ],
           [
-            38.7,
+            38.4,
             -32.0,
             299.9
           ],
           [
-            37.5,
+            36.8,
             -31.9,
             300.0
           ],
@@ -486,23 +509,23 @@
       },
       {
         "name": "steering PU lead",
-        "length_mm": 160.1,
+        "length_mm": 170.0,
         "min_bend_radius_mm": 4.0,
         "waypoints_ldu": [
           [
             0.0,
             -60.0,
-            620.0
+            630.0
           ],
           [
             0.0,
-            -12.5,
-            565.6
+            -12.6,
+            565.8
           ],
           [
             0.0,
-            -12.2,
-            565.3
+            -12.3,
+            565.4
           ],
           [
             0.0,
@@ -512,135 +535,160 @@
           [
             0.0,
             -11.8,
-            564.7
+            564.6
           ],
           [
             0.0,
             -11.6,
-            564.4
+            564.1
           ],
           [
             0.0,
-            2.1,
-            542.9
+            -1.1,
+            542.4
           ],
           [
-            0.1,
-            2.9,
-            541.5
+            0.0,
+            -0.7,
+            541.2
           ],
           [
-            0.3,
-            3.5,
-            539.9
+            0.2,
+            -0.3,
+            540.0
+          ],
+          [
+            0.4,
+            -0.1,
+            538.7
           ],
           [
             0.7,
-            3.9,
-            538.3
+            0.0,
+            537.4
           ],
           [
+            21.2,
+            0.0,
+            462.7
+          ],
+          [
+            21.6,
+            0.1,
+            461.4
+          ],
+          [
+            21.8,
+            0.3,
+            460.1
+          ],
+          [
+            22.0,
+            0.8,
+            458.8
+          ],
+          [
+            22.0,
             1.3,
-            4.0,
-            536.8
+            457.5
           ],
           [
-            27.3,
-            4.0,
-            471.8
+            22.0,
+            14.8,
+            432.2
           ],
           [
-            27.6,
-            4.0,
-            470.9
+            22.0,
+            15.3,
+            431.1
           ],
           [
-            27.8,
-            4.0,
-            470.0
+            22.0,
+            15.7,
+            429.9
           ],
           [
-            28.0,
-            4.0,
-            469.0
+            22.0,
+            15.9,
+            428.7
           ],
           [
-            28.0,
-            4.0,
-            468.1
+            22.0,
+            16.0,
+            427.5
           ],
           [
-            28.0,
-            4.0,
+            22.0,
+            16.0,
             378.0
           ],
           [
-            28.8,
-            4.0,
+            22.8,
+            16.0,
             374.2
           ],
           [
-            30.9,
-            4.0,
+            24.9,
+            16.0,
             370.9
           ],
           [
-            34.2,
-            4.0,
+            28.2,
+            16.0,
             368.8
           ],
           [
-            38.0,
-            4.0,
+            32.0,
+            16.0,
             368.0
           ],
           [
             56.0,
-            4.0,
+            16.0,
             368.0
           ],
           [
             59.8,
-            3.3,
+            15.3,
             367.8
           ],
           [
             63.1,
-            1.2,
-            367.1
+            13.2,
+            367.3
           ],
           [
             65.2,
-            -1.8,
-            366.0
+            10.0,
+            366.4
           ],
           [
             66.0,
-            -5.5,
-            364.8
+            6.3,
+            365.5
           ],
           [
             66.0,
-            -25.9,
-            357.8
+            -25.5,
+            357.2
           ],
           [
             65.4,
-            -29.1,
-            356.5
+            -28.9,
+            356.2
           ],
           [
-            63.7,
-            -31.8,
-            355.1
+            63.6,
+            -31.7,
+            354.9
           ],
           [
-            61.0,
+            60.9,
             -33.7,
             353.6
           ],
           [
-            57.8,
+            57.6,
             -34.5,
             352.4
           ],
@@ -675,7 +723,7 @@
             339.0
           ]
         ],
-        "segment_count": 36,
+        "segment_count": 41,
         "crossings": []
       }
     ],
@@ -730,16 +778,16 @@
       "Power button external fingertip actuator (Mario seated)": {
         "name": "Power button external fingertip actuator (Mario seated)",
         "min_ldu": [
-          -146.0,
-          -118.0,
-          246.0
+          -132.0,
+          -132.0,
+          248.0
         ],
         "max_ldu": [
-          -118.0,
-          -46.0,
-          274.0
+          -108.0,
+          -60.0,
+          272.0
         ],
-        "basis": "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-132,-40,260) in open cockpit-pod channel; zero Mario removal.",
+        "basis": "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-60,260) in open left cockpit pocket; zero Mario removal.",
         "as_assembled_obstructions": [],
         "after_removing_single_module_mario_and_seat_deck": [],
         "pass": true
@@ -765,9 +813,7 @@
           "Original step source 1382 (#1382)",
           "Original step source 1383 (#1383)",
           "Original step source 1384 (#1384)",
-          "cockpit lower seat deck",
-          "cockpit seat cover tile L",
-          "cockpit seat cover tile R"
+          "seat deck front lip"
         ],
         "after_removing_single_module_mario_and_seat_deck": [],
         "pass": true
@@ -793,9 +839,7 @@
           "Original step source 1936 (#1936)",
           "Original step source 1964 (#1964)",
           "Original step source 1967 (#1967)",
-          "cockpit lower seat deck",
-          "cockpit seat cover tile L",
-          "cockpit seat cover tile R"
+          "seat deck front lip"
         ],
         "after_removing_single_module_mario_and_seat_deck": [],
         "pass": true
@@ -807,23 +851,23 @@
     "physical_bends_length_and_strain_relief_tested": false
   },
   "donor_reconciliation_summary": {
-    "total_placements": 1936,
-    "unique_placement_names": 1936,
+    "total_placements": 1996,
+    "unique_placement_names": 1996,
     "section_counts": {
       "drive-left": 50,
       "drive-right": 50,
-      "technic-chassis": 52,
-      "hub-and-electronics": 31,
-      "front-frame": 52,
+      "technic-chassis": 62,
+      "hub-and-electronics": 39,
+      "front-frame": 115,
       "front-steering": 47,
-      "steering-wheel-linkage": 17,
-      "front-hood": 135,
-      "front-bumper-shoulders": 221,
-      "left-pod": 125,
-      "right-pod": 125,
-      "cockpit": 92,
-      "rear-engine": 115,
-      "exhaust-assemblies": 29,
+      "steering-wheel-linkage": 12,
+      "front-bumper-shoulders": 211,
+      "front-hood": 103,
+      "left-pod": 126,
+      "right-pod": 126,
+      "cockpit": 87,
+      "rear-engine": 143,
+      "exhaust-assemblies": 30,
       "mario-body": 436,
       "mario-head": 265,
       "mario-cap": 94
@@ -833,40 +877,42 @@
     "mario_explicit_donor_pieces": 795,
     "mario_all_reconciled": true,
     "counts_by_source": {
-      "donor_72037": 1454,
+      "donor_72037": 1461,
       "rc_electronics": 4,
-      "donor_72037_repurposed": 82,
-      "additional_lego": 396
+      "donor_72037_repurposed": 98,
+      "additional_lego": 433
     },
-    "donor_72037_total_used": 1536,
+    "donor_72037_total_used": 1559,
     "donor_72037_total_stock": 1972,
-    "donor_72037_unused_remaining": 436,
+    "donor_72037_unused_remaining": 413,
     "rc_electronics_items": {
       "t1190c01.dat": 2,
       "t1116c01.dat": 1,
       "22169.dat": 1
     },
     "includes_88013_steering_motor": true,
-    "additional_lego_pieces_total": 396,
-    "additional_lego_unique_lots": 136,
+    "additional_lego_pieces_total": 433,
+    "additional_lego_unique_lots": 151,
     "additional_lego_by_section": {
-      "drive-left": 18,
+      "drive-left": 16,
       "drive-right": 32,
-      "technic-chassis": 44,
-      "hub-and-electronics": 28,
-      "front-frame": 46,
-      "front-steering": 35,
-      "steering-wheel-linkage": 16,
-      "front-hood": 23,
-      "front-bumper-shoulders": 27,
-      "left-pod": 20,
-      "right-pod": 20,
-      "cockpit": 44,
-      "rear-engine": 43
+      "technic-chassis": 50,
+      "hub-and-electronics": 36,
+      "front-frame": 95,
+      "front-steering": 34,
+      "steering-wheel-linkage": 11,
+      "front-bumper-shoulders": 31,
+      "left-pod": 27,
+      "right-pod": 27,
+      "cockpit": 40,
+      "rear-engine": 33,
+      "exhaust-assemblies": 1
     }
   },
   "conversion_dependencies_summary": {
     "starting_from_assembled_original_72037": true,
+    "state_zero_stage1_fcl_clear": true,
+    "all_m3_installs_fcl_clear": true,
     "all_stage_prerequisites_satisfied": true,
     "all_service_lifts_unobstructed": true
   },

@@ -1,0 +1,40 @@
+procurement_stage,category,bricklink_id,ldraw_part,qty,color_requirement,color_name,bricklink_color_id,sections
+PROVISIONAL_M3,additional_cosmetic,89678,89678.dat,25,Exact visible color required,Black,11,cockpit; left-pod; rear-engine; right-pod
+PROVISIONAL_M3,additional_cosmetic,15068,15068.dat,13,Exact visible color required,Black,11,cockpit; rear-engine
+PROVISIONAL_M3,additional_cosmetic,15068,15068.dat,11,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,11477,11477.dat,10,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; rear-engine; right-pod
+PROVISIONAL_M3,additional_cosmetic,15068,15068.dat,10,Exact visible color required,White,1,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3022,3022.dat,9,Exact visible color required,Black,11,cockpit; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3005,3005.dat,8,Exact visible color required,Black,11,cockpit; steering-wheel-linkage
+PROVISIONAL_M3,additional_cosmetic,6541,6541.dat,7,Exact visible color required,Black,11,left-pod; right-pod; steering-wheel-linkage
+PROVISIONAL_M3,additional_cosmetic,3020,3020.dat,6,Exact visible color required,White,1,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3069b,3069b.dat,6,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3,additional_cosmetic,3034,3034.dat,5,Exact visible color required,Black,11,cockpit; rear-engine
+PROVISIONAL_M3,additional_cosmetic,11477,11477.dat,4,Exact visible color required,White,1,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,15068,15068.dat,4,Exact visible color required,Bright Blue,7,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3001,3001.dat,4,Exact visible color required,Bright Blue,7,left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3020,3020.dat,4,Exact visible color required,Bright Blue,7,front-bumper-shoulders; left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3021,3021.dat,3,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3,additional_cosmetic,11477,11477.dat,2,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3,additional_cosmetic,11477,11477.dat,2,Exact visible color required,Bright Blue,7,rear-engine
+PROVISIONAL_M3,additional_cosmetic,3001,3001.dat,2,Exact visible color required,White,1,left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3020,3020.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
+PROVISIONAL_M3,additional_cosmetic,3021,3021.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
+PROVISIONAL_M3,additional_cosmetic,3022,3022.dat,2,Exact visible color required,Bright Blue,7,front-bumper-shoulders
+PROVISIONAL_M3,additional_cosmetic,3022,3022.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
+PROVISIONAL_M3,additional_cosmetic,3024,3024.dat,2,Exact visible color required,Black,11,left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3024,3024.dat,2,Exact visible color required,Bright Blue,7,rear-engine
+PROVISIONAL_M3,additional_cosmetic,3031,3031.dat,2,Exact visible color required,Bright Red,5,left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3070b,3070b.dat,2,Exact visible color required,Medium Stone Grey,86,cockpit
+PROVISIONAL_M3,additional_cosmetic,3710,3710.dat,2,Exact visible color required,Dark Stone Grey,85,cockpit
+PROVISIONAL_M3,additional_cosmetic,3795,3795.dat,2,Exact visible color required,Bright Blue,7,left-pod; right-pod
+PROVISIONAL_M3,additional_cosmetic,3020,3020.dat,1,Exact visible color required,Black,11,rear-engine
+PROVISIONAL_M3,additional_cosmetic,3021,3021.dat,1,Exact visible color required,Dark Stone Grey,85,cockpit
+PROVISIONAL_M3,additional_cosmetic,3035,3035.dat,1,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3,additional_cosmetic,3069b,3069b.dat,1,Exact visible color required,White,1,rear-engine
+PROVISIONAL_M3,additional_cosmetic,32016,32016.dat,1,Exact visible color required,Black,11,exhaust-assemblies
+PROVISIONAL_M3,additional_cosmetic,32073,32073.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
+PROVISIONAL_M3,additional_cosmetic,32192,32192.dat,1,Exact visible color required,Dark Stone Grey,85,steering-wheel-linkage
+PROVISIONAL_M3,additional_cosmetic,3460,3460.dat,1,Exact visible color required,White,1,rear-engine
+PROVISIONAL_M3,additional_cosmetic,4265c,32123b.dat,1,Exact visible color required,Medium Stone Grey,86,steering-wheel-linkage
+PROVISIONAL_M3,additional_cosmetic,4519,4519.dat,1,Exact visible color required,Black,11,steering-wheel-linkage

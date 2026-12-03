@@ -56,7 +56,7 @@ fn router(
     let demo = Bytes::from(serde_json::to_vec(&DemoPayload {
         course: &course,
         result: &result,
-        planner_limit_options: PlannerLimitOptions::new(course.rig, result.physics.vehicle.gravity),
+        planner_limit_options: PlannerLimitOptions::new(course.rig, result.physics),
         floor: kart_sim::camera::floor_layout(&course.path, course.lane_width).ok(),
         camera_footprint: kart_sim::camera::Scene::new(&course, &course.path, None)
             .ok()

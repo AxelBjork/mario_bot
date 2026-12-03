@@ -67,7 +67,7 @@ The BuWizz 3.0 Pro status report documents a three-axis accelerometer and a nomi
 
 ### Planner
 
-`TrajectoryPlanner` searches forward along the closed course for a pure-pursuit checkpoint whose curvature respects the steering limit. The hardware-free simulator also gives it a declared obstacle-free recovery envelope. When normal pursuit cannot turn onto a downstream segment, it can stop and plan forward, reverse, and forward arcs with a verified rejoin. The shared planner requires explicit clearance before it can leave the lane. Actual hardware steering and reverse behavior still need bench measurements.
+`TrajectoryPlanner` searches forward along the closed course for a pure-pursuit checkpoint whose curvature respects the steering limit. The hardware-free simulator also gives it a declared obstacle-free recovery envelope. When normal pursuit cannot turn onto a downstream segment, the planner can slow while rolling, plan a reversing maneuver, and verify its rejoin. A blocked or misaligned start can still require a stop before planning. The shared planner requires explicit clearance before it can leave the lane. Actual hardware steering and reverse behavior still need bench measurements.
 
 ## Stop behavior
 
@@ -114,7 +114,7 @@ Physical assembly and driving remain pending. Start with both rear wheels raised
 
 ### Integrated design
 
-The integrated kart retains the 224 mm wheelbase and two independent 3:1 rear drives. The bodywork surrounds a horizontal 88013 and a proposed guided-rack steering system. The model includes all 795 Mario pieces and removable service modules. The 8T pinion falls at least 0.62 mm short of the rack teeth, and three modeled shaft supports have perpendicular bores. Those issues block steering acceptance. Physical assembly, calibration and driving remain open. [Integrated kart review](models/kart/review.md) · [Historical CAD and review tags](models/README.md)
+The V5 Milestone 3 integrated kart retains the 224 mm wheelbase, 184 mm front track, 208 mm rear track, 10.447 mm overall (11.919 mm body/chassis) nominal ground clearance, two independent 3:1 rear drives, and substantial original-derived bodywork including all 795 Mario pieces and removable service modules. The powered steering uses a horizontal 88013 driving a double-bearing 10928 8T pinion positively meshed (`+1.772 mm` radial tooth overlap) into a linearly guided 3743 rack with physical hard stops (±25.00° operating, ±29.13° hard stops) and a simplified independent 45° decorative dashboard steering column. The full read-only `N x N` BVH penetration and containment audit reports zero static interferences across all tiers (severe, moderate, grazing `<= 0.4 mm`, and containment), `26/26` bearing bore checks, `3/3` positive gear meshes, and 1 connected physical component (`0` floating parts). All CAD checks are digital only; physical bench assembly, steering calibration under load, cable routing fit, and floor driving remain open (`build_ready = false`). [Integrated kart review](models/kart/review.md) · [Draft conversion guide](models/kart/conversion-guide.md) · [Historical CAD and review tags](models/README.md)
 
 ## Open decisions
 
@@ -208,8 +208,14 @@ I_i-I_0\operatorname{sgn}(\omega_i) & |\omega_i|>10^{-7}\ \mathrm{rad/s},\\
 \operatorname{sgn}(I_i)\,[\,|I_i|-I_0\,]_+ & \text{otherwise},
 \end{cases}\\
 T_{w,i} &= \eta G K_t I_{i,\mathrm{eff}},\\
+F_0 &= \mu m g l_f/L, \qquad F_{y,r}=m|vr|l_f/L,\\
+F_{x,\max} &=
+\begin{cases}
+\sqrt{[F_0^2-F_{y,r}^2]_+} & pv<0\ \text{and motor force opposes motion},\\
+F_0 & \text{otherwise},
+\end{cases}\\
 F_{\mathrm{drive}} &=
-  \operatorname{sat}_{\mu m g l_f/L}\!\left(\frac{T_{w,L}+T_{w,R}}{R_w}\right),
+  \operatorname{sat}_{F_{x,\max}}\!\left(\frac{T_{w,L}+T_{w,R}}{R_w}\right),
 \qquad F_{\mathrm{roll}} = C_{\mathrm{rr}}mg,\\
 F_{\mathrm{net}} &=
 \begin{cases}
@@ -224,17 +230,17 @@ $$
 
 The plant integrates with RK4 at $\Delta t=1$ ms. It holds the duty slope fixed within each substep, using $d_k$ at the start of that substep. After integration it clamps the steering actuator, duty, and currents to their configured limits. A zero-speed guard prevents drag or residual current from reversing the kart. Commands update every 20 ms and are applied after an 80 ms transport delay. [Plant implementation](crates/sim/src/physics.rs)
 
-The prototype-derived demo uses a 1.25 kg estimated mass, 248 mm wheelbase, 208 mm rear track, 34.4 mm rear wheel radius, 3:1 reduction, 0.80 gear efficiency, `μ = 0.65`, and `C_rr = 0.025`. With the centre of gravity 128.7 mm behind the front axle, the static rear traction cap is 4.14 N and rolling resistance is 0.307 N.
+The prototype-derived demo uses a 1.25 kg estimated mass, 248 mm wheelbase, 208 mm rear track, 34.4 mm rear wheel radius, 3:1 reduction, 0.80 gear efficiency, `μ = 1.0` (assumed for rubber tires on a clean wood floor), and `C_rr = 0.025`. With the centre of gravity 128.7 mm behind the front axle, the static rear traction cap is 6.36 N and rolling resistance is 0.307 N.
 
-The supply is fixed at 12 V. Motor resistance is 2.258 Ω, back-EMF constant 0.0611 V·s/rad, torque constant 0.0839 N·m/A, and friction current 0.24 A. Each motor has a 20 ms current response time and a 1.2 A cap. The demo uses coast at neutral, a 34% PWM cap, and a 0.5 s ramp from zero to that cap.
+The supply is fixed at 12 V. Motor resistance is 2.258 Ω, back-EMF constant 0.0611 V·s/rad, torque constant 0.0839 N·m/A, and friction current 0.24 A. Each motor has a 20 ms current response time and a 1.2 A cap. The demo uses coast at neutral, a 75% PWM cap (1.58 m/s steady loaded speed, 1.59 m/s no-load), and a 0.5 s ramp from zero to that cap.
 
 The steering actuator uses a 120 ms time constant, a π rad/s rate limit, and zero backlash. The demo commands up to ±25° for a 0.532 m minimum rear-axle radius. The bench CAD gives mechanical stops at ±29.36° and a nominal ±22° command range. [Demo course](examples/demo-course.json) · [Physics defaults and tests](crates/sim/src/physics.rs)
 
 Bench-supplied no-load and stall measurements informed the motor constants. Mass and centre of gravity are estimates. Friction, gear efficiency, voltage under load, actuator response, and transport delay need validation on the built kart. The model assumes a level surface, a fixed supply, no lateral slip and static axle loads. The physical commissioning profile starts around ±15°, with ±30° a stretch target for the hardware.
 
-Telemetry derives lateral acceleration as $a_y/g=vr/g$. The telemetry warning threshold is 0.4 g. The demo planner uses its own 0.42 m/s² cornering target.
+Telemetry derives lateral acceleration as $a_y/g=vr/g$. Forward g is the signed change in longitudinal speed over a control tick divided by $g$. Negative forward g means the kart is decelerating in forward travel or accelerating in reverse. The motor table shows requested PWM, applied PWM at each rear motor, and signed winding current. The plant has no battery charge model. The lateral telemetry warning threshold is 0.4 g. The demo planner uses its own 2.943 m/s² (0.30 g) cornering target, with slider limits up to 0.60 g and the loaded profile's steady 75% PWM speed (1.58 m/s).
 
-The default 0.64 m lane follows a roughly 3.32 m × 1.60 m centerline with rounded ends and a shallow S-bend. Eight visible anchors define the sampled curve. At sharper corners the simulator declares a clear 1.25 m radius around the stopped rear axle for off-lane recovery. The planner stops between changes of travel direction and checks position and heading before returning to ordinary pursuit. This envelope assumes empty simulated space.
+The default 0.64 m lane follows a roughly 3.32 m × 1.60 m centerline with rounded ends and a shallow S-bend. Eight visible anchors define the sampled curve. For off-lane recovery the simulator declares a clear 1.25 m radius around the rear axle at maneuver planning time. The approach is also bounded in distance and time. The planner checks position and heading before returning to ordinary pursuit. This envelope assumes empty simulated space.
 
 Lap progress projects the rear axle onto an arc within reach of its actual movement. During a recovery it holds the last accepted station. A verified rejoin credits only the local signed course advance reachable from the distance actually driven. Command frames report pose, plant state and recovery status at the start of each control step. The final pose, plant state and elapsed time include the last applied command.
 
@@ -246,7 +252,7 @@ The HTTPS UI receives the bundled scenario and fallback trace in one response. E
 
 | Report section | What it measures |
 | --- | --- |
-| `plant` | Direct commands at the profile's own PWM and steering limits. Reports forward and reverse acceleration, steady speed, coast and brake stops including command delay, steering step response, full-lock circle tests, and inner and outer swept diameters. |
+| `plant` | Direct commands at the profile's own PWM and steering limits. Reports forward and reverse acceleration, steady speed, coast and brake stops including command delay, a curved braking comparison, steering step response, full-lock circle tests, and inner and outer swept diameters. |
 | `turns` | Standing start and stopped rejoin at shared poses. Compare forward-only Dubins paths with Reeds–Shepp paths that include reverse. Sample several feasible turn radii, reject paths that fail the rectangular footprint clearance check, and run up to 12 paths per class at four speed scales from the profile's no-load speed. |
 | `planner_lap` | A separate one-lap result using the current online planner and the supplied course's speed and cornering settings. |
 
@@ -258,18 +264,22 @@ These are comparisons of local turns with a bounded path and speed search. The p
 
 With the integrated kart profile, the bundled roomy 90° turn took 4.14 s forward-only and 6.16 s with reverse. The tight 90° fixture had a valid reversing run in 8.00 s with 102 mm of modeled footprint clearance. The forward-only search found no candidate that passed its geometry check there. The separate planner run on the integrated kart tight course took 15.68 s. These results use the profile's inherited 30% PWM cap and the default rectangular footprint.
 
+The `plant.curved_braking` trial starts each mode from the same simulated state at half steering. With the demo physics profile the kart starts at 1.576 m/s and 0.226 g lateral acceleration. It reaches 0.788 m/s in 0.42 s over 0.534 m on coast, in 0.24 s over 0.314 m with active neutral braking, and in 0.36 s over 0.474 m with a −75% PWM request. All times include the 80 ms transport delay. Active neutral braking applies zero motor voltage as soon as the command takes effect. Opposing PWM uses the configured duty ramp and shares the estimated rear grip with lateral force. The benchmark ends each trial at the target speed. The normal forward corner controller keeps its existing behavior until the actual hub modes and braking distances can be measured.
+
 ## Synthetic camera trials
 
 The browser steps the Rust simulator plant from visual poses. A fixed pinhole camera projects floor and kart tags into 960 × 720 image coordinates every 100 ms of simulated time. The editor accepts front-facing tags whose four corners are 3 px inside the frame and whose shortest edge is at least 12 px. The shared pose fit estimates the camera from floor corners, then intersects kart-corner rays at their mounting heights and fits a level rear-axle pose. The controller estimates speed and yaw rate from successive detections. Ground truth generates observations and scores the run.
 
 A trial starts from rest at the start line or at the rear-axle pose selected on the timeline. It drives one lap within the simulation budget and uses the same simulated three-point recovery envelope as the fast simulator. At 250 ms without a fresh pose, it latches a neutral command and measures the remaining travel with the configured actuator delay and neutral mode. The timeline marks that event.
 
-During simulated recovery, steering starts setting up for the next leg once the neutral command has taken effect and estimated speed is below 0.06 m/s. The next drive command waits for the 320 ms steering dwell and 60 ms continuously below the 0.022 m/s direction-change threshold. The mirrored sharp-corner fixtures measured 600–680 ms pauses between drive commands of opposite sign.
+At a sharp corner, recovery can use the rolling approach as its first forward leg. The planner estimates the distance to the zero-speed crossing from a table generated by the current plant profile, including delay, duty ramp, and motor current response. It requests opposite drive before reaching the planned reversal point. Steering begins moving toward the next leg as speed falls. The command keeps its sign through the crossing until fresh motion confirms the new direction. The final forward leg checks the rejoin while rolling, then returns to normal pursuit with gradual acceleration.
+
+The 0.42 m lane sharp-rectangle tests used both mirrored directions at the default settings (1.50 m/s and 0.30 g) and the slider maxima (1.58 m/s and 0.60 g). Each lap completed four rolling rejoins and eight reversals. The native median time within ±0.02 m/s per reversal fell from 370–380 ms to 60 ms across those fixtures. The projected-camera median was 80 ms at both settings. Both paths issued adjacent opposite-sign PWM requests without a neutral command. The speed graph marks the request tick. The plant still takes time to change direction, and the camera trial still latches neutral after a tracking timeout. Steering, grip, and braking response require measurement on the built kart. [Projected-camera regression](scripts/smoke-camera.mjs)
 
 The fixed overhead planner draws the four ground intersections of the camera frustum, highlights the currently visible floor tags, and shows the latest accepted pose. The six floor tags sit outside the default lane, including their white borders. They and the camera remain fixed when the track is edited.
 
 Automated tests rasterize AprilTag pixels and run the actual detector. They also cover delayed and missing observations and detailed footprint clearance. The projected corner model assumes known intrinsics and mounting geometry, a planar floor, and ideal observations inside its visibility envelope. Phone processing times, motion blur, handheld camera handoffs, and physical stopping distances require separate tests.
 
-The demo limits PWM to 34% and requests up to 0.60 m/s. Its 0.42 m/s² lateral acceleration target is a planner setting. Courses without `corner_accel_mps2` use the original 0.22 m/s² target. On the fixed-camera demo, projected feedback completed a 15.46 s simulated lap with a 3.1 cm modeled clearance bound and no recovery maneuvers. The lowest target was 0.37 m/s. This tuning is simulation evidence for hardware commissioning.
+The demo limits PWM to 75% (1.58 m/s steady speed) and requests up to 1.50 m/s by default. Its 2.943 m/s² (0.30 g) lateral acceleration target is a planner setting; slider limits extend to 1.58 m/s and 0.60 g. Courses without `corner_accel_mps2` use the original 0.22 m/s² target. On the fixed-camera demo, projected feedback completed a 6.50 s simulated lap (6.52 s with rendered AprilTag pixels and a 2.7 cm modeled clearance bound) with no recovery maneuvers; full-pace 1.58 m/s and 0.60 g completed in 5.68 s projected (5.62 s fast preview). This tuning is simulation evidence for hardware evaluation and still requires physical validation on the built kart.
 
-On the development host, the warmed Node/WASM smoke test took 1.53 s for the rendered-pixel lap and 472 ms for projected corners with the same footprint scoring. The editor configuration took 51 ms with that scoring reserved for tests. These timings exclude worker startup.
+On the development host, the warmed Node/WASM smoke test took 629 ms for the rendered-pixel lap and 194 ms for projected corners with the same footprint scoring. The editor configuration took 22 ms with that scoring reserved for tests. These timings exclude worker startup.

@@ -1,6 +1,6 @@
 //! A pinhole camera fixture and a vision-only driver for the simulator plant.
 use super::{
-    actuation_for_target, run_limits, CommandFrame, CourseProgress, Plant, PoseSeed, RunLimits,
+    actuation_for_motion, run_limits, CommandFrame, CourseProgress, Plant, PoseSeed, RunLimits,
     RunStatus, SimulationCourse, SimulationMetrics, SimulationResult, Target, DETECTION_PERIOD_MS,
     SIMULATED_RECOVERY_ENVELOPE_M,
 };
@@ -371,7 +371,8 @@ impl Trial {
             plant: Plant::new(physics, start),
             planner: TrajectoryPlanner::default()
                 .with_command_delay_s(physics.simulation.command_delay_s)
-                .with_simulated_recovery(SIMULATED_RECOVERY_ENVELOPE_M),
+                .with_simulated_recovery(SIMULATED_RECOVERY_ENVELOPE_M)
+                .with_recovery_distances(crate::physics::recovery_distances(physics)),
             progress: CourseProgress::new(limits.initial_station, limits.perimeter),
             commands: Vec::with_capacity(limits.expected_ticks),
             cross_track: limits.initial_error,
@@ -481,10 +482,11 @@ impl Trial {
             .then(|| self.visual.estimate(now))
             .flatten();
         let command = estimated_pose.map_or(STOP, |pose| {
-            self.planner.command(
+            self.planner.command_with_observed_motion(
                 self.course.track(),
                 pose,
                 Some(self.visual.speed_mps()),
+                self.visual.observed_motion_mps(now),
                 now,
             )
         });
@@ -498,6 +500,8 @@ impl Trial {
                 station_m,
             );
         }
+        let actuation =
+            actuation_for_motion(physics, command, self.visual.speed_mps(), recovery_active);
         self.commands.push(CommandFrame {
             at_ms: now,
             actual_pose,
@@ -506,16 +510,13 @@ impl Trial {
             detection_pose: accepted.map(|measurement| measurement.pose),
             detection_captured_ms: accepted.map(|measurement| measurement.at_ms),
             command,
+            requested_pwm: actuation.pwm,
             cross_track_error_m: self.cross_track,
             recovery_active,
             plant: self.plant.sample(),
         });
         let previous_distance = self.plant.distance_m;
-        self.plant.advance(actuation_for_target(
-            physics,
-            command,
-            self.visual.speed_mps(),
-        ));
+        self.plant.advance(actuation);
         let pose = self.plant.pose();
         let next = self.plant.sample();
         if ![

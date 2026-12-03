@@ -1,14 +1,17 @@
 use crate::{control::Target, DriveModel, Pixel, Pose, Track};
 
 mod maneuver;
-use maneuver::{follow_arc, Maneuver, Step as RecoveryStep};
+use maneuver::{follow_arc, Maneuver, Motion, Step as RecoveryStep};
 
 const MIN_SHIFT_SPEED_MPS: f64 = 0.025;
 const SHIFT_STOP_HOLD_MS: f64 = 180.0;
 const FORWARD_BLOCK_HOLD_MS: f64 = 240.0;
 const FORWARD_CLEAR_HOLD_MS: f64 = 180.0;
-const APPROACH_DECEL_MPS2: f64 = 0.48;
+const APPROACH_DECEL_MPS2: f64 = 1.0;
 const DEFAULT_COMMAND_DELAY_S: f64 = 0.08;
+const STEERING_LEAD_S: f64 = 0.06;
+const REJOIN_START_SPEED_MPS: f64 = 0.30;
+const REJOIN_ACCEL_MPS2: f64 = 1.0;
 
 const STOP: Target = Target {
     speed: 0.0,
@@ -24,6 +27,10 @@ enum Phase {
         stationary_since_ms: Option<f64>,
         forward_since_ms: Option<f64>,
     },
+    ApproachingRecovery {
+        origin: Pose,
+        since_ms: f64,
+    },
     Recovery(Maneuver),
     Blocked,
 }
@@ -35,10 +42,29 @@ pub struct TrajectoryPlanner {
     station: Option<f64>,
     phase: Phase,
     last_time_ms: Option<f64>,
+    estimated_curvature: f64,
     last_recovery_station: Option<f64>,
     rejoined_station: Option<f64>,
+    recovery_exit_station: Option<f64>,
     command_delay_s: f64,
     simulated_clearance_m: Option<f64>,
+    recovery_distances: Option<RecoveryDistances>,
+}
+
+/// Sampled distance travelled before opposing drive brings the vehicle to rest.
+pub struct RecoveryDistances {
+    pub speed_step_mps: f64,
+    pub reversal_m: [f64; 21],
+}
+
+impl RecoveryDistances {
+    fn at_speed(&self, speed: f64) -> f64 {
+        let samples = &self.reversal_m;
+        let bin = (speed.abs() / self.speed_step_mps).clamp(0.0, (samples.len() - 1) as f64);
+        let i = bin.floor() as usize;
+        let next = samples[(i + 1).min(samples.len() - 1)];
+        samples[i] + (next - samples[i]) * bin.fract()
+    }
 }
 
 impl Default for TrajectoryPlanner {
@@ -48,10 +74,13 @@ impl Default for TrajectoryPlanner {
             station: None,
             phase: Phase::Forward,
             last_time_ms: None,
+            estimated_curvature: 0.0,
             last_recovery_station: None,
             rejoined_station: None,
+            recovery_exit_station: None,
             command_delay_s: DEFAULT_COMMAND_DELAY_S,
             simulated_clearance_m: None,
+            recovery_distances: None,
         }
     }
 }
@@ -66,7 +95,7 @@ impl TrajectoryPlanner {
     }
 
     /// Enable off-lane recovery inside a declared obstacle-free simulation disk.
-    /// The disk is centred on the stopped vehicle's rear axle. The default
+    /// The disk is centred on the rear axle when planning the maneuver. The default
     /// planner assumes no such clearance.
     pub fn with_simulated_recovery(mut self, clearance_radius_m: f64) -> Self {
         self.simulated_clearance_m = (0.25..=3.0)
@@ -75,11 +104,31 @@ impl TrajectoryPlanner {
         self
     }
 
-    /// True from the first blocked stop through the complete maneuver.
+    pub fn with_recovery_distances(mut self, distances: RecoveryDistances) -> Self {
+        if distances.speed_step_mps.is_finite()
+            && distances.speed_step_mps > 0.0
+            && distances
+                .reversal_m
+                .iter()
+                .all(|distance| distance.is_finite() && *distance >= 0.0)
+        {
+            self.recovery_distances = Some(distances);
+        }
+        self
+    }
+
+    fn reversal_distance(&self, speed: f64) -> f64 {
+        self.recovery_distances.as_ref().map_or_else(
+            || speed.abs() * self.command_delay_s + speed * speed / 2.0,
+            |table| table.at_speed(speed),
+        )
+    }
+
+    /// True while preparing or executing a recovery maneuver.
     pub fn recovering(&self) -> bool {
         matches!(
             self.phase,
-            Phase::CheckingRecovery { .. } | Phase::Recovery(_)
+            Phase::CheckingRecovery { .. } | Phase::ApproachingRecovery { .. } | Phase::Recovery(_)
         )
     }
 
@@ -93,6 +142,19 @@ impl TrajectoryPlanner {
         course: Track<'_>,
         pose: Pose,
         measured_speed_mps: Option<f64>,
+        now_ms: f64,
+    ) -> Target {
+        self.command_with_observed_motion(course, pose, measured_speed_mps, None, now_ms)
+    }
+
+    /// When available, use fresh pose displacement for the reversal check.
+    /// The signed, smoothed speed continues to guide tracking and braking.
+    pub fn command_with_observed_motion(
+        &mut self,
+        course: Track<'_>,
+        pose: Pose,
+        measured_speed_mps: Option<f64>,
+        observed_motion_mps: Option<f64>,
         now_ms: f64,
     ) -> Target {
         if ![pose.x, pose.y, pose.yaw, now_ms]
@@ -117,26 +179,50 @@ impl TrajectoryPlanner {
             self.phase = Phase::Forward;
             self.last_recovery_station = None;
             self.rejoined_station = None;
+            self.recovery_exit_station = None;
+            self.estimated_curvature = 0.0;
         }
         let Some(path) = self.path.as_ref() else {
             return STOP;
         };
 
+        let reversal_distance = self.reversal_distance(speed);
+        let motion = measured.map(|speed| Motion {
+            signed_speed_mps: speed,
+            observed_speed_mps: observed_motion_mps
+                .filter(|value| value.is_finite() && *value >= 0.0)
+                .unwrap_or_else(|| speed.abs()),
+        });
         if let Phase::Recovery(maneuver) = &mut self.phase {
-            match maneuver.command(path, course, pose, measured, self.command_delay_s, now_ms) {
+            match maneuver.command(
+                path,
+                course,
+                pose,
+                motion,
+                self.command_delay_s,
+                reversal_distance,
+                now_ms,
+            ) {
                 RecoveryStep::Moving(command) => return command,
                 RecoveryStep::Rejoined(projection) => {
                     self.station = Some(projection.station);
                     self.rejoined_station = Some(projection.station);
+                    self.recovery_exit_station = Some(projection.station);
+                    self.estimated_curvature = 0.0;
                     self.phase = Phase::Forward;
                     return forward_target(
                         path,
                         course,
                         pose,
                         projection,
+                        speed.max(0.0),
                         0.0,
                         self.command_delay_s,
                     )
+                    .map(|mut command| {
+                        command.speed = command.speed.min(REJOIN_START_SPEED_MPS);
+                        command
+                    })
                     .unwrap_or(STOP);
                 }
                 RecoveryStep::Blocked => self.phase = Phase::Blocked,
@@ -154,14 +240,55 @@ impl TrajectoryPlanner {
         let forward = if unturnable_corner {
             None
         } else {
-            forward_target(path, course, pose, projection, speed, self.command_delay_s)
+            forward_target(
+                path,
+                course,
+                pose,
+                projection,
+                speed,
+                self.estimated_curvature,
+                self.command_delay_s,
+            )
         };
         let (blocked_since_ms, previous_stop, previous_forward) = match self.phase {
             Phase::Forward => {
-                if let Some(target) = forward {
+                if let Some(mut target) = forward {
+                    if let Some(exit) = self.recovery_exit_station {
+                        let travelled = (projection.station - exit).max(0.0);
+                        let pace = (REJOIN_START_SPEED_MPS.powi(2)
+                            + 2.0 * REJOIN_ACCEL_MPS2 * travelled)
+                            .sqrt();
+                        if pace < course.drive.speed {
+                            target.speed = target.speed.min(pace);
+                        } else {
+                            self.recovery_exit_station = None;
+                        }
+                    }
+                    let commanded = target.steering.tan() / course.drive.wheelbase;
+                    let alpha = (dt_s / (self.command_delay_s + 0.12)).clamp(0.0, 1.0);
+                    self.estimated_curvature += alpha * (commanded - self.estimated_curvature);
                     return target;
                 }
+                if (unturnable_corner
+                    || path.sharp_corner_near(projection.station, course.drive.lookahead))
+                    && self.simulated_clearance_m.is_some()
+                    && motion.is_some_and(|motion| motion.signed_speed_mps > MIN_SHIFT_SPEED_MPS)
+                    && self
+                        .last_recovery_station
+                        .is_none_or(|last| projection.station - last >= 0.26)
+                {
+                    self.phase = Phase::ApproachingRecovery {
+                        origin: pose,
+                        since_ms: now_ms,
+                    };
+                    return self.approach_recovery(course, pose, projection, motion, now_ms);
+                }
+                self.estimated_curvature = 0.0;
+                self.recovery_exit_station = None;
                 (now_ms, None, None)
+            }
+            Phase::ApproachingRecovery { .. } => {
+                return self.approach_recovery(course, pose, projection, motion, now_ms);
             }
             Phase::CheckingRecovery {
                 blocked_since_ms,
@@ -203,6 +330,8 @@ impl TrajectoryPlanner {
                 radius,
                 unturnable_corner || sharp_turn,
                 now_ms,
+                None,
+                false,
             ) {
                 Some(maneuver) => Phase::Recovery(maneuver),
                 None => Phase::Blocked,
@@ -216,6 +345,77 @@ impl TrajectoryPlanner {
         }
         STOP
     }
+
+    fn approach_recovery(
+        &mut self,
+        course: Track<'_>,
+        pose: Pose,
+        projection: Projection,
+        motion: Option<Motion>,
+        now_ms: f64,
+    ) -> Target {
+        let Phase::ApproachingRecovery { origin, since_ms } = self.phase else {
+            return STOP;
+        };
+        let Some(motion) = motion else {
+            self.phase = Phase::Blocked;
+            return STOP;
+        };
+        let radius = self.simulated_clearance_m.expect("recovery clearance");
+        let allowance = radius - course.drive.wheelbase - course.drive.kart_width * 0.5;
+        if (pose.x - origin.x).hypot(pose.y - origin.y) > allowance * 0.65
+            || now_ms - since_ms > 3000.0
+        {
+            self.phase = Phase::Blocked;
+            return STOP;
+        }
+        if motion.signed_speed_mps <= 0.36 {
+            let path = self.path.as_ref().expect("validated path");
+            let braking_distance = self.reversal_distance(motion.signed_speed_mps);
+            let reverse_lead =
+                (motion.signed_speed_mps > MIN_SHIFT_SPEED_MPS).then_some((braking_distance, 0.0));
+            let reverse_first = Maneuver::plan(
+                path,
+                course.drive,
+                pose,
+                projection.station,
+                radius,
+                true,
+                now_ms,
+                reverse_lead,
+                true,
+            );
+            let route = reverse_first.or_else(|| {
+                Maneuver::plan(
+                    path,
+                    course.drive,
+                    pose,
+                    projection.station,
+                    radius,
+                    true,
+                    now_ms,
+                    None,
+                    false,
+                )
+            });
+            if let Some(mut maneuver) = route {
+                if let RecoveryStep::Moving(command) = maneuver.command(
+                    path,
+                    course,
+                    pose,
+                    Some(motion),
+                    self.command_delay_s,
+                    braking_distance,
+                    now_ms,
+                ) {
+                    self.last_recovery_station = Some(projection.station);
+                    self.phase = Phase::Recovery(maneuver);
+                    return command;
+                }
+            }
+        }
+        target(course.drive, 0.22_f64.min(course.drive.speed), 0.0)
+    }
 }
 
 /// Compute a forward-only command from a fresh projection onto the course.
@@ -227,6 +427,7 @@ pub fn follow(course: Track<'_>, pose: Pose) -> Option<Target> {
         course,
         pose,
         projection,
+        0.0,
         0.0,
         DEFAULT_COMMAND_DELAY_S,
     )
@@ -261,10 +462,25 @@ fn forward_target(
     pose: Pose,
     projection: Projection,
     speed: f64,
+    last_curvature: f64,
     command_delay_s: f64,
 ) -> Option<Target> {
-    let lookahead = course.drive.lookahead + 0.24 * speed;
-    let curvature = pursuit(path, course, pose, projection, lookahead)?;
+    let clearance = (course.lane_width - course.drive.kart_width) / 2.0;
+    if projection.error > clearance {
+        return None;
+    }
+    let lookahead = course.drive.lookahead + (0.14 * speed).min(0.18);
+    let lead_distance = speed * (command_delay_s + STEERING_LEAD_S);
+    let (steer_pose, steer_projection) = if lead_distance > 1e-4 {
+        let predicted = follow_arc(pose, lead_distance, last_curvature);
+        path.project(predicted, Some(projection.station), lead_distance)
+            .filter(|proj| proj.error <= clearance)
+            .map_or((pose, projection), |proj| (predicted, proj))
+    } else {
+        (pose, projection)
+    };
+    let curvature = pursuit(path, course, steer_pose, steer_projection, lookahead)
+        .or_else(|| pursuit(path, course, pose, projection, lookahead))?;
     let preview = (lookahead * 1.5).max(speed * 0.9).min(path.length / 4.0);
     let curvature_window = (course.drive.wheelbase * 0.75)
         .clamp(0.09, 0.20)
@@ -589,6 +805,7 @@ mod tests {
             entering_pose,
             path.project(entering_pose, None, 0.0).unwrap(),
             course.drive.speed,
+            0.0,
             DEFAULT_COMMAND_DELAY_S,
         )
         .unwrap();

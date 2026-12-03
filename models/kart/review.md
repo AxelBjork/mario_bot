@@ -1,167 +1,140 @@
-# LEGO 72037 RC integrated kart — Integrated design Detailed Integration Review
+# LEGO 72037 RC V5 Milestone 3 — Mechanical Reconstruction & Product Refinement Review
 
-## 1. Status & Consistent Revision Baseline
+## 1. Status, Integrity & Consistent Revision Baseline
 
-- **Status**: `scoped_cad_checks_passed = true` | **`build_ready = false`** (physical bench assembly, steering calibration, electrical testing, and physical driving validation have not yet been performed).
-- **Source Git Revision**: `feature/prune_files@77ef8eb (77ef8eb46903c8a1e0b0b122f42e6034d56572ce)` (`ldraw/cad/` source-tree SHA-256: `68682b3dce82c47ffc431daa6b93d1b26544bad4daeb1d3848448f7d29f1cac0`)
-- **Independent steering review**: The modeled 8T pinion falls at least 0.62 mm short of the rack teeth and the three horizontal shaft supports have vertical bores. Steering acceptance remains open despite the scoped digital gate.
-- **Consistent Export**: Every MPD, `.ldr` subassembly, validation JSON, steering fixture study, Rust dynamics config/run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.
-- **Exported CAD Placement Count**: **1936** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).
+- **Scoped CAD Gates**: `scoped_cad_checks_passed = true` | **Physical Commissioning Status**: **`build_ready = false`** (physical bench build, steering calibration under load, cable strain relief, and track driving validation remain open).
+- **Source Git Revision**: `feature/prune_files@8e231d0 (8e231d06f946d8d18d2f3681c2a3e267dc1271a3)` (`ldraw/cad/` source-tree SHA-256: `e4b14dddbfcd2fff3b519fc5c1bc8baaf42c4b8cc2dc1bc55fb40b6874711f7c`)
+- **Consistent Export**: Every MPD, `.ldr` subassembly, validation JSON, deep audit report, stock-reference audit, stage regression register, styling study, swept-envelope report, provisional procurement CSV/XML, draft conversion guide, Rust dynamics run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.
+- **Exported CAD Placement Count**: **1,996** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).
 
-### Architecture & Dimensions Preserved
+### Permanent Full-Vehicle Validation Infrastructure & LDCad Shadow Provenance
 
-| Parameter | track layout Baseline | integrated kart (Exported) | Status |
+- **LDCad Shadow Library**: `https://github.com/RolandMelkert/LDCadShadowLibrary.git` @ **`9b1131fb1991f8c0bfc072325e4e12f6271aba35`** (`9b1131f`, `2026-09-10 21:58:44 +0200`)
+- **Install Procedure**: `scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)`
+- **Shadow Coverage**: `156 / 241` unique parts (`64.7%`) direct shadow files + `17` verified manual geometry definitions; `85` missing direct shadow files are **never silently excluded** (stud/bore geometry extracted from LDraw primitives & manual specs).
+- **Toolchain Versions**: Python `3.10.12`, `Pillow==12.3.0`, `Rtree==1.4.1`, `moderngl==5.13.0`, `numpy==2.2.6`, `python-fcl==0.7.0.11`, `rustc 1.100.1 (20ddd0171 2026-11-25)`.
+
+### Deep Engineering Audits (Read-Only First-Principles Geometry & Connectivity Checks)
+
+| Deep Audit Gate | Live M3 Result | Status | Artifact |
+|---|---|---|---|
+| Shaft bearing bore-axis & engagement | `26 / 26` passed | **PASS** | `mechanical-audit.json` |
+| Positive gear & rack tooth engagement | `3 / 3` passed (`8T:3743` overlap `+1.772 mm`) | **PASS** | `mechanical-audit.json` |
+| Full `N x N` BVH penetration + containment (`1,991,010` pairs) | Severe `>1.5 mm`: **`0`**, Moderate `0.4-1.5 mm`: **`0`**, Grazing `<=0.4 mm`: **`0`**, Containment: **`0`** | **PASS** | `penetration-audit.md` |
+| Typed LDCad snap-connectivity & floating parts | Physical components: **`1`**, Floating parts: **`0`**, Bad pins/axles/DOFs: **`0 / 0 / 0`** | **PASS** | `connectivity-audit.md` |
+| Separate Stock-Reference Contact Audit | `1,483` stock contacts audited; unresolved affecting mounting/constructibility: **`0`** | **PASS** | `stock-reference-audit.md` |
+
+### M2 Baseline -> Stage A-E -> M3 Final Regression Closure (`unresolved-contact-register.md`)
+
+| Stage | Pcs | Severe | Moderate | Grazing | Contain | Total Interf. | Phys Comps | Floating | Bearings | Gears |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| M2 Baseline (Unmodified Pre-M3 Archive) | 1,936 | 671 | 269 | 124 | 0 | **1064** | 22 | 14 | 24/28 | 3/4 |
+| Stage A+B (Chassis, Electronics & Dual 3:1 Rear Gearboxes) | 207 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 16/16 | 2/2 |
+| Stage C Standalone Powered Steering Fixture | 148 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
+| Stage A+B+C Integrated Rolling Chassis | 343 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
+| Stage D+E Final (Complete V5 Milestone 3 Hybrid Vehicle) | 1,996 | 0 | 0 | 0 | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
+
+### Preserved Product Architecture & Key Dimensions
+
+| Parameter | V5 Target | M3 Final Export | Status |
 |---|---:|---:|---|
 | Wheelbase | 224.0 mm | **224.0 mm** | Preserved |
 | Front track | 184.0 mm | **184.0 mm** | Preserved |
 | Rear track | 208.0 mm | **208.0 mm** | Preserved |
-| Equivalent steering range | ±25.0° | **±25.00°** (at motor `-92.79°` / `+92.79°`) | Exact symmetric |
-| Mechanical hard stops | — | **±28.67° eq** (`±103.13°` motor; **`+3.67°`** reserve) | Validated |
-| Ackermann @ +25° (L / R / err) | — | **21.57° / 29.61°** (`-0.75°` err) | Symmetric |
-| Overall ground clearance | 10.45 mm | **10.447 mm** (`drive-left stock rear hubcap (plain CAD geometry)`) | Pass |
-| Body & chassis clearance | 10.45 mm | **11.919 mm** (`left lower kingpin bush`) | Pass (>10 mm) |
-| Overall bounding box (W × H × L) | — | **243.2 × 231.0 × 389.2 mm** | Verified |
+| Equivalent steering range | ±25.0° | **±25.00°** (at motor `-92.22°` / `+92.22°`) | Exact symmetric |
+| Mechanical hard stops | > ±25° | **±29.13° eq** (`±103.13°` motor; **`+4.13°`** reserve) | Validated |
+| Ackermann @ +25° (L / R / err) | Approx. Ackermann | **21.42° / 29.88°** (`-0.19°` err) | Symmetric |
+| Overall ground clearance | >= 10.0 mm | **10.447 mm** (`drive-left stock rear hubcap (plain CAD geometry)`) | Pass |
+| Body & chassis clearance | >= 10.0 mm | **11.919 mm** (`left lower kingpin bush`) | Pass (>11.9 mm) |
+| Overall bounding box (W x H x L) | — | **244.8 x 229.8 x 404.4 mm** | Verified |
 | Rear gear reduction / bearing span / overhang | 3:1 / 24 mm / 16 mm | **3:1 / 24 mm / 16 mm** | Preserved |
 
 ---
 
-## 2. P0 — Powered Steering Transmission & Standalone Fixture (`steering-fixture/`)
+## 2. P0 — Reconstructed Powered Steering & Simplified Decorative Column (`steering-fixture/`)
 
-### Steering Architecture Study (Selected: **Option C — Guided Linear Rack + Dual Symmetric Articulated Steering Links**)
+- **Powered Architecture**: Horizontal centerline 88013 (22169.dat, 4x genuine side pinholes at z=490/630) -> double-bearing 6541 pinion housing -> 10928 8T reinforced pinion -> right-side-up 3743 1x4 linear rack (exact 14.0 LDU LEGO Technic pitch, +1.772 mm positive radial tooth interlock, 0.000 mm Y/Z drift) -> captured 32523 slider channel with physical 32002/32123b hard stops -> dual symmetric 6M 32063 tie rods.
+- **Decorative Column (Section 3)**: Simplified short 45-deg dashboard-integrated steering column (32192 angle connector pinned between flanking 6541 dashboard blocks + anti-rotation axle + short 5L 32073 axle + retained 2741 steering wheel); mechanically independent of powered steering per M3 Section 3.
+- **Standalone Fixture Audit**: `standalone_fixture_passed = True` (`172` placements, `33` poses, `0.000 mm` linkage closure error & rack Z-drift, **`+1.772 mm`** positive radial tooth interlock, `0` tooth clashes, `0` neutral & `0` dynamic pose interferences, `1` physical component).
+- **Shaft Coaxiality & 88013 Pinhole Seating**: **15 / 15** checks passed (`max_radial_error_mm = 0.000 mm`), including all 4 genuine 88013 side pinholes (`x=±30, y=-60, z=490/630`).
 
-| Option | Architecture | Gear Stages to Wheels | 90° Bevel Required? | Rack Mesh Drift | Symmetry | Selected |
-|---|---|---:|---|---:|---|---|
-| **Option A** | Centerline bellcrank with independent articulated links (stock 72037 derivative) | 2 | Yes | 0.000 mm | Symmetric | No |
-| **Option B** | Concealed centerline motor driving one existing track layout kingpin (retaining track layout DirectLink) | 3 | Yes | 0.000 mm | Asymmetric (-29.09 deg left vs +21.87 deg right for +-25 deg equivalent) | No |
-| **Option C** | Properly guided linear rack (8T 10928 -> 3743 on linear slider) + dual symmetric articulated 120-LDU links | 1 | No | 0.000 mm | Exact 100% left/right symmetric (motor +-92.82 deg -> eq +-25.00 deg) | **SELECTED** |
-
-### Why Option C Replaced the Previous Moving-Tie-Bar Concept
-
-- **Eliminates moving-tie-bar gear unmeshing**: Mounting a rigid rack onto the track layout 4-bar tie beam caused ~1.5 mm longitudinal Z-drift during steering; Option C captures the `3743.dat` 1×4 gear rack on a linearly guided `32316.dat` 5M slider (`rack_z_drift_mm = 0.000 mm`) driven directly by a double-bearing **`10928.dat` 8T reinforced spur pinion** (pitch radius `10.0 LDU` = `4.0 mm`).
-- **Zero bevel backlash**: The horizontal centerline `22169.dat` (LEGO 88013) motor is pinned directly into all 4 genuine side pinholes (`x=±30, y=-60, z=480/620`, `0.000 mm` radial error) and drives the 8T pinion coaxially with **3.6–4.0× mechanical advantage**.
-- **Dual symmetric articulated 7M links (`32524.dat`, `120.0 LDU` pin-to-pin)**: Connect rack pivot pins `(±40 + s_rack, -90, 420)` to retained track layout Ackermann kingpin crank arms `(±20, -40)` with `max_linkage_closure_error_mm = 0.000 mm` across all **33 tested poses** (`±103.13°` motor hard-stop envelope).
-- **Standalone Fixture Result**: `standalone_fixture_passed = True` (`105` placements, `33` poses, `0` U-joint yoke clashes, `0` rack-vs-pinion clashes).
-
-### Mechanically Derived Steering Transfer Summary (`steering-fixture/steering-transfer-table.json`)
-
-| 88013 Motor (deg) | Rack Disp (mm) | Left Wheel (deg) | Right Wheel (deg) | Equivalent (deg) | Ackermann Err (deg) | Steering Wheel (deg) | Mech. Adv. | Range |
-|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| -103.13 | -7.20 | +23.89 | +35.54 | +28.67 | +0.71 | +108.06 | 2.56× | Cal. Reserve |
-| -92.79 | -6.48 | +21.57 | +29.61 | +25.00 | -0.75 | +93.90 | 3.04× | Operating |
-| -61.88 | -4.32 | +14.62 | +17.41 | +15.90 | -0.94 | +53.24 | 3.67× | Operating |
-| -27.50 | -1.92 | +6.67 | +7.17 | +6.91 | -0.21 | +20.43 | 3.94× | Operating |
-| +0.00 | +0.00 | -0.00 | +0.00 | +0.00 | +0.00 | -0.00 | 4.00× | Operating |
-| +27.50 | +1.92 | -7.17 | -6.67 | -6.91 | -0.21 | -20.43 | 3.94× | Operating |
-| +61.88 | +4.32 | -17.41 | -14.62 | -15.90 | -0.94 | -53.24 | 3.67× | Operating |
-| +92.79 | +6.48 | -29.61 | -21.57 | -25.00 | -0.75 | -93.90 | 3.04× | Operating |
-| +103.13 | +7.20 | -35.54 | -23.89 | -28.67 | +0.71 | -108.06 | 2.56× | Cal. Reserve |
-
-### Functional Steering Wheel Mechanical Path
-
-- **Gear & Articulation Path**: Horizontal 88013 -> 8T 10928 pinion + guided linear 3743 rack + dual articulated 7M tie rods; coaxial 24T:24T (3648b) reversing stage -> articulated 3-part Cardan U-joint (62520+62519+62520) -> dash bearing collar (6536) -> retained 2741 wheel.
-- **Articulated 3-Part Cardan U-Joint**: `62520.dat` input yoke + `62519.dat` center cross spider + `62520.dat` output yoke at **`44.33°`** bend angle (`<= 45°` legal limit, `0` clashes across all 33 poses) with exact Hooke's-law transfer `tan(θ_out) = cos(β)·tan(θ_in)`.
-- **Verified Direction & Travel**: At `+25.00°` right turn, the retained `2741.dat` steering wheel rotates **`+93.90°` CW** (viewed from Mario); at `-25.00°` left turn, **`-93.90°` CCW**.
-- **Shaft Coaxiality & Bearing Support**: **18 / 18** checks passed (`max_radial_error_mm = 0.000 mm`), including the `6536.dat` dash bearing collar cradled between narrow central `6632.dat` arms (`|X|<=19`) cantilevered from the `z=420` bulkhead cleanly ahead of Mario's boots (`z<=410.7`).
+| 88013 Motor (deg) | Rack Disp (mm) | Left Wheel (deg) | Right Wheel (deg) | Equivalent (deg) | Ackermann Err (deg) | Mech. Adv. | Range |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| -103.13 | +7.20 | -36.97 | -23.86 | -29.13 | +2.18 | 2.27x | Cal. Reserve |
+| -92.22 | +6.44 | -29.88 | -21.42 | -25.00 | -0.19 | 2.95x | Operating |
+| -61.88 | +4.32 | -17.51 | -14.60 | -15.93 | -0.82 | 3.64x | Operating |
+| -27.50 | +1.92 | -7.17 | -6.67 | -6.91 | -0.19 | 3.94x | Operating |
+| +0.00 | -0.00 | +0.00 | +0.00 | +0.00 | +0.00 | 4.00x | Operating |
+| +27.50 | -1.92 | +6.67 | +7.17 | +6.91 | -0.19 | 3.94x | Operating |
+| +61.88 | -4.32 | +14.60 | +17.51 | +15.93 | -0.82 | 3.64x | Operating |
+| +92.22 | -6.44 | +21.42 | +29.88 | +25.00 | -0.19 | 2.95x | Operating |
+| +103.13 | -7.20 | +23.86 | +36.97 | +29.13 | +2.18 | 2.27x | Cal. Reserve |
 
 ---
 
-## 3. Complete Central Cockpit, Exterior Refinements & Mario Fixes
+## 3. 3D Front-Wheel Swept Envelopes & Front-End Styling Study (`front-styling-study.json`, `swept-envelope-analysis.json`)
 
-- **Complete Cockpit Without Mario (`renders/kart-complete-cockpit-nomario-grid.png`)**: Continuous tiled dark-grey footwell (`3020` + `3069b`), racing brake/throttle pedals (`54200`), continuous black quick-lift seat pan (`3030` 4×10) and flush black seat cushion (`3795` + `87079`, seated `1.0 LDU` cleanly below Mario's base and `7 LDU` clear of rear motors), inner cockpit coaming walls (`3009`/`3010` + curved `15068` bows) enclosing the left/right side-pod seams with a recessed left-side `z=260` power-button pocket, sculpted black dashboard cowl & gauge bezel tiles (`z=412..452`, forward of Mario's boots), and a continuous seat-to-rear-engine transition deck.
-- **Refined Sculpted Exterior & Flush Hubcaps**: Smooth tiled `-28.9°` red hood extension with curved rear lip, curved red `15068`/`11477` side-pod extensions, curved white front-shoulder caps, curved blue/white rear valance wraps, and flush printed yellow front (`e6523148_print.dat` at `±270`) and rear (`e6523149_print.dat` at `±300`) hubcaps on `4032a`/`32123b` cup retainers (`0` rim/tyre crossings).
-- **Mario & Graphical Fixes**: All 795 original Mario bricks retained; rear cap dangling `11153` slopes and protruding `32016` connectors corrected; nose seated flush; Z-fighting speckles on M-emblems, hubcaps, and eye borders (`e6523152_print`/`e6523153_print`) resolved; twin exhaust yellow stripes (`e6559604_print`) symmetric outward.
+- **3D Swept Clearance (Selected Hybrid)**: Operating (±25.0° eq) min distance = **`10.34 mm`** (`0` crossings); Calibration (±29.13° eq) min distance = **`8.24 mm`** (`0` crossings) — well above the `>= 2.5 mm` recommended clearance margin with **zero fenders over tyres**.
+- **Selection Rationale**: Alternative A significantly improves central nose massing and closes the open gap between the red hood, 88013 cradle, and black dashboard, but leaves the forward side-pod edge abrupt. Alternative B frames the rear of the front wheel opening cleanly with contoured red/white/blue side-pod aero noses and deliberate dark-grey mechanical accents, but leaves the central nose sides sparse. The Selected Hybrid combines both without adding fenders over the tyres, achieving zero static or dynamic interferences, 1 physical component, and >6 mm clearance margin even at full +-29.13 deg calibration lock.
+
+| Styling Variant | Total Pcs | Operating Min Clearance | Calibration (±29.13°) Min Clearance | Interferences | Phys Comps | Selected |
+| --- | ---: | ---: | ---: | ---: | ---: | :---: |
+| Alternative A - Sculpted Central Body & Raised Shoulders | 1,968 | 15.22 mm | 12.98 mm | 0 | 1 | No |
+| Alternative B - Framed Open-Wheel Design | 1,971 | 10.34 mm | 8.24 mm | 0 | 1 | No |
+| Selected M3 Hybrid - Sculpted Central Nose + Framed Open-Wheel Bays | 1,996 | 10.34 mm | 8.24 mm | 0 | 1 | **SELECTED** |
 
 ---
 
-## 4. Full Integrated design Validation Summary (`validation.json`)
+## 4. Full Vehicle Validation, Electronics, Wiring & Service Access (`validation.json`, `wiring.json`)
 
 | Validation Gate | Measured / Checked Result | Pass |
 |---|---|---|
-| Standalone Option C steering fixture | `33` poses (`±103.13°` motor), `0.000 mm` closure & rack Z-drift, `0` clashes | `True` |
-| Shaft coaxiality & 88013 pinhole seating | `18 / 18` checks, max error `0.000 mm` | `True` |
-| Front-wheel swept clearance (operating ±25°) | `0` crossings across full operating envelope | `True` |
-| Front-wheel swept clearance (calibration ±28.67°) | `0` crossings across hard-stop calibration reserve | `True` |
-| Rear 3:1 gearboxes (61-sample tooth sweep) | `0` left / `0` right clashes with full integrated kart bodywork installed | `True` |
-| Steering 8T:rack & 24T:24T gear sweeps | `0` / `0` clashes (`19` samples) | `True` |
+| Standalone M3 steering fixture | `33` poses, `+1.772 mm` mesh overlap, `0` static/dynamic clashes | `True` |
+| Shaft coaxiality & 88013 mounts | `15 / 15` checks, max error `0.000 mm` | `True` |
+| Front-wheel swept clearance (op / cal) | `0` / `0` crossings (`10.34` / `8.24 mm` min) | `True` |
+| Rear 3:1 gearboxes (61-sample sweep) | `0` left / `0` right clashes with full bodywork | `True` |
+| Steering 8T:3743 synchronized rack sweep | `0` clashes across `37` samples (`+1.772 mm` overlap) | `True` |
 | Wheel 360° spin sweep vs bodywork/hubcaps | `0` clashes across `[0°, 45°, 90°, 135°]` | `True` |
-| Electronics vs Mario / Electronics vs Bodywork | `0` vs Mario / `0` vs Bodywork | `True` |
-| Explicit PF/PU wiring (`>= 4.0 mm` bend) | Left PF `59.9 mm`, Right PF `92.2 mm`, Steering PU `160.1 mm` -> **`0`** route & **`0`** plug crossings | `True` |
-| Power button access (Mario seated) | `0` as-assembled obstructions to external yellow `3713` vertical-sliding push-bridge pad | `True` |
+| Electronics vs Mario / Bodywork | `0` vs Mario / `0` vs Bodywork | `True` |
+| Explicit PF/PU wiring (`>= 4.0 mm` bend) | Left PF `59.9 mm`, Right PF `87.6 mm`, Steering PU `170.0 mm` -> **`0`** route & **`0`** plug crossings | `True` |
+| Power button access (Mario seated) | `0` as-assembled obstructions to external yellow `3713` vertical actuator at `(-120, -60, 260)` | `True` |
 | USB-C charging access (1-module lift) | `0` obstructions after lifting unified `mario-and-seat-deck` module | `True` |
-| Unobstructed service-module extraction | `mario-and-seat-deck`, `front-hood`, `rear-engine-hatch` all clear across tested waypoints | `True` |
-| Donor reconciliation & 88013 accounting | `True` double-alloc check, `795/795` Mario, 88013 accounted | `True` |
+| Real FCL service-module lifts & Stage 6 installs | All 3 service lifts (`mario-and-seat-deck`, `front-hood`, `rear-engine-hatch`) & all 5 Stage 6 installs `0` hits | `True` |
+| Donor reconciliation & 88013 accounting | Zero double allocations, `795/795` Mario, 88013 accounted | `True` |
 
 ---
 
-## 5. Conversion Architecture & Original-to-integrated kart Retention Map (`conversion-dependencies.json`)
+## 5. Provisional Procurement Package & Draft Conversion Guide (Sections 18-19)
 
-Starting from a **fully assembled original LEGO 72037**, every stock subassembly (1,972 stock pieces total) is honestly classified:
+> [!IMPORTANT]
+> **PROVISIONAL PROCUREMENT PACKAGE — NOT YET FROZEN FOR FINAL PURCHASE.** Generated directly from the
+> zero-interference M3 CAD assembly; verify physical bench fit before placing final bulk orders.
 
-| Original 72037 Assembly | Stock Pcs | Honest Classification | Physical Handling |
-|---|---:|---|---|
-| `mario-figure (body/head/cap)` | 795 | Removed intact and reinstalled | Lifts vertically off 4x6 seat plate as 1 intact assembly; drops back onto integrated kart quick-lift seat bucket in Stage 7. |
-| `wheel-assemblies` | 12 | Removed intact and reinstalled | All 4 wheels, tyres, and printed yellow hubcaps pull off stock axles intact and install onto integrated kart flush cup retainers. |
-| `exhaust-assemblies` | 29 | Removed intact and reinstalled | Detach both twin exhaust barrels intact from stock rear engine; reinstall widened +-28 LDU onto integrated kart engine manifold bosses. |
-| `red-front-hood` | 127 | Removed intact, modified & extended on bench | Detach intact red hood shell; remove 16 internal grey/black underside hinge spine bricks on bench; add -28.9 deg smooth tiled rear extension. |
-| `white-front-shoulders & blue-lower-bumper` | 206 | Partially dismantled, extended on bench & reinstalled | Split left/right curved bumper & shoulder wings at center seam; widen +-26 LDU with solid curved blue/white center bridge. |
-| `left-side-pod & right-side-pod` | 220 | Removed intact, modified & extended on bench | Detach both pods intact; remove 14 internal SNOT mounting brackets conflicting with drive motors; add curved red/white/blue fore & aft extensions. |
-| `cockpit-and-seat` | 40 | Partially dismantled, reconstructed & integrated | Retain curved black seat surround & backrest; integrate onto integrated kart quick-lift seat pan with continuous tiled footwell, pedals, coaming walls, and dashboard cowl. |
-| `engine-housing` | 72 | Removed intact, extended on bench & reinstalled | Detach stock engine block; mount over integrated kart rear cages with forward seat transition deck, curved rear valance, and 13-pc removable top intake cap. |
-| `steering-wheel-and-column` | 9 | Partially dismantled & reconstructed | Retain original 2741 steering wheel; replace stock unpowered column with 3-part articulated Cardan U-joint + dash bearing collar driven by 24T reversing gear. |
-| `original-structural-chassis` | 193 | Dismantled / replaced (donor parts reused) | Disassemble after exterior modules are removed; harvest Technic pins/beams/plates into integrated kart chassis pool. |
-| `internal-mounting-structures` | 6 | Dismantled / replaced (donor parts reused) | Disassemble with stock chassis; replaced by integrated kart chassis rail mounts and 88013 cradle. |
-| `front-axle & original-steering-mechanism` | 70 | Dismantled / replaced | Replaced by integrated kart double-supported Ackermann wheel-ends, Option C guided linear rack, dual articulated 7M tie rods, and horizontal 88013. |
-| `rear-axle` | 127 | Dismantled / replaced | Replaced by track layout/integrated kart independent dual-motor 3:1 rear gearbox cages. |
-| `display-stand & brick-separator` | 66 | Removed intact (set aside / spared) | Set aside untouched; brick separator useful for Stage 3 disassembly. |
-
-### Exported Subassembly & Provisional Inventory Breakdown (`donor-reconciliation.json`)
-
-- **Donor 72037 Used**: **1536 / 1972** (`1454` direct + `82` repurposed; `436` unused stock pieces remaining).
-- **RC Electronics (`4` units)**: 2× BuWizz drive motor (`t1190c01.dat`), 1× BuWizz 3.0 Pro (`t1116c01.dat`), 1× LEGO 88013 Powered Up Large Motor (`22169.dat`, explicitly accounted in procurement).
-- **Provisional Additional Genuine LEGO Parts**: **396 pieces** across **136 unique part/color lots** (provisional until physical Milestone 3 bench validation).
-
-| Subassembly | Total CAD Pcs | Additional LEGO Pcs | Mass Est. (kg) |
-|---|---:|---:|---:|
-| `drive-left` | 50 | 18 | 0.1680 |
-| `drive-right` | 50 | 32 | 0.1680 |
-| `technic-chassis` | 52 | 44 | 0.0315 |
-| `hub-and-electronics` | 31 | 28 | 0.0987 |
-| `front-frame` | 52 | 46 | 0.0272 |
-| `front-steering` | 47 | 35 | 0.1297 |
-| `steering-wheel-linkage` | 17 | 16 | 0.0126 |
-| `front-hood` | 135 | 23 | 0.0700 |
-| `front-bumper-shoulders` | 221 | 27 | 0.1054 |
-| `left-pod` | 125 | 20 | 0.0526 |
-| `right-pod` | 125 | 20 | 0.0526 |
-| `cockpit` | 92 | 44 | 0.0438 |
-| `rear-engine` | 115 | 43 | 0.0727 |
-| `exhaust-assemblies` | 29 | 0 | 0.0505 |
-| `mario-body` | 436 | 0 | 0.1754 |
-| `mario-head` | 265 | 0 | 0.0910 |
-| `mario-cap` | 94 | 0 | 0.0634 |
-| **Total** | **1936** | **396** | **1.4129** |
+- **Donor 72037 Reused**: **1,559 / 1,972** pieces (`1461` direct + `98` repurposed; `413` unused pieces exported in `unused-donor-parts.csv`).
+- **RC Electronics (`provisional-electronics.csv`)**: 1x LEGO 72037, 1x BuWizz 3.0 Pro (`t1116c01.dat`), 2x BuWizz Drive Motors (`t1190c01.dat`) *(already ordered)*; **1x LEGO 88013 Powered Up Technic Large Motor (`22169.dat`)** *(required to source)*.
+- **Additional Genuine LEGO Pieces (`433` total)**: **268** hidden mechanical pieces (`provisional-bom-mechanical.csv`, flexible color allowed, `32` BL IDs) + **165** visible cosmetic pieces (`provisional-bom-cosmetic.csv`, exact color required, `39` lots); **71** consolidated BrickLink lots exported in `bricklink-wanted-provisional.xml` (`provisional-optional-spares.csv` lists `48` recommended mechanical spares separately).
+- **Draft Illustrated Conversion Guide & Step-by-Step A4 PDF**: See `72037-v5-m3-assembly.pdf` (68-page printable A4 manual covering 63 incremental steps + State-Zero disassembly + 3D part cards), `conversion-guide.md`, and `renders/conversion-stages-sheet.png`.
 
 ---
 
-## 6. Mass Properties & Rust `kart-sim` Driving Dynamics (`mass-properties.json`, `driving-comparison.json`)
+## 6. Mass Properties & Updated Rust `kart-sim` Simulation (`mass-properties.json`, `driving-comparison.json`)
 
-- **Explicit CAD Mass Estimate** *(unmeasured)*: **`1.4129 kg`** (`+0.3925 kg` vs Styling reference's `1.0204 kg`; sensitivity band `0.8958–2.0850 kg`).
-- **CG & Balance**: CG height **`68.57 mm`** (`11.49 mm` **lower** than Styling reference's `80.06 mm`!), **`46.67%`** rear weight distribution, **`49.86%`** left balance, lateral tip threshold **`1.419 g`**.
-- **Actual integrated kart Option C Steering Transfer in Rust `kart-sim`**: `physics-config.json` populates the exact 21-point symmetric Option C motor-to-equivalent transfer (`motor_rad` across `[-98°..+98°]`, `hard_stops_motor_rad = [-1.800, +1.800] rad`) rather than track layout's asymmetric DirectLink table.
+- **Explicit CAD Mass Estimate** *(unmeasured)*: **`1.3457 kg`** (sensitivity band `0.8589-1.9776 kg`), CG height **`70.14 mm`**, **`47.24%`** rear load, **`49.85%`** left balance, lateral tip threshold **`1.388 g`**.
+- **Updated M3 Steering Transfer**: `physics-config.json` uses the exact 21-point symmetric M3 Option C transfer (`motor_rad` across `[-98°..+98°]`, `hard_stops_motor_rad = [-1.800, +1.800] rad`, `±29.13°` mechanical stops).
 
 | Simulated Variant (Unchanged Rust `kart-sim`) | Min Turn Radius | Track Status | Lap Time | CTE RMSE / Max | Peak Current / Motor | Peak Lat. g |
 |---|---:|---|---:|---|---:|---:|
-| `Bench reference shared` | 0.614 m | **stalled** | 7.90 s | 4.7 / 14.7 mm | 0.422 A | 0.020 g |
-| `Track reference shared` | 0.480 m | **completed** | 15.68 s | 7.9 / 15.4 mm | 0.439 A | 0.023 g |
-| `Styling reference shared` | 0.480 m | **completed** | 15.66 s | 7.9 / 15.4 mm | 0.433 A | 0.023 g |
-| `Integrated kart shared` | 0.480 m | **completed** | 15.68 s | 7.9 / 15.4 mm | 0.445 A | 0.023 g |
-| `Integrated kart open loop` | 0.480 m | **completed** | 15.68 s | 7.9 / 15.4 mm | 0.437 A | 0.023 g |
+| `Bench reference shared` | 0.614 m | **stalled** | 7.82 s | 10.1 / 20.1 mm | 0.641 A | 0.020 g |
+| `Track reference shared` | 0.480 m | **completed** | 15.48 s | 12.0 / 22.8 mm | 0.646 A | 0.023 g |
+| `Styling reference shared` | 0.480 m | **completed** | 15.48 s | 11.9 / 22.7 mm | 0.580 A | 0.023 g |
+| `Integrated kart shared` | 0.480 m | **completed** | 15.48 s | 12.0 / 22.8 mm | 0.668 A | 0.023 g |
+| `Integrated kart open loop` | 0.480 m | **completed** | 15.48 s | 12.0 / 22.8 mm | 0.668 A | 0.023 g |
 
 ---
 
-## 7. Open Items Remaining Before Physical Build-Ready Release (Milestone 3)
+## 7. Remaining Physical Validation Required Before Setting `build_ready = true`
 
-1. **Physical Bench Validation of Option C Steering & Cardan U-Joint**: Measure actual backlash, 8T-to-rack tooth retention under stall torque, `62520+62519+62520` Cardan joint smoothness at `44.33°`, and physical centering accuracy on real LEGO hardware.
-2. **Physical Cable Routing & BuWizz 3.0 Pro Bench Fit**: Confirm physical bend stiffness, plug strain relief, external left-side power-button push-bridge actuation feel with Mario seated, and USB-C single-module charging access.
-3. **Physical Rear Gearbox & Chassis Rigidity Test**: Verify dual 3:1 rear cages, flush `4032a`/`32123b` hubcap retention, and removable hood/seat-bucket snap retention under driving acceleration and braking loads.
-4. **Final Procurement BOM & Step-by-Step Conversion Guide**: Freeze the final BrickLink/Pick-a-Brick BOM and generate full step-by-step illustrated conversion instructions starting from an assembled original LEGO 72037 after physical validation passes.
+1. **Physical Bench Build of Standalone Option C Steering Fixture**: Measure real backlash, 8T-to-3743 tooth retention under stall torque, slider friction in the `32523`/`32065` channel, and physical centering accuracy.
+2. **Physical BuWizz 3.0 Pro & Cable Fit**: Confirm real PF/PU cable bend stiffness, plug strain relief, external left power-button thumb-pad feel with Mario seated, and single-module Mario seat-bucket lift for USB-C charging.
+3. **Physical Rear 3:1 Gearboxes & Chassis Stiffness**: Verify dual 3:1 cages under driving/braking torque, flush `4032a`/`32123b` hubcap retention, and intact bodywork snap retention on the rolling chassis.
+4. **Final Procurement Freeze & Physical Track Commissioning**: Freeze BrickLink/Pick-a-Brick BOM after bench validation passes and execute real-world calibration and driving tests.

@@ -13,13 +13,13 @@ pub mod camera;
 mod physics;
 mod report;
 mod track_study;
-pub use track_study::track_study;
-use physics::{actuation_for_target, Plant};
+use physics::{actuation_for_motion, Plant};
 pub use physics::{
     DriveConfig, NeutralMode, PhysicsConfig, PlantSample, SteeringConfig, TimingConfig,
     VehicleConfig,
 };
 pub use report::render_svg;
+pub use track_study::track_study;
 
 const DETECTION_PERIOD_MS: f64 = 100.0;
 const POSITION_NOISE_M: f64 = 0.005;
@@ -87,10 +87,15 @@ impl LimitRange {
 }
 
 impl PlannerLimitOptions {
-    pub fn new(rig: DriveModel, gravity: f64) -> Self {
+    pub fn new(rig: DriveModel, physics: PhysicsConfig) -> Self {
+        let max_speed = ((physics.steady_speed_mps() * 100.0).round() / 100.0).max(0.15);
         Self {
-            speed_mps: LimitRange::new(rig.speed, 0.15, 0.80),
-            corner_accel_g: LimitRange::new(rig.corner_accel_mps2 / gravity, 0.015, 0.100),
+            speed_mps: LimitRange::new(rig.speed, 0.15, max_speed),
+            corner_accel_g: LimitRange::new(
+                rig.corner_accel_mps2 / physics.vehicle.gravity,
+                0.015,
+                0.600,
+            ),
         }
     }
 }
@@ -100,9 +105,9 @@ impl PlannerLimits {
         if self.speed_mps.is_none() && self.corner_accel_g.is_none() {
             return Ok(());
         }
-        let gravity = course.physics_config()?.vehicle.gravity;
+        let physics = course.physics_config()?;
         let mut rig = course.rig;
-        let options = PlannerLimitOptions::new(rig, gravity);
+        let options = PlannerLimitOptions::new(rig, physics);
         if let Some(speed) = self.speed_mps {
             options.speed_mps.validate(speed, "Speed limit", "m/s")?;
             rig.speed = speed;
@@ -111,7 +116,7 @@ impl PlannerLimits {
             options
                 .corner_accel_g
                 .validate(accel, "Cornering limit", "g")?;
-            rig.corner_accel_mps2 = accel * gravity;
+            rig.corner_accel_mps2 = accel * physics.vehicle.gravity;
         }
         course.rig = rig;
         Ok(())
@@ -209,6 +214,7 @@ pub struct CommandFrame {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub detection_captured_ms: Option<f64>,
     pub command: Target,
+    pub requested_pwm: f64,
     pub cross_track_error_m: f64,
     pub recovery_active: bool,
     #[serde(flatten)]
@@ -320,8 +326,14 @@ fn run_limits(
         ));
     }
     let expected_ticks = expected_ticks as usize;
+    let corner_speed = (course.rig.corner_accel_mps2 * physics.minimum_radius_m())
+        .sqrt()
+        .min(nominal_speed);
+    let budget_ticks = (target_distance / (corner_speed * timing.control_dt_s)).ceil() as usize;
     let stall_ticks = (STALL_DURATION_S / timing.control_dt_s).round() as usize;
-    let follow_tick_budget = (expected_ticks * 3).max(stall_ticks).min(tick_budget);
+    let follow_tick_budget = (budget_ticks.max(expected_ticks) * 3)
+        .max(stall_ticks)
+        .min(tick_budget);
     Ok(RunLimits {
         physics,
         perimeter,
@@ -360,7 +372,8 @@ pub fn simulate(
     let mut cart = Plant::new(physics, initial.pose);
     let mut planner = TrajectoryPlanner::default()
         .with_command_delay_s(timing.command_delay_s)
-        .with_simulated_recovery(SIMULATED_RECOVERY_ENVELOPE_M);
+        .with_simulated_recovery(SIMULATED_RECOVERY_ENVELOPE_M)
+        .with_recovery_distances(crate::physics::recovery_distances(physics));
     let mut rng = NormalRng::new(options.seed);
     let mut commands = Vec::with_capacity(expected_ticks);
     let mut status = RunStatus::TimeLimit;
@@ -385,6 +398,8 @@ pub fn simulate(
         if let Some(station_m) = planner.take_rejoined_station() {
             progress.rejoin(actual_pose, &course.path, course.lane_width, station_m);
         }
+        let actuation =
+            actuation_for_motion(physics, command, plant.actual_speed_mps, recovery_active);
         commands.push(CommandFrame {
             at_ms,
             actual_pose,
@@ -393,17 +408,14 @@ pub fn simulate(
             detection_pose,
             detection_captured_ms: None,
             command,
+            requested_pwm: actuation.pwm,
             cross_track_error_m,
             recovery_active,
             plant,
         });
 
         let previous_distance = cart.distance_m;
-        cart.advance(actuation_for_target(
-            physics,
-            command,
-            plant.actual_speed_mps,
-        ));
+        cart.advance(actuation);
         let next = cart.sample();
         let pose = cart.pose();
         if ![
@@ -663,27 +675,27 @@ mod tests {
     #[test]
     fn planner_limits_include_custom_defaults_and_use_configured_gravity() {
         let mut course = course();
-        course.rig.speed = 0.90;
-        course.rig.corner_accel_mps2 = 0.88;
+        course.rig.speed = 1.70;
+        course.rig.corner_accel_mps2 = 5.20;
         course.physics.as_mut().unwrap().vehicle.gravity = 8.0;
 
         assert!(PlannerLimits {
-            speed_mps: Some(0.80),
-            corner_accel_g: Some(0.12),
+            speed_mps: Some(1.58),
+            corner_accel_g: Some(0.66),
         }
         .apply(&mut course)
         .is_err());
-        assert_eq!(course.rig.speed, 0.90);
-        assert_eq!(course.rig.corner_accel_mps2, 0.88);
+        assert_eq!(course.rig.speed, 1.70);
+        assert_eq!(course.rig.corner_accel_mps2, 5.20);
 
         PlannerLimits {
-            speed_mps: Some(0.90),
-            corner_accel_g: Some(0.10),
+            speed_mps: Some(1.70),
+            corner_accel_g: Some(0.60),
         }
         .apply(&mut course)
         .unwrap();
-        assert_eq!(course.rig.speed, 0.90);
-        assert_eq!(course.rig.corner_accel_mps2, 0.80);
+        assert_eq!(course.rig.speed, 1.70);
+        assert_eq!(course.rig.corner_accel_mps2, 4.80);
         assert_eq!(course.physics.unwrap().vehicle.gravity, 8.0);
     }
 
@@ -715,9 +727,9 @@ mod tests {
             physics.steering.mechanical_stop_rad,
             PhysicsConfig::default().steering.mechanical_stop_rad
         );
-        assert_eq!(physics.drive.max_pwm, 0.34);
-        assert_eq!(course.rig.speed, 0.60);
-        assert_eq!(course.rig.corner_accel_mps2, 0.42);
+        assert_eq!(physics.drive.max_pwm, 0.75);
+        assert_eq!(course.rig.speed, 1.50);
+        assert_eq!(course.rig.corner_accel_mps2, 2.943);
         assert!(course
             .path
             .iter()
@@ -734,6 +746,26 @@ mod tests {
             .commands
             .iter()
             .all(|frame| frame.command.speed >= 0.0 && !frame.recovery_active));
+
+        let mut full_pace = course;
+        PlannerLimits {
+            speed_mps: Some(1.58),
+            corner_accel_g: Some(0.60),
+        }
+        .apply(&mut full_pace)
+        .unwrap();
+        let fast = simulate(
+            &full_pace,
+            initial_pose(),
+            SimulationOptions { laps: 1, seed: 1 },
+        )
+        .expect("valid full-pace compact demo");
+        assert!(matches!(fast.status, RunStatus::Completed));
+        assert_eq!(fast.metrics.recoveries_completed, 0);
+        assert!(fast
+            .commands
+            .iter()
+            .any(|frame| frame.plant.lateral_acceleration_warning));
     }
 
     #[test]
@@ -789,7 +821,7 @@ mod tests {
     }
 
     #[test]
-    fn reverse_recovery_stops_before_requesting_forward_drive() {
+    fn reverse_recovery_requests_forward_drive_before_the_plant_stops() {
         // Keep the misaligned start tied to its known recovery course.
         let mut recovery_course = course();
         let radius = 0.62;
@@ -811,7 +843,9 @@ mod tests {
                 [-0.41 * side, radius * side],
             ]);
         }
-        recovery_course.path.truncate(recovery_course.path.len() - 2);
+        recovery_course
+            .path
+            .truncate(recovery_course.path.len() - 2);
         let initial = PoseSeed {
             at_ms: 0.0,
             pose: Pose {
@@ -820,28 +854,28 @@ mod tests {
                 yaw: -0.55,
             },
         };
-        let result = simulate(&recovery_course, initial, SimulationOptions { laps: 1, seed: 1 })
-            .expect("valid recovery scenario");
+        let result = simulate(
+            &recovery_course,
+            initial,
+            SimulationOptions { laps: 1, seed: 1 },
+        )
+        .expect("valid recovery scenario");
         assert!(matches!(result.status, RunStatus::Completed));
         let reverse = result
             .commands
             .iter()
             .position(|frame| frame.command.speed < 0.0)
             .expect("recoverable start needs reverse");
-        let stop = result.commands[reverse..]
-            .iter()
-            .position(|frame| frame.command.speed == 0.0)
-            .map(|index| reverse + index)
-            .expect("reverse commands end with a stop");
-        let forward = result.commands[stop..]
+        let forward = result.commands[reverse..]
             .iter()
             .position(|frame| frame.command.speed > 0.0)
-            .map(|index| stop + index)
+            .map(|index| reverse + index)
             .expect("recovery eventually resumes forward drive");
-        assert!(result.commands[reverse..stop]
+        assert!(result.commands[reverse..forward]
             .iter()
-            .any(|frame| frame.plant.actual_speed_mps < -0.05));
-        assert!(result.commands[forward].plant.actual_speed_mps.abs() <= 0.025);
+            .all(|frame| frame.requested_pwm < 0.0));
+        assert!(result.commands[forward].requested_pwm > 0.0);
+        assert!(result.commands[forward].plant.actual_speed_mps < -0.02);
         assert!(result.commands[forward..]
             .iter()
             .all(|frame| frame.command.speed >= 0.0));
@@ -882,11 +916,13 @@ mod tests {
             let mut gear_changes = 0;
             let mut reverse_legs_m = Vec::new();
             let mut current_reverse_m = 0.0;
-            for frame in &result.commands {
+            for (index, frame) in result.commands.iter().enumerate() {
                 let speed = frame.command.speed;
                 if speed != 0.0 && speed.signum() != previous_direction {
                     assert!(frame.recovery_active);
-                    assert!(frame.plant.actual_speed_mps.abs() <= 0.035);
+                    assert!(result.commands[index - 1].requested_pwm * previous_direction > 0.0);
+                    assert!(frame.requested_pwm * speed > 0.0);
+                    assert!(frame.plant.actual_speed_mps * previous_direction > 0.0);
                     gear_changes += 1;
                     previous_direction = speed.signum();
                     if previous_direction > 0.0 {
@@ -913,7 +949,10 @@ mod tests {
         let json = include_str!("../../../examples/demo-course.json");
         let mut legacy: serde_json::Value = serde_json::from_str(json).unwrap();
         legacy.as_object_mut().unwrap().remove("physics");
-        legacy["rig"].as_object_mut().unwrap().remove("corner_accel_mps2");
+        legacy["rig"]
+            .as_object_mut()
+            .unwrap()
+            .remove("corner_accel_mps2");
         legacy["rig"]["wheelbase"] = serde_json::json!(0.16);
         legacy["rig"]["max_steer"] = serde_json::json!(0.55);
         let course: SimulationCourse = serde_json::from_value(legacy).unwrap();
