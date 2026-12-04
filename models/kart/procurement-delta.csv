@@ -1,0 +1,37 @@
+change,category,bricklink_id,ldraw_part,color_name,bricklink_color_id,m3_qty,m3_1_qty,delta_qty
+DECREASED,additional_cosmetic,15068,15068.dat,Black,11,13,9,-4
+ADDED,additional_cosmetic,15573,15573.dat,Black,11,0,4,4
+INCREASED,additional_cosmetic,3020,3020.dat,Black,11,1,5,4
+DECREASED,additional_cosmetic,3020,3020.dat,White,1,6,2,-4
+INCREASED,additional_cosmetic,3021,3021.dat,Black,11,3,6,3
+INCREASED,additional_cosmetic,11477,11477.dat,White,1,4,6,2
+DECREASED,additional_cosmetic,15068,15068.dat,Bright Blue,7,4,2,-2
+INCREASED,additional_cosmetic,3001,3001.dat,Bright Blue,7,4,6,2
+ADDED,additional_cosmetic,3008,3008.dat,Bright Red,5,0,2,2
+DECREASED,additional_cosmetic,3020,3020.dat,Bright Blue,7,4,2,-2
+REMOVED,additional_cosmetic,3020,3020.dat,Bright Red,5,2,0,-2
+REMOVED,additional_cosmetic,3022,3022.dat,Bright Blue,7,2,0,-2
+ADDED,additional_cosmetic,3023,3023.dat,Bright Blue,7,0,2,2
+REMOVED,additional_cosmetic,3024,3024.dat,Black,11,2,0,-2
+REMOVED,additional_cosmetic,3024,3024.dat,Bright Blue,7,2,0,-2
+ADDED,additional_cosmetic,3032,3032.dat,White,1,0,2,2
+DECREASED,additional_cosmetic,3034,3034.dat,Black,11,5,3,-2
+ADDED,additional_cosmetic,3034,3034.dat,Bright Red,5,0,2,2
+ADDED,additional_cosmetic,54200,54200.dat,Black,11,0,2,2
+ADDED,additional_cosmetic,93273,93273.dat,Bright Red,5,0,2,2
+INCREASED,additional_cosmetic,11477,11477.dat,Black,11,2,3,1
+INCREASED,additional_cosmetic,11477,11477.dat,Bright Red,5,10,11,1
+INCREASED,additional_cosmetic,15068,15068.dat,Bright Red,5,11,12,1
+INCREASED,additional_cosmetic,3021,3021.dat,Bright Red,5,2,3,1
+DECREASED,additional_cosmetic,3022,3022.dat,Black,11,9,8,-1
+REMOVED,additional_cosmetic,3069b,3069b.dat,White,1,1,0,-1
+REMOVED,additional_cosmetic,3460,3460.dat,White,1,1,0,-1
+ADDED,additional_cosmetic,3623,3623.dat,White,1,0,1,1
+ADDED,additional_cosmetic,63864,63864.dat,White,1,0,1,1
+ADDED,additional_mechanical,32140,32140.dat,Flexible,,0,2,2
+DECREASED,additional_mechanical,32316,32316.dat,Flexible,,8,6,-2
+DECREASED,additional_mechanical,2780,61332.dat,Flexible,,75,74,-1
+DECREASED,additional_mechanical,32523,32523.dat,Flexible,,17,16,-1
+ADDED,additional_mechanical,3705,3705.dat,Flexible,,0,1,1
+DECREASED,additional_mechanical,4519,4519.dat,Flexible,,5,4,-1
+ADDED,additional_mechanical,60483,60483.dat,Flexible,,0,1,1

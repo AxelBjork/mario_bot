@@ -14,7 +14,7 @@ from ldraw.cad.glb import export_3d_bundle
 from ldraw.cad.kart_instructions import PDF_NAME, STEP_INDEX, build_assembly_pdf
 from ldraw.cad.model import Kart
 from ldraw.cad.package import archive_review
-from ldraw.cad.paths import LIBRARY, ROOT, SHADOW
+from ldraw.cad.paths import LIBRARY, ROOT, SHADOW, source_tree_sha256
 from ldraw.cad.penetration import run_penetration_audit
 from ldraw.cad.regression_register import write_unresolved_contact_register
 from ldraw.cad.steering import SteeringFixture
@@ -26,15 +26,7 @@ COMMITTED_DIR = ROOT / "models/kart"
 
 
 def _source_tree_sha256() -> str:
-    src_files = sorted(
-        p for p in (ROOT / "ldraw/cad").rglob("*")
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix in (".py", ".dat", ".json", ".csv", ".ldr")
-    )
-    h = hashlib.sha256()
-    for p in src_files:
-        fh = hashlib.sha256(p.read_bytes()).hexdigest()
-        h.update(f"{p.relative_to(ROOT).as_posix()}:{fh}\n".encode("utf-8"))
-    return h.hexdigest()
+    return source_tree_sha256()[0]
 
 
 def _sync_to_committed(src_dir: Path, dst_dir: Path = COMMITTED_DIR):
@@ -152,7 +144,7 @@ def cmd_check(args) -> int:
     if not args.fast:
         print("[4/4] Full N x N BVH penetration + containment + stock-reference audit...")
         pen = run_penetration_audit(kart, out_dir)
-        st_aud = run_stock_reference_audit(pen, out_dir)
+        st_aud = run_stock_reference_audit(pen, out_dir, kart=kart)
         write_unresolved_contact_register(out_dir, pen, conn, mech, st_aud)
     else:
         print("[4/4] Skipping full N x N BVH penetration audit (--fast).")
@@ -160,6 +152,11 @@ def cmd_check(args) -> int:
     sb = mech["shaft_bearings"]
     ge = mech["gear_engagement"]
     pg = conn["physical_contact_graph"]
+    sg = conn["verified_snap_graph"]
+    cc = conn.get("connectivity_classification", {})
+    cat_d_ok = cc.get("category_d_resolved", True)
+    cat_c_ifaces = cc.get("category_c_body_to_chassis_interfaces", {})
+    cat_c_ok = (not cat_c_ifaces) or all(v.get("verified") for v in cat_c_ifaces.values())
 
     print("\n================ KART ENGINEERING SCORECARD ================")
     print(f"  [{'PASS' if val['scoped_cad_checks_passed'] else 'FAIL'}] Scoped CAD checks       : wheels/wiring/donor/lifts/clearance")
@@ -169,14 +166,20 @@ def cmd_check(args) -> int:
     print(f"  [{'PASS' if ge['all_gears_engaged'] else 'OPEN'}] Positive gear mesh      : {ge['passed_checks']}/{ge['total_checks']} passed")
     for f in ge["failures"]:
         print(f"         -> {f['pair']} ({f['reason']}, overlap={f['radial_tooth_overlap_mm']:+.3f} mm)")
-    print(f"  [{'PASS' if pg['fully_physically_connected'] else 'OPEN'}] Physical connectivity   : {pg['component_count']} components, {pg['floating_brick_count']} floating bricks")
+    print(f"  [{'PASS' if pg['fully_physically_connected'] and cat_d_ok and cat_c_ok else 'OPEN'}] Connectivity (A/B/C/D)  : phys={pg['component_count']} (floating={pg['floating_brick_count']}), snap_main={sg['main_component_size']}/{conn['placements_checked']}, Cat D={cc.get('category_d_new_part_defects_count', 0)}, Cat C={cc.get('category_c_interfaces_verified', '0/0')}")
     pen_clean = True
     if pen is not None:
         t = pen["interference_tiers"]
         cont = pen.get("narrow_phase_containment_pairs", 0)
-        pen_clean = pen["clean_of_all_interferences"] and cont == 0 and st_aud["unresolved_stock_interferences_count"] == 0
+        inv_dbix = st_aud.get("non_mario_defects_invalidating_new_mounting_or_removal_count", 0)
+        pen_clean = (
+            pen["clean_of_all_interferences"]
+            and cont == 0
+            and st_aud["unresolved_stock_interferences_count"] == 0
+            and inv_dbix == 0
+        )
         print(f"  [{'PASS' if pen_clean else 'OPEN'}] N x N BVH penetration   : severe(>1.5mm)={t['severe_gt_1_5mm']}, moderate(0.4..1.5mm)={t['moderate_0_4_to_1_5mm']}, grazing(<=0.4mm)={t['grazing_le_0_4mm']}, contain={cont}")
-        print(f"  [{'PASS' if st_aud['unresolved_stock_interferences_count'] == 0 else 'OPEN'}] Stock-reference audit   : {st_aud['total_stock_relative_contacts_audited']} audited, {st_aud['unresolved_stock_interferences_count']} unresolved")
+        print(f"  [{'PASS' if st_aud['unresolved_stock_interferences_count'] == 0 and inv_dbix == 0 else 'OPEN'}] Stock-reference audit   : {st_aud['total_stock_relative_contacts_audited']} audited, {st_aud['unresolved_stock_interferences_count']} unresolved, {inv_dbix}/{st_aud.get('non_mario_source_reconstruction_defects_count', 0)} non-Mario DBIX invalidating")
     print(f"  [INFO] Build ready             : {val['build_ready']} (physical bench test required)")
     print(f"  Reports                        : {out_dir}")
     print("============================================================")
@@ -185,6 +188,8 @@ def cmd_check(args) -> int:
         val["scoped_cad_checks_passed"]
         and mech["mechanical_audit_passed"]
         and pg["fully_physically_connected"]
+        and cat_d_ok
+        and cat_c_ok
         and pen_clean
     )
     return 1 if (args.strict and not all_clean) else 0
@@ -201,7 +206,7 @@ def cmd_report(args) -> int:
     if args.sync_committed:
         _sync_to_committed(out_dir, COMMITTED_DIR)
     if args.archive:
-        archive_review(out_dir, args.archive.resolve(), Kart().lib, title="LEGO 72037 RC V5 Milestone 3 Review")
+        archive_review(out_dir, args.archive.resolve(), Kart().lib, title="LEGO 72037 RC V5 M3.1 Prototype Release Review")
         print(f"Portable review archive written: {args.archive.resolve()}")
     return 0
 

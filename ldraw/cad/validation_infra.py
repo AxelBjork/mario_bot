@@ -143,6 +143,26 @@ MANUAL_CONNECTION_METADATA: dict[str, list[ManualFeature]] = {
     "32064a.dat": [
         ManualFeature("axle_female", (0.0, 10.0, 0.0), (0.0, 0.0, 1.0), 10.0, "keyed", "32064a 1x2 Technic brick keyed axlehole"),
     ],
+    # Stock front-hood towball hinge pins (#1975/#1979 22484.dat <-> #1466 35480.dat open studs & #363/#369 14418.dat sockets)
+    "22484.dat": [
+        ManualFeature("ball_male", (0.0, 0.0, -10.0), (0.0, 0.0, 1.0), 8.0, "ball", "22484 towball sphere at z=-10 (radius 8 LDU)"),
+        ManualFeature("cyl_male", (0.0, 0.0, 10.0), (0.0, 0.0, 1.0), 10.0, "round", "22484 1L bar end at z=+10 engaging open stud"),
+    ],
+    "35480.dat": [
+        ManualFeature("cyl_female", (-10.0, 2.0, 0.0), (0.0, 1.0, 0.0), 6.0, "round", "35480 left open-stud 3.18 mm bar socket"),
+        ManualFeature("cyl_female", (10.0, 2.0, 0.0), (0.0, 1.0, 0.0), 6.0, "round", "35480 right open-stud 3.18 mm bar socket"),
+    ],
+    "14418.dat": [
+        ManualFeature("ball_female", (28.0, 4.0, 0.0), (1.0, 0.0, 0.0), 8.0, "ball", "14418 small towball cup socket at x=+28"),
+    ],
+    # Stock backrest clip plate (60470b.dat) & horizontal handle bar plate (48336.dat)
+    "60470b.dat": [
+        ManualFeature("cyl_female", (-10.0, 4.0, -18.0), (1.0, 0.0, 0.0), 8.0, "round", "60470b left open O-clip (3.18 mm bar)"),
+        ManualFeature("cyl_female", (10.0, 4.0, -18.0), (1.0, 0.0, 0.0), 8.0, "round", "60470b right open O-clip (3.18 mm bar)"),
+    ],
+    "48336.dat": [
+        ManualFeature("cyl_male", (0.0, 2.0, -20.0), (1.0, 0.0, 0.0), 18.0, "round", "48336 horizontal 3.18 mm handle bar"),
+    ],
 }
 
 

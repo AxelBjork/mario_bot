@@ -58,7 +58,7 @@ AXLE_PARTS = {
 }
 TYRE_PARTS = {"44771.dat", "41897.dat"}
 RIM_PARTS = {"44772.dat", "56908.dat", "15038.dat"}
-BALL_MALE_PARTS = {"53585.dat", "6628.dat", "22890.dat", "14417.dat", "32474.dat"}
+BALL_MALE_PARTS = {"53585.dat", "6628.dat", "22890.dat", "14417.dat", "32474.dat", "22484.dat"}
 BALL_FEMALE_PARTS = {"93571.dat", "14418.dat", "14419.dat", "92690.dat"}
 BALL_CLIP_PARTS = BALL_MALE_PARTS | BALL_FEMALE_PARTS | {
     "60470b.dat", "60470.dat", "61252.dat", "48729b.dat", "48729.dat",

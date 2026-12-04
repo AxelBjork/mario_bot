@@ -231,8 +231,8 @@ CHAPTERS = (
             op(
                 "Add the left and right side-pod outriggers",
                 parts(C, "pod outrigger *", "pod side rail *"),
-                "Pin two black 5L outriggers beneath each main rail projecting outboard, then bridge each pair with a black 7L pod side rail on top. "
-                "These outboard rails will carry both intact side pods without conflicting with the rear motors.",
+                "Pin a black 2 × 4 L-shaped outrigger (32140) beneath the rear mid-section and a 5L outrigger forward on each side, then bridge each pair with a black 7L pod side rail on top. "
+                "The L-beam's rearward outer pin leaves holes z=260 and z=280 open on top for direct jumper-plate pod mounts.",
                 view=ISO,
             ),
             op(
@@ -452,12 +452,12 @@ CHAPTERS = (
             op(
                 "Assemble the left-side power-button actuator",
                 parts(H, "power button *"),
-                "Pin the 3L vertical guide mount onto the left upper chassis rail using two 2L pins. "
-                "Drop the 3L guide shaft through its center bore, slide the 7L bridge bar across with the red 2L plunger axle + half bush centered directly over the BuWizz power button, retain the guide shaft with a half bush, and fit the yellow full-bush thumb pad on the outboard end.",
+                "Pin the dark-grey 2L keyed guide mount (60483) onto the left upper chassis rail with one 2L pin at z=280 and push the stationary 4L guide shaft (3705) vertically through its keyed bore into the rail below. "
+                "Slide the 7L bridge bar onto the shaft at y=-46 (2.4 mm downward stroke to hard stop), cap the top of the guide shaft with a half-bush retention stop (1.2 mm upward travel), fit the red 2L plunger axle + cap (0.2 mm rest clearance above the BuWizz button dome), and fit the yellow thumb pad outboard.",
                 context=parts(C, "upper side rail -1", "longitudinal rail -1") + parts(H, "BuWizz hub"),
                 view=ISO_L,
                 spread=(0.0, -45.0, 0.0),
-                note="Press the yellow thumb pad gently to verify clean vertical actuation of the BuWizz power button before fitting cockpit walls.",
+                note="Press the yellow thumb pad gently: confirm ~1.2 mm tactile click onto the BuWizz silicone dome, hard over-travel stop at 2.4 mm on the 60483 mount, and positive upward stop on the top half bush.",
             ),
             op(
                 "Install the three anchored cable clips",
@@ -492,14 +492,14 @@ CHAPTERS = (
                 "Add the racing pedals and cockpit side coaming",
                 parts(CK, "* pedal *", "* coaming *"),
                 "Build the dark-grey pedal plates with light-grey 1 × 1 cheese-slope racing pedals on the forward footwell ledges. "
-                "Finish the left and right forward coaming caps with black 2 × 2 plates and 1 × 2 tiles, and add the right-side mid coaming bow—leaving the matching left-side pocket open for the yellow power-button thumb pad.",
+                "Finish the left and right forward coaming walls with black 2 × 3 tie plates, 2 × 2 curved bows, and 1 × 2 tiles, and add the right-side mid coaming plate & bow—leaving the matching left-side pocket open for the yellow power-button thumb pad.",
                 context=parts(CK, "* pedestal *", "* footwell ledge plate") + parts(H, "BuWizz hub", "power button *"),
                 view=ISO,
             ),
             op(
-                "Build the black dashboard cowl and gauge bezel",
-                parts(CK, "cockpit dash center plate", "* dash *"),
-                "Seat the black 2 × 3 center plate across the top of the steering-column anchor bricks, add the left and right 2 × 4 wing plates, brow lock plates, 2 × 2 curved bows, outer 1 × 2 slopes, and the two light-grey 1 × 1 gauge bezel tiles.",
+                "Build the black dashboard binnacle and gauge bezel",
+                parts(CK, "cockpit dash *", "* dash *"),
+                "Seat the stacked black 2 × 3 center plates and 1 × 2 curved binnacle hood across the top of the steering-column anchor bricks, add the left and right 2 × 4 wing plates, brow lock plates, 2 × 2 curved bows, outer 1 × 2 slopes, gauge hoods (54200), and light-grey 1 × 1 gauge tiles.",
                 context=parts(COL, "column *", "steering column *") + parts(F, "pinion roof *"),
                 view=AFT,
                 spread=(0.0, -40.0, 0.0),
@@ -507,7 +507,7 @@ CHAPTERS = (
             op(
                 "Build the removable quick-lift seat pan",
                 parts(CK, "seat deck *"),
-                "On the bench, assemble the unified removable seat pan from the black 4 × 8 main pan, front 2 × 8 lip with two 1 × 2 smooth tiles, left/right 2 × 3 bolster bridges + 2 × 2 pads, and the rear 2 × 8 tie + riser bars topped with two smooth backrest pads.",
+                "On the bench, assemble the unified removable seat pan from the black 4 × 8 main pan, underside center 2 × 4 spine tie + 2 × 2 spine riser (clearing both BuWizz drive motors while locking the rear deck with 4 positive studs), front 2 × 8 lip with smooth tiles, side bolster bridges + pads, and the rear 2 × 8 tie/riser bars topped with smooth backrest pads.",
                 view=ISO,
             ),
             op(
@@ -527,13 +527,13 @@ CHAPTERS = (
         (
             op(
                 "Mount both bench-adapted original 72037 side pods",
-                pods("pod rail stud pin *", "pod mount plate *") + parts(LP, "*(#*)*") + parts(RP, "*(#*)*"),
-                "Place two upward-facing stud pins into each black 7L pod side rail and top them with the black 2 × 2 and 1 × 1 mount plates. "
-                "Remove only the conflicting internal stock pins from the intact left and right 72037 side pods on the bench, then slide each 99-piece pod shell straight inward onto its mount plates.",
+                pods("pod rail stud pin *", "pod mount jumper *") + parts(LP, "*(#*)*") + parts(RP, "*(#*)*"),
+                "Place two upward-facing stud pins into holes z=260 & z=280 of each black 7L pod side rail and top them with two black 1 × 2 jumper plates (15573) bridging the exact half-stud offset into stock underside plates #266/#272 (left) and #242/#245 (right). "
+                "Remove only the conflicting internal stock pins (retaining white 1 × 6 tie plate #264/#240) on the bench, then snap each 100-piece pod shell straight onto its jumper studs.",
                 context=parts(C, "pod side rail *", "pod outrigger *") + rear("gearbox cage rail -40"),
                 view=ISO,
                 special="pods-donor",
-                donor_module="72037 side pod shells (2 × 99 pcs)",
+                donor_module="72037 side pod shells (2 × 100 pcs)",
             ),
             op(
                 "Add the rear pod mounts and white/blue skirts",
@@ -552,10 +552,10 @@ CHAPTERS = (
                 spread=(0.0, -35.0, 0.0),
             ),
             op(
-                "Build the forward side-pod aero noses",
+                "Build the full-height forward side-pod aero noses",
                 pods("pod fwd *"),
                 "Insert two upward-facing stud pins into the forward holes of each black 7L pod side rail. "
-                "Build each contoured leading nose from a blue 2 × 6 base, 2 × 4 blue riser, outer blue 2 × 2 bow, white 2 × 4 belt + 1 × 2 outer slope, and red 2 × 2 + 1 × 2 curved top caps.",
+                "Build each full-height leading nose matching the stock side-pod profile from a blue 2 × 6 base, underside 2 × 4 blue chin brick, 2 × 4 blue riser, outer blue 2 × 2 bow, stepped white mid-belt + 1 × 2 outer slope, and red 2 × 2 + 1 × 2 curved top caps.",
                 context=parts(C, "pod side rail *") + parts(LP, "*(#*)*") + parts(RP, "*(#*)*"),
                 view=ISO,
                 spread=(0.0, -35.0, 0.0),
@@ -581,19 +581,18 @@ CHAPTERS = (
                 donor_module="72037 twin exhausts (29 pcs)",
             ),
             op(
-                "Add the black motor-bay shrouds and brake accents",
-                parts(RE, "* rear shroud *", "* rear brake accent", "* motor deck *"),
-                "Pin two upward-facing stud pins into each black 5L rear engine upper rail, cap each side with a black 2 × 4 shroud plate, 2 × 2 black bow, and red 1 × 2 rear brake accent. "
-                "Bridge forward along each motor bay top with a black 2 × 8 tie plate and four black 2 × 2 curved shroud bows.",
+                "Add the grounded black rear shrouds and brake accents",
+                parts(RE, "* rear shroud *", "* rear brake accent"),
+                "Pin two upward-facing stud pins into each black 5L rear engine upper rail, cap each side with a black 2 × 4 shroud plate, aft 2 × 2 black bow, stepped forward 2 × 2 plate + bow, and red 1 × 2 rear brake accent.",
                 context=parts(C, "rear engine upper rail *", "rear transom crossbeam *") + rear("gearbox cage rail -40"),
                 view=AFT,
                 spread=(0.0, -40.0, 0.0),
             ),
             op(
-                "Finish the curved blue and white rear valance",
+                "Finish the flush blue and white rear valance",
                 parts(RE, "rear valance *", "* rear valance *"),
                 "Insert six upward-facing stud pins along the rearmost 13L transom crossbeam. "
-                "Clip on the white 1 × 8 valance bar and smooth white 1 × 2 center tile, then frame both outer corners with blue 1 × 1 wings, 1 × 2 curved corners, and 1 × 1 cheese-slope end caps.",
+                "Snap on the white 1 × 3 center plate + smooth 1 × 3 tile, paired white 1 × 2 mid plates + curved slopes, and outer blue 1 × 2 wings + curved corners for a continuous gap-free rear valance.",
                 context=parts(C, "rear transom crossbeam -180") + parts(RE, "* rear shroud *", "* rear brake accent"),
                 view=AFT,
                 spread=(0.0, -35.0, 0.0),
@@ -601,7 +600,7 @@ CHAPTERS = (
         ),
     ),
     (
-        "Front bumper, hybrid shoulders and hood",
+        "Front bumper, fairings and hood",
         (
             op(
                 "Slide on the intact stock bumper and lock with 5L axles",
@@ -614,40 +613,39 @@ CHAPTERS = (
                 donor_module="72037 bumper & shoulders (178 pcs)",
             ),
             op(
-                "Add the blue and white bumper wing-tip fillets",
-                parts(FB, "* bumper wing tip *"),
-                "Frame the outer trailing corners of the blue front bumper with blue 2 × 4 lower plates, 2 × 2 outer plates, 2 × 2 blue curved bows, and white 1 × 2 curved top accents.",
-                context=parts(FB, "*(#*)*"),
-                view=ISO,
-                spread=(0.0, -30.0, 0.0),
-            ),
-            op(
-                "Build the red nose cheeks and cowl bridge",
-                parts(FB, "* nose cheek *", "* nose cowl transition", "cowl bridge *"),
-                "Snap the red 2 × 4 cheek bases, 1 × 4 red walls, and front/aft 1 × 2 red slopes along both sides of the 88013 cradle top bricks to enclose the steering motor cleanly. "
-                "Add the two 2 × 2 red cowl transition plates and top the black dashboard center with the red 2 × 3 cowl bridge plates and 2 × 2 curved bow.",
-                context=parts(F, "cradle leg top brick *", "88013 cradle spine *") + parts(CK, "cockpit dash center plate", "* dash *"),
+                "Build the continuous red inner nose fairing",
+                parts(FB, "* nose cheek *"),
+                "Snap the continuous red 2 × 8 fairing base plates onto both 88013 cradle top brick pairs (z=510 & z=570), build the unbroken 1 × 8 red inner walls, and finish both outer lower cheeks with paired sleek 1 × 4 double-curved red bows (93273).",
+                context=parts(F, "cradle leg top brick *", "88013 cradle spine *") + parts(FB, "*(#*)*"),
                 view=ISO,
                 spread=(0.0, -40.0, 0.0),
             ),
             op(
-                "Build the raised white inboard shoulders",
-                parts(FB, "* raised shoulder *", "* shoulder aft *"),
-                "Complete the selected M3 hybrid front styling by building the raised white 2 × 4 shoulder carriers, inner/outer white 2 × 2 curved bows, aft white bridges + bows, and red 1 × 2 inner trim slopes strictly inboard and above the front wheel bays.",
-                context=parts(FB, "* nose cheek *", "* nose cowl transition", "*(#*)*"),
+                "Build the continuous sculpted white shoulders",
+                parts(FB, "* raised shoulder *", "* shoulder nose taper"),
+                "Lock one monolithic white 4 × 6 shoulder deck (3032) onto each red nose wall spanning from the dashboard back to the nose, top the outer edge with three flush white 2 × 2 curved bows per side, and add the forward white 1 × 2 nose taper slope strictly inboard of the exposed front tyres (> 8 mm calibration clearance).",
+                context=parts(FB, "* nose cheek *", "*(#*)*"),
                 view=ISO,
                 spread=(0.0, -35.0, 0.0),
             ),
             op(
+                "Build the vertical red hood-to-dashboard cowl ramp",
+                parts(FB, "* upper cowl wall", "* shoulder inner red fillet", "* shoulder fwd *", "* cowl bridge *", "cowl bridge *"),
+                "Build the 1 × 4 red vertical cowl walls locking the white shoulders directly up into the black dashboard wings, finish the inner shoulder step with sleek red 1 × 4 & 1 × 2 curved fillets, and bridge the central cowl ramp across the nose with interlocked red plates and curved bows closing the hood-to-dashboard gap.",
+                context=parts(FB, "* raised shoulder *", "* nose cheek *") + parts(CK, "cockpit dash *", "* dash *"),
+                view=ISO,
+                spread=(0.0, -40.0, 0.0),
+            ),
+            op(
                 "Bench-adapt and drop on the removable red front hood",
-                parts(FH, "*(#*)*"),
-                "Remove the internal underside stock hinge spine bricks from the intact 103-piece red front hood on the bench so it clears the horizontal 88013 motor cleanly. "
-                "Drop the complete red hood with its original M emblem straight downward onto the nose and cowl—it lifts vertically as a single service module.",
+                parts(FH, "front hood hinge tie plate", "*(#*)*"),
+                "Remove the conflicting rear internal underside hinge spine bricks from the intact 107-piece red front hood on the bench (retaining forward hinge bricks #1406/#1442/#1445/#1446) and install the compact black 2 × 2 hinge tie plate so it clears the horizontal 88013 motor while engaging the stock towball hinge cleanly. "
+                "Drop the complete red hood straight downward onto the nose and cowl—it lifts vertically as a single service module.",
                 context=parts(FB, "*(#*)*", "* nose cheek *", "* raised shoulder *", "cowl bridge *")
                 + parts(S, "88013 centerline steering motor"),
                 view=ISO,
                 spread=(0.0, -65.0, 0.0),
-                donor_module="72037 red front hood (103 pcs)",
+                donor_module="72037 red front hood (107 pcs)",
             ),
         ),
     ),

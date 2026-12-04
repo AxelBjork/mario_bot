@@ -1,4 +1,6 @@
 """Integrated design explicit PF/PU cable routing, plug envelopes, and service-access validation for Kart."""
+import json
+from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import fcl
@@ -102,9 +104,9 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
     service_zones = [
         box(
             "Power button external fingertip actuator (Mario seated)",
-            np.array([-120.0, -96.0, 260.0]),
+            np.array([-120.0, -102.0, 260.0]),
             (24.0, 72.0, 24.0),
-            "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-60,260) in open left cockpit pocket; zero Mario removal.",
+            "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-66,260) in open left cockpit pocket; 2.40 mm downward stroke to hard stop; zero Mario removal.",
         ),
         box(
             "USB-C charging plug insertion and grip",
@@ -217,6 +219,124 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
         "all_service_access_passed": all(v["pass"] for v in access_reports.values()),
         "physical_bends_length_and_strain_relief_tested": False,
     }
+
+
+def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
+    """Export machine-readable Section 9 electronics-access & power-button actuator specification."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    flat0 = kart.flat(0.0, include_mario=True, include_body=True)
+    by_name = {p.name: p for p in flat0}
+
+    def _bounds(name: str):
+        lo, hi = _aabb(kart.lib, by_name[name])
+        return lo, hi
+
+    hub = by_name["BuWizz hub"]
+    service = SimpleNamespace(
+        lib=kart.lib,
+        parts={**by_name, "Powered Up steering motor": by_name["88013 centerline steering motor"]},
+    )
+    btn_pos, _, _ = source_geometry(service, hub, "4-4disc.dat")
+    usb_pos, _, _ = source_geometry(service, hub, "t1118.dat")
+
+    _, hub_hi = _bounds("BuWizz hub")
+    hub_lo, _ = _bounds("BuWizz hub")
+    plunger_lo, plunger_hi = _bounds("power button plunger axle")
+    bridge_lo, bridge_hi = _bounds("power button bridge bar")
+    mount_lo, mount_hi = _bounds("power button guide mount")
+    retainer_lo, retainer_hi = _bounds("power button guide retainer")
+    pad_lo, pad_hi = _bounds("power button thumb pad")
+
+    # Note LDraw Y points DOWN (+Y down, -Y up).
+    rest_gap_ldu = float(hub_lo[1] - plunger_hi[1])
+    downward_stop_ldu = float(mount_lo[1] - bridge_hi[1])
+    upward_stop_ldu = float(bridge_lo[1] - retainer_hi[1])
+
+    actuator_bom = []
+    for nm in (
+        "power button guide mount",
+        "power button mount pin 280",
+        "power button guide shaft",
+        "power button bridge bar",
+        "power button guide retainer",
+        "power button thumb axle",
+        "power button thumb pad",
+        "power button plunger axle",
+        "power button plunger cap",
+    ):
+        pt = by_name[nm]
+        lo, hi = _bounds(nm)
+        actuator_bom.append({
+            "placement": nm,
+            "ldraw_part": pt.part,
+            "position_ldu": [round(float(v), 2) for v in pt.p],
+            "y_bounds_ldu": [round(float(lo[1]), 2), round(float(hi[1]), 2)],
+        })
+
+    sa = wiring["service_access"]
+    spec = {
+        "specification": "LEGO 72037 RC — Electronics Access & External Power-Button Actuator Spec",
+        "coordinate_convention": "LDraw (+X right, +Y down, +Z forward; 1 LDU = 0.40 mm)",
+        "power_button_actuator": {
+            "concept": "Guided vertical-sliding left-cockpit push-bridge operating BuWizz 3.0 Pro dome with Mario seated",
+            "buwizz_button_center_ldu": [round(float(v), 2) for v in btn_pos],
+            "buwizz_button_top_surface_y_ldu": round(float(hub_lo[1]), 2),
+            "plunger_contact_face_xy_z_ldu": [
+                round(float(by_name["power button plunger axle"].p[0]), 2),
+                round(float(plunger_hi[1]), 2),
+                round(float(by_name["power button plunger axle"].p[2]), 2),
+            ],
+            "thumb_pad_top_surface_ldu": [
+                round(float(by_name["power button thumb pad"].p[0]), 2),
+                round(float(pad_lo[1]), 2),
+                round(float(by_name["power button thumb pad"].p[2]), 2),
+            ],
+            "contact_and_travel_geometry": {
+                "nominal_rest_gap_above_dome_mm": round(rest_gap_ldu * 0.4, 3),
+                "nominal_rest_gap_above_dome_ldu": round(rest_gap_ldu, 2),
+                "estimated_buwizz_dome_actuation_travel_mm": [1.0, 1.2],
+                "positive_downward_hard_stop_travel_mm": round(downward_stop_ldu * 0.4, 3),
+                "positive_downward_hard_stop_travel_ldu": round(downward_stop_ldu, 2),
+                "downward_stop_mechanism": "32524 bridge bar underside (y=-36.0 LDU) bottoms squarely on stationary 60483 keyed guide mount top face (y=-30.0 LDU), limiting total press travel to 2.40 mm and preventing PCB over-travel crush.",
+                "positive_upward_retention_travel_mm": round(upward_stop_ldu * 0.4, 3),
+                "positive_upward_retention_travel_ldu": round(upward_stop_ldu, 2),
+                "upward_retention_mechanism": "Top 32123b half-bush collar pinned on stationary 4L 3705 vertical post (y=-64.0 LDU, bottom face y=-59.0 LDU) arrests bridge bar top face (y=-56.0 LDU) within 1.20 mm so bridge cannot lift off post when inverted.",
+                "anti_rotation_guide": "60483 2L keyed liftarm pinned to left upper chassis rail at z=280 locks the vertical 3705 4L post; bridge bar slides freely through round pin-hole bore at x=-100.",
+                "return_mechanism": "Self-returning elastomeric silicone tactile switch inside BuWizz 3.0 Pro lifts the lightweight sliding bridge (~4 g) back to its 0.20 mm rest clearance upon release.",
+            },
+            "mario_seated_fingertip_access_pass": sa["Power button external fingertip actuator (Mario seated)"]["pass"],
+            "mario_seated_obstructions": sa["Power button external fingertip actuator (Mario seated)"]["as_assembled_obstructions"],
+            "components": actuator_bom,
+        },
+        "usb_c_charging_access": {
+            "usb_c_port_center_ldu": [round(float(v), 2) for v in usb_pos],
+            "removal_requirement": "Single-module lift of unified mario-and-seat-deck (849 pcs, FCL unobstructed)",
+            "after_single_module_lift_obstructions": sa["USB-C charging plug insertion and grip"]["after_removing_single_module_mario_and_seat_deck"],
+            "pass": sa["USB-C charging plug insertion and grip"]["pass"],
+        },
+        "steering_motor_service_access": {
+            "removal_requirement": "Single-module vertical lift of removable red front-hood (108 pcs, FCL unobstructed)",
+            "exposed_hardware": "LEGO 88013 centerline steering motor, 10928 8T pinion, 3743 linear rack, red hard-stop pins",
+        },
+        "wiring_summary": {
+            "pu_port_index": wiring["pu_port_index"],
+            "min_bend_radius_mm": wiring["min_bend_radius_mm"],
+            "route_crossings_total": wiring["route_crossings_total"],
+            "plug_crossings_total": wiring["plug_crossings_total"],
+            "routes": [
+                {"name": r["name"], "length_mm": r["length_mm"], "crossings": len(r["crossings"])}
+                for r in wiring["routes"]
+            ],
+        },
+        "open_physical_tests": {
+            "physical_actuation_force_and_tactile_click_tested": False,
+            "physical_bridge_return_without_sticking_tested": False,
+            "physical_cable_flexibility_and_strain_relief_tested": False,
+            "physical_usb_c_plug_fit_tested": False,
+        },
+    }
+    (out_dir / "electronics-access-spec.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+    return spec
 
 
 if __name__ == "__main__":

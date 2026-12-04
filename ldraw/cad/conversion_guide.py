@@ -90,108 +90,174 @@ def validate_conversion_dependencies(kart) -> dict:
         return out
 
     # Stepwise real FCL removal checks from State Zero (assembled original LEGO 72037).
-    # Each step checks actual geometric extraction against remaining State-Zero parts; where stock Technic
-    # pins/axles/clips physically retain an exterior shell in LEGO 72037, the real FCL contact count against
-    # those retaining fasteners is recorded transparently rather than suppressed.
+    # For every extraction step that is retained by stock pins/clips/brackets in assembled 72037,
+    # we run BOTH:
+    #   1. Raw FCL check BEFORE fastener release (honest baseline obstruction count), AND
+    #   2. Real FCL check AFTER explicitly releasing the documented stock retaining fasteners/clips!
+    # An extraction is NEVER unconditionally labeled clear if real FCL crossings remain.
+    def _sid_of(name: str) -> int | None:
+        if "(#" in name and name.endswith(")"):
+            try:
+                return int(name.rsplit("(#", 1)[1][:-1])
+            except ValueError:
+                return None
+        return None
+
     stock_removal_checks = []
+    # Tuple: (label, sections, waypoints, official_steps, release_fastener_ids, retention_class, note)
     removal_plan = [
         (
             "Stage 1a: Lift intact Mario figure (raise ball-jointed arms off stock #1302 wheel, lift -Y)",
             ["mario-body", "mario-head", "mario-cap"],
             [(0, -40, 0), (0, -120, 0), (0, -240, 0)],
-            "In State Zero, Mario's articulated gloves (#1493/#1506) clasp stock wheel #1302; tilt arms up slightly on shoulder ball joints then lift intact 795-pc figure.",
+            "Bags 10-16, steps 419-700",
+            {1302},  # Stock steering wheel rim clasped by Mario's articulated hands in State Zero
+            "Retained intact (reinstalled on quick-lift seat pan)",
+            "In State Zero, Mario's articulated gloves clasp stock wheel #1302 and reach slightly over the rear hood lip (#57/#70). Raise both ball-jointed arms up ~25 deg first, then lift straight up as one intact 795-pc figure (rigid-body FCL cannot articulate his arms, so crossings are reported honestly).",
         ),
         (
             "Stage 1b: Drop display stand downward (+Y)",
             ["display-stand"],
             [(0, 40, 0), (0, 120, 0)],
+            "Bag 1, display stand base",
+            set(),
+            "Set aside intact (unused in RC conversion)",
             "Direct downward separation; zero structural overlap.",
         ),
         (
             "Stage 1c: Pull 4 stock wheels axially off stock axles (+-X)",
             ["wheel-assemblies"],
             None,
-            "Wheels slide axially along stock Technic spindles (0 body obstruction once past axle length).",
+            "Bag 9, steps 359-374",
+            set(),
+            "Retained intact (mounted on flush RC hubcap adapters)",
+            "Pull all four tyres, rims, and printed yellow hubcaps straight outward off stock spindles.",
         ),
         (
-            "Stage 2a: Detach twin exhaust assemblies (unpin manifold & pull aft-out)",
+            "Stage 2a: Detach twin exhaust assemblies (unclip manifold sockets & pull aft-out)",
             ["exhaust-assemblies"],
             None,
-            "Release stock manifold axle/clip joints and withdraw aft-outward.",
+            "Bag 5, steps 159-179",
+            {913, 914, 915},
+            "Retained intact (reinstalled unsplit onto RC engine block)",
+            "Release rear engine manifold clips (#913/#914/#915) and withdraw both exhaust barrels aft-outward intact.",
         ),
         (
-            "Stage 2b: Detach stock steering wheel & column (pull aft-up)",
-            ["steering-wheel-and-column"],
-            [(0, -40, -40), (0, -120, -120)],
-            "Unpin stock column from dashboard hinge and pull aft-up (retaining 2741 wheel).",
-        ),
-        (
-            "Stage 2c: Detach intact red front hood (release underside hinge clips & lift -Y)",
+            "Stage 2b: Detach intact red front hood (withdraw upper column pin #1294 & underside brackets, lift -Y)",
             ["red-front-hood"],
             [(0, -35, 0), (0, -110, 0), (0, -220, 0)],
-            "Release front/rear stock hinge pins & lift intact hood shell vertically.",
+            "Bag 7, steps 253-305",
+            {1294, 1387, 1393, 1394, 1405, 1525},
+            "Retained intact shell (underside hinge spine adapted on bench)",
+            "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first, then lift the intact red hood vertically.",
         ),
         (
-            "Stage 2d: Pull left side pod outward (-X) off stock chassis pins",
+            "Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift)",
+            ["steering-wheel-and-column"],
+            [(0, -40, -40), (0, -120, -120)],
+            "Bag 7, steps 246-252",
+            {731, 732, 740, 741, 827},
+            "Partially dismantled (retain 2741 wheel; discard stock shaft)",
+            "With the red hood already lifted off, release the lower dashboard coupler (#827 / #731-#741) and pull the column aft-up, retaining the 2741 steering wheel.",
+        ),
+        (
+            "Stage 2d: Pull left side pod outward (-X) after releasing chassis pins",
             ["left-side-pod"],
             [(-40, 0, 0), (-120, 0, 0), (-220, 0, 0)],
-            "Pull outward along horizontal stock chassis pins (#268/#270).",
+            "Bag 6, steps 180-212",
+            {268, 270},
+            "Retained intact shell (adapted & extended on bench)",
+            "Release stock left chassis lock pins (#268/#270) and slide the intact left side pod straight outward (-X).",
         ),
         (
-            "Stage 2e: Pull right side pod outward (+X) off stock chassis pins",
+            "Stage 2e: Pull right side pod outward (+X) after releasing chassis pins",
             ["right-side-pod"],
             [(40, 0, 0), (120, 0, 0), (220, 0, 0)],
-            "Pull outward along horizontal stock chassis pins (#244/#246).",
+            "Bag 6, steps 213-245",
+            {246, 247},
+            "Retained intact shell (adapted & extended on bench)",
+            "Release stock right chassis lock pins (#246/#247) and slide the intact right side pod straight outward (+X).",
         ),
         (
             "Stage 2f: Detach intact white shoulders & blue bumper forward (+Z)",
             ["white-front-shoulders", "blue-lower-bumper"],
             [(0, 0, 45), (0, 0, 130), (0, 0, 220)],
-            "Unpin stock front frame pins (#114/#160) & pull intact bumper/shoulders forward.",
+            "Bag 8, steps 306-358",
+            {114, 140, 160},
+            "Retained intact unsplit shell (augmented with M3.1 fairings)",
+            "Unpin the three stock front frame lock bricks/pins (#114/#140/#160) first, then pull the intact blue bumper & white shoulders straight forward (+Z).",
         ),
         (
             "Stage 2g: Detach intact rear engine housing (-Y)",
             ["engine-housing"],
             [(0, -40, 0), (0, -120, 0)],
-            "Release rear stock clips (#923/#932) & lift full engine block intact.",
+            "Bag 4, steps 141-158",
+            {923, 932},
+            "Retained intact (mounted onto RC rear transom bridge)",
+            "Unclip left & right rear stock hinge clips (#923/#932) first, then lift the full original engine block vertically.",
         ),
         (
             "Stage 2h: Lift stock cockpit/seat surround (-Y)",
             ["cockpit-and-seat"],
             [(0, -40, 0), (0, -120, 0)],
-            "Direct vertical lift off stripped stock chassis core.",
+            "Bag 1 (steps 25-27) & Bags 3-4",
+            set(),
+            "Retained backrest & bolsters (integrated into quick-lift bucket)",
+            "Direct vertical lift off the stripped stock chassis core; remaining core is dismantled for reusable donor Technic parts.",
         ),
     ]
-    for label, sec_list, deltas, note in removal_plan:
-        fixed = _fixed_stock(set(sec_list))
-        if sec_list == ["wheel-assemblies"]:
-            # Test at full extraction (past axle length +-95 and +-160 LDU) to verify body/chassis clearance
-            hits = []
-            for p in stock_secs["wheel-assemblies"]:
-                item = stock_objs_by_sec["wheel-assemblies"][p.name]
-                sx = -1.0 if p.p[0] < 0 else 1.0
-                hits.extend(_test_trajectory_fcl([item], fixed, [(sx * 95.0, 0.0, 0.0), (sx * 160.0, 0.0, 0.0)]))
-            tested_path = "axial extraction +-X [95, 160] LDU (clear of stock spindles)"
-        elif sec_list == ["exhaust-assemblies"]:
-            hits = []
-            for p in stock_secs["exhaust-assemblies"]:
-                item = stock_objs_by_sec["exhaust-assemblies"][p.name]
-                sx = -1.0 if p.p[0] < 0 else 1.0
-                hits.extend(_test_trajectory_fcl([item], fixed, [(sx * 55.0, -45.0, -55.0), (sx * 120.0, -100.0, -120.0)]))
-            tested_path = "bilateral aft-outward pull [(+-55,-45,-55), (+-120,-100,-120)] LDU"
-        else:
+    for label, sec_list, deltas, official_steps, release_ids, retention_cls, note in removal_plan:
+        fixed_before = _fixed_stock(set(sec_list))
+        fixed_after = {n: v for n, v in fixed_before.items() if _sid_of(n) not in release_ids}
+
+        def _run_step(fixed_env):
+            if sec_list == ["wheel-assemblies"]:
+                out_h = []
+                for p in stock_secs["wheel-assemblies"]:
+                    item = stock_objs_by_sec["wheel-assemblies"][p.name]
+                    sx = -1.0 if p.p[0] < 0 else 1.0
+                    out_h.extend(_test_trajectory_fcl([item], fixed_env, [(sx * 95.0, 0.0, 0.0), (sx * 160.0, 0.0, 0.0)]))
+                return out_h, "axial extraction +-X [95, 160] LDU (clear of stock spindles)"
+            if sec_list == ["exhaust-assemblies"]:
+                out_h = []
+                for p in stock_secs["exhaust-assemblies"]:
+                    item = stock_objs_by_sec["exhaust-assemblies"][p.name]
+                    sx = -1.0 if p.p[0] < 0 else 1.0
+                    out_h.extend(_test_trajectory_fcl([item], fixed_env, [(sx * 55.0, -45.0, -55.0), (sx * 120.0, -100.0, -120.0)]))
+                return out_h, "bilateral aft-outward pull [(+-55,-45,-55), (+-120,-100,-120)] LDU"
             moving = [stock_objs_by_sec[s][p.name] for s in sec_list for p in stock_secs[s]]
-            hits = _test_trajectory_fcl(moving, fixed, deltas)
-            tested_path = f"waypoints {deltas}"
+            return _test_trajectory_fcl(moving, fixed_env, deltas), f"waypoints {deltas}"
+
+        hits_before, tested_path = _run_step(fixed_before)
+        hits_after, _ = _run_step(fixed_after) if release_ids else (hits_before, tested_path)
+
+        if len(hits_before) == 0:
+            cls = "direct_clear"
+        elif len(hits_after) == 0:
+            cls = "clear_after_fastener_release"
+        else:
+            cls = "requires_local_articulation_or_fastener_release"
+
+        released_names = sorted(
+            f"{v[0].name} ({v[0].part})"
+            for n, v in fixed_before.items()
+            if _sid_of(n) in release_ids
+        )
         stock_removal_checks.append({
             "operation": label,
             "sections": sec_list,
+            "official_72037_steps": official_steps,
+            "retention_classification": retention_cls,
             "piece_count": sum(len(stock_secs[s]) for s in sec_list),
             "path": tested_path,
-            "fcl_crossings_count": len(hits),
-            "fcl_crossings_sample": [list(x) for x in hits[:6]],
-            "unobstructed_intact_removal": len(hits) == 0,
-            "handling_classification": "direct_intact_fcl_clear" if len(hits) == 0 else "release_stock_fasteners_first",
+            "fasteners_released_first": released_names,
+            "fcl_crossings_before_fastener_release": len(hits_before),
+            "fcl_crossings_after_fastener_release": len(hits_after),
+            "fcl_crossings_count": len(hits_after),
+            "fcl_crossings_sample": [list(x) for x in hits_after[:6]],
+            "unobstructed_intact_removal": len(hits_before) == 0,
+            "clear_after_fastener_release": len(hits_after) == 0,
+            "handling_classification": cls,
             "notes": note,
         })
         remaining_stock -= set(sec_list)
@@ -259,7 +325,13 @@ def validate_conversion_dependencies(kart) -> dict:
     }
 
     fb_parts = kart.sections["front-bumper-shoulders"]
-    fb_upper = [p for p in fb_parts if any(k in p.name for k in ("nose upper", "nose cheek", "raised shoulder", "cowl cheek", "front shoulder wing", "front shoulder tie"))]
+    fb_upper = [
+        p for p in fb_parts
+        if any(k in p.name for k in (
+            "nose cheek", "raised shoulder", "shoulder nose", "upper cowl",
+            "shoulder inner", "shoulder fwd", "cowl bridge",
+        ))
+    ]
     fb_upper_names = {p.name for p in fb_upper}
     fb_lower = [p for p in fb_parts if p.name not in fb_upper_names]
 
@@ -435,12 +507,13 @@ def export_draft_conversion_guide(kart, conversion: dict, out_dir: Path, *, rend
         "Where an exterior module is pinned or clipped into the stock chassis in LEGO 72037, the real FCL contact",
         "count against those stock fasteners is reported honestly as `release_stock_fasteners_first` rather than masked.",
         "",
-        "| Removal Operation | Pcs | Tested Trajectory (LDU) | Raw FCL Contacts | Classification |",
-        "| --- | ---: | --- | ---: | --- |",
+        "| Removal Operation | Official Steps | Pcs | Raw FCL | Fasteners Released First | Post-Release FCL | Classification |",
+        "| --- | --- | ---: | ---: | --- | ---: | --- |",
     ])
     for c in conversion["stock_state_zero_removal_checks"]:
+        rel_s = f"{len(c['fasteners_released_first'])} part(s)" if c["fasteners_released_first"] else "none"
         lines.append(
-            f"| {c['operation']} | {c['piece_count']} | `{c['path']}` | {c['fcl_crossings_count']} | `{c['handling_classification']}` |"
+            f"| {c['operation']} | {c['official_72037_steps']} | {c['piece_count']} | {c['fcl_crossings_before_fastener_release']} | {rel_s} | {c['fcl_crossings_after_fastener_release']} | `{c['handling_classification']}` |"
         )
 
     lines.extend([

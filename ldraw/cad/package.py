@@ -16,6 +16,7 @@ def dependencies(library, seed):
 
 
 COMPACT_KEEP_RENDERS = {
+    "compare-front-refinement.png",
     "compare-stock-vs-kart.png",
     "conversion-stages-sheet.png",
     "kart-complete-cockpit-nomario-grid.png",
@@ -32,8 +33,91 @@ COMPACT_KEEP_RENDERS = {
 }
 
 
+REPRODUCE_MD = """# Reproducing the LEGO 72037 RC V5 M3.1 Review Package
+
+This archive bundles the complete CAD generator, validation suite, deep audits,
+instruction PDF builders, regression tests, and Rust `kart-sim` simulator under `source/`.
+
+## 1. Prerequisites
+
+- Linux/macOS with Python 3.10+, Rust/Cargo (`--locked`), and OpenGL/EGL headless rendering support (`moderngl`).
+- Install Python dependencies:
+  ```bash
+  cd source
+  python3 -m venv .venv
+  .venv/bin/pip install -r ldraw/requirements.txt
+  ```
+- Install the official LDraw complete library and LDCad snap shadow library (`9b1131fb`):
+  ```bash
+  bash scripts/setup-ldraw.sh
+  ```
+  *(Or symlink an existing LDraw + shadow directory to `source/build/ldraw`.)*
+
+## 2. Run Full Verification & Regeneration
+
+```bash
+cd source
+# Run scoped CAD checks, bore-axis/gear audit, Category A-D connectivity, N x N BVH penetration, & stock-reference audit
+scripts/kart check --strict
+
+# Regenerate all editable MPDs, standalone steering fixture package + PDF, audits, procurement BOM/XML/ledger/delta,
+# Rust kart-sim driving runs, renders, 74-page main assembly PDF, synchronized review.md, and SHA-256 manifest
+scripts/kart report --output build/kart
+
+# Run Python CAD unit tests + Rust kart-sim tests
+scripts/kart test
+```
+
+## 3. Verifying Integrity
+
+Compare `build/kart/artifact-manifest.json` (`cad_source_sha256`) against `build/kart/review.md`
+and the archived `artifact-manifest.json`: all placement counts (`2,014`), zero interferences across
+all tiers, Category D (`0`), Category C (`7/7`), standalone fixture (`172` pcs), and procurement
+totals reproduce deterministically from `source/`.
+"""
+
+
+def _collect_source_bundle(root: Path) -> dict[str, Path]:
+    """Collect complete self-contained CAD, validation, instruction, test, and Rust simulator source."""
+    out: dict[str, Path] = {}
+    # Single files at repo/ldraw/scripts root + compile-time assets required by crates/sim
+    for rel in (
+        "Cargo.toml",
+        "Cargo.lock",
+        "ldraw/__init__.py",
+        "ldraw/requirements.txt",
+        "ldraw/README.md",
+        "scripts/kart",
+        "scripts/audit_penetration.py",
+        "scripts/setup-ldraw.sh",
+        "examples/demo-course.json",
+        "examples/demo-pose.json",
+        "examples/benchmark-turns.json",
+        "web/sim.html",
+        "web/sim.js",
+        "web/sim.css",
+        "web/sim-track.js",
+        "web/sim-camera-worker.js",
+        "web/frame-vision.js",
+    ):
+        p = root / rel
+        if p.is_file():
+            out[f"source/{rel}"] = p
+    # Complete ldraw/cad/ tree (source, parts, data, tests)
+    for p in sorted((root / "ldraw/cad").rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+            out[f"source/{p.relative_to(root).as_posix()}"] = p
+    # Complete Rust workspace crates/ (excluding any target/ artifacts)
+    crates_dir = root / "crates"
+    if crates_dir.is_dir():
+        for p in sorted(crates_dir.rglob("*")):
+            if p.is_file() and "target" not in p.parts:
+                out[f"source/{p.relative_to(root).as_posix()}"] = p
+    return out
+
+
 def _include_in_compact(rel_posix: str) -> bool:
-    """Keep all CAD/MPD/LDR, assembly PDF, audits, BOM/XML, and composite sheets while skipping GLBs, raw traces & duplicate sub-panels."""
+    """Keep all CAD/MPD/LDR, both assembly PDFs, audits, BOM/XML/delta/ledger, and composite sheets while skipping GLBs, raw traces & duplicate sub-panels."""
     if rel_posix.startswith("traces/") or rel_posix.endswith(".glb"):
         return False
     if rel_posix.startswith("steering-fixture/") and rel_posix.endswith(".png"):
@@ -43,16 +127,17 @@ def _include_in_compact(rel_posix: str) -> bool:
     return True
 
 
-def archive_review(output, archive, library, *, title, compact: bool = True):
-    """Include generated review files and the LDraw subset needed to open them.
+def archive_review(output, archive, library, *, title, compact: bool = True, include_source: bool = True):
+    """Include generated review files, complete reproducible source tree, and LDraw subset needed to open them.
 
     When compact=True (default), skips heavy .glb binaries, raw per-tick traces, and duplicate
-    single-panel PNGs already stitched into composite sheets so the bundle stays well under 20 MB.
+    single-panel PNGs already stitched into composite sheets so the complete self-contained bundle
+    (including both PDFs, source code, and LDraw subset) stays strictly under 20 MB.
     """
     from pathlib import Path
     from zipfile import ZIP_DEFLATED, ZipFile
 
-    from ldraw.cad.paths import DATA, PACKAGE
+    from ldraw.cad.paths import DATA, PACKAGE, ROOT
 
     output = output.resolve()
     archive = archive.resolve()
@@ -81,13 +166,29 @@ def archive_review(output, archive, library, *, title, compact: bool = True):
         else:
             raise ValueError(f"Unknown source for LDraw part {file}")
         members[(Path("library") / path).as_posix()] = file
+    if include_source:
+        members.update(_collect_source_bundle(ROOT))
     archive.parent.mkdir(parents=True, exist_ok=True)
     model = next(path for path in sorted(members) if "/" not in path and path.endswith(".mpd"))
     guide = "review.md" if "review.md" in members else "README.md"
     with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=9) as bundle:
-        pdf_link = " · [Assembly PDF](72037-v5-m3-assembly.pdf)" if "72037-v5-m3-assembly.pdf" in members else ""
-        bundle.writestr("START-HERE.md", f"# {title}\n\n[{model}]({model}) · [Review]({guide}){pdf_link}\n\n"
-                        "Set the viewer's LDraw library to `library/`. The CAD is digitally reviewed and physical acceptance is open.\n")
+        pdf_link = " · [Main Conversion PDF](72037-kart-assembly.pdf)" if "72037-kart-assembly.pdf" in members else ""
+        fix_link = (
+            " · [Steering Fixture PDF](steering-fixture/steering-fixture-assembly.pdf)"
+            if "steering-fixture/steering-fixture-assembly.pdf" in members
+            else ""
+        )
+        comm_link = " · [Commissioning Checklist](commissioning-checklist.md)" if "commissioning-checklist.md" in members else ""
+        bundle.writestr(
+            "START-HERE.md",
+            f"# {title}\n\n"
+            f"[{model}]({model}) · [Review]({guide}){pdf_link}{fix_link}{comm_link} · [Reproduce](REPRODUCE.md)\n\n"
+            "Set the LDraw viewer library path to `library/`. Full generator, validation, instruction, test, and "
+            "Rust `kart-sim` sources are bundled under `source/`. Physical acceptance remains open (`build_ready = false`).\n",
+        )
+        bundle.writestr("REPRODUCE.md", REPRODUCE_MD)
+        if include_source:
+            bundle.writestr("source/REPRODUCE.md", REPRODUCE_MD)
         for path, file in sorted(members.items()):
             bundle.write(file, path)
     with ZipFile(archive) as bundle:

@@ -1,6 +1,6 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **172** (`1.19 s`)
+- **Placements checked**: **172** (`1.18 s`)
 - **LDCad shadow library**: `9b1131f` (`31/39` direct files + `8` manual connection specs)
 - **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `172`, floating bricks: **`0`**, detached islands: **`0`**)
 - **Verified LEGO snap graph**: **1** component(s) (main: `172`, touching without recognized snap: **`0`**)
@@ -31,3 +31,26 @@
 | Coincident but mechanically unconnected parts | **0** |
 | Unsupported decorative clusters (detached in snap graph) | **0** |
 | Structural beams with unintended pivot DOF (< 2 pin locks) | **0** |
+
+## Connectivity Defect Classification (Categories A / B / C / D)
+
+> Physical surface contact <= 0.25 mm is NEVER treated as verified mechanical attachment. Every snap-graph finding is classified into Categories A, B, C, or D.
+
+| Category | Meaning | Count / Status |
+|---|---|---:|
+| **Category A** | Original intact 72037 assemblies verified via official instructions | `0` clusters |
+| **Category B** | Known imported DBIX reconstruction or LDCad shadow metadata limits | `0` items |
+| **Category C** | Modified original-to-new bodywork mounting interfaces | `0/7` verified |
+| **Category D** | Newly constructed parts lacking a valid physical LEGO connection | **`0`** (`RESOLVED`) |
+
+### Category C — Body-to-Chassis Interface Verification
+
+| Assembly | Verified Snap Edges | Connection Types | Stock in Main Snap | New in Main Snap | Status |
+|---|---:|---|---|---|---|
+| `front-bumper-shoulders` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `front-hood` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `left-pod` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `right-pod` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `cockpit` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `rear-engine` | **0** | none | 0/0 | 0/0 | **FAIL** |
+| `exhaust-assemblies` | **0** | none | 0/0 | 0/0 | **FAIL** |

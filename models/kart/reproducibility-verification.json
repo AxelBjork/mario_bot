@@ -1,0 +1,58 @@
+{
+  "verification_type": "Actual Clean-Extraction Regeneration Test from Bundled Review Archive",
+  "timestamp_utc": "2026-12-03T14:42:05Z",
+  "archive_tested": "build/72037-kart-review.zip",
+  "extract_dir": "/tmp/m31-repro-check/source",
+  "external_symlinks_only": [
+    "build/ldraw (official LDraw + LDCad shadow 9b1131fb)",
+    "build/72037deps (pip requirements)"
+  ],
+  "commands_executed": [
+    {
+      "command": "./scripts/kart check --strict --output build/kart",
+      "exit_code": 0
+    },
+    {
+      "command": "./scripts/kart report --output build/kart",
+      "exit_code": 0
+    },
+    {
+      "command": "./scripts/kart test",
+      "exit_code": 0,
+      "python_tests": "19/19 passed",
+      "rust_tests": "24/24 passed"
+    }
+  ],
+  "duration_seconds": 328,
+  "source_tree_sha256_archived": "b9309a2a44ae37c6e861d35d3dc69577f873b6d9be91de620024743fbed81666",
+  "source_tree_sha256_regenerated": "b9309a2a44ae37c6e861d35d3dc69577f873b6d9be91de620024743fbed81666",
+  "source_sha256_match": true,
+  "regenerated_placements": 2014,
+  "placements_match": true,
+  "regenerated_interferences_all_tiers": 0,
+  "regenerated_containment_pairs": 0,
+  "regenerated_category_d_defects": 0,
+  "regenerated_category_c_interfaces": "7/7",
+  "regenerated_fixture_pieces": 172,
+  "regenerated_fixture_passed": true,
+  "regenerated_additional_lego_pieces": 440,
+  "regenerated_main_pdf_bytes": 6516192,
+  "regenerated_fixture_pdf_bytes": 1801523,
+  "byte_identical_deterministic_artifacts": {
+    "72037-kart.mpd": true,
+    "steering-fixture/steering-fixture.mpd": true,
+    "provisional-bom-all.csv": true,
+    "provisional-bom-mechanical.csv": true,
+    "provisional-bom-cosmetic.csv": true,
+    "bricklink-wanted-provisional.xml": true,
+    "donor-allocation-ledger.csv": true,
+    "procurement-delta.csv": true,
+    "procurement-delta.json": true,
+    "electronics-access-spec.json": true,
+    "physics-config.json": true,
+    "steering-fixture/fixture-bom.csv": true,
+    "steering-fixture/fixture-bricklink-wanted.xml": true
+  },
+  "all_byte_checks_identical": true,
+  "passed": true
+}

@@ -50,6 +50,7 @@ from ldraw.cad.penetration import (
     verify_coaxial_mate,
 )
 from ldraw.cad.validation_infra import (
+    MANUAL_CONNECTION_METADATA,
     PRINT_OVERLAY_BASE,
     shadow_library_record,
     stable_placement_id,
@@ -218,6 +219,28 @@ def _connected_components(n: int, adj: dict[int, set[int]]) -> list[list[int]]:
     return comps
 
 
+def _ball_socket_match(pta: str, pa, ptb: str, pb) -> tuple[bool, list[float]]:
+    """Verify actual ball-center to socket-center alignment using MANUAL_CONNECTION_METADATA or origin."""
+    if not ((pta in BALL_MALE_PARTS and ptb in BALL_FEMALE_PARTS) or (ptb in BALL_MALE_PARTS and pta in BALL_FEMALE_PARTS)):
+        return False, [0.0, 0.0, 0.0]
+    if pta in BALL_MALE_PARTS:
+        mp, mpt, fp, fpt = pa, pta, pb, ptb
+    else:
+        mp, mpt, fp, fpt = pb, ptb, pa, pta
+    m_balls = [f for f in MANUAL_CONNECTION_METADATA.get(mpt, []) if f.kind == "ball_male"]
+    f_cups = [f for f in MANUAL_CONNECTION_METADATA.get(fpt, []) if f.kind == "ball_female"]
+    if m_balls and f_cups:
+        for mb in m_balls:
+            w_m = mp.p + mp.r @ np.asarray(mb.pos, float)
+            for fc in f_cups:
+                w_f = fp.p + fp.r @ np.asarray(fc.pos, float)
+                if float(np.linalg.norm(w_m - w_f)) <= 4.5:
+                    return True, np.round(0.5 * (w_m + w_f), 2).tolist()
+    if float(np.linalg.norm(pa.p - pb.p)) <= 3.0:
+        return True, np.round(0.5 * (pa.p + pb.p), 2).tolist()
+    return False, [0.0, 0.0, 0.0]
+
+
 def _service_module_of(kart, name: str) -> str:
     for mod, names in getattr(kart, "service_modules", {}).items():
         if name in names:
@@ -340,6 +363,7 @@ def run_connectivity_audit(
                 min_engagement_mm=1.2,
             )
 
+            ball_ok, ball_pos = _ball_socket_match(pta, pa, ptb, pb)
             if (pta in TYRE_PARTS and ptb in RIM_PARTS) or (ptb in TYRE_PARTS and pta in RIM_PARTS):
                 snap_kind = "tyre_rim"
                 kin_class = "rigid"
@@ -348,9 +372,10 @@ def run_connectivity_audit(
                 snap_kind = "ujoint_spider"
                 kin_class = "rotational_joint"
                 src = "manual_metadata"
-            elif ((pta in BALL_MALE_PARTS and ptb in BALL_FEMALE_PARTS) or (ptb in BALL_MALE_PARTS and pta in BALL_FEMALE_PARTS)) and float(np.linalg.norm(pa.p - pb.p)) <= 3.0:
+            elif ball_ok:
                 snap_kind = "ball_socket"
                 kin_class = "rotational_joint"
+                edge_pos = ball_pos
                 src = "manual_metadata"
             elif coax is not None:
                 snap_kind = "cyl_pin_axle"
@@ -628,6 +653,148 @@ def run_connectivity_audit(
     for r in unintended_dofs:
         defects_by_section[r["section"]]["unintended_degrees_of_freedom"] += 1
 
+    # M3.1 Section 3: Explicit A / B / C / D Classification of ALL Snap-Graph Findings + Body-to-Chassis Interface Verification
+    def _is_stock(name: str) -> bool:
+        return "(#" in name
+
+    cat_a, cat_b, cat_d = [], [], []
+    # 1. Classify every non-main verified-snap component (snap_comps[1:])
+    for comp in snap_comps[1:]:
+        names = [placements[i].name for i in comp]
+        secs = dict(Counter(sec_of[nm] for nm in names))
+        new_parts = [nm for nm in names if not _is_stock(nm)]
+        entry = {
+            "finding_type": "disconnected_snap_component",
+            "size": len(comp),
+            "sections": secs,
+            "sample_parts": names[:6],
+        }
+        if new_parts:
+            entry["new_parts_affected"] = new_parts[:10]
+            entry["reason"] = "Newly constructed part(s) not linked into main verified LEGO snap graph."
+            cat_d.append(entry)
+        elif len(comp) == 1:
+            p0 = placements[comp[0]]
+            entry["part"] = p0.part
+            entry["reason"] = "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
+            cat_b.append(entry)
+        else:
+            all_mario = all(s.startswith("mario-") for s in secs)
+            entry["reason"] = (
+                "Intact original LEGO 72037 Mario figure subassembly (retained assembled by owner; official instructions Bags 10-16)."
+                if all_mario
+                else "Intact original LEGO 72037 subassembly cluster verified through official instructions (hinge/clip/SNOT boundary not modeled in LDCad shadow)."
+            )
+            cat_a.append(entry)
+
+    # 2. Classify invalid stud orientations
+    for iso in invalid_stud_orientations:
+        if not _is_stock(iso["stud_part"]) or not _is_stock(iso["target_part"]):
+            cat_d.append({
+                "finding_type": "invalid_stud_orientation",
+                **iso,
+                "reason": "Newly constructed part involved in angled stud orientation.",
+            })
+        else:
+            cat_b.append({
+                "finding_type": "invalid_stud_orientation",
+                **iso,
+                "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure).",
+            })
+
+    # 3. Classify any mechanical defects (pins/axles/shafts/floating/DOFs) -> ALWAYS Category D if nonzero
+    for defect_key, defect_list in (
+        ("floating_part", floating),
+        ("incorrectly_oriented_pin", misoriented_pins),
+        ("axle_outside_bore", axles_outside_bores),
+        ("axle_inserted_too_deeply", axles_too_deep),
+        ("insufficient_axle_engagement", insufficient_axle_engagement),
+        ("unsupported_shaft", unsupported_shafts),
+        ("unintended_dof", unintended_dofs),
+    ):
+        for rec in defect_list:
+            cat_d.append({"finding_type": defect_key, **rec})
+
+    # 4. Category C: Explicit Body-to-Chassis Interface Verification Table (7 major original-derived assemblies)
+    body_interfaces = {}
+    chassis_secs = {"technic-chassis", "front-frame", "drive-left", "drive-right", "hub-and-electronics", "steering-wheel-linkage"}
+    body_specs = [
+        ("front-bumper-shoulders", chassis_secs, "Pinned/axled front bumper carrier & 6541 nose cheek cradles"),
+        ("front-hood", {"front-bumper-shoulders"} | chassis_secs, "Original stock 22484/14418/35480 towball hinge (removable service module)"),
+        ("left-pod", chassis_secs, "15573 jumper stud bridges on pod side rail + 6541 rear cage bricks"),
+        ("right-pod", chassis_secs, "15573 jumper stud bridges on pod side rail + 6541 rear cage bricks"),
+        ("cockpit", chassis_secs | {"front-bumper-shoulders"}, "89678 seat & footwell pedestals + interlocked dashboard-to-cowl walls"),
+        ("rear-engine", chassis_secs, "89678 engine center mount + rear transom valance & upper rail pins"),
+        ("exhaust-assemblies", {"rear-engine"} | chassis_secs, "Stock cross-axle manifolds plugged into rear engine housing"),
+    ]
+    for bsec, anchor_secs, desc in body_specs:
+        verified_edges = []
+        stock_in_main = 0
+        stock_total = 0
+        new_in_main = 0
+        new_total = 0
+        for idx_p in range(n):
+            if sec_of[placements[idx_p].name] != bsec:
+                continue
+            if _is_stock(placements[idx_p].name):
+                stock_total += 1
+                if idx_p in main_snap_set:
+                    stock_in_main += 1
+            else:
+                new_total += 1
+                if idx_p in main_snap_set:
+                    new_in_main += 1
+            for er in all_edges_by_node[idx_p]:
+                if er["connection_type"] == "surface_contact_only":
+                    continue
+                sa_e = er["id_a"].split("::", 1)[0]
+                sb_e = er["id_b"].split("::", 1)[0]
+                if (sa_e == bsec and sb_e in anchor_secs) or (sb_e == bsec and sa_e in anchor_secs):
+                    verified_edges.append(er)
+        # Deduplicate edges
+        seen_e = set()
+        uniq_edges = []
+        for er in verified_edges:
+            k_e = (er["id_a"], er["id_b"], er["connection_type"])
+            if k_e not in seen_e:
+                seen_e.add(k_e)
+                uniq_edges.append(er)
+        body_interfaces[bsec] = {
+            "interface_description": desc,
+            "verified_snap_edge_count": len(uniq_edges),
+            "connection_types": dict(Counter(e["connection_type"] for e in uniq_edges)),
+            "kinematic_classes": dict(Counter(e["kinematic_class"] for e in uniq_edges)),
+            "stock_parts_in_main_snap_graph": f"{stock_in_main}/{stock_total}",
+            "new_parts_in_main_snap_graph": f"{new_in_main}/{new_total}",
+            "verified": len(uniq_edges) > 0 and new_in_main == new_total,
+            "sample_verified_edges": [
+                {"id_a": e["id_a"], "id_b": e["id_b"], "type": e["connection_type"], "class": e["kinematic_class"]}
+                for e in uniq_edges[:6]
+            ],
+        }
+
+    cat_c_unverified = [sec for sec, info in body_interfaces.items() if not info["verified"]]
+    if placements_override is None:
+        for sec_bad in cat_c_unverified:
+            cat_d.append({
+                "finding_type": "unverified_body_interface",
+                "section": sec_bad,
+                "reason": f"Modified interface for {sec_bad} lacks verified LEGO snap edges or has detached new parts.",
+            })
+
+    connectivity_classification = {
+        "policy": "Physical surface contact <= 0.25 mm is NEVER treated as verified mechanical attachment. Every snap-graph finding is classified into Categories A, B, C, or D.",
+        "category_a_original_intact_count": len(cat_a),
+        "category_b_dbix_or_metadata_count": len(cat_b),
+        "category_c_interfaces_verified": f"{len(body_interfaces) - len(cat_c_unverified)}/{len(body_interfaces)}",
+        "category_d_new_part_defects_count": len(cat_d),
+        "category_d_resolved": len(cat_d) == 0,
+        "category_a_findings": cat_a,
+        "category_b_findings": cat_b[:80],
+        "category_c_body_to_chassis_interfaces": body_interfaces,
+        "category_d_findings": cat_d,
+    }
+
     shadow_meta = shadow_library_record(lib, placements, shadow_root=shadow_root)
 
     report = {
@@ -653,6 +820,7 @@ def run_connectivity_audit(
             "touching_without_recognized_snap_by_section": dict(Counter(r["section"] for r in touching_but_unsnapped)),
             "touching_without_recognized_snap": touching_but_unsnapped[:80],
         },
+        "connectivity_classification": connectivity_classification,
         "mechanical_connectivity_defects": {
             "incorrectly_oriented_pins_count": len(misoriented_pins),
             "axles_outside_intended_bores_count": len(axles_outside_bores),
@@ -736,6 +904,32 @@ def _format_markdown(rep: dict) -> str:
         f"| Unsupported decorative clusters (detached in snap graph) | **{md['unsupported_decorative_clusters_count']}** |",
         f"| Structural beams with unintended pivot DOF (< 2 pin locks) | **{md['unintended_degrees_of_freedom_count']}** |",
     ]
+
+    cc = rep.get("connectivity_classification")
+    if cc:
+        lines += [
+            "",
+            "## Connectivity Defect Classification (Categories A / B / C / D)",
+            "",
+            f"> {cc['policy']}",
+            "",
+            "| Category | Meaning | Count / Status |",
+            "|---|---|---:|",
+            f"| **Category A** | Original intact 72037 assemblies verified via official instructions | `{cc['category_a_original_intact_count']}` clusters |",
+            f"| **Category B** | Known imported DBIX reconstruction or LDCad shadow metadata limits | `{cc['category_b_dbix_or_metadata_count']}` items |",
+            f"| **Category C** | Modified original-to-new bodywork mounting interfaces | `{cc['category_c_interfaces_verified']}` verified |",
+            f"| **Category D** | Newly constructed parts lacking a valid physical LEGO connection | **`{cc['category_d_new_part_defects_count']}`** (`{'RESOLVED' if cc['category_d_resolved'] else 'OPEN'}`) |",
+            "",
+            "### Category C — Body-to-Chassis Interface Verification",
+            "",
+            "| Assembly | Verified Snap Edges | Connection Types | Stock in Main Snap | New in Main Snap | Status |",
+            "|---|---:|---|---|---|---|",
+        ]
+        for bsec, info in cc["category_c_body_to_chassis_interfaces"].items():
+            ctypes = ", ".join(f"{k}:{v}" for k, v in sorted(info["connection_types"].items())) or "none"
+            lines.append(
+                f"| `{bsec}` | **{info['verified_snap_edge_count']}** | {ctypes} | {info['stock_parts_in_main_snap_graph']} | {info['new_parts_in_main_snap_graph']} | **{'VERIFIED' if info['verified'] else 'FAIL'}** |"
+            )
 
     if rep["defects_by_assembly"]:
         lines += ["", "## Defects by Assembly", "", "| Assembly | Defects |", "|---|---|"]

@@ -19,16 +19,20 @@ from ldraw.cad.stock import KartLibrary, build_stock_reference, write_mpd
 
 
 # Internal stock side-pod mounting brackets/plates/pins replaced by M3 chassis pod mounts
+# Note: #240 (right) & #264 (left) 3666.dat 1x6 plates are RETAINED so our 15573 jumpers -> #242/#266 -> #240/#264
+# couple BOTH intact 79-pc stock side pods directly into the main verified LEGO snap graph!
 CONFLICTING_POD_INNER_IDS = {
-    86, 87, 90, 94, 219, 222, 223, 224, 240, 241, 243, 248, 264, 265, 267, 269,
+    86, 87, 90, 94, 219, 222, 223, 224, 241, 243, 248, 265, 267, 269,
     467, 659, 660, 675, 1006, 1016,
 }
 # Internal grey/black stock hood hinge spine bricks (and asymmetric DBIX hinge clips / 88013 clearance slopes)
 # removed from the hollow underside of the red front hood to package horizontal 88013 cleanly.
+# Note: #1406, #1442, #1445, #1446 (Z=697..713, well ahead of 88013 Z<=650!) are RETAINED so the original stock
+# towball hinge (#363/#369 <-> #1979/#1975 <-> #1466/#1465 <-> #1442/#1445/#1406/#1446) snaps front-hood cleanly!
 CONFLICTING_HOOD_INNER_IDS = {
-    750, 788, 1387, 1393, 1394, 1403, 1404, 1405, 1406, 1425, 1426, 1427, 1428, 1429,
-    1430, 1431, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441, 1442, 1443, 1444,
-    1445, 1446, 1447, 1519, 1525, 1977, 1978,
+    750, 788, 1387, 1393, 1394, 1403, 1404, 1405, 1425, 1426, 1427, 1428, 1429,
+    1430, 1431, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441,
+    1443, 1444, 1447, 1519, 1525, 1977, 1978,
 }
 # Stock front-axle / central-tunnel remnants previously grouped into blue-lower-bumper (z < 455 or 88013 zone)
 CONFLICTING_BUMPER_INNER_IDS = CONFLICTING_HOOD_INNER_IDS | {
@@ -155,13 +159,18 @@ class Kart:
         # 2. Central chassis & stacked structural bodywork support rails (Stage A — zero co-planar beam overlaps!)
         self.sections["technic-chassis"] = list(self.chassis.sections["technic-chassis"])
 
-        # 2a. Outboard side-pod support trusses (4-corner pinned box frames at z=260..300 reaching |x|=160)
+        # 2a. Outboard side-pod support trusses (32140 L-beam at z=260 pins pod side rail at z=240, keeping z=260 & 280 OPEN for 15573 jumpers!)
         for side in (-1, 1):
-            for z in (260.0, 300.0):
-                # 5M 32316 centered at |x|=120 spans |x|=80..160 (30 LDU clear of BuWizz hub |x|<=50!)
-                self.put("technic-chassis", f"pod outrigger {side}/{int(z)}", "32316", (side * 120.0, 40.0, z), 0, BEAM_X)
-                self.pin("technic-chassis", f"pod outrigger inner pin {side}/{int(z)}", (side * 100.0, 30.0, z), AXLE_DOWN)
-                self.pin("technic-chassis", f"pod outrigger outer pin {side}/{int(z)}", (side * 160.0, 30.0, z), AXLE_DOWN)
+            # 32140.dat has 4-hole leg along +Z (0..60) and 2-hole bend at z=+60 (+X=0,20).
+            # Placing origin at |x|=100 with +Z outward (side*X) and +X rearward (-Z) puts the bend at |x|=160, z=240..260 (clear of 39793!)
+            r_lbeam = axes(-Z, -Y, -X) if side < 0 else axes(-Z, Y, X)
+            self.put("technic-chassis", f"pod outrigger {side}/260", "32140", (side * 100.0, 40.0, 260.0), 0, r_lbeam)
+            self.pin("technic-chassis", f"pod outrigger inner pin {side}/260", (side * 100.0, 30.0, 260.0), AXLE_DOWN)
+            self.pin("technic-chassis", f"pod outrigger outer pin {side}/240", (side * 160.0, 30.0, 240.0), AXLE_DOWN)
+            # Forward 5M outrigger at z=300 (|x|=80..160, 30 LDU clear of BuWizz hub |x|<=50)
+            self.put("technic-chassis", f"pod outrigger {side}/300", "32316", (side * 120.0, 40.0, 300.0), 0, BEAM_X)
+            self.pin("technic-chassis", f"pod outrigger inner pin {side}/300", (side * 100.0, 30.0, 300.0), AXLE_DOWN)
+            self.pin("technic-chassis", f"pod outrigger outer pin {side}/300", (side * 160.0, 30.0, 300.0), AXLE_DOWN)
             self.put("technic-chassis", f"pod side rail {side}", "32524", (side * 160.0, 20.0, 280.0), 0, I)
 
         # 2b. Vertical lock pins tying technic-chassis lower cross ties (y=40, z=400/440) into front-frame rails
@@ -186,16 +195,21 @@ class Kart:
             if not any(k in p.name for k in ("seat", "setback", "shim")):
                 self.sections["hub-and-electronics"].append(p)
         # Guided vertical-sliding left-side power-button actuator (operable WITHOUT removing Mario, 0 collisions):
-        self.put("hub-and-electronics", "power button guide mount", "32523", (-100.0, -20.0, 260.0), 72, I)
-        self.pin("hub-and-electronics", "power button mount pin 240", (-100.0, -10.0, 240.0), AXLE_DOWN)
+        # - 60483 keyed guide mount pinned at z=280 & keyed to stationary 4L 3705 guide shaft at (-100, -20, 260) (top y=-30.0)
+        # - 32524 bridge bar at y=-46.0 (Y=[-56,-36]) slides freely on 3705:
+        #     * 6.0 LDU = 2.40 mm positive downward travel before hard over-travel stop on 60483 top (y=-30.0)
+        #     * 3.0 LDU = 1.20 mm upward clearance before positive retention stop on 32123b retainer (y=-64.0, Y=[-69,-59])
+        # - 32062 plunger axle at (-20, -46.0, 260) (Y=[-65.5, -26.5]) gives 0.5 LDU = 0.20 mm nominal rest clearance
+        #   above BuWizz silicone power-button dome (y=-26.0); elastomeric switch rebound returns bridge to rest.
+        self.put("hub-and-electronics", "power button guide mount", "60483", (-100.0, -20.0, 260.0), 72, I)
         self.pin("hub-and-electronics", "power button mount pin 280", (-100.0, -10.0, 280.0), AXLE_DOWN)
-        self.put("hub-and-electronics", "power button guide shaft", "4519", (-100.0, -30.0, 260.0), 71, AXLE_DOWN)
-        self.put("hub-and-electronics", "power button bridge bar", "32524", (-60.0, -40.0, 260.0), 72, BEAM_X)
-        self.put("hub-and-electronics", "power button guide retainer", "32123b", (-100.0, -55.0, 260.0), 71, axes(X, -Z, Y))
-        self.put("hub-and-electronics", "power button thumb axle", "32062", (-120.0, -50.0, 260.0), 0, AXLE_DOWN)
-        self.put("hub-and-electronics", "power button thumb pad", "3713", (-120.0, -60.0, 260.0), 14, axes(X, -Z, Y))
-        self.put("hub-and-electronics", "power button plunger axle", "32062", (-20.0, -47.0, 260.0), 4, AXLE_DOWN)
-        self.put("hub-and-electronics", "power button plunger cap", "32123b", (-20.0, -55.0, 260.0), 4, axes(X, -Z, Y))
+        self.put("hub-and-electronics", "power button guide shaft", "3705", (-100.0, -32.0, 260.0), 71, AXLE_DOWN)
+        self.put("hub-and-electronics", "power button bridge bar", "32524", (-60.0, -46.0, 260.0), 72, BEAM_X)
+        self.put("hub-and-electronics", "power button guide retainer", "32123b", (-100.0, -64.0, 260.0), 71, axes(X, -Z, Y))
+        self.put("hub-and-electronics", "power button thumb axle", "32062", (-120.0, -56.0, 260.0), 0, AXLE_DOWN)
+        self.put("hub-and-electronics", "power button thumb pad", "3713", (-120.0, -66.0, 260.0), 14, axes(X, -Z, Y))
+        self.put("hub-and-electronics", "power button plunger axle", "32062", (-20.0, -46.0, 260.0), 4, AXLE_DOWN)
+        self.put("hub-and-electronics", "power button plunger cap", "32123b", (-20.0, -61.0, 260.0), 4, axes(X, -Z, Y))
 
         # Anchored cable restraint clips pinned cleanly to unoccupied chassis holes (zero cockpit/motor overlap!)
         # - Left/right PF clips pinned horizontally inward on motor rail -40 at (side*140, -40, 140) right beside PF cable exits!
@@ -231,10 +245,25 @@ class Kart:
                 self.sections["front-bumper-shoulders"].append(replace(p, p=p.p + sh))
 
         # 2. Intact stock red-front-hood preserving exact stock bumper-to-hood registration & M emblem (single vertical-lift module!)
+        p1406 = None
         for p in self.stock_sections["red-front-hood"]:
             if _source_id(p.name) in CONFLICTING_HOOD_INNER_IDS:
                 continue
-            self.sections["front-hood"].append(replace(p, p=p.p + sh))
+            moved_h = replace(p, p=p.p + sh)
+            self.sections["front-hood"].append(moved_h)
+            if _source_id(p.name) == 1406:
+                p1406 = moved_h
+        # Shortened 2x2 hinge tie plate replacing long 2x6 #1441 (which reached back into horizontal 88013):
+        # Locks stock towball hinge (#1466 -> #1442/#1445) directly into #1406 & the full 107-pc red hood!
+        if p1406 is not None:
+            self.put(
+                "front-hood",
+                "front hood hinge tie plate",
+                "3022",
+                p1406.p + p1406.r @ np.array([0.0, 8.0, 0.0]),
+                0,
+                p1406.r,
+            )
         self.movable_service_parts.update(p.name for p in self.sections["front-hood"])
 
         # 3. Localized Front-End Styling Refinements (Sections 10 & 12) — ALL >= 4 mm clear of +-29.13 deg swept wheel envelope!
@@ -243,46 +272,54 @@ class Kart:
         use_framed_edges = self.front_styling in ("alt_b", "hybrid")
 
         if use_sculpted_center:
-            # Alternative A & Hybrid: Sculpted red central body cheeks enclosing 88013 sides,
-            # tall raised inboard white shoulder cowls, and continuous stepped red hood-to-dashboard cowl!
-            # Anchored directly onto cradle leg top bricks (6541 at x=+-60, top y=-70.0, z=510 & 570)!
+            # Continuous, 100% brick-locked red & white inner front fairings + vertical hood-to-dashboard cowl ramp!
+            # Strictly inboard (|x|<=130 < 147.9) & above (y<=-78 < -50) of +-29.13 deg calibration swept tyres (>= 7 mm margin)!
+            # Exact (EVEN X, ODD Z) LEGO grid locked directly onto cradle leg top bricks (6541 at |x|=60, y=-70, z=510 & 570)!
             for side in (-1, 1):
                 lbl = "left" if side < 0 else "right"
-                # Red inner cheek carrier (2x4 plate at x=+-70, z=500..580, y=-78..-70) snapped onto 6541 bricks (z=510/570)
-                self.put("front-bumper-shoulders", f"{lbl} nose cheek base", "3020", (side * 70.0, -78.0, 540.0), 4, rotation(Y, 90))
-                # Red cheek wall (1x4 brick at x=+-60, z=500..580, y=-102..-78) + outer curved red cheek slopes (|x|=70..90, bottom=-78)
-                self.put("front-bumper-shoulders", f"{lbl} nose cheek wall", "3010", (side * 60.0, -102.0, 540.0), 4, rotation(Y, 90))
-                self.put("front-bumper-shoulders", f"{lbl} nose cheek slope fwd", "11477", (side * 80.0, -78.0, 560.0), 4, I)
-                self.put("front-bumper-shoulders", f"{lbl} nose cheek slope aft", "11477", (side * 80.0, -78.0, 520.0), 4, rotation(Y, 180))
-                # Raised sculpted white inboard shoulder fairing (z=480..520, |x|=60..130, y=-126..-102)
-                # Strictly above (y<=-102 << -50) & inboard (|x|<=130 << 158) of swept front wheels!
-                self.put("front-bumper-shoulders", f"{lbl} raised shoulder carrier", "3020", (side * 90.0, -110.0, 500.0), 15, I)
-                self.put("front-bumper-shoulders", f"{lbl} raised shoulder bow outer", "15068", (side * 110.0, -110.0, 500.0), 15, rotation(Y, -90 * side))
-                self.put("front-bumper-shoulders", f"{lbl} raised shoulder bow inner", "15068", (side * 70.0, -110.0, 500.0), 15, rotation(Y, -90 * side))
-                # Secondary aft shoulder fairing flush behind main shoulder (z=440..480, |x|=60..120) bridging into dashboard!
-                self.put("front-bumper-shoulders", f"{lbl} nose cowl transition", "3022", (side * 70.0, -102.0, 480.0), 4, I)
-                self.put("front-bumper-shoulders", f"{lbl} shoulder aft bridge", "3020", (side * 90.0, -110.0, 460.0), 15, I)
-                self.put("front-bumper-shoulders", f"{lbl} shoulder aft bow", "15068", (side * 110.0, -110.0, 460.0), 15, rotation(Y, -90 * side))
-                self.put("front-bumper-shoulders", f"{lbl} shoulder aft red trim", "11477", (side * 70.0, -110.0, 460.0), 4, I)
+                # 1. Continuous 8-stud red inner nose fairing spine (|x|=50..90, Z=[420, 580], Y=[-102, -70])
+                self.put("front-bumper-shoulders", f"{lbl} nose cheek base", "3034", (side * 70.0, -78.0, 500.0), 4, rotation(Y, 90))
+                self.put("front-bumper-shoulders", f"{lbl} nose cheek wall", "3008", (side * 60.0, -102.0, 500.0), 4, rotation(Y, 90))
+                self.put("front-bumper-shoulders", f"{lbl} nose cheek bow aft", "93273", (side * 80.0, -78.0, 460.0), 4, I)
+                self.put("front-bumper-shoulders", f"{lbl} nose cheek bow fwd", "93273", (side * 80.0, -78.0, 540.0), 4, I)
+                # 2. Continuous unbroken white sculpted shoulder wing (|x|=50..130, Z=[420, 540], Y=[-126, -102])
+                self.put("front-bumper-shoulders", f"{lbl} raised shoulder deck", "3032", (side * 90.0, -110.0, 480.0), 15, rotation(Y, 90))
+                for z_sh, s_lbl in ((440.0, "aft"), (480.0, "mid"), (520.0, "fwd")):
+                    self.put(
+                        "front-bumper-shoulders",
+                        f"{lbl} raised shoulder bow {s_lbl}",
+                        "15068",
+                        (side * 110.0, -110.0, z_sh),
+                        15,
+                        rotation(Y, -90 * side),
+                    )
+                # Forward white-to-red shoulder nose taper under hood (Z=[540, 580], Y=[-118, -102], strictly below hood Y_max=-118.1!)
+                self.put("front-bumper-shoulders", f"{lbl} shoulder nose taper", "11477", (side * 60.0, -102.0, 560.0), 15, rotation(Y, 180))
+                # 3. Continuous vertical red cowl side wall & flush shoulder fillet tying white shoulders UP into dashboard (Z=[420, 500])
+                self.put("front-bumper-shoulders", f"{lbl} upper cowl wall", "3010", (side * 60.0, -134.0, 460.0), 4, rotation(Y, 90))
+                self.put("front-bumper-shoulders", f"{lbl} shoulder inner red fillet", "93273", (side * 80.0, -110.0, 460.0), 4, I)
+                self.put("front-bumper-shoulders", f"{lbl} shoulder fwd red fillet", "11477", (side * 80.0, -110.0, 520.0), 4, rotation(Y, 180))
+                self.put("front-bumper-shoulders", f"{lbl} shoulder fwd inner red slope", "11477", (side * 60.0, -110.0, 520.0), 4, rotation(Y, 180))
+                # 4. Interlocked upper red cowl ramp bridging dashboard (Z=460) seamlessly to red hood trailing edge (Z=516)
+                self.put("front-bumper-shoulders", f"{lbl} cowl bridge side plate", "3022", (side * 50.0, -142.0, 480.0), 4, I)
+                self.put("front-bumper-shoulders", f"{lbl} cowl bridge tie plate", "3021", (side * 40.0, -150.0, 480.0), 4, I)
+                self.put("front-bumper-shoulders", f"{lbl} cowl bridge bow inner", "15068", (side * 30.0, -150.0, 480.0), 4, rotation(Y, 180))
+                self.put("front-bumper-shoulders", f"{lbl} cowl bridge bow outer", "11477", (side * 60.0, -150.0, 480.0), 4, rotation(Y, 180))
 
-            # Continuous sculpted red cowl cap closing side-view gap between dashboard (z=440) and rear of red hood (z=516)!
-            self.put("front-bumper-shoulders", "cowl bridge center plate", "3021", (0.0, -150.0, 440.0), 4, I)
-            self.put("front-bumper-shoulders", "cowl bridge fwd deck", "3021", (0.0, -158.0, 450.0), 4, I)
-            self.put("front-bumper-shoulders", "cowl bridge fwd bow", "15068", (0.0, -158.0, 450.0), 4, I)
+            # Center interlocked cowl bridge closing the hood-to-dashboard gap on exact even-X grid
+            self.put("front-bumper-shoulders", "cowl bridge center plate", "3021", (0.0, -142.0, 480.0), 4, I)
+            self.put("front-bumper-shoulders", "cowl bridge center tie", "3023", (0.0, -150.0, 480.0), 4, rotation(Y, 90))
+            self.put("front-bumper-shoulders", "cowl bridge center bow", "11477", (0.0, -150.0, 480.0), 4, rotation(Y, 180))
 
         if use_framed_edges:
-            # Alternative B & Hybrid: Deliberate dark-grey mechanical suspension accents pinned cleanly on crossbar -40 (z=460)
+            # Deliberate recessed dark-grey mechanical suspension accents pinned cleanly on crossbar -40 (z=460)
+            # (Disconnected M3 outboard bumper wing-tip add-on removed: eliminates Category D studless contact & visual clutter!)
             for side in (-1, 1):
                 lbl = "left" if side < 0 else "right"
                 self.pin("front-frame", f"{lbl} susp frame accent pin", (side * 60.0, -30.0, 460.0), AXLE_DOWN, "61332")
                 self.put("front-frame", f"{lbl} susp frame accent beam", "32523", (side * 80.0, -40.0, 460.0), 72, BEAM_X)
                 self.put("front-frame", f"{lbl} susp frame accent collar axle", "32062", (side * 100.0, -50.0, 460.0), 0, AXLE_DOWN)
                 self.put("front-frame", f"{lbl} susp frame accent collar", "3713", (side * 100.0, -60.0, 460.0), 72, axes(X, -Z, Y))
-                # Sculpted blue/white trailing bumper wing fillets strictly outboard of stock wing (|x|=190..230, z=600..640)!
-                self.put("front-bumper-shoulders", f"{lbl} bumper wing tip lower", "3020", (side * 170.0, 42.0, 620.0), 1, I)
-                self.put("front-bumper-shoulders", f"{lbl} bumper wing tip outer", "3022", (side * 210.0, 34.0, 620.0), 1, I)
-                self.put("front-bumper-shoulders", f"{lbl} bumper wing tip blue bow", "15068", (side * 210.0, 34.0, 620.0), 1, rotation(Y, -90 * side))
-                self.put("front-bumper-shoulders", f"{lbl} bumper wing tip white accent", "11477", (side * 200.0, 18.0, 620.0), 15, I)
 
     def _build_side_pods(self):
         """Mount intact original left & right side pods onto Stage A pod side rails with 100% legal LEGO connections."""
@@ -294,14 +331,14 @@ class Kart:
                     continue
                 self.sections[sec_out].append(replace(p, p=p.p + shift))
 
-            # Rigid Technic-to-System pod mounting bridge (exact 0.000 mm LEGO stud parity, strictly clear of #288/#292 at |x|>=180, z>=270!):
-            # - Two 89678 pin-with-studs (PIN_STUD_UP) plugged into unoccupied holes of pod side rail (|x|=160, y=+20, z=240 & 280)
-            # - Rear 2x2 plate 3022 at (side*170, +2.0, 250.0) (|x|=150..190, z=230..270) clears #288/#292 (z>=270)!
-            # - Front 1x1 plate 3024 at (side*160, +2.0, 280.0) (|x|=150..170, z=270..290) clears #288/#292 (|x|>=180) and aft plate!
-            for z_p in (240.0, 280.0):
+            # Rigid Technic-to-System pod mounting bridge with EXACT 0.000 mm LEGO stud snap parity!
+            # Stock side-pod underside plates (#266 at |x|=170, #272 at |x|=150, bottom y=+2.0) lie on odd 10-LDU X;
+            # pod side rail (|x|=160, top y=+10.0) lies on even 20-LDU X. Two 15573 1x2 jumper plates seated on
+            # 89678 stud-pins at z=260 & z=280 bridge that exact 10-LDU half-stud offset cleanly into #266 and #272!
+            for z_p in (260.0, 280.0):
                 self.put(sec_out, f"{lbl} pod rail stud pin {int(z_p)}", "89678", (side * 160.0, 10.0, z_p), 0, PIN_STUD_UP)
-            self.put(sec_out, f"{lbl} pod mount plate aft", "3022", (side * 170.0, 2.0, 250.0), 0, I)
-            self.put(sec_out, f"{lbl} pod mount plate fwd", "3024", (side * 160.0, 2.0, 280.0), 0, I)
+            self.put(sec_out, f"{lbl} pod mount jumper aft", "15573", (side * 170.0, 2.0, 260.0), 0, I)
+            self.put(sec_out, f"{lbl} pod mount jumper fwd", "15573", (side * 150.0, 2.0, 280.0), 0, I)
 
             # Full-width sculpted red-white-blue REAR side-pod extension (z=70..150, |x|=180..260, y=-70..+10):
             # Closes the exposed grey BuWizz motor cage gap between stock side pods (z=150) & rear wheels (z<=6)!
@@ -323,18 +360,21 @@ class Kart:
 
             # Forward sculpted side-pod leading contour (z=310..350 -> >= 8 mm clear of +-29.13 deg swept wheel z_min=370.1!)
             if self.front_styling in ("alt_b", "hybrid"):
-                # Framed open-wheel full-width leading aero fairing (|x|=130..250, strictly inboard of #989/#1017 |x|>=250!)
+                # Natural full-height sculpted side-pod leading nose matching stock pod cross-section (blue lower chin
+                # y=+2..+34, white belt y=-38..-22, red top crown y=-54..-38; strictly inboard of #989/#1017 |x|>=250!)
                 for z_f in (320.0, 340.0):
                     self.put(sec_out, f"{lbl} pod fwd pin {int(z_f)}", "89678", (side * 160.0, 10.0, z_f), 0, PIN_STUD_UP)
-                # Blue lower sill leading deck (2x6 3795 -> |x|=130..250, z=310..350, y=+2..+10) + curved blue leading bows!
+                # Blue lower sill base (2x6 3795 -> |x|=130..250, z=310..350, y=+2..+10) + tapered blue lower chin (y=+10..+34)!
                 self.put(sec_out, f"{lbl} pod fwd blue base", "3795", (side * 190.0, 2.0, 330.0), 1, I)
+                self.put(sec_out, f"{lbl} pod fwd blue chin", "3001", (side * 210.0, 10.0, 330.0), 1, I)
                 self.put(sec_out, f"{lbl} pod fwd blue riser", "3001", (side * 190.0, -22.0, 330.0), 1, I)
                 self.put(sec_out, f"{lbl} pod fwd blue bow outer", "15068", (side * 230.0, 2.0, 330.0), 1, rotation(Y, 180))
-                # Full-width white mid-belt & curved red upper aero nose fairing matching stock pod cross-section!
+                # Raised white mid-belt & full-height sculpted red upper nose fairing seamlessly meeting stock pod!
                 self.put(sec_out, f"{lbl} pod fwd white belt", "3020", (side * 200.0, -30.0, 330.0), 15, I)
+                self.put(sec_out, f"{lbl} pod fwd white upper", "3021", (side * 190.0, -38.0, 330.0), 15, I)
                 self.put(sec_out, f"{lbl} pod fwd white bow outer", "11477", (side * 230.0, -30.0, 330.0), 15, rotation(Y, 180))
-                self.put(sec_out, f"{lbl} pod fwd red cap outer", "15068", (side * 200.0, -30.0, 330.0), 4, rotation(Y, 180))
-                self.put(sec_out, f"{lbl} pod fwd red cap inner", "11477", (side * 170.0, -30.0, 330.0), 4, rotation(Y, 180))
+                self.put(sec_out, f"{lbl} pod fwd red cap outer", "15068", (side * 200.0, -38.0, 330.0), 4, rotation(Y, 180))
+                self.put(sec_out, f"{lbl} pod fwd red cap inner", "11477", (side * 170.0, -38.0, 330.0), 4, rotation(Y, 180))
             else:
                 # Alternative A: compact clean rounded pod nose cap (z=310..350)
                 self.put(sec_out, f"{lbl} pod fwd pin 320", "89678", (side * 160.0, 10.0, 320.0), 0, PIN_STUD_UP)
@@ -349,7 +389,12 @@ class Kart:
         for p in self.stock_sections["cockpit-and-seat"]:
             self.sections["cockpit"].append(replace(p, p=p.p + self.mario_offset))
 
+        # Main 4x8 seat deck pan (X=[-80..+80], Z=[130..210], Y=[-50..-42], clear of BuWizz motors at |x|>=30, Z<=143!)
+        # Coupled rigidly rearward through the open center tunnel (X=[-20..+20], between drive motors & behind BuWizz hub Z>=170)
+        # via seat deck spine tie (3020 at y=-42) & spine riser (3022 at y=-50) -> 4-stud positive lock into rear tie plate!
         self.put("cockpit", "seat deck main pan", "3035", (0.0, -50.0, 170.0), 0, I)
+        self.put("cockpit", "seat deck spine tie", "3020", (0.0, -42.0, 130.0), 0, rotation(Y, 90))
+        self.put("cockpit", "seat deck spine riser", "3022", (0.0, -50.0, 110.0), 0, I)
         self.put("cockpit", "seat deck front lip", "3034", (0.0, -50.0, 230.0), 0, I)
         self.put("cockpit", "seat deck front tile L", "3069b", (-40.0, -58.0, 230.0), 0, I)
         self.put("cockpit", "seat deck front tile R", "3069b", (40.0, -58.0, 230.0), 0, I)
@@ -382,24 +427,28 @@ class Kart:
             # Cheese-slope racing pedal (54200 origin at bottom y=-50.0!)
             self.put("cockpit", f"{lbl} pedal slope", "54200", (side * 60.0, -50.0, 370.0), 71, rotation(Y, 180))
 
-            # Clean non-overlapping inner cockpit coaming wall (|x|=110..130, z=290..330) tied to ledge via 2x2 bridge plate!
-            # Left side leaves z=240..280 completely OPEN for yellow power-button thumb pad at (-120,-60,260)!
-            self.put("cockpit", f"{lbl} coaming tie plate", "3022", (side * 110.0, -50.0, 310.0), 0, I)
-            self.put("cockpit", f"{lbl} coaming fwd tile", "3069b", (side * 110.0, -58.0, 310.0), 0, rotation(Y, 90))
+            # Clean non-overlapping inner cockpit coaming wall (|x|=90..130, z=290..350) tied to ledge!
+            # Left side leaves z=240..280 completely OPEN for yellow power-button thumb pad at (-120,-66,260)!
+            self.put("cockpit", f"{lbl} coaming tie plate", "3021", (side * 110.0, -50.0, 320.0), 0, rotation(Y, 90))
+            self.put("cockpit", f"{lbl} coaming fwd bow", "15068", (side * 110.0, -50.0, 330.0), 0, rotation(Y, -90 * side))
+            self.put("cockpit", f"{lbl} coaming aft tile", "3069b", (side * 110.0, -58.0, 300.0), 0, I)
             if side > 0:
                 self.put("cockpit", "right coaming mid pin", "89678", (100.0, -10.0, 240.0), 0, PIN_STUD_UP)
                 self.put("cockpit", "right coaming mid brick", "3005", (100.0, -34.0, 240.0), 0, I)
-                self.put("cockpit", "right coaming mid plate", "3022", (110.0, -42.0, 250.0), 0, I)
+                self.put("cockpit", "right coaming mid plate", "3020", (110.0, -42.0, 250.0), 0, rotation(Y, 90))
                 self.put("cockpit", "right coaming mid bow", "15068", (110.0, -42.0, 250.0), 0, rotation(Y, -90))
 
-        # C. Integrated Black Dashboard Cowl & Instrument Bezel (z=420..460, y=-158..-134, 100% forward of Mario's boots!)
-        #    Clean non-overlapping X bands: |x|<=30 center cowl, |x|=30..50 gauge tiles, |x|=50..90 brow bows, |x|=90..110 outer slopes!
+        # C. Integrated Black Dashboard Binnacle & Instrument Bezel (z=420..460, y=-166..-134, 100% forward of Mario's boots!)
+        #    Rests solidly onto red upper cowl walls (|x|=60, top y=-134) & frames the 45-deg decorative column cleanly!
         self.put("cockpit", "cockpit dash center plate", "3021", (0.0, -142.0, 440.0), 0, I)
+        self.put("cockpit", "cockpit dash center riser", "3021", (0.0, -150.0, 440.0), 0, I)
+        self.put("cockpit", "cockpit dash center binnacle", "11477", (0.0, -150.0, 440.0), 0, I)
         for side in (-1, 1):
             lbl = "left" if side < 0 else "right"
             self.put("cockpit", f"{lbl} dash wing plate", "3020", (side * 70.0, -142.0, 440.0), 0, I)
             self.put("cockpit", f"{lbl} dash brow lock", "3020", (side * 50.0, -150.0, 440.0), 0, I)
             self.put("cockpit", f"{lbl} dash gauge tile", "3070b", (side * 40.0, -158.0, 430.0), 71, I)
+            self.put("cockpit", f"{lbl} dash gauge hood", "54200", (side * 40.0, -150.0, 450.0), 0, I)
             # Curved brow (|x|=50..90, bottom=-150) & outer cheek (|x|=90..110, bottom=-142, oriented along Z via I -> zero overlap!)
             self.put("cockpit", f"{lbl} dash brow bow", "15068", (side * 70.0, -150.0, 440.0), 0, rotation(Y, -90 * side))
             self.put("cockpit", f"{lbl} dash outer slope", "11477", (side * 100.0, -142.0, 440.0), 0, I)
@@ -422,32 +471,32 @@ class Kart:
             self.put("rear-engine", f"{lbl} engine mount pin 40", "89678", (side * 40.0, -50.0, -120.0), 0, PIN_STUD_UP)
         self.put("rear-engine", "engine center mount plate", "3795", (0.0, -58.0, -120.0), 0, I)
 
-        # Curved black motor-cage top shrouds & red rear brake accents seated on rear engine upper rail +-1 (|x|=120, y=-60, top=-70)
+        # Grounded black rear engine side shrouds & red brake accents seated solidly on rear engine upper rail +-1 (|x|=120, y=-60, top=-70)
+        # (Replaces the long unsupported cantilevered motor-deck overhang with a clean, grounded rear fairing!)
         for side in (-1, 1):
             lbl = "left" if side < 0 else "right"
             for z_sh in (-160.0, -100.0):
                 self.put("rear-engine", f"{lbl} rear shroud pin {int(abs(z_sh))}", "89678", (side * 120.0, -70.0, z_sh), 0, PIN_STUD_UP)
             self.put("rear-engine", f"{lbl} rear shroud plate", "3020", (side * 130.0, -78.0, -130.0), 0, rotation(Y, 90))
-            self.put("rear-engine", f"{lbl} rear shroud bow", "15068", (side * 130.0, -78.0, -130.0), 0, rotation(Y, -90 * side))
+            self.put("rear-engine", f"{lbl} rear shroud bow aft", "15068", (side * 130.0, -78.0, -130.0), 0, rotation(Y, -90 * side))
+            self.put("rear-engine", f"{lbl} rear shroud fwd plate", "3022", (side * 130.0, -86.0, -90.0), 0, I)
+            self.put("rear-engine", f"{lbl} rear shroud bow fwd", "15068", (side * 130.0, -86.0, -90.0), 0, rotation(Y, -90 * side))
             # Red rear brake accent seated cleanly on rear shroud plate rear studs (z=-170..-150, bottom=-78!)
             self.put("rear-engine", f"{lbl} rear brake accent", "11477", (side * 130.0, -78.0, -160.0), 4, rotation(Y, -90 * side))
 
         # Anchored substantial full-width blue & white curved rear bumper valance on rear transom crossbeam -180 (z=-190..-170)!
+        # Exact EVEN-X stud grid matching all 6 89678 pins (x = -100, -60, -20, +20, +60, +100) with ZERO gaps across X=[-110..+110]!
         for x_v in (-100.0, -60.0, -20.0, 20.0, 60.0, 100.0):
             self.put("rear-engine", f"rear valance pin {int(x_v)}", "89678", (x_v, -50.0, -180.0), 0, PIN_STUD_UP)
-        self.put("rear-engine", "rear valance white bar center", "3460", (0.0, -58.0, -180.0), 15, I)
-        self.put("rear-engine", "rear valance white tile center", "3069b", (0.0, -66.0, -180.0), 15, I)
+        self.put("rear-engine", "rear valance white bar center", "3623", (0.0, -58.0, -180.0), 15, I)
+        self.put("rear-engine", "rear valance white tile center", "63864", (0.0, -66.0, -180.0), 15, I)
         for side in (-1, 1):
             lbl = "left" if side < 0 else "right"
-            # Outer blue valance wing strictly inboard of rear engine upper rail (|x|=90..110 < 111!)
-            self.put("rear-engine", f"{lbl} rear valance blue wing", "3024", (side * 100.0, -58.0, -180.0), 1, I)
-            self.put("rear-engine", f"{lbl} rear valance blue corner", "11477", (side * 70.0, -58.0, -180.0), 1, rotation(Y, -90 * side))
-            self.put("rear-engine", f"{lbl} rear valance blue end cap", "54200", (side * 100.0, -58.0, -180.0), 1, rotation(Y, -90 * side))
-            # Sculpted black forward motor-bay top shroud deck (z=-100..+60, |x|=120..160, y=-86..-78) cantilevered cleanly
-            # directly off rear shroud plate (y=-78, z=-170..-90) above the BuWizz motors (y>=-50) with zero cage/motor pins!
-            self.put("rear-engine", f"{lbl} motor deck tie plate", "3034", (side * 140.0, -86.0, -30.0), 0, rotation(Y, 90))
-            for z_m in (-80.0, -40.0, 0.0, 40.0):
-                self.put("rear-engine", f"{lbl} motor deck bow {int(z_m)}", "15068", (side * 140.0, -86.0, z_m), 0, rotation(Y, -90 * side))
+            # Continuous flush white-to-blue rear valance spanning X=[-110..+110] (strictly inboard of rear upper rail |x|<111!)
+            self.put("rear-engine", f"{lbl} rear valance white mid", "3023", (side * 50.0, -58.0, -180.0), 15, I)
+            self.put("rear-engine", f"{lbl} rear valance white trim", "11477", (side * 50.0, -58.0, -180.0), 15, rotation(Y, -90 * side))
+            self.put("rear-engine", f"{lbl} rear valance blue wing", "3023", (side * 90.0, -58.0, -180.0), 1, I)
+            self.put("rear-engine", f"{lbl} rear valance blue corner", "11477", (side * 90.0, -58.0, -180.0), 1, rotation(Y, -90 * side))
 
         # 3. Intact UNSPLIT original twin exhaust assemblies shifted rigidly with engine-housing!
         #    Plus exact symmetric right-side 32016.dat manifold connector (omitted in raw DBIX) linking #880/#909 to #882!

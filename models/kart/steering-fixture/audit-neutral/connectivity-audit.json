@@ -1,6 +1,6 @@
 {
   "placements_checked": 172,
-  "runtime_seconds": 1.19,
+  "runtime_seconds": 1.18,
   "shadow_library_installed": true,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
@@ -32,18 +32,23 @@
     "local_extensions": {
       "manual_connection_metadata_parts": [
         "10928.dat",
+        "14418.dat",
         "15038.dat",
         "15100.dat",
         "18654.dat",
         "22169.dat",
+        "22484.dat",
         "32064a.dat",
         "32123b.dat",
+        "35480.dat",
         "3648b.dat",
         "3713.dat",
         "39793.dat",
         "4032a.dat",
+        "48336.dat",
         "53585.dat",
         "56908.dat",
+        "60470b.dat",
         "6536.dat",
         "6541.dat",
         "87761.dat",
@@ -110,6 +115,89 @@
     "touching_without_recognized_snap_count": 0,
     "touching_without_recognized_snap_by_section": {},
     "touching_without_recognized_snap": []
+  },
+  "connectivity_classification": {
+    "policy": "Physical surface contact <= 0.25 mm is NEVER treated as verified mechanical attachment. Every snap-graph finding is classified into Categories A, B, C, or D.",
+    "category_a_original_intact_count": 0,
+    "category_b_dbix_or_metadata_count": 0,
+    "category_c_interfaces_verified": "0/7",
+    "category_d_new_part_defects_count": 0,
+    "category_d_resolved": true,
+    "category_a_findings": [],
+    "category_b_findings": [],
+    "category_c_body_to_chassis_interfaces": {
+      "front-bumper-shoulders": {
+        "interface_description": "Pinned/axled front bumper carrier & 6541 nose cheek cradles",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "front-hood": {
+        "interface_description": "Original stock 22484/14418/35480 towball hinge (removable service module)",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "left-pod": {
+        "interface_description": "15573 jumper stud bridges on pod side rail + 6541 rear cage bricks",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "right-pod": {
+        "interface_description": "15573 jumper stud bridges on pod side rail + 6541 rear cage bricks",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "cockpit": {
+        "interface_description": "89678 seat & footwell pedestals + interlocked dashboard-to-cowl walls",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "rear-engine": {
+        "interface_description": "89678 engine center mount + rear transom valance & upper rail pins",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      },
+      "exhaust-assemblies": {
+        "interface_description": "Stock cross-axle manifolds plugged into rear engine housing",
+        "verified_snap_edge_count": 0,
+        "connection_types": {},
+        "kinematic_classes": {},
+        "stock_parts_in_main_snap_graph": "0/0",
+        "new_parts_in_main_snap_graph": "0/0",
+        "verified": false,
+        "sample_verified_edges": []
+      }
+    },
+    "category_d_findings": []
   },
   "mechanical_connectivity_defects": {
     "incorrectly_oriented_pins_count": 0,

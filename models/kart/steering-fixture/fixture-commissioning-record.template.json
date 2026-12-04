@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "release_stage": "M3.1_standalone_steering_fixture",
+  "fixture_bench_passed": false,
+  "operator": null,
+  "test_date_utc": null,
+  "buwizz_firmware_version": null,
+  "calculated_baseline": {
+    "fixture_piece_count": 172,
+    "pinion_to_rack_overlap_mm": 1.772,
+    "equivalent_operating_deg": 25.0,
+    "motor_operating_deg": 92.22,
+    "motor_hard_stop_deg": 103.13,
+    "equivalent_hard_stop_deg": 29.13
+  },
+  "physical_measurements": {
+    "dry_run_smooth_travel_pass": null,
+    "pinion_rack_zero_skip_under_stall_pass": null,
+    "steering_polarity_verified_right_is_positive": null,
+    "detected_left_stop_motor_deg": null,
+    "detected_right_stop_motor_deg": null,
+    "computed_center_offset_motor_deg": null,
+    "measured_left_lock_outer_wheel_deg": null,
+    "measured_left_lock_inner_wheel_deg": null,
+    "measured_right_lock_outer_wheel_deg": null,
+    "measured_right_lock_inner_wheel_deg": null,
+    "measured_neutral_deadband_backlash_deg": null,
+    "twenty_cycle_pin_bush_retention_pass": null,
+    "notes": ""
+  }
+}

@@ -971,25 +971,25 @@
     "recommended_margin_mm": 2.5,
     "operating": {
       "total_collisions": 0,
-      "min_clearance_mm": 10.34,
+      "min_clearance_mm": 10.16,
       "closest_pair": {
         "section": "left-pod",
-        "body_part": "left pod fwd blue base",
+        "body_part": "left pod fwd blue chin",
         "wheel_part": "left original tyre",
         "motor_deg": -92.22,
-        "wheel_spin_deg": 22.5,
-        "clearance_mm": 10.34
+        "wheel_spin_deg": 0.0,
+        "clearance_mm": 10.16
       },
       "meets_zero_collision": true,
       "meets_recommended_margin": true,
       "per_section": {
         "front-bumper-shoulders": {
-          "min_clearance_mm": 10.5,
-          "closest_body_part": "left bumper wing tip blue bow",
-          "closest_wheel_part": "left original tyre",
-          "motor_deg": 92.22,
+          "min_clearance_mm": 15.22,
+          "closest_body_part": "Original step source 1281 (#1281)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -92.22,
           "collisions": 0,
-          "wheel_spin_deg": 45.0
+          "wheel_spin_deg": 0.0
         },
         "front-hood": {
           "min_clearance_mm": 54.56,
@@ -1000,20 +1000,20 @@
           "wheel_spin_deg": 45.0
         },
         "left-pod": {
-          "min_clearance_mm": 10.34,
-          "closest_body_part": "left pod fwd blue base",
+          "min_clearance_mm": 10.16,
+          "closest_body_part": "left pod fwd blue chin",
           "closest_wheel_part": "left original tyre",
           "motor_deg": -92.22,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 22.5
         },
         "right-pod": {
-          "min_clearance_mm": 10.34,
-          "closest_body_part": "right pod fwd blue base",
+          "min_clearance_mm": 10.16,
+          "closest_body_part": "right pod fwd blue chin",
           "closest_wheel_part": "right original tyre",
           "motor_deg": 92.22,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 22.5
         },
         "cockpit": {
           "min_clearance_mm": 29.89,
@@ -1027,21 +1027,21 @@
     },
     "calibration": {
       "total_collisions": 0,
-      "min_clearance_mm": 8.24,
+      "min_clearance_mm": 8.05,
       "closest_pair": {
         "section": "left-pod",
-        "body_part": "left pod fwd blue base",
+        "body_part": "left pod fwd blue chin",
         "wheel_part": "left original tyre",
         "motor_deg": -103.13,
-        "wheel_spin_deg": 0.0,
-        "clearance_mm": 8.24
+        "wheel_spin_deg": 22.5,
+        "clearance_mm": 8.05
       },
       "meets_zero_collision": true,
       "meets_recommended_margin": true,
       "per_section": {
         "front-bumper-shoulders": {
-          "min_clearance_mm": 9.72,
-          "closest_body_part": "right bumper wing tip blue bow",
+          "min_clearance_mm": 14.2,
+          "closest_body_part": "Original step source 1281 (#1281)",
           "closest_wheel_part": "right original tyre",
           "motor_deg": -103.13,
           "collisions": 0,
@@ -1056,20 +1056,20 @@
           "wheel_spin_deg": 45.0
         },
         "left-pod": {
-          "min_clearance_mm": 8.24,
-          "closest_body_part": "left pod fwd blue base",
+          "min_clearance_mm": 8.05,
+          "closest_body_part": "left pod fwd blue chin",
           "closest_wheel_part": "left original tyre",
           "motor_deg": -103.13,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 22.5
         },
         "right-pod": {
-          "min_clearance_mm": 8.24,
-          "closest_body_part": "right pod fwd blue base",
+          "min_clearance_mm": 8.05,
+          "closest_body_part": "right pod fwd blue chin",
           "closest_wheel_part": "right original tyre",
           "motor_deg": 103.13,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 22.5
         },
         "cockpit": {
           "min_clearance_mm": 28.21,

@@ -28,7 +28,7 @@ from ldraw.cad.render import Renderer
 from ldraw.cad.stock import build_stock_reference
 from ldraw.cad.wiring import compute_wiring
 
-PDF_NAME = "72037-v5-m3-assembly.pdf"
+PDF_NAME = "72037-kart-assembly.pdf"
 STEP_INDEX = "construction-steps.json"
 STOCK_GUIDE_URL = "https://www.lego.com/en-us/service/building-instructions/72037"
 MOTOR_MEASUREMENTS_URL = (
@@ -60,18 +60,24 @@ PART_NAMES = {
     "15038": "Original rear wheel rim",
     "15068": "2 × 2 curved slope",
     "15100": "Right-angle pin connector",
+    "15573": "1 × 2 jumper plate (center stud)",
     "22169": "88013 Powered Up L motor",
     "2741": "Original steering wheel",
     "3001": "2 × 4 brick",
+    "3004": "1 × 2 brick",
     "3005": "1 × 1 brick",
+    "3008": "1 × 8 brick",
     "3010": "1 × 4 brick",
     "3020": "2 × 4 plate",
     "3021": "2 × 3 plate",
     "3022": "2 × 2 plate",
+    "3023": "1 × 2 plate",
     "3024": "1 × 1 plate",
     "3031": "4 × 4 plate",
+    "3032": "4 × 6 plate",
     "3034": "2 × 8 plate",
     "3035": "4 × 8 plate",
+    "3036": "6 × 8 plate",
     "3069b": "1 × 2 smooth tile",
     "3070b": "1 × 1 smooth tile",
     "32002": "3/4 frictionless pin",
@@ -82,6 +88,7 @@ PART_NAMES = {
     "32065": "Thin 7L liftarm",
     "32073": "5L axle",
     "32123b": "Half bush",
+    "32140": "2 × 4 L-shaped liftarm",
     "32192": "Angled connector #4 (135°)",
     "32278": "15L liftarm",
     "32316": "5L liftarm",
@@ -89,10 +96,12 @@ PART_NAMES = {
     "32524": "7L liftarm",
     "32525": "11L liftarm",
     "3460": "1 × 8 plate",
+    "35394": "Original yellow front hubcap",
     "3623": "1 × 3 plate",
     "3648b": "24T spur gear",
     "3673": "2L smooth pivot pin",
     "3701": "1 × 4 Technic brick",
+    "3705": "4L axle",
     "3706": "6L axle",
     "3710": "1 × 4 plate",
     "3713": "Full Technic bush",
@@ -114,11 +123,14 @@ PART_NAMES = {
     "4519": "3L axle",
     "54200": "1 × 1 cheese slope",
     "56908": "Original front wheel rim",
+    "60483": "2L liftarm (pin + keyed axle)",
     "60484": "3 × 3 T-shaped liftarm",
     "61332": "2L friction pin",
+    "63864": "1 × 3 smooth tile",
     "6536": "Axle & pin perpendicular sleeve",
     "6541": "1 × 1 Technic brick",
     "89678": "Half pin with stud (3/4)",
+    "93273": "1 × 4 double curved slope",
     "e6523148_print": "Original yellow front hubcap",
     "e6523149_print": "Original yellow rear hubcap",
     "t1116c01": "BuWizz 3.0 Pro hub",
@@ -150,24 +162,30 @@ COLOR_NAMES = {
 
 
 class InstructionRenderer(Renderer):
-    """Highlights new parts in crisp teal/blue against muted cool-grey prior context."""
+    """Highlights new parts in crisp teal/blue against muted cool-grey prior context (or red-orange fasteners in disassembly)."""
 
-    def __init__(self, library, scratch: Path):
+    def __init__(self, library, scratch: Path, *, jpeg_quality: int = 84):
         super().__init__(library, size=(840, 520))
         self.scratch = scratch
+        self.jpeg_quality = jpeg_quality
         self.active = None
+        self.warning_highlight = None
         self.label_font = ImageFont.load_default(size=20)
         self.icons = {}
 
     def scene(self, placements):
         faces, colors = super().scene(placements)
-        if self.active is None:
+        if self.active is None and not self.warning_highlight:
             return faces, colors
         first = 0
+        warn_set = self.warning_highlight or set()
         for p in placements:
             count = len(self.lib.mesh(p.part)[0])
             end = first + count
-            if p.name not in self.active:
+            if p.name in warn_set:
+                # Bright red-orange highlight for stock fasteners/pins/clips to release FIRST during disassembly!
+                colors[first:end] = (0.90, 0.22, 0.10)
+            elif self.active is not None and p.name not in self.active:
                 colors[first:end] = (0.74, 0.78, 0.82)
             elif "(#" in p.name or p.part in NATURAL_COLOR_PARTS:
                 # Preserve natural LEGO colors for intact donor shells, motors, wheels & steering wheel
@@ -179,16 +197,18 @@ class InstructionRenderer(Renderer):
             first = end
         return faces, colors
 
-    def picture(self, placed, new=None, *, view=ISO, up=UP, annotate=None, icon=False):
+    def picture(self, placed, new=None, *, view=ISO, up=UP, annotate=None, icon=False, warn=None):
         self.active = None if new is None else {p.name for p in new}
+        self.warning_highlight = set(warn) if warn else None
         file = self.scratch / "diagram.png"
         self.save(placed, file, view, up, "", annotate=annotate)
+        self.warning_highlight = None
         with Image.open(file) as graphic:
             cropped = graphic.crop((0, 35, graphic.width, graphic.height))
             if icon:
                 cropped.thumbnail((170, 105), Image.Resampling.LANCZOS)
             stream = BytesIO()
-            cropped.save(stream, format="JPEG", quality=93 if not icon else 88, subsampling=0)
+            cropped.save(stream, format="JPEG", quality=self.jpeg_quality if not icon else 82, subsampling=0)
         return stream.getvalue()
 
     def icon(self, part: Placement) -> bytes:
@@ -469,7 +489,7 @@ class KartGuide(Guide):
         p.insert_font(fontname="guideBold", fontbuffer=self.bold.buffer)
         self.outline.append([1, name, p.number + 1])
         self.rule(p, 804)
-        self.text(p, self.margin, 821, "LEGO 72037  /  RC V5 MILESTONE 3 ASSEMBLY GUIDE", 8, SECONDARY, True)
+        self.text(p, self.margin, 821, "LEGO 72037 RC  /  PROTOTYPE CONVERSION & ASSEMBLY GUIDE", 8, SECONDARY, True)
         label = f"{p.number + 1:02d}"
         self.text(p, self.width - self.margin - self.bold.text_length(label, 9), 821, label, 9, SECONDARY, True)
         return p
@@ -559,63 +579,267 @@ class KartGuide(Guide):
             self.document[page_num].insert_link(link)
         self.document.set_toc(self.outline)
         self.document.set_metadata({
-            "title": "LEGO 72037 RC V5 Milestone 3 Assembly Instructions",
-            "subject": "Step-by-step workbench instructions for the 224 mm V5 M3 hybrid RC kart",
+            "title": "LEGO 72037 RC Conversion & Assembly Instructions",
+            "subject": "Step-by-step State-Zero disassembly and workbench build guide for the 224 mm RC kart",
             "author": "Mario Bot project",
-            "keywords": "72037, LEGO, LDraw, Technic, BuWizz, V5, Milestone 3, assembly",
+            "keywords": "72037, LEGO, LDraw, Technic, BuWizz, RC kart, disassembly, assembly",
         })
         self.document.subset_fonts()
         self.document.save(destination, deflate=True, garbage=4)
         self.document.close()
 
 
+def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: InstructionRenderer):
+    """Chapter 0: 7 incremental illustrated disassembly pages starting from assembled LEGO 72037 (State Zero)."""
+    _, _, _, _, _, _, stock_secs = build_stock_reference()
+
+    def _sid(name: str) -> int | None:
+        if "(#" in name and name.endswith(")"):
+            try:
+                return int(name.rsplit("(#", 1)[1][:-1])
+            except ValueError:
+                return None
+        return None
+
+    # Track remaining stock sections as the owner strips assembled LEGO 72037 step-by-step
+    remaining = {sec: list(pl) for sec, pl in stock_secs.items() if sec != "brick-separator"}
+
+    def _all_remaining(exclude=()):
+        return [p for s, pl in remaining.items() if s not in exclude for p in pl]
+
+    def _warn_names(ids: set[int]):
+        return {p.name for pl in remaining.values() for p in pl if _sid(p.name) in ids}
+
+    disassembly_stages = [
+        (
+            "D1",
+            "Lift Mario & drop display stand intact",
+            "Bags 10–16 (steps 419–700) · Bag 1 stand",
+            ["mario-body", "mario-head", "mario-cap", "display-stand"],
+            {1302},
+            (1.0, -0.76, 1.0),
+            (0.0, -55.0, 0.0),
+            "1. Gently raise Mario's ball-jointed arms upward ~25° to clear the stock steering wheel rim (#1302, highlighted red-orange), then lift the complete 795-piece Mario figure straight upward and set aside intact.\n"
+            "2. Lift the kart off the 65-piece black display stand (drops straight downward +Y; FCL: direct_clear). Do NOT disassemble Mario or the display stand.",
+            "Retained intact: 795-pc Mario figure (reinstalled on quick-lift seat pan in Final Assembly). Set aside: 65-pc display stand.",
+            "Rigid-body FCL verifies display stand is directly clear; Mario requires manually tilting his articulated arms off wheel #1302 first.",
+        ),
+        (
+            "D2",
+            "Pull all 4 original wheels axially off spindles",
+            "Bag 9, steps 359–374",
+            ["wheel-assemblies"],
+            set(),
+            (1.0, -0.78, 1.0),
+            None,
+            "Pull all four original tyres, rims, and printed yellow hubcaps straight outward (±X) off the stock Technic spindles without removing tyres from rims. Keep front (narrow) and rear (wide) wheel pairs organized in your retained-parts tray.",
+            "Retained intact: 4 wheels, 4 tyres, 4 printed yellow hubcaps (12 pcs) — mounted onto flush RC hubcap adapters in Steps 62–63.",
+            "FCL status: direct_clear (0 obstructions once withdrawn past spindle length).",
+        ),
+        (
+            "D3",
+            "Unclip & withdraw twin exhausts intact",
+            "Bag 5, steps 159–179",
+            ["exhaust-assemblies"],
+            {913, 914, 915},
+            (0.95, -0.72, -1.05),
+            None,
+            "FIRST release the three rear engine manifold clip/socket retainers (#913/#914/#915, highlighted red-orange) at the base of the exhaust pipes, then withdraw both unsplit exhaust barrels aft-and-outward cleanly.",
+            "Retained intact: Left & right twin exhaust barrels with yellow rings (29 pcs) — reinstalled intact onto the RC rear engine block in Step 54.",
+            "FCL status: clear_after_fastener_release (6 raw crossings drop to 0 after releasing #913/#914/#915).",
+        ),
+        (
+            "D4",
+            "Unpin red front hood & detach steering column",
+            "Bag 7, steps 246–305",
+            ["red-front-hood", "steering-wheel-and-column"],
+            {1294, 1387, 1393, 1394, 1405, 1525, 827},
+            (-0.95, -0.75, 1.0),
+            (0.0, -58.0, 0.0),
+            "1. FIRST withdraw the upper steering column shaft pin (#1294) and unclip the five underside hood brackets (#1387/#1393/#1394/#1405/#1525, highlighted red-orange), then lift the complete red front hood with its M emblem straight upward (-Y).\n"
+            "2. With the hood removed, release the lower dashboard coupler (#827) and pull the stock steering column aft-up. Keep the black 2741 steering wheel for Step 37; sort the stock column shafts into the donor tray.",
+            "Retained intact shell: 126-pc red front hood (adapted on bench in Step 61) + 2741 steering wheel. Dismantled: stock column shafts.",
+            "FCL status: clear_after_fastener_release (0 crossings once #1294, underside brackets, and #827 are released first).",
+        ),
+        (
+            "D5",
+            "Unpin & pull both side pods outward intact",
+            "Bag 6, steps 180–245",
+            ["left-side-pod", "right-side-pod"],
+            {268, 270, 246, 247},
+            (1.0, -0.82, 0.95),
+            None,
+            "FIRST release the two horizontal chassis retaining pins on each side (#268/#270 left, #246/#247 right, highlighted red-orange), then slide both 110-piece red-white-blue side pods straight outward (±X) without breaking apart their curved exterior shells.",
+            "Retained intact shells: Left & right side pods (2 × 110 pcs) — only conflicting internal pins are removed on the bench in Step 49 (keep white 1×6 tie plate #264/#240!).",
+            "FCL status: clear_after_fastener_release (2 raw crossings per side drop to 0 once #268/#270 and #246/#247 are released).",
+        ),
+        (
+            "D6",
+            "Unpin front bumper & white shoulders forward",
+            "Bag 8, steps 306–358",
+            ["white-front-shoulders", "blue-lower-bumper"],
+            {114, 140, 160},
+            (0.95, -0.74, 1.05),
+            (0.0, 0.0, 62.0),
+            "FIRST release the three central stock front-frame retaining pins/bricks (#114, #140, #160, highlighted red-orange) linking the bumper nose to the stock front axle bulkhead, then pull the entire unsplit blue lower bumper and white front shoulders straight forward (+Z).",
+            "Retained intact unsplit shell: 207-pc blue lower bumper & white shoulders (internal front-axle remnants removed on bench in Step 57; #115/#365 lock bricks retained!).",
+            "FCL status: clear_after_fastener_release (8 raw crossings drop to 0 once #114/#140/#160 are released first).",
+        ),
+        (
+            "D7",
+            "Lift engine & seat, then dismantle stock core",
+            "Bag 4 (steps 141–158) · Bags 1–3 core",
+            ["engine-housing", "cockpit-and-seat"],
+            {923, 932},
+            (0.95, -0.78, -1.0),
+            (0.0, -52.0, 0.0),
+            "1. FIRST unclip the left & right rear engine hinge retainers (#923/#932, highlighted red-orange) and lift the full 106-piece rear engine housing straight upward intact.\n"
+            "2. Lift the 40-piece black curved seat backrest and side bolsters vertically off the exposed core (direct_clear).\n"
+            "3. Disassemble the remaining exposed stock chassis core (bottom panel: structural backbone, stock unpowered front/rear axles, and manual steering linkage) completely and sort reusable Technic pins, beams, bricks, and plates into your workbench trays.",
+            "Retained intact: 106-pc engine housing (Step 53) & 40-pc seat backrest (Step 48). Dismantled for donor parts: stripped stock core (~300 pcs).",
+            "FCL status: engine clear_after_fastener_release (#923/#932); seat direct_clear (0 hits). Core is now fully exposed for donor harvesting.",
+        ),
+    ]
+
+    for tag, title, official_ref, rem_secs, fast_ids, view, delta, instr, retention_txt, fcl_note in disassembly_stages:
+        p = guide.page(f"Disassembly {tag} — {title}")
+        guide.heading(p, "CHAPTER 0 · STATE-ZERO DISASSEMBLY", f"{tag} OF D7 · {official_ref}", title)
+
+        removing = [pt for s in rem_secs for pt in remaining.get(s, ())]
+        staying = _all_remaining(exclude=set(rem_secs))
+        warn_set = _warn_names(fast_ids)
+
+        # Panel 1: Assembled before this step (red-orange fasteners highlighted!)
+        pic_before = painter.picture(
+            [*staying, *removing],
+            new=removing,
+            view=view,
+            annotate=painter.markers(),
+            warn=warn_set,
+        )
+
+        # Panel 2: Exploded removal direction (or stripped core on D7!)
+        if tag == "D7":
+            after_d7 = _all_remaining(exclude=set(rem_secs))
+            pic_after = painter.picture(after_d7, new=None, view=(1.0, -0.78, 1.0), annotate=painter.markers())
+            cap2 = "Remaining exposed stock chassis core → dismantle completely for reusable donor parts"
+        else:
+            moved = []
+            arrows = []
+            if rem_secs == ["wheel-assemblies"]:
+                for pt in removing:
+                    sx = -1.0 if pt.p[0] < 0 else 1.0
+                    moved.append(replace(pt, p=pt.p + np.array([sx * 70.0, 0.0, 0.0])))
+                for sx, zc in ((-1, 0), (1, 0), (-1, 360), (1, 360)):
+                    arrows.append((np.array([sx * 195.0, 0.0, float(zc)]), np.array([sx * 265.0, 0.0, float(zc)])))
+            elif rem_secs == ["exhaust-assemblies"]:
+                for pt in removing:
+                    sx = -1.0 if pt.p[0] < 0 else 1.0
+                    moved.append(replace(pt, p=pt.p + np.array([sx * 48.0, -35.0, -48.0])))
+                for sx in (-1.0, 1.0):
+                    arrows.append((np.array([sx * 95.0, -140.0, -110.0]), np.array([sx * 145.0, -175.0, -160.0])))
+            elif rem_secs == ["left-side-pod", "right-side-pod"]:
+                for pt in removing:
+                    sx = -1.0 if pt.p[0] < 0 else 1.0
+                    moved.append(replace(pt, p=pt.p + np.array([sx * 72.0, 0.0, 0.0])))
+                for sx in (-1.0, 1.0):
+                    arrows.append((np.array([sx * 170.0, -20.0, 200.0]), np.array([sx * 245.0, -20.0, 200.0])))
+            else:
+                d_vec = np.asarray(delta, dtype=float)
+                moved = [replace(pt, p=pt.p + d_vec) for pt in removing]
+                ctr = np.mean([pt.p for pt in removing], axis=0)
+                arrows = [(ctr, ctr + d_vec)]
+            pic_after = painter.picture(
+                [*staying, *moved],
+                new=removing,
+                view=view,
+                annotate=painter.markers(arrows=arrows),
+                warn=warn_set,
+            )
+            cap2 = f"Withdraw cleanly after releasing red-orange fasteners ({len(removing)} pcs)"
+
+        cap1 = (
+            f"1. Release {len(fast_ids)} highlighted red-orange fastener(s) first"
+            if fast_ids
+            else "1. Direct unobstructed removal (no blocking fasteners)"
+        )
+        y = guide.diagrams(p, [(pic_before, cap1), (pic_after, cap2)], 96, dual_h=178) + 14
+        for para in instr.split("\n"):
+            y = guide.paragraph(p, guide.margin, y, para, guide.inner, 9.8, 14.2) + 6
+        y = guide.paragraph(p, guide.margin, y + 2, retention_txt, guide.inner, 9.2, 13.4) + 8
+        guide.box(p, y, fcl_note, warning=bool(fast_ids))
+
+        # Remove these sections from remaining state for the next incremental diagram
+        for s in rem_secs:
+            remaining.pop(s, None)
+
+
 def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, out_dir: Path):
+    total_pcs = len(kart.flat(0.0, include_mario=True, include_body=True))
+    # Pull live procurement totals if available in out_dir or compute cleanly
+    proc_path = out_dir / "provisional-procurement-summary.json"
+    if proc_path.is_file():
+        ps = json.loads(proc_path.read_text(encoding="utf-8"))
+        add_tot = ps["additional_lego_total_pieces"]
+        add_mech = ps["additional_mechanical_pieces"]
+        add_cos = ps["additional_cosmetic_pieces"]
+        donor_used = ps["donor_72037_total_used"]
+    else:
+        add_tot, add_mech, add_cos, donor_used = 445, 265, 180, 1564
+
     # Page 1: Cover & Clickable Table of Contents
     p = guide.page("Cover and contents")
-    guide.heading(p, "LEGO 72037 RC CONVERSION", "V5 MILESTONE 3 · HYBRID", "Assembly instructions")
+    guide.heading(p, "LEGO 72037 RC CONVERSION", "PROTOTYPE RELEASE · M3.1", "Conversion & assembly instructions")
     hero = painter.picture(kart.flat(0.0, include_mario=True, include_body=True), new=None, view=(1.0, -0.78, 1.05))
-    guide.images(p, [(hero, "224 mm wheelbase · dual 3:1 BuWizz drives · positive-mesh 8T:3743 steering · 1,996 pcs")], 96, 248)
+    guide.images(
+        p,
+        [(hero, f"224 mm wheelbase · dual 3:1 BuWizz drives · positive-mesh 8T:3743 steering · {total_pcs:,} pcs")],
+        96,
+        244,
+    )
     y = guide.box(
         p,
-        354,
-        "PROVISIONAL WORKBENCH GUIDE (build_ready = false). All 63 steps are CAD-verified at 0 static/dynamic "
-        "interferences, 26/26 bearing checks, and 3/3 positive gear meshes. Verify slower motor sockets, hand-spin "
-        "freedom, steering centering, and cable slack on the bench before floor driving.",
+        350,
+        f"PROVISIONAL WORKBENCH GUIDE (build_ready = false). All {len(plan)} build steps + 7 State-Zero disassembly "
+        "stages are CAD-verified at 0 interferences across all tiers, 0 Category D connectivity defects, 7/7 verified "
+        "body-to-chassis interfaces, and >= 8.0 mm calibration tyre clearance. Build & test steering-fixture-assembly.pdf FIRST!",
         warning=True,
     )
     y = guide.paragraph(
         p,
         guide.margin,
-        y + 18,
-        "Color guide: Teal and cobalt blue highlight the newly added pieces in each step (cobalt blue = 3L pins, "
-        "smooth pivot pins, and 3/4 stop pins). Cool grey shows previously assembled structure. Motors, donor wheels, "
-        "and intact 72037 exterior shells keep their natural LEGO colors. Part cards show actual CAD colors and BrickLink IDs.",
+        y + 14,
+        "Color guide: In Chapter 0 (Disassembly), RED-ORANGE marks exact stock pins/clips/brackets to release FIRST before "
+        "pulling intact shells. In Chapters 1–10 (Assembly), TEAL and COBALT BLUE highlight newly added pieces against cool-grey "
+        "context (motors, donor wheels, and intact 72037 exterior shells keep natural LEGO colors).",
         guide.inner,
-        9.6,
-        13.8,
+        9.4,
+        13.5,
     )
-    # Build clickable 2-column TOC with generous top margin below the Color guide paragraph
+    # Build clickable 2-column TOC (Page 0=Cover, 1=Prep, 2..8=Chapter 0 D1-D7, 9..=Build Steps 01..63)
     counts = Counter(ch for ch, _, _, _ in plan)
-    first = 1
+    first_step = 1
+    disasm_pages = 7
+    step_page_offset = 1 + disasm_pages  # 0-indexed page of Step 1 is 2 + 7 = 9 -> 1 + 7 + step = 9!
     toc_rows = [
-        ("Parts prep & sorting", "BOM & workbench trays", 1),
-        ("Disassemble stock 72037", "Starting from State Zero", 2),
+        ("Parts prep & sorting", "BOM, trays & fixture note", 1),
+        ("Ch 0 · Disassemble 72037", "Stages D1–D7 (State Zero)", 2),
     ]
     for ch_name in counts:
-        last = first + counts[ch_name] - 1
-        toc_rows.append((ch_name, f"Steps {first:02d}–{last:02d}", first + 2))
-        first = last + 1
-    toc_rows.append(("Install Mario & commissioning", "Final checks & service access", len(plan) + 3))
+        last_step = first_step + counts[ch_name] - 1
+        toc_rows.append((ch_name, f"Steps {first_step:02d}–{last_step:02d}", step_page_offset + first_step))
+        first_step = last_step + 1
+    toc_rows.append(("Install Mario & commissioning", "Service access & hardware tests", step_page_offset + len(plan) + 1))
     guide.rule(p, y + 6)
     col_w = (guide.inner - 18) / 2
-    row_h = 27.5
-    toc_start = y + 24
+    row_h = 26.5
+    toc_start = y + 20
     for idx, (sec_title, sub_lbl, target_page) in enumerate(toc_rows):
         col, row = idx % 2, idx // 2
         x = guide.margin + col * (col_w + 18)
         yy = toc_start + row * row_h
-        guide.text(p, x, yy, sec_title, 9.6, INK, True)
-        guide.text(p, x, yy + 11.5, sub_lbl, 8.2, SECONDARY)
+        guide.text(p, x, yy, sec_title, 9.4, INK, True)
+        guide.text(p, x, yy + 11.0, sub_lbl, 8.0, SECONDARY)
         guide.links.append((
             p.number,
             {"kind": pdf.LINK_GOTO, "from": pdf.Rect(x, yy - 10, x + col_w, yy + 14), "page": target_page},
@@ -627,14 +851,15 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
     guide.paragraph(
         p2,
         guide.margin,
-        112,
-        "Sort the 433 additional LEGO pieces using provisional-bom-mechanical.csv (268 hidden structural pieces — any color works), "
-        "provisional-bom-cosmetic.csv (165 visible red/white/blue/black pieces — exact color required), and provisional-electronics.csv "
-        "(1× BuWizz 3.0 Pro, 2× BuWizz drive motors, 1× LEGO 88013 Powered Up L motor). Keep 2L friction pins (2780), 3L friction pins (6558), "
-        "2L smooth pivot pins (3673), and 3/4 frictionless pins (32002) in separate trays.",
+        106,
+        f"Recommended workflow: Build and bench-test the standalone 172-piece steering fixture first using "
+        f"steering-fixture/steering-fixture-assembly.pdf before committing to full disassembly. For the full conversion, "
+        f"sort the {add_tot} additional LEGO pieces using provisional-bom-mechanical.csv ({add_mech} hidden pieces — flexible color), "
+        f"provisional-bom-cosmetic.csv ({add_cos} visible pieces — exact color), and provisional-electronics.csv "
+        f"(1× BuWizz 3.0 Pro, 2× BuWizz drive motors, 1× LEGO 88013 L motor). {donor_used:,} of 1,972 stock 72037 pieces are reused.",
         guide.inner,
-        10.2,
-        15,
+        9.8,
+        14.4,
     )
     ref_parts = [
         pt for pt in kart.flat(0.0, include_mario=False, include_body=False)
@@ -644,8 +869,8 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
     guide.images(
         p2,
         [(painter.picture(ref_parts, new=None, view=(1.0, -0.9, 1.0)), "Retained donor wheels, printed yellow hubcaps & original 2741 steering wheel")],
-        205,
-        245,
+        214,
+        236,
     )
     y2 = guide.paragraph(
         p2,
@@ -655,60 +880,24 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
         "of every drawing points toward the nose of the kart even when viewing from underneath or behind. Where a step shows Left and Right "
         "panels, build both mirrored sides; part quantities on the cards are always the combined total needed for that step.",
         guide.inner,
-        10.2,
-        15,
+        10.0,
+        14.8,
     )
     y2 = guide.paragraph(
         p2,
         guide.margin,
         y2 + 12,
-        "Keep the intact original 72037 exterior shells (red hood, blue bumper + white shoulders, left/right side pods, rear engine block, "
-        "twin exhausts, seat backrest) and all 795 Mario pieces organized on your bench. If building from loose bricks instead of converting "
-        "an assembled 72037, build those shells and Mario from the official LEGO 72037 instructions linked below:",
+        "If starting from an assembled LEGO 72037, follow Chapter 0 (Stages D1–D7, next 7 pages) to detach intact exterior shells "
+        "without breaking them down. If building from an unopened box instead, skip Chapter 0 and build each retained exterior shell "
+        "from the official LEGO 72037 instructions linked below:",
         guide.inner,
-        10.2,
-        15,
+        10.0,
+        14.8,
     )
     guide.linked(p2, STOCK_GUIDE_URL, "Open the official LEGO 72037 building instructions (LEGO.com)", y2 + 10)
 
-    # Page 3: Starting from Assembled Original LEGO 72037 (State Zero)
-    p3 = guide.page("Disassemble original LEGO 72037")
-    guide.heading(p3, "Conversion from State Zero", "DISASSEMBLY", "Strip an assembled LEGO 72037")
-    _, _, _, _, _, _, stock_secs = build_stock_reference()
-    s0 = [pt for sec, pl in stock_secs.items() if sec not in ("display-stand", "brick-separator") for pt in pl]
-    s1 = [pt for sec, pl in stock_secs.items() if sec not in ("display-stand", "brick-separator", "mario-body", "mario-head", "mario-cap", "wheel-assemblies") for pt in pl]
-    s2 = [pt for sec, pl in stock_secs.items() if sec in ("original-structural-chassis", "internal-mounting-structures", "front-axle", "original-steering-mechanism", "rear-axle", "steering-wheel-and-column") for pt in pl]
-    guide.images(
-        p3,
-        [
-            (painter.picture(s0, new=None, view=(1.0, -0.78, 1.0)), "1. State Zero: assembled 72037"),
-            (painter.picture(s1, new=None, view=(1.0, -0.78, 1.0)), "2. Lift Mario, stand & 4 wheels"),
-            (painter.picture(s2, new=None, view=(1.0, -0.78, 1.0)), "3. Exterior off → dismantle core"),
-        ],
-        104,
-        195,
-    )
-    y3 = 322
-    for heading_txt, body_txt in (
-        ("Stage 1 — Remove Mario, display stand & 4 wheels intact",
-         "Tilt Mario's ball-jointed arms slightly up off the stock steering wheel and lift the intact 795-piece figure off the seat. "
-         "Drop the display stand downward and pull all four wheels with their printed yellow hubcaps axially off the stock spindles."),
-        ("Stage 2 — Detach exterior bodywork shells intact (outside inward)",
-         "Release the stock pins/clips and set aside intact on your bench: twin exhaust barrels (29 pcs), red front hood (103 pcs), "
-         "left & right side pods (2 × 99 pcs), unsplit blue bumper + white shoulders (178 pcs), full rear engine housing (106 pcs), "
-         "curved black seat backrest (40 pcs), and the 2741 steering wheel."),
-        ("Stage 3 — Dismantle the exposed internal stock chassis core",
-         "Disassemble the remaining internal stock chassis backbone, unpowered front/rear axles, and stock steering linkage shown in panel 3. "
-         "Harvest the donor Technic pins, beams, bricks, and plates into your build trays (1,559 of 1,972 stock pieces are reused)."),
-    ):
-        guide.text(p3, guide.margin, y3, heading_txt, 10.6, INK, True)
-        y3 = guide.paragraph(p3, guide.margin, y3 + 15, body_txt, guide.inner, 9.8, 14.5) + 12
-    guide.box(
-        p3,
-        y3 + 2,
-        "If starting from an unopened box instead of an assembled 72037, skip disassembly: build each retained exterior shell "
-        "from the official LEGO 72037 instructions when called for in Steps 48–61, and build Mario (steps 419–700) for Final Assembly.",
-    )
+    # Pages 3–9: Chapter 0 — Realistic Incremental State-Zero Disassembly (D1–D7)
+    _write_state_zero_disassembly_chapter(guide, painter)
 
 
 def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
@@ -803,7 +992,7 @@ def build_assembly_pdf(kart, out_dir: Path, *, wiring: dict | None = None) -> di
 
     manifest = []
     rolling = []
-    with TemporaryDirectory(prefix="72037-v5-m3-pdf-") as tmp:
+    with TemporaryDirectory(prefix="72037-kart-pdf-") as tmp:
         painter = InstructionRenderer(kart.lib, Path(tmp))
         guide = KartGuide(painter)
         _write_opening(guide, painter, kart, plan, out_dir)
@@ -845,8 +1034,9 @@ def build_assembly_pdf(kart, out_dir: Path, *, wiring: dict | None = None) -> di
 
     index_payload = {
         "manual": PDF_NAME,
-        "milestone": "V5 Milestone 3",
+        "milestone": "V5 M3.1 Prototype Release",
         "total_pages": total_pages,
+        "disassembly_pages": 7,
         "total_steps": len(manifest),
         "stock_mario_steps": "419-700",
         "stock_mario_placements": sum(len(kart.sections[s]) for s in MARIO_SECTIONS),

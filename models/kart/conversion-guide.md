@@ -64,29 +64,29 @@
 Where an exterior module is pinned or clipped into the stock chassis in LEGO 72037, the real FCL contact
 count against those stock fasteners is reported honestly as `release_stock_fasteners_first` rather than masked.
 
-| Removal Operation | Pcs | Tested Trajectory (LDU) | Raw FCL Contacts | Classification |
-| --- | ---: | --- | ---: | --- |
-| Stage 1a: Lift intact Mario figure (raise ball-jointed arms off stock #1302 wheel, lift -Y) | 795 | `waypoints [(0, -40, 0), (0, -120, 0), (0, -240, 0)]` | 29 | `release_stock_fasteners_first` |
-| Stage 1b: Drop display stand downward (+Y) | 65 | `waypoints [(0, 40, 0), (0, 120, 0)]` | 0 | `direct_intact_fcl_clear` |
-| Stage 1c: Pull 4 stock wheels axially off stock axles (+-X) | 12 | `axial extraction +-X [95, 160] LDU (clear of stock spindles)` | 0 | `direct_intact_fcl_clear` |
-| Stage 2a: Detach twin exhaust assemblies (unpin manifold & pull aft-out) | 29 | `bilateral aft-outward pull [(+-55,-45,-55), (+-120,-100,-120)] LDU` | 6 | `release_stock_fasteners_first` |
-| Stage 2b: Detach stock steering wheel & column (pull aft-up) | 9 | `waypoints [(0, -40, -40), (0, -120, -120)]` | 22 | `release_stock_fasteners_first` |
-| Stage 2c: Detach intact red front hood (release underside hinge clips & lift -Y) | 126 | `waypoints [(0, -35, 0), (0, -110, 0), (0, -220, 0)]` | 7 | `release_stock_fasteners_first` |
-| Stage 2d: Pull left side pod outward (-X) off stock chassis pins | 110 | `waypoints [(-40, 0, 0), (-120, 0, 0), (-220, 0, 0)]` | 2 | `release_stock_fasteners_first` |
-| Stage 2e: Pull right side pod outward (+X) off stock chassis pins | 110 | `waypoints [(40, 0, 0), (120, 0, 0), (220, 0, 0)]` | 2 | `release_stock_fasteners_first` |
-| Stage 2f: Detach intact white shoulders & blue bumper forward (+Z) | 207 | `waypoints [(0, 0, 45), (0, 0, 130), (0, 0, 220)]` | 8 | `release_stock_fasteners_first` |
-| Stage 2g: Detach intact rear engine housing (-Y) | 106 | `waypoints [(0, -40, 0), (0, -120, 0)]` | 4 | `release_stock_fasteners_first` |
-| Stage 2h: Lift stock cockpit/seat surround (-Y) | 40 | `waypoints [(0, -40, 0), (0, -120, 0)]` | 0 | `direct_intact_fcl_clear` |
+| Removal Operation | Official Steps | Pcs | Raw FCL | Fasteners Released First | Post-Release FCL | Classification |
+| --- | --- | ---: | ---: | --- | ---: | --- |
+| Stage 1a: Lift intact Mario figure (raise ball-jointed arms off stock #1302 wheel, lift -Y) | Bags 10-16, steps 419-700 | 795 | 29 | 1 part(s) | 21 | `requires_local_articulation_or_fastener_release` |
+| Stage 1b: Drop display stand downward (+Y) | Bag 1, display stand base | 65 | 0 | none | 0 | `direct_clear` |
+| Stage 1c: Pull 4 stock wheels axially off stock axles (+-X) | Bag 9, steps 359-374 | 12 | 0 | none | 0 | `direct_clear` |
+| Stage 2a: Detach twin exhaust assemblies (unclip manifold sockets & pull aft-out) | Bag 5, steps 159-179 | 29 | 6 | 3 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2b: Detach intact red front hood (withdraw upper column pin #1294 & underside brackets, lift -Y) | Bag 7, steps 253-305 | 126 | 14 | 6 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift) | Bag 7, steps 246-252 | 9 | 1 | 5 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2d: Pull left side pod outward (-X) after releasing chassis pins | Bag 6, steps 180-212 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2e: Pull right side pod outward (+X) after releasing chassis pins | Bag 6, steps 213-245 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2f: Detach intact white shoulders & blue bumper forward (+Z) | Bag 8, steps 306-358 | 207 | 8 | 3 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2g: Detach intact rear engine housing (-Y) | Bag 4, steps 141-158 | 106 | 4 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2h: Lift stock cockpit/seat surround (-Y) | Bag 1 (steps 25-27) & Bags 3-4 | 40 | 0 | none | 0 | `direct_clear` |
 
 ## 4. M3 Installation & Service-Module Extraction Verification (All Real FCL)
 
 | Operation / Service Module | Pcs | Trajectory | FCL Crossings | Status |
 | --- | ---: | --- | ---: | --- |
-| Stage 6a: Slide left-pod inward (-X -> 0) onto side rail | 126 | `[[-120, 0, 0], [-40, 0, 0]]` | 0 | CLEAR |
-| Stage 6b: Slide right-pod inward (+X -> 0) onto side rail | 126 | `[[120, 0, 0], [40, 0, 0]]` | 0 | CLEAR |
-| Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles) | 197 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
-| Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0) | 14 | `[[0, -120, 0], [0, -40, 0]]` | 0 | CLEAR |
-| Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl | 103 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
-| Service lift: `mario-and-seat-deck` | 847 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
-| Service lift: `front-hood` | 103 | vertical lift (-Y) | 0 | CLEAR |
+| Stage 6a: Slide left-pod inward (-X -> 0) onto side rail | 129 | `[[-120, 0, 0], [-40, 0, 0]]` | 0 | CLEAR |
+| Stage 6b: Slide right-pod inward (+X -> 0) onto side rail | 129 | `[[120, 0, 0], [40, 0, 0]]` | 0 | CLEAR |
+| Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles) | 178 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
+| Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0) | 37 | `[[0, -120, 0], [0, -40, 0]]` | 0 | CLEAR |
+| Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl | 108 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
+| Service lift: `mario-and-seat-deck` | 849 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
+| Service lift: `front-hood` | 108 | vertical lift (-Y) | 0 | CLEAR |
 | Service lift: `rear-engine-hatch` | 28 | vertical lift (-Y) | 0 | CLEAR |

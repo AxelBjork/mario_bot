@@ -1,0 +1,88 @@
+{
+  "record_type": "LEGO 72037 RC Full-Vehicle Physical Commissioning Record",
+  "release_stage": "M3.1 Prototype Release",
+  "build_ready": false,
+  "physical_assembly_validated": false,
+  "physical_calibration_validated": false,
+  "physical_driving_validated": false,
+  "prerequisite_steering_fixture_bench_passed": false,
+  "tester_metadata": {
+    "date_utc": null,
+    "builder": null,
+    "buwizz_firmware_version": null,
+    "buwizz_battery_voltage_v": null,
+    "donor_72037_built_first": null
+  },
+  "cad_reference_targets": {
+    "wheelbase_mm": 224.0,
+    "front_track_mm": 184.0,
+    "rear_track_mm": 208.0,
+    "equivalent_steering_deg": 25.0,
+    "motor_operating_deg": [
+      -92.22,
+      92.22
+    ],
+    "motor_hard_stop_deg": [
+      -103.13,
+      103.13
+    ],
+    "hard_stop_equivalent_deg": 29.13,
+    "pinion_to_rack_overlap_mm": 1.772,
+    "overall_ground_clearance_mm": 10.447,
+    "body_chassis_ground_clearance_mm": 11.919,
+    "calibration_swept_min_clearance_mm": 8.05
+  },
+  "gate_1_standalone_steering_fixture": {
+    "status": "OPEN",
+    "fixture_record_completed": null,
+    "measured_backlash_deg": null,
+    "no_tooth_skip_at_stall": null,
+    "notes": ""
+  },
+  "gate_2_donor_conversion_and_structural_assembly": {
+    "status": "OPEN",
+    "state_zero_disassembly_matched_chapter_0": null,
+    "intact_shells_retained_without_damage": null,
+    "all_7_body_to_chassis_interfaces_secure": null,
+    "measured_wheelbase_mm": null,
+    "measured_front_track_mm": null,
+    "measured_rear_track_mm": null,
+    "measured_min_ground_clearance_mm": null,
+    "measured_total_mass_kg": null,
+    "notes": ""
+  },
+  "gate_3_electronics_power_actuator_and_service_access": {
+    "status": "OPEN",
+    "power_actuator_press_force_acceptable_mario_seated": null,
+    "power_actuator_tactile_click_and_clean_return": null,
+    "power_actuator_downward_stop_prevents_overtravel": null,
+    "power_actuator_retainer_prevents_fallout_inverted": null,
+    "usb_c_single_module_seat_lift_unobstructed": null,
+    "pf_pu_cable_flexibility_and_strain_relief_clear": null,
+    "left_right_drive_direction_and_gearbox_smooth": null,
+    "notes": ""
+  },
+  "gate_4_raised_wheel_steering_calibration": {
+    "status": "OPEN",
+    "conservative_15deg_check_clear": null,
+    "full_25deg_motor_left_deg": null,
+    "full_25deg_motor_right_deg": null,
+    "hard_stop_contact_left_deg": null,
+    "hard_stop_contact_right_deg": null,
+    "tyre_clearance_to_fairings_at_full_lock_mm": null,
+    "zero_rub_across_360deg_wheel_spin_at_lock": null,
+    "notes": ""
+  },
+  "gate_5_low_speed_floor_commissioning": {
+    "status": "OPEN",
+    "surface_type": null,
+    "straight_line_tracking_trim_deg": null,
+    "measured_min_turn_radius_left_m": null,
+    "measured_min_turn_radius_right_m": null,
+    "flush_yellow_hubcaps_retained_under_drive": null,
+    "quick_lift_seat_pan_retained_under_accel_brake": null,
+    "zero_gear_skip_under_full_throttle_start": null,
+    "ble_watchdog_stop_verified": null,
+    "notes": ""
+  }
+}

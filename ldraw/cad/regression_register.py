@@ -88,6 +88,27 @@ HISTORICAL_STAGES = [
         "gears": "3/3",
         "notes": "Complete rolling chassis + electronics + dual 3:1 drives + Option C steering + nose bumper carrier verified at 0 interferences.",
     },
+    {
+        "stage_id": "m3_baseline",
+        "label": "M3 Integrated Vehicle (Prior to M3.1 Prototype Release Corrections)",
+        "placements": 1996,
+        "pairs_evaluated": 1991010,
+        "raw_intersections": 2652,
+        "containment_pairs": 0,
+        "severe_gt_1_5mm": 0,
+        "moderate_0_4_to_1_5mm": 0,
+        "grazing_le_0_4mm": 0,
+        "total_interferences": 0,
+        "section_clusters": 0,
+        "physical_components": 1,
+        "floating_parts": 0,
+        "bad_pins": 0,
+        "bad_axles": 0,
+        "bad_dofs": 0,
+        "bearings": "26/26",
+        "gears": "3/3",
+        "notes": "Zero static interferences; 51 snap components & unattached decorative wing tips closed in M3.1.",
+    },
 ]
 
 BASELINE_CONTACTS = json.loads(
@@ -111,8 +132,8 @@ def write_unresolved_contact_register(
     defects = current_conn.get("defects", {})
     sb, ge = current_mech["shaft_bearings"], current_mech["gear_engagement"]
     m3_row = {
-        "stage_id": "m3_final",
-        "label": "Stage D+E Final (Complete V5 Milestone 3 Hybrid Vehicle)",
+        "stage_id": "m3_1_prototype_release",
+        "label": "M3.1 Prototype Release (Complete Verified Vehicle)",
         "placements": current_pen["placements_checked"],
         "pairs_evaluated": current_pen["total_pairs_evaluated"],
         "raw_intersections": current_pen["raw_geometric_intersections"],
@@ -129,7 +150,7 @@ def write_unresolved_contact_register(
         "bad_dofs": defects.get("unintended_degrees_of_freedom_count", 0),
         "bearings": f"{sb['passed_checks']}/{sb['total_checks']}",
         "gears": f"{ge['passed_checks']}/{ge['total_checks']}",
-        "notes": "Complete vehicle with intact original-derived bodywork, hybrid open-wheel nose, complete cockpit, Mario, and service access.",
+        "notes": "Zero interferences all tiers, 0 Category D connectivity defects, 7/7 verified body-to-chassis interfaces, 0/55 invalidating non-Mario DBIX defects, refined front bodywork, Mario cap fix, and 2.40 mm power-actuator stop.",
     }
     progression.append(m3_row)
 

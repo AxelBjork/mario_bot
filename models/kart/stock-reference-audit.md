@@ -2,26 +2,30 @@
 
 *(Independent audit of unchanged imported stock-relative contacts; stock-relative contacts are NOT blindly accepted as legal.)*
 
-- **Total unmodified stock-relative contacts audited**: **1,483**
+- **Total unmodified stock-relative contacts audited**: **1,441**
 - **Unresolved stock interferences affecting mounting/constructibility**: **`0`**
-- **Non-Mario DBIX source reconstruction defects documented**: **`55`**
+- **Non-Mario DBIX source reconstruction defects documented**: **`55`** (invalidating new RC mounting or removal paths: **`0`**)
+
+## Digital Constructibility Scope Statement
+
+> Genuine new mechanical interference is 0 across all tiers (>1.5 mm, 0.4-1.5 mm, <=0.4 mm grazing, and containment), and 0 of 55 inherited non-Mario DBIX source reconstruction defects invalidate new RC mounting interfaces or service-module removal paths. However, inherited DBIX source offsets remain inside unmodified stock 72037 exterior shells (e.g. Studio-vs-LDraw 3573/42918/79491/2436b offsets); full-vehicle digital constructibility is therefore NOT claimed unconditionally and requires physical prototype verification.
 
 ## Classification Breakdown
 
 | Disposition | Pair Count |
 |---|---:|
-| `intentional_mating_geometry` | 615 |
-| `source_reconstruction_defect` | 461 |
-| `library_mesh_artifact` | 407 |
+| `intentional_mating_geometry` | 599 |
+| `source_reconstruction_defect` | 456 |
+| `library_mesh_artifact` | 386 |
 
 ## By Section Pair
 
 | Section Pair | Count |
 |---|---:|
-| `mario-body <-> mario-body` | 441 |
-| `mario-head <-> mario-cap` | 246 |
-| `mario-head <-> mario-head` | 221 |
-| `mario-cap <-> mario-cap` | 217 |
+| `mario-body <-> mario-body` | 447 |
+| `mario-head <-> mario-head` | 241 |
+| `mario-head <-> mario-cap` | 211 |
+| `mario-cap <-> mario-cap` | 188 |
 | `front-hood <-> front-hood` | 103 |
 | `front-bumper-shoulders <-> front-bumper-shoulders` | 69 |
 | `right-pod <-> right-pod` | 47 |
@@ -29,8 +33,8 @@
 | `left-pod <-> left-pod` | 43 |
 | `cockpit <-> cockpit` | 23 |
 | `exhaust-assemblies <-> exhaust-assemblies` | 12 |
-| `mario-body <-> mario-head` | 11 |
-| `front-bumper-shoulders <-> front-hood` | 5 |
+| `front-bumper-shoulders <-> front-hood` | 7 |
+| `mario-body <-> mario-head` | 5 |
 | `rear-engine <-> exhaust-assemblies` | 1 |
 
 ## Non-Mario DBIX Source Reconstruction Defects (Top 55)
@@ -82,12 +86,14 @@
 
 | Pen (mm) | Section | Part A | Part B |
 |---:|---|---|---|
-| 10.32 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1702 (#1702) (`67329.dat`) |
-| 10.32 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1737 (#1737) (`67329.dat`) |
+| 9.63 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1702 (#1702) (`67329.dat`) |
+| 9.63 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1737 (#1737) (`67329.dat`) |
 | 8.00 | `mario-cap` | Original step source 1704 (#1704) (`3573.dat`) | Original step source 1708 (#1708) (`3573.dat`) |
 | 8.00 | `mario-cap` | Original step source 1707 (#1707) (`3573.dat`) | Original step source 1709 (#1709) (`3573.dat`) |
 | 8.00 | `mario-cap` | Original step source 1714 (#1714) (`3573.dat`) | Original step source 1741 (#1741) (`3573.dat`) |
 | 8.00 | `mario-cap` | Original step source 1718 (#1718) (`3573.dat`) | Original step source 1740 (#1740) (`3573.dat`) |
+| 7.94 | `mario-head` | Original step source 1543 (#1543) (`86996.dat`) | Original step source 1742 (#1742) (`22885.dat`) |
+| 7.94 | `mario-head` | Original step source 1555 (#1555) (`86996.dat`) | Original step source 1703 (#1703) (`22885.dat`) |
 | 7.90 | `mario-body` | Original step source 392 (#392) (`3573.dat`) | Original step source 409 (#409) (`3941.dat`) |
 | 7.90 | `mario-body` | Original step source 392 (#392) (`3573.dat`) | Original step source 408 (#408) (`3002.dat`) |
 | 7.90 | `mario-body` | Original step source 395 (#395) (`3573.dat`) | Original step source 409 (#409) (`3941.dat`) |
@@ -97,13 +103,11 @@
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1288 (#1288) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1276 (#1276) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1289 (#1289) (`5907.dat`) |
-| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1283 (#1283) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1280 (#1280) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1283 (#1283) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1293 (#1293) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1292 (#1292) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1290 (#1290) (`5907.dat`) |
-| 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1293 (#1293) (`5907.dat`) |
 | 7.90 | `mario-head` | Original step source 1624 (#1624) (`3021.dat`) | Original step source 1814 (#1814) (`5907.dat`) |
 | 7.90 | `mario-head` | Original step source 1636 (#1636) (`3021.dat`) | Original step source 1849 (#1849) (`5907.dat`) |
-| 7.90 | `mario-cap` | Original step source 1701 (#1701) (`3021.dat`) | Original step source 1704 (#1704) (`3573.dat`) |
-| 7.90 | `mario-cap` | Original step source 1701 (#1701) (`3021.dat`) | Original step source 1709 (#1709) (`3573.dat`) |
-| 7.90 | `mario-cap` | Original step source 1714 (#1714) (`3573.dat`) | Original step source 1738 (#1738) (`3021.dat`) |
+| 7.90 | `mario-cap` | Original step source 1707 (#1707) (`3573.dat`) | Original step source 1772 (#1772) (`3623.dat`) |

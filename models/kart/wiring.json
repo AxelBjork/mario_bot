@@ -537,15 +537,15 @@
       "name": "Power button external fingertip actuator (Mario seated)",
       "min_ldu": [
         -132.0,
-        -132.0,
+        -138.0,
         248.0
       ],
       "max_ldu": [
         -108.0,
-        -60.0,
+        -66.0,
         272.0
       ],
-      "basis": "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-60,260) in open left cockpit pocket; zero Mario removal.",
+      "basis": "Unobstructed vertical fingertip approach (-Y) to yellow 3713 actuator pad at (-120,-66,260) in open left cockpit pocket; 2.40 mm downward stroke to hard stop; zero Mario removal.",
       "as_assembled_obstructions": [],
       "after_removing_single_module_mario_and_seat_deck": [],
       "pass": true

@@ -1,14 +1,14 @@
 {
   "vehicle": {
-    "mass_kg": 1.3457,
+    "mass_kg": 1.3593,
     "wheelbase_m": 0.224,
     "front_track_m": 0.184,
     "rear_track_m": 0.208,
     "front_wheel_radius_m": 0.028000059999999997,
     "rear_wheel_radius_m": 0.0344472,
-    "cg_height_m": 0.07014,
-    "cg_to_rear_m": 0.1182,
-    "cg_to_front_m": 0.1058,
+    "cg_height_m": 0.07017,
+    "cg_to_rear_m": 0.1194,
+    "cg_to_front_m": 0.1046,
     "ground_clearance_m": 0.01045
   },
   "drive": {

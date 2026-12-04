@@ -1,15 +1,18 @@
-"""Automated unit tests for LEGO 72037 RC V5 Milestone 3 mechanical reconstruction & product refinement."""
+"""Automated unit tests for LEGO 72037 RC V5 M3.1 prototype release corrections & verification."""
+import csv
 import json
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
+from ldraw.cad.kart_instructions import PDF_NAME
 from ldraw.cad.kart_steps import MARIO_SECTIONS, build_plan
+from ldraw.cad.paths import source_tree_sha256
 from ldraw.cad.stock import build_stock_reference
 from ldraw.cad.model import Kart
 
 
-MODEL_DIR = Path("models/kart")
+MODEL_DIR = Path("models/kart") if (Path("models/kart") / "validation.json").is_file() else Path("build/kart")
 
 
 class IntegratedKartTests(unittest.TestCase):
@@ -75,11 +78,17 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(self.pen["narrow_phase_containment_pairs"], 0)
         self.assertTrue(self.pen["clean_of_all_interferences"])
 
-        # Single connected physical vehicle (0 floating bricks, 0 bad pins/axles/DOFs)
+        # Single connected physical vehicle + Category A/B/C/D verified LEGO snap closure
         pg = self.conn["physical_contact_graph"]
         self.assertTrue(pg["fully_physically_connected"])
         self.assertEqual(pg["component_count"], 1)
         self.assertEqual(pg["floating_brick_count"], 0)
+        cc = self.conn["connectivity_classification"]
+        self.assertEqual(cc["category_d_new_part_defects_count"], 0)
+        self.assertTrue(cc["category_d_resolved"])
+        self.assertEqual(cc["category_c_interfaces_verified"], "7/7")
+        for asm, info in cc["category_c_body_to_chassis_interfaces"].items():
+            self.assertTrue(info["verified"], f"Interface {asm} not snap-verified")
         defects = self.conn.get("defects", {})
         self.assertEqual(defects.get("incorrectly_oriented_pins_count", 0), 0)
         self.assertEqual(defects.get("axles_outside_intended_bores_count", 0), 0)
@@ -90,8 +99,9 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(self.mech["shaft_bearings"]["failed_checks"], 0)
         self.assertEqual(self.mech["gear_engagement"]["failed_checks"], 0)
 
-        # Stock-reference audit & regression register closure
+        # Stock-reference audit (0 unresolved & 0 non-Mario DBIX defects invalidating new mounts/paths) & regression closure
         self.assertEqual(self.stock_aud["unresolved_stock_interferences_count"], 0)
+        self.assertEqual(self.stock_aud["non_mario_defects_invalidating_new_mounting_or_removal_count"], 0)
         self.assertTrue(self.reg["zero_unresolved_interferences"])
         self.assertTrue(self.reg["m3_final_contact_accounting"]["every_raw_contact_explained"])
 
@@ -118,6 +128,12 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(pb["as_assembled_obstructions"], [])
         usb = w["service_access"]["USB-C charging plug insertion and grip"]
         self.assertEqual(usb["after_removing_single_module_mario_and_seat_deck"], [])
+        ea = json.loads((MODEL_DIR / "electronics-access-spec.json").read_text(encoding="utf-8"))
+        cg = ea["power_button_actuator"]["contact_and_travel_geometry"]
+        self.assertAlmostEqual(cg["nominal_rest_gap_above_dome_mm"], 0.20, places=2)
+        self.assertAlmostEqual(cg["positive_downward_hard_stop_travel_mm"], 2.40, places=2)
+        self.assertAlmostEqual(cg["positive_upward_retention_travel_mm"], 1.20, places=2)
+        self.assertFalse(ea["open_physical_tests"]["physical_actuation_force_and_tactile_click_tested"])
 
     def test_donor_reconciliation_provisional_bom_and_manifest_consistency(self):
         self.assertTrue(self.rec["zero_double_allocations"])
@@ -127,14 +143,49 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(self.rec["total_placements"], len(self.kart.flat()))
         self.assertEqual(self.manifest["exported_model_summary"]["total_cad_placements"], len(self.kart.flat()))
 
-        # Provisional procurement package & valid importable BrickLink XML
+        # Strict source-tree SHA-256 consistency: manifest == review.md == live ldraw/cad/
+        live_sha, _ = source_tree_sha256()
+        self.assertEqual(self.manifest["cad_source_sha256"], live_sha)
+        review_text = (MODEL_DIR / "review.md").read_text(encoding="utf-8")
+        self.assertIn(self.manifest["cad_source_sha256"], review_text)
+
+        # Prototype procurement package, placement ledger, M3-to-M3.1 delta & BrickLink XML
         self.assertTrue(self.proc["zero_double_allocations"])
-        self.assertIn("PROVISIONAL", self.proc["procurement_status"].upper())
+        self.assertTrue((MODEL_DIR / "provisional-bom-all.csv").is_file())
+        self.assertTrue((MODEL_DIR / "procurement-delta.csv").is_file())
+        self.assertTrue((MODEL_DIR / "procurement-delta.json").is_file())
+        ledger_path = MODEL_DIR / "donor-allocation-ledger.csv"
+        self.assertTrue(ledger_path.is_file())
+        with ledger_path.open(encoding="utf-8") as fh:
+            ledger_rows = list(csv.DictReader(fh))
+        self.assertEqual(len(ledger_rows), len(self.kart.flat()))
         xml_path = MODEL_DIR / "bricklink-wanted-provisional.xml"
         self.assertTrue(xml_path.is_file())
         root = ET.fromstring(xml_path.read_text(encoding="utf-8"))
         self.assertEqual(root.tag, "INVENTORY")
         self.assertGreater(len(root.findall("ITEM")), 20)
+
+    def test_standalone_steering_fixture_package_and_commissioning_files(self):
+        fix_dir = MODEL_DIR / "steering-fixture"
+        pkg = json.loads((fix_dir / "fixture-package-summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(pkg["piece_count"], 172)
+        self.assertTrue(pkg["fixture_passed_digital_validation"])
+        self.assertFalse(pkg["fixture_bench_passed"])
+        for fn in (
+            "steering-fixture.mpd",
+            "fixture-bom.csv",
+            "fixture-donor-allocation.csv",
+            "fixture-electronics.csv",
+            "fixture-bricklink-wanted.xml",
+            "fixture-commissioning.md",
+            "fixture-commissioning-record.template.json",
+            "steering-fixture-assembly.pdf",
+        ):
+            self.assertTrue((fix_dir / fn).is_file(), f"Missing fixture file {fn}")
+        self.assertTrue((fix_dir / "steering-fixture-assembly.pdf").read_bytes().startswith(b"%PDF-"))
+        self.assertTrue((MODEL_DIR / "commissioning-checklist.md").is_file())
+        comm_rec = json.loads((MODEL_DIR / "commissioning-record.template.json").read_text(encoding="utf-8"))
+        self.assertFalse(comm_rec["build_ready"])
 
     def test_front_styling_study_and_fcl_conversion_guide(self):
         self.assertEqual(self.styling["selected_variant"], "hybrid")
@@ -156,12 +207,13 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertGreaterEqual(len(plan), 50)
         non_mario = sum(len(v) for s, v in self.kart.sections.items() if s not in MARIO_SECTIONS)
         self.assertEqual(sum(len(new) for _, _, new, _ in plan), non_mario)
-        pdf_path = MODEL_DIR / "72037-v5-m3-assembly.pdf"
+        pdf_path = MODEL_DIR / PDF_NAME
         idx_path = MODEL_DIR / "construction-steps.json"
         self.assertTrue(pdf_path.is_file())
         self.assertTrue(pdf_path.read_bytes().startswith(b"%PDF-"))
         idx = json.loads(idx_path.read_text(encoding="utf-8"))
         self.assertEqual(idx["total_steps"], len(plan))
+        self.assertEqual(idx["disassembly_pages"], 7)
         self.assertEqual(idx["non_mario_placements_covered"] + idx["stock_mario_placements"], len(self.kart.flat()))
 
     def test_mass_and_rust_driving_comparison(self):

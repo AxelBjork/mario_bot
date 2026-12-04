@@ -1,17 +1,17 @@
 {
   "audit": "Stock-Reference Contact Audit (Original LEGO 72037 subassemblies & Mario)",
-  "runtime_seconds": 0.004,
-  "total_stock_relative_contacts_audited": 1483,
+  "runtime_seconds": 0.138,
+  "total_stock_relative_contacts_audited": 1441,
   "counts_by_disposition": {
-    "source_reconstruction_defect": 461,
-    "intentional_mating_geometry": 615,
-    "library_mesh_artifact": 407
+    "source_reconstruction_defect": 456,
+    "intentional_mating_geometry": 599,
+    "library_mesh_artifact": 386
   },
   "counts_by_section_pair": {
-    "mario-body <-> mario-body": 441,
-    "mario-head <-> mario-cap": 246,
-    "mario-head <-> mario-head": 221,
-    "mario-cap <-> mario-cap": 217,
+    "mario-body <-> mario-body": 447,
+    "mario-head <-> mario-head": 241,
+    "mario-head <-> mario-cap": 211,
+    "mario-cap <-> mario-cap": 188,
     "front-hood <-> front-hood": 103,
     "front-bumper-shoulders <-> front-bumper-shoulders": 69,
     "right-pod <-> right-pod": 47,
@@ -19,12 +19,33 @@
     "left-pod <-> left-pod": 43,
     "cockpit <-> cockpit": 23,
     "exhaust-assemblies <-> exhaust-assemblies": 12,
-    "mario-body <-> mario-head": 11,
-    "front-bumper-shoulders <-> front-hood": 5,
+    "front-bumper-shoulders <-> front-hood": 7,
+    "mario-body <-> mario-head": 5,
     "rear-engine <-> exhaust-assemblies": 1
   },
   "unresolved_stock_interferences_count": 0,
   "non_mario_source_reconstruction_defects_count": 55,
+  "non_mario_defects_invalidating_new_mounting_or_removal_count": 0,
+  "non_mario_defects_by_section": {
+    "front-bumper-shoulders": 16,
+    "rear-engine": 10,
+    "front-hood": 20,
+    "left-pod": 4,
+    "right-pod": 5
+  },
+  "non_mario_defects_top_part_families": {
+    "3573.dat": 22,
+    "42918.dat": 20,
+    "79491.dat": 8,
+    "3666.dat": 6,
+    "3710.dat": 4,
+    "86876.dat": 4,
+    "35480.dat": 4,
+    "3032.dat": 4,
+    "2436b.dat": 3,
+    "3004.dat": 2
+  },
+  "digital_constructibility_statement": "Genuine new mechanical interference is 0 across all tiers (>1.5 mm, 0.4-1.5 mm, <=0.4 mm grazing, and containment), and 0 of 55 inherited non-Mario DBIX source reconstruction defects invalidate new RC mounting interfaces or service-module removal paths. However, inherited DBIX source offsets remain inside unmodified stock 72037 exterior shells (e.g. Studio-vs-LDraw 3573/42918/79491/2436b offsets); full-vehicle digital constructibility is therefore NOT claimed unconditionally and requires physical prototype verification.",
   "non_mario_source_reconstruction_defects": [
     {
       "pair_id": "front-bumper-shoulders::Original step source 1309 (#1309) || front-bumper-shoulders::Original step source 1316 (#1316)",
@@ -37,6 +58,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1316 (#1316)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -50,6 +74,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1316 (#1316)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -63,6 +90,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1312 (#1312)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -76,6 +106,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1316 (#1316)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -89,6 +122,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1316 (#1316)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -102,6 +138,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1325 (#1325)",
       "ldraw_b": "86876.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -115,6 +154,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1329 (#1329)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -128,6 +170,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1329 (#1329)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -141,6 +186,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1329 (#1329)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -154,6 +202,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1329 (#1329)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -167,6 +218,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 925 (#925)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -180,6 +234,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 921 (#921)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -193,6 +250,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 925 (#925)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -206,6 +266,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 921 (#921)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -219,6 +282,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 925 (#925)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -232,6 +298,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 921 (#921)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -245,6 +314,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -258,6 +330,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -271,6 +346,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -284,6 +362,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -297,6 +378,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 130 (#130)",
       "ldraw_b": "2436b.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -310,6 +394,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 192 (#192)",
       "ldraw_b": "2436b.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -323,6 +410,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -336,6 +426,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -349,6 +442,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -362,6 +458,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1419 (#1419)",
       "ldraw_b": "3176.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -375,6 +474,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -388,6 +490,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1454 (#1454)",
       "ldraw_b": "35480.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -401,6 +506,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1454 (#1454)",
       "ldraw_b": "35480.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -414,6 +522,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -427,6 +538,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 712 (#712)",
       "ldraw_b": "3023.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -440,6 +554,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 767 (#767)",
       "ldraw_b": "3023.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -453,6 +570,12 @@
       "section_b": "left-pod",
       "part_b": "Original step source 1017 (#1017)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "left-pod::left pod fwd blue base",
+        "left-pod::left pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -466,6 +589,12 @@
       "section_b": "left-pod",
       "part_b": "Original step source 1017 (#1017)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "left-pod::left pod fwd blue base",
+        "left-pod::left pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -479,6 +608,12 @@
       "section_b": "left-pod",
       "part_b": "Original step source 1017 (#1017)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "left-pod::left pod fwd blue base",
+        "left-pod::left pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -492,6 +627,12 @@
       "section_b": "right-pod",
       "part_b": "Original step source 989 (#989)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "right-pod::right pod fwd blue base",
+        "right-pod::right pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -505,6 +646,12 @@
       "section_b": "right-pod",
       "part_b": "Original step source 989 (#989)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "right-pod::right pod fwd blue base",
+        "right-pod::right pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -518,6 +665,12 @@
       "section_b": "right-pod",
       "part_b": "Original step source 989 (#989)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "right-pod::right pod fwd blue base",
+        "right-pod::right pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -531,6 +684,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -544,6 +700,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -557,6 +716,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1424 (#1424)",
       "ldraw_b": "3032.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -570,6 +732,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -583,6 +748,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -596,6 +764,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -609,6 +780,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1418 (#1418)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -622,6 +796,9 @@
       "section_b": "front-hood",
       "part_b": "Original step source 1432 (#1432)",
       "ldraw_b": "42918.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -635,6 +812,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 925 (#925)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -648,6 +828,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 921 (#921)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -661,6 +844,12 @@
       "section_b": "left-pod",
       "part_b": "Original step source 1017 (#1017)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "left-pod::left pod fwd blue base",
+        "left-pod::left pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -674,6 +863,12 @@
       "section_b": "right-pod",
       "part_b": "Original step source 989 (#989)",
       "ldraw_b": "79491.dat",
+      "adjacent_new_parts": [
+        "right-pod::right pod fwd blue base",
+        "right-pod::right pod fwd blue chin"
+      ],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -687,6 +882,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 925 (#925)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -700,6 +898,9 @@
       "section_b": "rear-engine",
       "part_b": "Original step source 921 (#921)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -713,6 +914,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1313 (#1313)",
       "ldraw_b": "3005.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -726,6 +930,9 @@
       "section_b": "front-bumper-shoulders",
       "part_b": "Original step source 1323 (#1323)",
       "ldraw_b": "3005.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     },
     {
@@ -739,6 +946,9 @@
       "section_b": "right-pod",
       "part_b": "Original step source 1005 (#1005)",
       "ldraw_b": "41740.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 source placement overlap (> 1.65 mm) inside unmodified stock bodywork module; documented for physical bench check."
     }
   ],
@@ -747,26 +957,32 @@
       "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1702 (#1702)",
       "disposition": "source_reconstruction_defect",
       "affects": "mario_internal_only",
-      "penetration_mm": 10.322,
+      "penetration_mm": 9.629,
       "section_a": "mario-cap",
       "part_a": "Original step source 1697 (#1697)",
       "ldraw_a": "4162.dat",
       "section_b": "mario-cap",
       "part_b": "Original step source 1702 (#1702)",
       "ldraw_b": "67329.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
       "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1737 (#1737)",
       "disposition": "source_reconstruction_defect",
       "affects": "mario_internal_only",
-      "penetration_mm": 10.322,
+      "penetration_mm": 9.629,
       "section_a": "mario-cap",
       "part_a": "Original step source 1697 (#1697)",
       "ldraw_a": "4162.dat",
       "section_b": "mario-cap",
       "part_b": "Original step source 1737 (#1737)",
       "ldraw_b": "67329.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -780,6 +996,9 @@
       "section_b": "mario-cap",
       "part_b": "Original step source 1708 (#1708)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -793,6 +1012,9 @@
       "section_b": "mario-cap",
       "part_b": "Original step source 1709 (#1709)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -806,6 +1028,9 @@
       "section_b": "mario-cap",
       "part_b": "Original step source 1741 (#1741)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -819,6 +1044,41 @@
       "section_b": "mario-cap",
       "part_b": "Original step source 1740 (#1740)",
       "ldraw_b": "3573.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
+      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
+    },
+    {
+      "pair_id": "mario-head::Original step source 1543 (#1543) || mario-cap::Original step source 1742 (#1742)",
+      "disposition": "source_reconstruction_defect",
+      "affects": "mario_internal_only",
+      "penetration_mm": 7.94,
+      "section_a": "mario-head",
+      "part_a": "Original step source 1543 (#1543)",
+      "ldraw_a": "86996.dat",
+      "section_b": "mario-cap",
+      "part_b": "Original step source 1742 (#1742)",
+      "ldraw_b": "22885.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
+      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
+    },
+    {
+      "pair_id": "mario-head::Original step source 1555 (#1555) || mario-cap::Original step source 1703 (#1703)",
+      "disposition": "source_reconstruction_defect",
+      "affects": "mario_internal_only",
+      "penetration_mm": 7.94,
+      "section_a": "mario-head",
+      "part_a": "Original step source 1555 (#1555)",
+      "ldraw_a": "86996.dat",
+      "section_b": "mario-cap",
+      "part_b": "Original step source 1703 (#1703)",
+      "ldraw_b": "22885.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -832,6 +1092,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 409 (#409)",
       "ldraw_b": "3941.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -845,6 +1108,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 408 (#408)",
       "ldraw_b": "3002.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -858,6 +1124,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 409 (#409)",
       "ldraw_b": "3941.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -871,6 +1140,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 408 (#408)",
       "ldraw_b": "3002.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -884,6 +1156,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1284 (#1284)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -897,6 +1172,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1291 (#1291)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -910,6 +1188,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1288 (#1288)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -923,6 +1204,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1276 (#1276)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -936,19 +1220,9 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1289 (#1289)",
       "ldraw_b": "5907.dat",
-      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
-    },
-    {
-      "pair_id": "mario-body::Original step source 1237 (#1237) || mario-body::Original step source 1283 (#1283)",
-      "disposition": "source_reconstruction_defect",
-      "affects": "mario_internal_only",
-      "penetration_mm": 7.902,
-      "section_a": "mario-body",
-      "part_a": "Original step source 1237 (#1237)",
-      "ldraw_a": "3623.dat",
-      "section_b": "mario-body",
-      "part_b": "Original step source 1283 (#1283)",
-      "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -962,32 +1236,25 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1280 (#1280)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
-      "pair_id": "mario-body::Original step source 1238 (#1238) || mario-body::Original step source 1292 (#1292)",
+      "pair_id": "mario-body::Original step source 1237 (#1237) || mario-body::Original step source 1283 (#1283)",
       "disposition": "source_reconstruction_defect",
       "affects": "mario_internal_only",
       "penetration_mm": 7.902,
       "section_a": "mario-body",
-      "part_a": "Original step source 1238 (#1238)",
+      "part_a": "Original step source 1237 (#1237)",
       "ldraw_a": "3623.dat",
       "section_b": "mario-body",
-      "part_b": "Original step source 1292 (#1292)",
+      "part_b": "Original step source 1283 (#1283)",
       "ldraw_b": "5907.dat",
-      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
-    },
-    {
-      "pair_id": "mario-body::Original step source 1238 (#1238) || mario-body::Original step source 1290 (#1290)",
-      "disposition": "source_reconstruction_defect",
-      "affects": "mario_internal_only",
-      "penetration_mm": 7.902,
-      "section_a": "mario-body",
-      "part_a": "Original step source 1238 (#1238)",
-      "ldraw_a": "3623.dat",
-      "section_b": "mario-body",
-      "part_b": "Original step source 1290 (#1290)",
-      "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -1001,6 +1268,41 @@
       "section_b": "mario-body",
       "part_b": "Original step source 1293 (#1293)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
+      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
+    },
+    {
+      "pair_id": "mario-body::Original step source 1238 (#1238) || mario-body::Original step source 1292 (#1292)",
+      "disposition": "source_reconstruction_defect",
+      "affects": "mario_internal_only",
+      "penetration_mm": 7.902,
+      "section_a": "mario-body",
+      "part_a": "Original step source 1238 (#1238)",
+      "ldraw_a": "3623.dat",
+      "section_b": "mario-body",
+      "part_b": "Original step source 1292 (#1292)",
+      "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
+      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
+    },
+    {
+      "pair_id": "mario-body::Original step source 1238 (#1238) || mario-body::Original step source 1290 (#1290)",
+      "disposition": "source_reconstruction_defect",
+      "affects": "mario_internal_only",
+      "penetration_mm": 7.902,
+      "section_a": "mario-body",
+      "part_a": "Original step source 1238 (#1238)",
+      "ldraw_a": "3623.dat",
+      "section_b": "mario-body",
+      "part_b": "Original step source 1290 (#1290)",
+      "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -1014,6 +1316,9 @@
       "section_b": "mario-head",
       "part_b": "Original step source 1814 (#1814)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
@@ -1027,45 +1332,25 @@
       "section_b": "mario-head",
       "part_b": "Original step source 1849 (#1849)",
       "ldraw_b": "5907.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     },
     {
-      "pair_id": "mario-cap::Original step source 1701 (#1701) || mario-cap::Original step source 1704 (#1704)",
+      "pair_id": "mario-cap::Original step source 1707 (#1707) || mario-cap::Original step source 1772 (#1772)",
       "disposition": "source_reconstruction_defect",
       "affects": "mario_internal_only",
       "penetration_mm": 7.902,
       "section_a": "mario-cap",
-      "part_a": "Original step source 1701 (#1701)",
-      "ldraw_a": "3021.dat",
-      "section_b": "mario-cap",
-      "part_b": "Original step source 1704 (#1704)",
-      "ldraw_b": "3573.dat",
-      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
-    },
-    {
-      "pair_id": "mario-cap::Original step source 1701 (#1701) || mario-cap::Original step source 1709 (#1709)",
-      "disposition": "source_reconstruction_defect",
-      "affects": "mario_internal_only",
-      "penetration_mm": 7.902,
-      "section_a": "mario-cap",
-      "part_a": "Original step source 1701 (#1701)",
-      "ldraw_a": "3021.dat",
-      "section_b": "mario-cap",
-      "part_b": "Original step source 1709 (#1709)",
-      "ldraw_b": "3573.dat",
-      "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
-    },
-    {
-      "pair_id": "mario-cap::Original step source 1714 (#1714) || mario-cap::Original step source 1738 (#1738)",
-      "disposition": "source_reconstruction_defect",
-      "affects": "mario_internal_only",
-      "penetration_mm": 7.902,
-      "section_a": "mario-cap",
-      "part_a": "Original step source 1714 (#1714)",
+      "part_a": "Original step source 1707 (#1707)",
       "ldraw_a": "3573.dat",
       "section_b": "mario-cap",
-      "part_b": "Original step source 1738 (#1738)",
-      "ldraw_b": "3021.dat",
+      "part_b": "Original step source 1772 (#1772)",
+      "ldraw_b": "3623.dat",
+      "adjacent_new_parts": [],
+      "invalidates_new_mounting_interface": false,
+      "invalidates_removal_path": false,
       "note": "Imported DBIX 72037 Mario internal placement offset (e.g. side-stud SNOT brick 67329/32952 vs curved slope 3573/tile 4162). Preserved original 795-piece Mario inventory; does not affect vehicle mounting or RC constructibility."
     }
   ],
