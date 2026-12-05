@@ -67,10 +67,12 @@ def cables_and_service(check, pu_index=2):
     assert np.linalg.norm(button - (h.p - 30 * X - 4 * Y)) < .02
     envelopes = []
     for port, (p, r, path) in enumerate(pf_ports):
-        center = h.p + h.r @ p
+        # 58124c01.dat has bottom contact face at local Y = +16.0 and top studs at local Y = -4.0 (height 20 LDU = 8.0 mm);
+        # seat its bottom face flush on the BuWizz top port deck (world Y = -22.0) instead of sinking it inside the hub!
+        center = h.p + h.r @ p - 16.0 * Y
         envelopes.append(transformed_box(check, f"PF motor plug {port}", "58124c01.dat",
                                          center, h.r @ r, "/".join(path)
-                                         + " and official 58124c01 plug outline, +1 LDU", pad=1))
+                                         + " and official 58124c01 plug outline seated on deck, +0.5 LDU", pad=0.5))
     pu_candidates = list(check.lib.references(h.part, lambda n: n == "t1117.dat"))
     pu_p, pu_r, pu_path = pu_candidates[pu_index]
     source = check.lib.mesh("23816a.dat")[0]

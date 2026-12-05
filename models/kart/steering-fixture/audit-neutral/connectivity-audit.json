@@ -1,6 +1,6 @@
 {
-  "placements_checked": 172,
-  "runtime_seconds": 1.18,
+  "placements_checked": 196,
+  "runtime_seconds": 2.49,
   "shadow_library_installed": true,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
@@ -13,15 +13,16 @@
     "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
-      "unique_parts_in_model": 39,
-      "parts_with_direct_shadow_file": 31,
-      "parts_missing_direct_shadow_file": 8,
-      "parts_with_verified_manual_metadata": 8,
-      "direct_shadow_coverage_pct": 79.5,
+      "unique_parts_in_model": 45,
+      "parts_with_direct_shadow_file": 36,
+      "parts_missing_direct_shadow_file": 9,
+      "parts_with_verified_manual_metadata": 10,
+      "direct_shadow_coverage_pct": 80.0,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "22169.dat",
         "3005.dat",
+        "3069b.dat",
         "32123b.dat",
         "3713.dat",
         "41897.dat",
@@ -38,6 +39,7 @@
         "18654.dat",
         "22169.dat",
         "22484.dat",
+        "2741.dat",
         "32064a.dat",
         "32123b.dat",
         "35480.dat",
@@ -45,6 +47,8 @@
         "3713.dat",
         "39793.dat",
         "4032a.dat",
+        "43093.dat",
+        "44861.dat",
         "48336.dat",
         "53585.dat",
         "56908.dat",
@@ -86,23 +90,24 @@
     }
   },
   "edge_counts": {
-    "surface_contact_only": 109,
-    "cyl_pin_axle": 221,
-    "linear_slide_guide": 11,
+    "surface_contact_only": 134,
+    "cyl_pin_axle": 211,
+    "linear_slide_guide": 23,
     "gear_mesh": 3,
-    "tyre_rim": 2,
-    "stud_antistud": 2
+    "stud_antistud": 32,
+    "tyre_rim": 2
   },
   "kinematic_class_counts": {
-    "surface_contact_only": 109,
-    "rigid": 133,
-    "keyed_torque": 68,
-    "sliding_joint": 25,
-    "rotational_joint": 13
+    "surface_contact_only": 134,
+    "rigid": 157,
+    "freely_rotating_bearing": 26,
+    "sliding_joint": 34,
+    "keyed_torque": 45,
+    "rotational_joint": 9
   },
   "physical_contact_graph": {
     "component_count": 1,
-    "main_component_size": 172,
+    "main_component_size": 196,
     "floating_brick_count": 0,
     "detached_island_count": 0,
     "fully_physically_connected": true,
@@ -111,7 +116,7 @@
   },
   "verified_snap_graph": {
     "component_count": 1,
-    "main_component_size": 172,
+    "main_component_size": 196,
     "touching_without_recognized_snap_count": 0,
     "touching_without_recognized_snap_by_section": {},
     "touching_without_recognized_snap": []
@@ -218,8 +223,22 @@
     "unintended_degrees_of_freedom": []
   },
   "defects_by_assembly": {},
-  "single_connection_custom_parts_count": 5,
+  "single_connection_custom_parts_count": 6,
   "single_connection_custom_parts": [
+    {
+      "id": "fixture-frame::steering hard stop pin -1",
+      "name": "steering hard stop pin -1",
+      "part": "61332.dat",
+      "section": "fixture-frame",
+      "neighbor": "88013 motor lower rail -1"
+    },
+    {
+      "id": "fixture-frame::steering hard stop pin 1",
+      "name": "steering hard stop pin 1",
+      "part": "61332.dat",
+      "section": "fixture-frame",
+      "neighbor": "88013 motor lower rail 1"
+    },
     {
       "id": "fixture-steering::left original tyre",
       "name": "left original tyre",
@@ -235,25 +254,18 @@
       "neighbor": "right original rim"
     },
     {
-      "id": "fixture-steering::steering shaft front collar",
-      "name": "steering shaft front collar",
-      "part": "32123b.dat",
-      "section": "fixture-steering",
-      "neighbor": "steering primary shaft"
-    },
-    {
       "id": "fixture-column::steering column dash collar",
       "name": "steering column dash collar",
       "part": "32123b.dat",
       "section": "fixture-column",
-      "neighbor": "steering column short axle 5M"
+      "neighbor": "steering column short axle 4M"
     },
     {
       "id": "fixture-column::original 2741 steering wheel",
       "name": "original 2741 steering wheel",
       "part": "2741.dat",
       "section": "fixture-column",
-      "neighbor": "steering column short axle 5M"
+      "neighbor": "steering column short axle 4M"
     }
   ],
   "custom_and_cross_module_snap_edges": [
@@ -521,7 +533,7 @@
       "id_a": "fixture-frame::left end bearing -20",
       "id_b": "fixture-steering::left kingpin",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -180.0,
         0.0,
@@ -581,7 +593,7 @@
       "id_a": "fixture-frame::left end bearing 20",
       "id_b": "fixture-steering::left kingpin",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -180.0,
         20.0,
@@ -661,7 +673,7 @@
       "id_a": "fixture-frame::right end bearing -20",
       "id_b": "fixture-steering::right kingpin",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         180.0,
         0.0,
@@ -721,7 +733,7 @@
       "id_a": "fixture-frame::right end bearing 20",
       "id_b": "fixture-steering::right kingpin",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         180.0,
         20.0,
@@ -730,46 +742,6 @@
       "axis": [
         0.0,
         1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::front longitudinal rail -1",
-      "id_b": "fixture-frame::front nose dropper top pin -1/480",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -80.0,
-        5.0,
-        480.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::front longitudinal rail -1",
-      "id_b": "fixture-frame::front nose dropper top pin -1/500",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -80.0,
-        5.0,
-        500.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
         0.0
       ],
       "engagement_depth_mm": 8.0,
@@ -826,6 +798,46 @@
         -80.0,
         -5.0,
         560.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front longitudinal rail -1",
+      "id_b": "fixture-frame::front nose dropper top pin -1/480",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -80.0,
+        5.0,
+        480.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front longitudinal rail -1",
+      "id_b": "fixture-frame::front nose dropper top pin -1/500",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -80.0,
+        5.0,
+        500.0
       ],
       "axis": [
         0.0,
@@ -941,10 +953,10 @@
       "id_a": "fixture-frame::rack bed support strut -1",
       "id_b": "fixture-frame::rack guide rear lock axle -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -60.0,
-        15.0,
+        17.5,
         400.0
       ],
       "axis": [
@@ -981,10 +993,10 @@
       "id_a": "fixture-frame::rack bed support strut -1",
       "id_b": "fixture-frame::rack guide front lock axle -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
-        15.0,
+        19.88,
         440.0
       ],
       "axis": [
@@ -999,12 +1011,12 @@
     },
     {
       "id_a": "fixture-frame::rack bed strut pin -1",
-      "id_b": "fixture-steering::left rack pivot pin",
+      "id_b": "fixture-steering::left rack pivot bot bush",
       "connection_type": "linear_slide_guide",
       "kinematic_class": "sliding_joint",
       "position_ldu": [
         -60.0,
-        -10.0,
+        -2.5,
         420.0
       ],
       "axis": [
@@ -1019,23 +1031,23 @@
     },
     {
       "id_a": "fixture-frame::rack bed strut pin -1",
-      "id_b": "fixture-frame::rack hard stop pin -1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
+      "id_b": "fixture-steering::left rack pivot axle",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
       "position_ldu": [
         -60.0,
-        2.5,
+        -9.75,
         420.0
       ],
       "axis": [
         0.0,
-        1.0,
+        0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 0.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldcad_shadow"
+      "source": "slide_guide"
     },
     {
       "id_a": "fixture-frame::rack bed strut pin -1",
@@ -1056,46 +1068,6 @@
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+ldraw_inspection"
-    },
-    {
-      "id_a": "fixture-frame::front nose dropper -1",
-      "id_b": "fixture-frame::front nose dropper top pin -1/480",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -80.0,
-        15.0,
-        480.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::front nose dropper -1",
-      "id_b": "fixture-frame::front nose dropper top pin -1/500",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -80.0,
-        15.0,
-        500.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
     },
     {
       "id_a": "fixture-frame::front nose dropper -1",
@@ -1146,6 +1118,46 @@
         -80.0,
         25.0,
         560.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front nose dropper -1",
+      "id_b": "fixture-frame::front nose dropper top pin -1/480",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -80.0,
+        15.0,
+        480.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front nose dropper -1",
+      "id_b": "fixture-frame::front nose dropper top pin -1/500",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -80.0,
+        15.0,
+        500.0
       ],
       "axis": [
         0.0,
@@ -1212,7 +1224,7 @@
         0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_inspection"
@@ -1292,7 +1304,7 @@
         0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_inspection"
@@ -1321,7 +1333,7 @@
       "id_a": "fixture-frame::front bumper carrier rail -1",
       "id_b": "fixture-frame::front bumper lock axle 600",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -20.0,
         20.0,
@@ -1341,7 +1353,7 @@
       "id_a": "fixture-frame::front bumper carrier rail -1",
       "id_b": "fixture-frame::front bumper lock axle 620",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -20.0,
         20.0,
@@ -1359,33 +1371,13 @@
     },
     {
       "id_a": "fixture-frame::front longitudinal rail 1",
-      "id_b": "fixture-frame::front nose dropper top pin 1/480",
+      "id_b": "fixture-frame::cradle base rail pin 1/520",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
         80.0,
-        5.0,
-        480.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::front longitudinal rail 1",
-      "id_b": "fixture-frame::front nose dropper top pin 1/500",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        80.0,
-        5.0,
-        500.0
+        -5.0,
+        520.0
       ],
       "axis": [
         0.0,
@@ -1419,13 +1411,13 @@
     },
     {
       "id_a": "fixture-frame::front longitudinal rail 1",
-      "id_b": "fixture-frame::cradle base rail pin 1/520",
+      "id_b": "fixture-frame::cradle base rail pin 1/560",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
         80.0,
         -5.0,
-        520.0
+        560.0
       ],
       "axis": [
         0.0,
@@ -1439,13 +1431,33 @@
     },
     {
       "id_a": "fixture-frame::front longitudinal rail 1",
-      "id_b": "fixture-frame::cradle base rail pin 1/560",
+      "id_b": "fixture-frame::front nose dropper top pin 1/480",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
         80.0,
-        -5.0,
-        560.0
+        5.0,
+        480.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front longitudinal rail 1",
+      "id_b": "fixture-frame::front nose dropper top pin 1/500",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        80.0,
+        5.0,
+        500.0
       ],
       "axis": [
         0.0,
@@ -1561,10 +1573,10 @@
       "id_a": "fixture-frame::rack bed support strut 1",
       "id_b": "fixture-frame::rack guide rear lock axle 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         60.0,
-        15.0,
+        17.5,
         400.0
       ],
       "axis": [
@@ -1601,10 +1613,10 @@
       "id_a": "fixture-frame::rack bed support strut 1",
       "id_b": "fixture-frame::rack guide front lock axle 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
-        15.0,
+        19.88,
         440.0
       ],
       "axis": [
@@ -1619,12 +1631,12 @@
     },
     {
       "id_a": "fixture-frame::rack bed strut pin 1",
-      "id_b": "fixture-steering::right rack pivot pin",
+      "id_b": "fixture-steering::right rack pivot bot bush",
       "connection_type": "linear_slide_guide",
       "kinematic_class": "sliding_joint",
       "position_ldu": [
         60.0,
-        -10.0,
+        -2.5,
         420.0
       ],
       "axis": [
@@ -1639,23 +1651,23 @@
     },
     {
       "id_a": "fixture-frame::rack bed strut pin 1",
-      "id_b": "fixture-frame::rack hard stop pin 1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
+      "id_b": "fixture-steering::right rack pivot axle",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
       "position_ldu": [
         60.0,
-        2.5,
+        -9.75,
         420.0
       ],
       "axis": [
         0.0,
-        1.0,
+        0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 0.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldcad_shadow"
+      "source": "slide_guide"
     },
     {
       "id_a": "fixture-frame::rack bed strut pin 1",
@@ -1676,46 +1688,6 @@
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+ldraw_inspection"
-    },
-    {
-      "id_a": "fixture-frame::front nose dropper 1",
-      "id_b": "fixture-frame::front nose dropper top pin 1/480",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        80.0,
-        15.0,
-        480.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::front nose dropper 1",
-      "id_b": "fixture-frame::front nose dropper top pin 1/500",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        80.0,
-        15.0,
-        500.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
     },
     {
       "id_a": "fixture-frame::front nose dropper 1",
@@ -1766,6 +1738,46 @@
         80.0,
         25.0,
         560.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front nose dropper 1",
+      "id_b": "fixture-frame::front nose dropper top pin 1/480",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        80.0,
+        15.0,
+        480.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::front nose dropper 1",
+      "id_b": "fixture-frame::front nose dropper top pin 1/500",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        80.0,
+        15.0,
+        500.0
       ],
       "axis": [
         0.0,
@@ -1832,7 +1844,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_inspection"
@@ -1912,7 +1924,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_inspection"
@@ -1941,7 +1953,7 @@
       "id_a": "fixture-frame::front bumper carrier rail 1",
       "id_b": "fixture-frame::front bumper lock axle 600",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         20.0,
         20.0,
@@ -1961,7 +1973,7 @@
       "id_a": "fixture-frame::front bumper carrier rail 1",
       "id_b": "fixture-frame::front bumper lock axle 620",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         20.0,
         20.0,
@@ -2079,52 +2091,52 @@
     },
     {
       "id_a": "fixture-frame::rack bottom slide bed",
-      "id_b": "fixture-frame::rack hard stop pin -1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rotational_joint",
+      "id_b": "fixture-steering::left rack pivot bot bush",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
       "position_ldu": [
-        -60.0,
-        -2.5,
+        -30.0,
+        -7.5,
         420.0
       ],
       "axis": [
         0.0,
-        -1.0,
+        0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 0.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
+      "source": "slide_guide"
     },
     {
       "id_a": "fixture-frame::rack bottom slide bed",
-      "id_b": "fixture-frame::rack hard stop pin 1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rotational_joint",
+      "id_b": "fixture-steering::right rack pivot bot bush",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
       "position_ldu": [
-        60.0,
-        -2.5,
+        30.0,
+        -7.5,
         420.0
       ],
       "axis": [
         0.0,
-        1.0,
+        0.0,
         0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 0.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
+      "source": "slide_guide"
     },
     {
       "id_a": "fixture-frame::rack guide rail rear",
       "id_b": "fixture-frame::rack guide rear lock axle -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -60.0,
-        -2.5,
+        0.0,
         400.0
       ],
       "axis": [
@@ -2132,7 +2144,7 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 4.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
@@ -2141,10 +2153,10 @@
       "id_a": "fixture-frame::rack guide rail rear",
       "id_b": "fixture-frame::rack guide rear lock axle 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         60.0,
-        -2.5,
+        0.0,
         400.0
       ],
       "axis": [
@@ -2152,7 +2164,7 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 4.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
@@ -2161,10 +2173,10 @@
       "id_a": "fixture-frame::rack guide rail front",
       "id_b": "fixture-frame::rack guide front lock axle -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
-        -2.5,
+        2.38,
         440.0
       ],
       "axis": [
@@ -2172,7 +2184,7 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 4.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
@@ -2181,10 +2193,10 @@
       "id_a": "fixture-frame::rack guide rail front",
       "id_b": "fixture-frame::rack guide front lock axle 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
-        -2.5,
+        2.38,
         440.0
       ],
       "axis": [
@@ -2192,7 +2204,7 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 4.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
@@ -2204,7 +2216,7 @@
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         -60.0,
-        5.0,
+        7.5,
         400.0
       ],
       "axis": [
@@ -2219,12 +2231,12 @@
     },
     {
       "id_a": "fixture-frame::rack guide rear lock axle -1",
-      "id_b": "fixture-frame::fixture base cross tie 400",
+      "id_b": "fixture-frame::rack guide rear top retainer -1",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         -60.0,
-        25.0,
+        -5.0,
         400.0
       ],
       "axis": [
@@ -2232,19 +2244,79 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 1.8,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::rack guide rear lock axle -1",
+      "id_b": "fixture-frame::rack guide rear bot retainer -1",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        -60.0,
+        35.0,
+        400.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.8,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::rack guide rear lock axle -1",
+      "id_b": "fixture-frame::fixture base cross tie 400",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "freely_rotating_bearing",
+      "position_ldu": [
+        -60.0,
+        27.5,
+        400.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+ldraw_inspection"
     },
     {
+      "id_a": "fixture-frame::rack guide rear top retainer -1",
+      "id_b": "fixture-steering::guided rack carrier plate 2x8",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        -30.0,
+        -31.5,
+        410.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
       "id_a": "fixture-frame::rack guide front spacer -1",
       "id_b": "fixture-frame::rack guide front lock axle -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
-        5.0,
+        9.88,
         440.0
       ],
       "axis": [
@@ -2259,83 +2331,43 @@
     },
     {
       "id_a": "fixture-frame::rack guide front lock axle -1",
-      "id_b": "fixture-frame::fixture base cross tie 440",
+      "id_b": "fixture-frame::rack guide front bot retainer -1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
-        25.0,
+        37.38,
         440.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 3.8,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldraw_inspection"
-    },
-    {
-      "id_a": "fixture-frame::rack hard stop pin -1",
-      "id_b": "fixture-steering::left rack pivot pin",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
-      "position_ldu": [
-        -60.0,
-        -15.0,
-        420.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldcad_shadow"
-    },
-    {
-      "id_a": "fixture-frame::rack hard stop pin -1",
-      "id_b": "fixture-frame::rack hard stop collar -1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rotational_joint",
-      "position_ldu": [
-        -60.0,
-        -10.0,
-        420.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
     },
     {
-      "id_a": "fixture-frame::rack hard stop collar -1",
-      "id_b": "fixture-steering::left rack pivot pin",
+      "id_a": "fixture-frame::rack guide front lock axle -1",
+      "id_b": "fixture-frame::fixture base cross tie 440",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
+      "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
-        -20.0,
-        420.0
+        29.88,
+        440.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldraw_bounds"
+      "source": "ldraw_bounds+ldraw_inspection"
     },
     {
       "id_a": "fixture-frame::rack guide rear spacer 1",
@@ -2344,7 +2376,7 @@
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         60.0,
-        5.0,
+        7.5,
         400.0
       ],
       "axis": [
@@ -2359,12 +2391,12 @@
     },
     {
       "id_a": "fixture-frame::rack guide rear lock axle 1",
-      "id_b": "fixture-frame::fixture base cross tie 400",
+      "id_b": "fixture-frame::rack guide rear top retainer 1",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         60.0,
-        25.0,
+        -5.0,
         400.0
       ],
       "axis": [
@@ -2372,19 +2404,79 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 3.8,
+      "engagement_depth_mm": 1.8,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::rack guide rear lock axle 1",
+      "id_b": "fixture-frame::rack guide rear bot retainer 1",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        60.0,
+        35.0,
+        400.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.8,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::rack guide rear lock axle 1",
+      "id_b": "fixture-frame::fixture base cross tie 400",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "freely_rotating_bearing",
+      "position_ldu": [
+        60.0,
+        27.5,
+        400.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+ldraw_inspection"
     },
     {
+      "id_a": "fixture-frame::rack guide rear top retainer 1",
+      "id_b": "fixture-steering::guided rack carrier plate 2x8",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        30.0,
+        -31.5,
+        410.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
       "id_a": "fixture-frame::rack guide front spacer 1",
       "id_b": "fixture-frame::rack guide front lock axle 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
-        5.0,
+        9.88,
         440.0
       ],
       "axis": [
@@ -2399,83 +2491,43 @@
     },
     {
       "id_a": "fixture-frame::rack guide front lock axle 1",
-      "id_b": "fixture-frame::fixture base cross tie 440",
+      "id_b": "fixture-frame::rack guide front bot retainer 1",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
-        25.0,
+        37.38,
         440.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 3.8,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldraw_inspection"
-    },
-    {
-      "id_a": "fixture-frame::rack hard stop pin 1",
-      "id_b": "fixture-steering::right rack pivot pin",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
-      "position_ldu": [
-        60.0,
-        -15.0,
-        420.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldcad_shadow"
-    },
-    {
-      "id_a": "fixture-frame::rack hard stop pin 1",
-      "id_b": "fixture-frame::rack hard stop collar 1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rotational_joint",
-      "position_ldu": [
-        60.0,
-        -10.0,
-        420.0
-      ],
-      "axis": [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
     },
     {
-      "id_a": "fixture-frame::rack hard stop collar 1",
-      "id_b": "fixture-steering::right rack pivot pin",
+      "id_a": "fixture-frame::rack guide front lock axle 1",
+      "id_b": "fixture-frame::fixture base cross tie 440",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
+      "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
-        -20.0,
-        420.0
+        29.88,
+        440.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldraw_bounds"
+      "source": "ldraw_bounds+ldraw_inspection"
     },
     {
       "id_a": "fixture-frame::pinion front bearing brick",
@@ -2519,9 +2571,69 @@
     },
     {
       "id_a": "fixture-frame::pinion front bearing brick",
+      "id_b": "fixture-steering::rack upper glide tile -1",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        -10.0,
+        -58.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-frame::pinion front bearing brick",
+      "id_b": "fixture-steering::rack upper glide tile 1",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        10.0,
+        -58.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-frame::pinion front bearing brick",
+      "id_b": "fixture-frame::pinion roof front tie plate",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        0.0,
+        -70.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::pinion front bearing brick",
       "id_b": "fixture-steering::steering primary shaft",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         0.0,
         -60.0,
@@ -2579,9 +2691,29 @@
     },
     {
       "id_a": "fixture-frame::pinion rear bearing brick",
+      "id_b": "fixture-frame::pinion roof rear tie plate",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        0.0,
+        -70.0,
+        390.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::pinion rear bearing brick",
       "id_b": "fixture-steering::steering primary shaft",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         0.0,
         -60.0,
@@ -2599,11 +2731,51 @@
     },
     {
       "id_a": "fixture-frame::88013 cradle spine -1",
-      "id_b": "fixture-frame::88013 mount pin -1/490",
+      "id_b": "fixture-frame::cradle leg top pin -1/570",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -35.0,
+        -45.0,
+        -60.0,
+        570.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 cradle spine -1",
+      "id_b": "fixture-frame::88013 strap top pin -1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -45.0,
+        -60.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 cradle spine -1",
+      "id_b": "fixture-frame::88013 strap top pin -1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -45.0,
         -60.0,
         490.0
       ],
@@ -2639,46 +2811,6 @@
     },
     {
       "id_a": "fixture-frame::88013 cradle spine -1",
-      "id_b": "fixture-frame::cradle leg top pin -1/570",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -45.0,
-        -60.0,
-        570.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::88013 cradle spine -1",
-      "id_b": "fixture-frame::88013 mount pin -1/630",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -35.0,
-        -60.0,
-        630.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::88013 cradle spine -1",
       "id_b": "fixture-frame::pinion bearing cheek pin -1/430",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
@@ -2698,13 +2830,93 @@
       "source": "ldraw_inspection+ldraw_bounds"
     },
     {
+      "id_a": "fixture-frame::88013 motor lower rail -1",
+      "id_b": "fixture-frame::88013 strap bot pin -1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -45.0,
+        -40.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail -1",
+      "id_b": "fixture-frame::88013 mount pin -1/630",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -35.0,
+        -40.0,
+        630.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail -1",
+      "id_b": "fixture-frame::steering hard stop pin -1",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -35.0,
+        -40.0,
+        470.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail -1",
+      "id_b": "fixture-frame::88013 mount pin -1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -40.0,
+        -40.0,
+        490.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
       "id_a": "fixture-frame::88013 mount pin -1/490",
       "id_b": "fixture-steering::88013 centerline steering motor",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -25.0,
-        -60.0,
+        -30.0,
+        -40.0,
         490.0
       ],
       "axis": [
@@ -2718,13 +2930,33 @@
       "source": "ldraw_bounds+manual_metadata"
     },
     {
+      "id_a": "fixture-frame::88013 mount pin -1/490",
+      "id_b": "fixture-frame::88013 rail vertical strap -1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -50.0,
+        -40.0,
+        490.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+ldraw_inspection"
+    },
+    {
       "id_a": "fixture-frame::88013 mount pin -1/630",
       "id_b": "fixture-steering::88013 centerline steering motor",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
         -25.0,
-        -60.0,
+        -40.0,
         630.0
       ],
       "axis": [
@@ -2736,6 +2968,66 @@
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::88013 rail vertical strap -1/490",
+      "id_b": "fixture-frame::88013 strap top pin -1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -55.0,
+        -60.0,
+        490.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 rail vertical strap -1/590",
+      "id_b": "fixture-frame::88013 strap top pin -1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -55.0,
+        -60.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 rail vertical strap -1/590",
+      "id_b": "fixture-frame::88013 strap bot pin -1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -55.0,
+        -40.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek -1/430",
@@ -2759,6 +3051,26 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek -1/430",
+      "id_b": "fixture-steering::rack upper glide tile -1",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        -20.0,
+        -58.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-frame::pinion bearing cheek -1/430",
       "id_b": "fixture-frame::pinion bearing cheek pin -1/430",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
@@ -2779,8 +3091,8 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek -1/430",
-      "id_b": "fixture-frame::pinion roof side plate -1",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-frame::pinion roof front tie plate",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -20.0,
@@ -2789,13 +3101,13 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek -1/390",
@@ -2819,8 +3131,8 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek -1/390",
-      "id_b": "fixture-frame::pinion roof side plate -1",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-frame::pinion roof rear tie plate",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -20.0,
@@ -2829,18 +3141,38 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::pinion roof side plate -1",
+      "id_b": "fixture-column::column riser lower brick -1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -20.0,
+        -86.0,
+        410.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion roof side plate -1",
       "id_b": "fixture-frame::pinion roof rear tie plate",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -20.0,
@@ -2849,18 +3181,18 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion roof side plate -1",
       "id_b": "fixture-frame::pinion roof front tie plate",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -20.0,
@@ -2869,13 +3201,33 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::cradle leg top brick -1/510",
+      "id_b": "fixture-frame::cradle leg plate upper -1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -60.0,
+        -46.0,
+        510.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg top brick -1/510",
@@ -2896,26 +3248,6 @@
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::cradle leg top brick -1/510",
-      "id_b": "fixture-frame::cradle leg plate upper -1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -60.0,
-        -46.0,
-        510.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
     },
     {
       "id_a": "fixture-frame::cradle leg top brick -1/570",
@@ -2940,7 +3272,7 @@
     {
       "id_a": "fixture-frame::cradle leg top brick -1/570",
       "id_b": "fixture-frame::cradle leg plate upper -1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
@@ -2949,53 +3281,53 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg plate upper -1",
       "id_b": "fixture-frame::cradle leg plate lower -1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
         -38.0,
-        570.0
+        540.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg plate lower -1",
       "id_b": "fixture-frame::cradle leg bottom brick -1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -60.0,
         -30.0,
-        570.0
+        540.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg bottom brick -1",
@@ -3012,7 +3344,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_inspection+manual_metadata"
@@ -3032,7 +3364,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_inspection+manual_metadata"
@@ -3079,11 +3411,51 @@
     },
     {
       "id_a": "fixture-frame::88013 cradle spine 1",
-      "id_b": "fixture-frame::88013 mount pin 1/490",
+      "id_b": "fixture-frame::cradle leg top pin 1/570",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        35.0,
+        45.0,
+        -60.0,
+        570.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 cradle spine 1",
+      "id_b": "fixture-frame::88013 strap top pin 1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        45.0,
+        -60.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 cradle spine 1",
+      "id_b": "fixture-frame::88013 strap top pin 1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        45.0,
         -60.0,
         490.0
       ],
@@ -3119,46 +3491,6 @@
     },
     {
       "id_a": "fixture-frame::88013 cradle spine 1",
-      "id_b": "fixture-frame::cradle leg top pin 1/570",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        45.0,
-        -60.0,
-        570.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::88013 cradle spine 1",
-      "id_b": "fixture-frame::88013 mount pin 1/630",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        35.0,
-        -60.0,
-        630.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 8.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_inspection+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::88013 cradle spine 1",
       "id_b": "fixture-frame::pinion bearing cheek pin 1/430",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
@@ -3178,14 +3510,134 @@
       "source": "ldraw_inspection+ldraw_bounds"
     },
     {
+      "id_a": "fixture-frame::88013 motor lower rail 1",
+      "id_b": "fixture-frame::88013 strap bot pin 1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        45.0,
+        -40.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail 1",
+      "id_b": "fixture-frame::88013 mount pin 1/630",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        35.0,
+        -40.0,
+        630.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail 1",
+      "id_b": "fixture-frame::steering hard stop pin 1",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        35.0,
+        -40.0,
+        470.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 motor lower rail 1",
+      "id_b": "fixture-frame::88013 mount pin 1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        40.0,
+        -40.0,
+        490.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
       "id_a": "fixture-frame::88013 mount pin 1/490",
       "id_b": "fixture-steering::88013 centerline steering motor",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        25.0,
-        -60.0,
+        30.0,
+        -40.0,
         490.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-frame::88013 mount pin 1/490",
+      "id_b": "fixture-frame::88013 rail vertical strap 1/490",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        50.0,
+        -40.0,
+        490.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+ldraw_inspection"
+    },
+    {
+      "id_a": "fixture-frame::88013 mount pin 1/630",
+      "id_b": "fixture-steering::88013 centerline steering motor",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        25.0,
+        -40.0,
+        630.0
       ],
       "axis": [
         1.0,
@@ -3198,24 +3650,64 @@
       "source": "ldraw_bounds+manual_metadata"
     },
     {
-      "id_a": "fixture-frame::88013 mount pin 1/630",
-      "id_b": "fixture-steering::88013 centerline steering motor",
+      "id_a": "fixture-frame::88013 rail vertical strap 1/490",
+      "id_b": "fixture-frame::88013 strap top pin 1/490",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        25.0,
+        55.0,
         -60.0,
-        630.0
+        490.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
         0.0
       ],
       "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+manual_metadata"
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 rail vertical strap 1/590",
+      "id_b": "fixture-frame::88013 strap top pin 1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        55.0,
+        -60.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
+    },
+    {
+      "id_a": "fixture-frame::88013 rail vertical strap 1/590",
+      "id_b": "fixture-frame::88013 strap bot pin 1/590",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        55.0,
+        -40.0,
+        590.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_inspection+ldraw_bounds"
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek 1/430",
@@ -3239,6 +3731,26 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek 1/430",
+      "id_b": "fixture-steering::rack upper glide tile 1",
+      "connection_type": "linear_slide_guide",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        20.0,
+        -58.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-frame::pinion bearing cheek 1/430",
       "id_b": "fixture-frame::pinion bearing cheek pin 1/430",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
@@ -3259,8 +3771,8 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek 1/430",
-      "id_b": "fixture-frame::pinion roof side plate 1",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-frame::pinion roof front tie plate",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         20.0,
@@ -3269,13 +3781,13 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek 1/390",
@@ -3299,8 +3811,8 @@
     },
     {
       "id_a": "fixture-frame::pinion bearing cheek 1/390",
-      "id_b": "fixture-frame::pinion roof side plate 1",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-frame::pinion roof rear tie plate",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         20.0,
@@ -3309,18 +3821,38 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::pinion roof side plate 1",
+      "id_b": "fixture-column::column riser lower brick 1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        20.0,
+        -86.0,
+        410.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion roof side plate 1",
       "id_b": "fixture-frame::pinion roof rear tie plate",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         20.0,
@@ -3329,18 +3861,18 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::pinion roof side plate 1",
       "id_b": "fixture-frame::pinion roof front tie plate",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         20.0,
@@ -3349,13 +3881,33 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::cradle leg top brick 1/510",
+      "id_b": "fixture-frame::cradle leg plate upper 1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        60.0,
+        -46.0,
+        510.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg top brick 1/510",
@@ -3376,26 +3928,6 @@
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "manual_metadata+ldraw_bounds"
-    },
-    {
-      "id_a": "fixture-frame::cradle leg top brick 1/510",
-      "id_b": "fixture-frame::cradle leg plate upper 1",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        60.0,
-        -46.0,
-        510.0
-      ],
-      "axis": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
     },
     {
       "id_a": "fixture-frame::cradle leg top brick 1/570",
@@ -3420,7 +3952,7 @@
     {
       "id_a": "fixture-frame::cradle leg top brick 1/570",
       "id_b": "fixture-frame::cradle leg plate upper 1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
@@ -3429,53 +3961,53 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg plate upper 1",
       "id_b": "fixture-frame::cradle leg plate lower 1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
         -38.0,
-        570.0
+        540.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg plate lower 1",
       "id_b": "fixture-frame::cradle leg bottom brick 1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         60.0,
         -30.0,
-        570.0
+        540.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::cradle leg bottom brick 1",
@@ -3492,7 +4024,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_inspection+manual_metadata"
@@ -3512,7 +4044,7 @@
         0.0,
         -0.0
       ],
-      "engagement_depth_mm": 8.0,
+      "engagement_depth_mm": 4.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_inspection+manual_metadata"
@@ -3559,8 +4091,28 @@
     },
     {
       "id_a": "fixture-frame::pinion roof front tie plate",
+      "id_b": "fixture-frame::column front anchor base plate",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        0.0,
+        -78.0,
+        450.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-frame::column front anchor base plate",
       "id_b": "fixture-column::column front anchor lower",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         0.0,
@@ -3569,13 +4121,13 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-frame::fixture base cross tie 400",
@@ -3681,9 +4233,9 @@
       "id_a": "fixture-steering::left knuckle",
       "id_b": "fixture-steering::left spindle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
-        -197.5,
+        -198.12,
         20.0,
         480.0
       ],
@@ -3803,7 +4355,7 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        -190.0,
+        -190.62,
         20.0,
         480.0
       ],
@@ -3812,7 +4364,7 @@
         0.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 3.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
@@ -3823,7 +4375,7 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        -207.5,
+        -208.12,
         20.0,
         480.0
       ],
@@ -3843,7 +4395,7 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        -222.5,
+        -223.12,
         20.0,
         480.0
       ],
@@ -3852,7 +4404,7 @@
         0.0,
         0.0
       ],
-      "engagement_depth_mm": 9.6,
+      "engagement_depth_mm": 9.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
@@ -3863,7 +4415,7 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        -235.0,
+        -236.62,
         20.0,
         480.0
       ],
@@ -3883,7 +4435,7 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        -237.5,
+        -241.12,
         20.0,
         480.0
       ],
@@ -3892,30 +4444,10 @@
         0.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 3.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
-    },
-    {
-      "id_a": "fixture-steering::left spindle",
-      "id_b": "fixture-steering::left original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
-      "position_ldu": [
-        -239.5,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.8,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldraw_inspection"
     },
     {
       "id_a": "fixture-steering::left original rim",
@@ -3938,12 +4470,12 @@
       "source": "manual_metadata"
     },
     {
-      "id_a": "fixture-steering::left outer thrust collar",
-      "id_b": "fixture-steering::left hubcap adapter",
+      "id_a": "fixture-steering::left hubcap adapter",
+      "id_b": "fixture-steering::left original yellow hubcap",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -264.0,
+        -270.0,
         20.0,
         480.0
       ],
@@ -3958,53 +4490,13 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "fixture-steering::left outer thrust collar",
-      "id_b": "fixture-steering::left original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -263.5,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldcad_shadow"
-    },
-    {
-      "id_a": "fixture-steering::left hubcap adapter",
-      "id_b": "fixture-steering::left original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -266.0,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldcad_shadow"
-    },
-    {
       "id_a": "fixture-steering::left keyed arm -65",
       "id_b": "fixture-steering::left knuckle tie pin",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         -160.0,
-        -37.5,
+        -40.0,
         420.0
       ],
       "axis": [
@@ -4024,7 +4516,7 @@
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         -160.0,
-        -32.5,
+        -35.0,
         420.0
       ],
       "axis": [
@@ -4044,7 +4536,7 @@
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         -160.0,
-        -27.5,
+        -30.0,
         420.0
       ],
       "axis": [
@@ -4081,9 +4573,9 @@
       "id_a": "fixture-steering::right knuckle",
       "id_b": "fixture-steering::right spindle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
-        197.5,
+        198.12,
         20.0,
         480.0
       ],
@@ -4203,16 +4695,16 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        190.0,
+        190.62,
         20.0,
         480.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 3.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
@@ -4223,14 +4715,14 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        207.5,
+        208.12,
         20.0,
         480.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
       "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
@@ -4243,16 +4735,16 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        222.5,
+        223.12,
         20.0,
         480.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
-      "engagement_depth_mm": 9.6,
+      "engagement_depth_mm": 9.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
@@ -4263,14 +4755,14 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        235.0,
+        236.62,
         20.0,
         480.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
       "engagement_depth_mm": 4.0,
       "radial_error_mm": 0.0,
@@ -4283,39 +4775,19 @@
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
-        237.5,
+        241.12,
         20.0,
         480.0
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 3.2,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
-    },
-    {
-      "id_a": "fixture-steering::right spindle",
-      "id_b": "fixture-steering::right original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
-      "position_ldu": [
-        239.5,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.8,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldraw_inspection"
     },
     {
       "id_a": "fixture-steering::right original rim",
@@ -4338,12 +4810,12 @@
       "source": "manual_metadata"
     },
     {
-      "id_a": "fixture-steering::right outer thrust collar",
-      "id_b": "fixture-steering::right hubcap adapter",
+      "id_a": "fixture-steering::right hubcap adapter",
+      "id_b": "fixture-steering::right original yellow hubcap",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        264.0,
+        270.0,
         20.0,
         480.0
       ],
@@ -4358,53 +4830,13 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "fixture-steering::right outer thrust collar",
-      "id_b": "fixture-steering::right original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        263.5,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldcad_shadow"
-    },
-    {
-      "id_a": "fixture-steering::right hubcap adapter",
-      "id_b": "fixture-steering::right original yellow hubcap",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        266.0,
-        20.0,
-        480.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        0.0
-      ],
-      "engagement_depth_mm": 4.0,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "manual_metadata+ldcad_shadow"
-    },
-    {
       "id_a": "fixture-steering::right keyed arm -65",
       "id_b": "fixture-steering::right knuckle tie pin",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         160.0,
-        -37.5,
+        -40.0,
         420.0
       ],
       "axis": [
@@ -4424,7 +4856,7 @@
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         160.0,
-        -32.5,
+        -35.0,
         420.0
       ],
       "axis": [
@@ -4444,7 +4876,7 @@
       "kinematic_class": "rotational_joint",
       "position_ldu": [
         160.0,
-        -27.5,
+        -30.0,
         420.0
       ],
       "axis": [
@@ -4499,20 +4931,40 @@
     },
     {
       "id_a": "fixture-steering::steering primary shaft",
-      "id_b": "fixture-steering::steering shaft front collar",
+      "id_b": "fixture-steering::steering shaft front spacer",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         0.0,
         -60.0,
-        442.25
+        439.75
       ],
       "axis": [
         0.0,
         0.0,
         -1.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 8.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-steering::steering primary shaft",
+      "id_b": "fixture-steering::steering shaft hard stop arm",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        0.0,
+        -60.0,
+        449.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_bounds+manual_metadata"
@@ -4560,22 +5012,102 @@
     {
       "id_a": "fixture-steering::guided linear gear rack 1x4",
       "id_b": "fixture-steering::guided rack carrier plate 2x8",
-      "connection_type": "cyl_pin_axle",
-      "kinematic_class": "rigid",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "sliding_joint",
       "position_ldu": [
-        -30.0,
+        0.0,
         -38.0,
         410.0
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-steering::rack upper glide tile -1",
+      "id_b": "fixture-steering::guided rack carrier plate 2x8",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        -20.0,
+        -38.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-steering::rack upper glide tile 1",
+      "id_b": "fixture-steering::guided rack carrier plate 2x8",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        20.0,
+        -38.0,
+        430.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-steering::guided rack carrier plate 2x8",
+      "id_b": "fixture-steering::left rack pivot top bush",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        -60.0,
+        -38.0,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "fixture-steering::guided rack carrier plate 2x8",
+      "id_b": "fixture-steering::right rack pivot top bush",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "sliding_joint",
+      "position_ldu": [
+        60.0,
+        -38.0,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-steering::guided rack carrier plate 2x8",
@@ -4639,12 +5171,12 @@
     },
     {
       "id_a": "fixture-steering::guided rack carrier plate 2x8",
-      "id_b": "fixture-steering::left rack pivot pin",
+      "id_b": "fixture-steering::left rack pivot axle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -60.0,
-        -30.5,
+        -32.75,
         420.0
       ],
       "axis": [
@@ -4652,19 +5184,19 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 4.8,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
     },
     {
       "id_a": "fixture-steering::guided rack carrier plate 2x8",
-      "id_b": "fixture-steering::right rack pivot pin",
+      "id_b": "fixture-steering::right rack pivot axle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "sliding_joint",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         60.0,
-        -30.5,
+        -32.75,
         420.0
       ],
       "axis": [
@@ -4672,7 +5204,7 @@
         1.0,
         0.0
       ],
-      "engagement_depth_mm": 4.0,
+      "engagement_depth_mm": 4.8,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldcad_shadow+ldraw_bounds"
@@ -4779,12 +5311,32 @@
     },
     {
       "id_a": "fixture-steering::left articulated tie rod 6M",
-      "id_b": "fixture-steering::left rack pivot pin",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-steering::left rack pivot bot bush",
+      "connection_type": "linear_slide_guide",
       "kinematic_class": "sliding_joint",
       "position_ldu": [
+        -85.0,
+        -20.0,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-steering::left articulated tie rod 6M",
+      "id_b": "fixture-steering::left rack pivot axle",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "freely_rotating_bearing",
+      "position_ldu": [
         -60.0,
-        -25.0,
+        -27.25,
         420.0
       ],
       "axis": [
@@ -4799,12 +5351,32 @@
     },
     {
       "id_a": "fixture-steering::right articulated tie rod 6M",
-      "id_b": "fixture-steering::right rack pivot pin",
-      "connection_type": "cyl_pin_axle",
+      "id_b": "fixture-steering::right rack pivot bot bush",
+      "connection_type": "linear_slide_guide",
       "kinematic_class": "sliding_joint",
       "position_ldu": [
+        85.0,
+        -20.0,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 0.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "slide_guide"
+    },
+    {
+      "id_a": "fixture-steering::right articulated tie rod 6M",
+      "id_b": "fixture-steering::right rack pivot axle",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "freely_rotating_bearing",
+      "position_ldu": [
         60.0,
-        -25.0,
+        -27.25,
         420.0
       ],
       "axis": [
@@ -4818,9 +5390,89 @@
       "source": "ldcad_shadow+ldraw_bounds"
     },
     {
+      "id_a": "fixture-steering::left rack pivot axle",
+      "id_b": "fixture-steering::left rack pivot top bush",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        -60.0,
+        -36.25,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 4.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-steering::left rack pivot axle",
+      "id_b": "fixture-steering::left rack pivot bot bush",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        -60.0,
+        -22.25,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 4.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-steering::right rack pivot axle",
+      "id_b": "fixture-steering::right rack pivot top bush",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        60.0,
+        -36.25,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 4.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
+      "id_a": "fixture-steering::right rack pivot axle",
+      "id_b": "fixture-steering::right rack pivot bot bush",
+      "connection_type": "cyl_pin_axle",
+      "kinematic_class": "keyed_torque",
+      "position_ldu": [
+        60.0,
+        -22.25,
+        420.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 4.0,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "ldraw_bounds+manual_metadata"
+    },
+    {
       "id_a": "fixture-column::column riser lower brick -1",
       "id_b": "fixture-column::column riser side brick -1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         -20.0,
@@ -4829,19 +5481,19 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-column::column riser side brick -1",
       "id_b": "fixture-column::column cross lock axle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         -10.0,
         -124.0,
@@ -4860,7 +5512,7 @@
     {
       "id_a": "fixture-column::column riser lower brick 1",
       "id_b": "fixture-column::column riser side brick 1",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         20.0,
@@ -4869,19 +5521,19 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-column::column riser side brick 1",
       "id_b": "fixture-column::column cross lock axle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         10.0,
         -124.0,
@@ -4900,7 +5552,7 @@
     {
       "id_a": "fixture-column::column front anchor lower",
       "id_b": "fixture-column::column front anchor brick",
-      "connection_type": "cyl_pin_axle",
+      "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         0.0,
@@ -4909,19 +5561,19 @@
       ],
       "axis": [
         0.0,
-        1.0,
+        -1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldcad_shadow+ldcad_shadow"
+      "source": "stud_geometry"
     },
     {
       "id_a": "fixture-column::column front anchor brick",
       "id_b": "fixture-column::column anti-rotation axle",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         0.0,
         -124.0,
@@ -4941,7 +5593,7 @@
       "id_a": "fixture-column::column cross lock axle",
       "id_b": "fixture-column::column dashboard angle mount",
       "connection_type": "cyl_pin_axle",
-      "kinematic_class": "keyed_torque",
+      "kinematic_class": "freely_rotating_bearing",
       "position_ldu": [
         0.0,
         -124.0,
@@ -4979,33 +5631,33 @@
     },
     {
       "id_a": "fixture-column::column dashboard angle mount",
-      "id_b": "fixture-column::steering column short axle 5M",
+      "id_b": "fixture-column::steering column short axle 4M",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         0.0,
-        -151.75,
-        382.25
+        -146.8,
+        387.2
       ],
       "axis": [
         -0.0,
         0.7071,
         0.7071
       ],
-      "engagement_depth_mm": 8.6,
+      "engagement_depth_mm": 8.8,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
       "source": "ldraw_inspection+ldraw_bounds"
     },
     {
-      "id_a": "fixture-column::steering column short axle 5M",
+      "id_a": "fixture-column::steering column short axle 4M",
       "id_b": "fixture-column::steering column dash collar",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         0.0,
-        -158.29,
-        375.71
+        -152.64,
+        381.36
       ],
       "axis": [
         0.0,
@@ -5018,24 +5670,24 @@
       "source": "ldraw_bounds+manual_metadata"
     },
     {
-      "id_a": "fixture-column::steering column short axle 5M",
+      "id_a": "fixture-column::steering column short axle 4M",
       "id_b": "fixture-column::original 2741 steering wheel",
       "connection_type": "cyl_pin_axle",
       "kinematic_class": "keyed_torque",
       "position_ldu": [
         0.0,
-        -178.8,
-        355.2
+        -166.78,
+        367.22
       ],
       "axis": [
         0.0,
         -0.7071,
         -0.7071
       ],
-      "engagement_depth_mm": 7.2,
+      "engagement_depth_mm": 6.6,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "ldraw_bounds+ldraw_inspection"
+      "source": "ldraw_bounds+manual_metadata"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "model": "LEGO 72037 Integrated Kart (read-only BVH penetration & containment audit)",
   "read_only": true,
-  "placements_checked": 2014,
-  "total_pairs_evaluated": 2027091,
-  "broad_phase_aabb_pairs": 5126,
-  "narrow_phase_core_straddle_pairs": 1972,
+  "placements_checked": 2058,
+  "total_pairs_evaluated": 2116653,
+  "broad_phase_aabb_pairs": 5149,
+  "narrow_phase_core_straddle_pairs": 2011,
   "narrow_phase_containment_pairs": 0,
-  "raw_geometric_intersections": 1972,
-  "runtime_seconds": 6.57,
+  "raw_geometric_intersections": 2011,
+  "runtime_seconds": 14.01,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
@@ -20,10 +20,10 @@
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
       "unique_parts_in_model": 242,
-      "parts_with_direct_shadow_file": 156,
-      "parts_missing_direct_shadow_file": 86,
-      "parts_with_verified_manual_metadata": 22,
-      "direct_shadow_coverage_pct": 64.5,
+      "parts_with_direct_shadow_file": 157,
+      "parts_missing_direct_shadow_file": 85,
+      "parts_with_verified_manual_metadata": 25,
+      "direct_shadow_coverage_pct": 64.9,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "11153.dat",
@@ -78,7 +78,6 @@
         "5852.dat",
         "5907.dat",
         "60477.dat",
-        "60483.dat",
         "60484.dat",
         "63864.dat",
         "63864pz5.dat",
@@ -122,6 +121,7 @@
         "18654.dat",
         "22169.dat",
         "22484.dat",
+        "2741.dat",
         "32064a.dat",
         "32123b.dat",
         "35480.dat",
@@ -129,6 +129,8 @@
         "3713.dat",
         "39793.dat",
         "4032a.dat",
+        "43093.dat",
+        "44861.dat",
         "48336.dat",
         "53585.dat",
         "56908.dat",
@@ -190,9 +192,9 @@
     }
   },
   "contact_taxonomy": {
-    "raw_geometric_intersections": 1972,
-    "confirmed_intentional_mating_contacts": 531,
-    "stock_relative_contacts_awaiting_verification": 1441,
+    "raw_geometric_intersections": 2011,
+    "confirmed_intentional_mating_contacts": 560,
+    "stock_relative_contacts_awaiting_verification": 1451,
     "confirmed_physical_interferences": 0,
     "unresolved_contacts": 0
   },
@@ -204,11 +206,11 @@
     "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
   ],
   "counts_by_category": {
-    "legal_mate_coaxial_pin_axle": 506,
+    "legal_mate_coaxial_pin_axle": 546,
     "legal_mate_motor_face_chamfer": 4,
     "legal_mate_tyre_rim": 4,
-    "legal_mate_shadow_snap": 16,
-    "stock_internal_unchanged": 1441,
+    "legal_mate_flush_stud_tangent": 5,
+    "stock_internal_unchanged": 1451,
     "legal_mate_ball_socket": 1
   },
   "interference_tiers": {
@@ -222,10 +224,10 @@
   "interference_by_section_pair_gt_0_4mm": [],
   "interference_by_section_pair_all": [],
   "stock_internal_unchanged_summary": {
-    "total": 1441,
-    "severe_gt_1_5mm": 619,
-    "moderate_0_4_to_1_5mm": 152,
-    "grazing_le_0_4mm": 670,
+    "total": 1451,
+    "severe_gt_1_5mm": 624,
+    "moderate_0_4_to_1_5mm": 155,
+    "grazing_le_0_4mm": 672,
     "top_15": [
       {
         "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1702 (#1702)",
@@ -299,7 +301,7 @@
           11.74,
           11.87
         ],
-        "straddle_triangles": 52,
+        "straddle_triangles": 48,
         "id_a": "mario-cap::Original step source 1704 (#1704)",
         "part_a": "Original step source 1704 (#1704)",
         "ldraw_a": "3573.dat",
@@ -329,7 +331,7 @@
           11.74,
           11.87
         ],
-        "straddle_triangles": 48,
+        "straddle_triangles": 51,
         "id_a": "mario-cap::Original step source 1707 (#1707)",
         "part_a": "Original step source 1707 (#1707)",
         "ldraw_a": "3573.dat",
@@ -389,7 +391,7 @@
           11.74,
           11.87
         ],
-        "straddle_triangles": 49,
+        "straddle_triangles": 48,
         "id_a": "mario-cap::Original step source 1718 (#1718)",
         "part_a": "Original step source 1718 (#1718)",
         "ldraw_a": "3573.dat",
@@ -419,7 +421,7 @@
           6.4,
           8.0
         ],
-        "straddle_triangles": 145,
+        "straddle_triangles": 144,
         "id_a": "mario-head::Original step source 1543 (#1543)",
         "part_a": "Original step source 1543 (#1543)",
         "ldraw_a": "86996.dat",
@@ -488,26 +490,8 @@
         "part_b": "Original step source 130 (#130)",
         "ldraw_b": "2436b.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            -110.0,
-            32.0,
-            688.0
-          ],
-          "axis": [
-            -0.0,
-            0.0,
-            1.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 1.6,
-          "mode": "round",
-          "male_part": "2436b.dat",
-          "female_part": "99780.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           0.0,
@@ -536,26 +520,8 @@
         "part_b": "Original step source 192 (#192)",
         "ldraw_b": "2436b.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            50.0,
-            32.0,
-            688.0
-          ],
-          "axis": [
-            -0.0,
-            0.0,
-            1.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 1.6,
-          "mode": "round",
-          "male_part": "2436b.dat",
-          "female_part": "99780.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           0.0,
@@ -584,26 +550,8 @@
         "part_b": "Original step source 130 (#130)",
         "ldraw_b": "2436b.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            -70.0,
-            32.0,
-            688.0
-          ],
-          "axis": [
-            -0.0,
-            0.0,
-            1.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 1.6,
-          "mode": "round",
-          "male_part": "2436b.dat",
-          "female_part": "99780.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           0.0,
@@ -632,26 +580,8 @@
         "part_b": "Original step source 194 (#194)",
         "ldraw_b": "99780.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            90.0,
-            32.0,
-            688.0
-          ],
-          "axis": [
-            0.0,
-            0.0,
-            -1.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 1.6,
-          "mode": "round",
-          "male_part": "2436b.dat",
-          "female_part": "99780.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           0.0,
@@ -680,26 +610,8 @@
         "part_b": "Original step source 710 (#710)",
         "ldraw_b": "3010.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            110.0,
-            10.0,
-            650.0
-          ],
-          "axis": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 3.2,
-          "mode": "round",
-          "male_part": "3010.dat",
-          "female_part": "93274.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           1.0,
@@ -728,26 +640,8 @@
         "part_b": "Original step source 757 (#757)",
         "ldraw_b": "93274.dat",
         "section_b": "front-bumper-shoulders",
-        "coaxial_shadow_snap": true,
-        "coaxial_verification": {
-          "position_ldu": [
-            -110.0,
-            18.0,
-            650.0
-          ],
-          "axis": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "axis_angle_error_deg": 0.0,
-          "radial_error_mm": 0.0,
-          "engagement_depth_mm": 5.6,
-          "mode": "round",
-          "male_part": "93274.dat",
-          "female_part": "3010.dat",
-          "source": "ldcad_shadow+ldcad_shadow"
-        },
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           1.0,

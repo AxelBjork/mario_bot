@@ -147,9 +147,11 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "Guided linear rack bed & capture rails",
                 "rack_channel",
                 (-0.85, -0.92, 0.85),
-                "Pin the 3L rack-bed support struts and central 7L slide bed at z=420, then mount the front and rear "
-                "7L thin capture rails (32065) over full-bush spacers using four 3L vertical lock axles (4519).",
-                "Check the channel width: a 3L liftarm must slide left-to-right between the two thin rails with zero Z play.",
+                "Pin the 3L rack-bed support struts and central 7L slide bed at z=420, then mount the rear and front "
+                "7L thin capture rails (32065) over full-bush spacers. Lock the rear rail with 4L axles (3705) + top/bottom "
+                "half bushes, and lock the front rail with flush-seated 4L axles-with-stop (87083, stop head flush inside "
+                "32065 counterbore) + bottom half bushes so the front tie-rod swing plane stays 100% clear.",
+                "Check the channel width: a 3L liftarm must slide left-to-right between the two thin rails with zero Z play and zero protrusion above the front rail.",
                 spread=(0.0, -34.0, 0.0),
             ),
             lambda p: (
@@ -160,42 +162,37 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
         ),
         (
             FixtureStep(
-                "Mechanical hard-stop posts (±103.13° motor)",
-                "hard_stops",
-                (-0.78, -0.95, 0.72),
-                "Press the red 3/4 frictionless stop pins (32002) with red half-bush collars into the x=±60 holes "
-                "of the rack slide bed. These establish the exact ±18.0 LDU (±7.2 mm) rack hard stops.",
-                "Do not omit the red half-bush collars—they set the exact ±29.13° equivalent calibration limit.",
-                spread=(0.0, -24.0, 0.0),
-            ),
-            lambda p: p.name.startswith("rack hard stop"),
-        ),
-        (
-            FixtureStep(
-                "88013 cradle legs & bilateral motor spines",
+                "88013 cradle legs, spines, lower rails & hard-stop pins",
                 "cradle_spines",
                 (0.96, -0.72, 0.98),
                 "Build the left and right cradle leg stacks (15100 angle connectors, 1×4 Technic bricks, paired 1×4 plates, "
-                "and top 1×1 Technic bricks) and pin the twin 11L cradle spines horizontally at y=-60.",
-                "Verify both 11L spines are level and spaced 80 LDU (4 studs) center-to-center to cradle the 88013 motor.",
+                "and top 1×1 Technic bricks) and pin the twin 11L upper cradle spines at y=-60. Suspend the twin 9L lower "
+                "motor rails (40490 at y=-40) using four vertical 2L couplers (43857) and press the two stationary 2L "
+                "hard-stop pins into the rear holes (z=470) of the lower rails.",
+                "Verify both 11L upper spines and 9L lower rails are level, parallel, and spaced 80 LDU (4 studs) center-to-center to cradle the 88013 motor.",
                 spread=(0.0, -32.0, 0.0),
             ),
             lambda p: (
                 p.name.startswith("cradle ")
                 or p.name.startswith("88013 cradle spine")
+                or p.name.startswith("88013 motor lower rail")
+                or p.name.startswith("88013 rail vertical strap")
+                or p.name.startswith("88013 strap ")
+                or p.name.startswith("steering hard stop pin")
             ),
         ),
         (
             FixtureStep(
-                "Double-bearing pinion housing & roof bridge",
+                "Double-bearing pinion housing & grounded roof bridge",
                 "pinion_housing",
                 (-0.88, -0.78, 0.78),
                 "Assemble the front and rear 1×1 Technic bearing bricks (6541 at z=430 & z=390), flanking cheek bricks, "
-                "and interlocking roof tie plates locking both spines into one rigid pinion bridge.",
-                "Sight through both 6541 bearing holes along Z: a 7L axle must spin freely with zero bind.",
+                "first-layer roof tie plates (1×3 & 2×3 directly on the 6541 bricks), and second-layer interlocking 1×3 "
+                "side plates + 1×1 column base plate locking both spines into one rigid pinion bridge.",
+                "Sight through both 6541 bearing holes along Z: a 7L axle must spin freely with zero bind and zero gaps under the roof plates.",
                 spread=(0.0, -30.0, 0.0),
             ),
-            lambda p: p.name.startswith("pinion "),
+            lambda p: p.name.startswith("pinion ") or p.name == "column front anchor base plate",
         ),
         (
             FixtureStep(
@@ -203,26 +200,29 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "rack_carrier",
                 (0.85, -0.95, 0.85),
                 "Seat the 1×4 linear gear rack (3743) RIGHT-SIDE UP on the rear stud row of the 2×8 Technic carrier "
-                "plate (3738), attach the 3L slider beam underneath with three 4274 stud-pins, and press the two "
-                "3/4 frictionless pivot pins (32002) at x=±60.",
-                "Drop the rack carrier into the guide channel and slide it by hand—confirm crisp stops at ±7.2 mm and 0 mm Z-drift.",
+                "plate (3738) with two 1×2 smooth glide tiles (3069b) on the front stud row, attach the 3L slider beam "
+                "underneath with three 4274 stud-pins, and fit the captive 2L pivot axles (32062) + top/bottom half bushes at x=±60.",
+                "Drop the rack carrier into the guide channel and slide it by hand—confirm crisp travel with 0 mm Z-drift and smooth glide beneath the pinion bearings.",
                 spread=(0.0, -36.0, 0.0),
             ),
             lambda p: (
                 p.name.startswith("guided ")
                 or p.name.startswith("rack slider ")
-                or p.name.endswith("rack pivot pin")
+                or p.name.startswith("rack upper glide tile")
+                or "rack pivot " in p.name
             ),
         ),
         (
             FixtureStep(
-                "Mount 88013 motor & 8T positive-mesh pinion",
+                "Mount 88013 motor, 8T pinion & keyed hard-stop arm",
                 "motor_pinion",
                 (-0.92, -0.45, 0.62),
-                "Center the rack at neutral (0 mm), pin the 88013 Large Motor horizontally between the spines using four "
-                "2L pins (z=490 & z=630), then slide the 7L shaft (44294) from the rear through both 6541 bearings, "
-                "the reinforced 8T pinion (10928), and both half-bush thrust collars into the 88013 output hub.",
-                "CRITICAL: Verify +1.772 mm positive radial tooth interlock between the 8T pinion and 3743 rack (exact 14.0 LDU pitch).",
+                "Center the rack at neutral (0 mm), seat the 88013 Large Motor horizontally between the 9L lower rails "
+                "and lock all four REAL lower side holes (y=-40, z=490 via 3L 42924 pins through the vertical straps & "
+                "z=630 via 2L pins). Slide the 7L shaft (44294) from the rear through both 6541 bearings, the 8T pinion "
+                "(10928), full-bush front spacer (3713), keyed red 6536 hard-stop arm (hanging vertically down between "
+                "the two stationary stop pins at z=470), and into the 88013 hub, locking the rear tail with a half bush.",
+                "CRITICAL: Verify +1.772 mm positive radial tooth interlock and confirm the red 6536 shaft arm hits the two lower-rail stop pins symmetrically at ±97.75° motor (±26.96° eq) well before linkage toggle!",
                 special="pinion-mesh",
             ),
             lambda p: (
@@ -240,7 +240,7 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 (0.95, -0.68, 0.92),
                 "Position the left and right 42003 knuckles between the upper/lower end bearings, drop each 6L kingpin "
                 "(3706) down through the upper half-bush, stacked twin 3×3 keyed elbows (32056), full-bush spacer, "
-                "bearings, knuckle, and lower half-bush, then insert the smooth 2L tie pins (3673).",
+                "bearings, knuckle, and lower half-bush, then insert the exact-length 3/4 frictionless tie pins (32002).",
                 "Both knuckles must rotate smoothly with zero vertical slop; both steering arms point inward-rearward symmetrically.",
                 special="front-kingpin",
             ),
@@ -256,9 +256,9 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "Symmetric 6M articulated tie rods",
                 "tie_rods",
                 TOP,
-                "With the 88013 motor at neutral and both knuckles pointed dead-ahead, snap the left and right 6M thin "
-                "tie rods (32063) onto the rack pivot pins (32002) and kingpin tie pins (3673).",
-                "Gently turn one knuckle by hand (with motor unplugged) to verify smooth symmetric Ackermann lock-to-lock travel.",
+                "With the 88013 motor at neutral and both knuckles pointed dead-ahead, seat the left and right 6M thin "
+                "tie rods (32063) onto the captive rack pivot axles (32062 + half bushes) and kingpin 3/4 tie pins (32002).",
+                "Gently turn one knuckle by hand (with motor unplugged) to verify smooth symmetric Ackermann travel to both shaft hard stops with zero link bind.",
                 spread=(0.0, -34.0, 0.0),
             ),
             lambda p: "articulated tie rod" in p.name,
@@ -268,9 +268,10 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "Original front spindles, tyres & flush hubcaps",
                 "front_wheels",
                 (0.95, -0.58, 0.95),
-                "Slide each 6L wheel spindle (3706) through the knuckle with its inner half-bush collar, inner full-bush "
-                "spacer, donor 72037 front wheel & tyre (56908/41897), outer half-bush thrust collar, 2×2 round axle "
-                "adapter (4032a), and flush printed yellow hubcap.",
+                "Pass each 5.5L wheel spindle axle-with-stop (32209, stop flange seated flush against the outer rim face) "
+                "inward through the donor 72037 front wheel & tyre (56908/41897), inner full-bush spacer, knuckle, and "
+                "inner half-bush collar, then fit the outer half-bush thrust collar, 2×2 round axle adapter (4032, flush "
+                "with the axle tip), and flush printed yellow hubcap onto the 1L outboard axle end.",
                 "Spin both front wheels freely by hand and sweep steering full left/right to confirm zero tyre-to-frame contact.",
                 special="front-stack",
             ),
@@ -284,10 +285,10 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "Independent 45° decorative steering column",
                 "decorative_column",
                 (-0.92, -0.68, 0.85),
-                "Build the short dashboard column riser on top of the pinion roof plates (3005 + 6541 bricks, 3L cross-lock "
-                "axle, 2L anti-rotation axle, and 135° angle connector #4), then mount the 5L shaft, half-bush collar, and "
-                "donor 2741 steering wheel.",
-                "Confirm the steering wheel is mechanically independent of the powered rack (no auxiliary gears or U-joint).",
+                "Build the short dashboard column riser on top of the grounded pinion roof plates (3005 + 6541 bricks, "
+                "3L cross-lock axle, 2L anti-rotation axle, and 135° angle connector #4), then mount the 4L shaft (3705), "
+                "half-bush collar, and donor 2741 steering wheel with its dished rim facing aft toward Mario.",
+                "Confirm the steering wheel rim faces aft toward the driver, the 4L axle stops cleanly inside the rear keyed hub, and the column is independent of the powered rack.",
                 spread=(0.0, -34.0, 0.0),
             ),
             lambda p: (
@@ -458,16 +459,23 @@ def _export_fixture_procurement(fixture: SteeringFixture, out_dir: Path) -> dict
         elec_rows,
     )
 
-    # BrickLink Wanted List XML (additional LEGO parts ONLY for standalone fixture)
+    # BrickLink Wanted List XML (additional LEGO parts ONLY for standalone fixture;
+    # aggregate hidden mechanical lots strictly by BrickLink part ID so XML has ZERO duplicate <ITEMID> lots!)
+    bl_add_agg = Counter()
+    bl_nom_colors = defaultdict(set)
+    for (bl_num, base_pt, col_name, bl_color), qty in add_counter.items():
+        bl_add_agg[str(bl_num)] += qty
+        bl_nom_colors[str(bl_num)].add(col_name)
+
     inv = ET.Element("INVENTORY")
-    for (bl_num, base_pt, col_name, bl_color), qty in sorted(add_counter.items()):
+    for bl_num, qty in sorted(bl_add_agg.items()):
         item = ET.SubElement(inv, "ITEM")
         ET.SubElement(item, "ITEMTYPE").text = "P"
-        ET.SubElement(item, "ITEMID").text = str(bl_num)
+        ET.SubElement(item, "ITEMID").text = bl_num
         ET.SubElement(item, "MINQTY").text = str(qty)
         ET.SubElement(item, "CONDITION").text = "N"
         ET.SubElement(item, "REMARKS").text = (
-            f"72037 RC Standalone Steering Fixture | flexible color (CAD nominal: {col_name})"
+            f"72037 RC Standalone Steering Fixture | flexible color (CAD nominal: {', '.join(sorted(bl_nom_colors[bl_num]))})"
         )
     ET.indent(inv, space="  ")
     (out_dir / "fixture-bricklink-wanted.xml").write_text(
@@ -481,7 +489,7 @@ def _export_fixture_procurement(fixture: SteeringFixture, out_dir: Path) -> dict
         "donor_72037_direct": src_counts["donor_72037_direct"],
         "donor_72037_repurposed": src_counts["donor_72037_repurposed"],
         "additional_lego_pieces": src_counts["additional_lego"],
-        "additional_unique_lots": len(add_counter),
+        "additional_unique_lots": len(bl_add_agg),
         "rc_electronics_in_mpd": src_counts["rc_electronics"],
         "bench_electronics_items": len(elec_rows),
         "bom_rows": bom_rows,
@@ -497,7 +505,7 @@ def _write_fixture_commissioning_files(fixture: SteeringFixture, proc_summary: d
     md = f"""# LEGO 72037 RC — Standalone Steering Fixture Commissioning Procedure
 
 > **Status**: `fixture_bench_passed = false` (awaiting physical build and bench measurements).
-> Build and validate this 172-piece standalone fixture **before** committing to full-vehicle disassembly or cosmetic parts procurement.
+> Build and validate this {val_summary['fixture_placements']}-piece standalone fixture **before** committing to full-vehicle disassembly or cosmetic parts procurement.
 
 ## 1. Preserved Calculated Baseline (Do Not Increase Steering Travel)
 
@@ -508,16 +516,16 @@ def _write_fixture_commissioning_files(fixture: SteeringFixture, proc_summary: d
 | Nominal equivalent steering operating range | **±25.00°** | ±24.0° to ±25.5° |
 | 88013 motor operating endpoints | **±{abs(kin.motor_op_right_deg):.2f}°** | Within ±3.0° after zeroing |
 | Expected Ackermann wheel angles at +25° right | Left (outer) **{st_25.left_wheel_deg:.2f}°**, Right (inner) **{st_25.right_wheel_deg:.2f}°** | Inner > outer by ~6° |
-| Mechanical hard-stop motor endpoints | **±{kin.motor_stop_deg:.2f}°** (±7.2 mm rack travel) | Positive stop before link bind |
-| Mechanical hard-stop equivalent wheel limits | **±{abs(st_stop.equivalent_deg):.2f}°** | Never exceed ±29.5° |
+| Shaft-keyed mechanical hard-stop endpoints (`6536` vs `61332` pins) | **±{kin.motor_stop_deg:.2f}°** nominal / **±{abs(val_summary['physical_hard_stop_motor_deg'][1]):.2f}°** FCL contact (±{val_summary['physical_hard_stop_rack_ldu']*0.4:.2f} mm rack travel) | Positive stop `{val_summary['toggle_margin_at_physical_stop_ldu']:.2f}` LDU before toggle lock |
+| Mechanical hard-stop equivalent wheel limits | **±{abs(st_stop.equivalent_deg):.2f}°** | Never exceed ±27.5° |
 | Estimated total wheel deadband / backlash | **~3.0°** (CAD assumption; **measure physically**) | Target <= 4.5° |
 
 ## 2. Step-by-Step Bench Commissioning Sequence
 
 1. **Dry-run mechanical inspection (unpowered)**:
    - Unplug the 88013 motor cable and verify that the 7L pinion shaft (`44294`) rotates smoothly in both `6541` bearings with zero axial play.
-   - Check that the `3743` rack is seated **right-side up** on the `3738` carrier and glides smoothly inside the `32065` channel with zero vertical lift or Z-drift.
-   - Gently steer the wheels left and right until the `32523` slider contacts both red `32002` + `32123b` hard-stop posts at ±7.2 mm. Confirm zero binding, zero tooth skip, and free tyre spin at full lock.
+   - Check that the `3743` rack is seated **right-side up** on the `3738` carrier with `3069b` upper glide tiles riding cleanly under the `6541` bearings, and that the `32065` channel guides it smoothly with zero Z-drift.
+   - Gently steer the wheels left and right until the keyed red `6536` shaft stop arm contacts both lower-rail `61332` hard-stop pins symmetrically (`±{abs(val_summary['physical_hard_stop_motor_deg'][1]):.2f}°`). Confirm zero binding, zero tooth skip, and free tyre spin at full lock.
 2. **Neutral zeroing & polarity check**:
    - Center both front wheels dead-ahead using a straightedge along the wheel rims.
    - Connect the 88013 motor to **BuWizz 3.0 Pro PU Port 3** (front-right port) and power on the hub on the bench.
@@ -528,9 +536,9 @@ def _write_fixture_commissioning_files(fixture: SteeringFixture, proc_summary: d
    - Step gradually from `±55°` → `±75°` → **`±92.2°` motor degrees**.
    - Measure actual left and right front wheel angles at both locks with a protractor on the workbench and record them in `fixture-commissioning-record.template.json`.
    - Confirm wheels stay clear of all frame rails, crossbars, and kingpin arms across the full sweep.
-5. **Low-torque mechanical hard-stop calibration check (±103.13° motor)**:
-   - At low stall-detection current (<= 20% duty), slowly seek the left and right red hard-stop posts.
-   - Record the detected left and right stall encoder counts; verify symmetric span (`~206°` total) and that the pinion **does NOT skip teeth** or separate from the rack under calibration stall load.
+5. **Low-torque shaft-keyed hard-stop calibration check (±{abs(val_summary['physical_hard_stop_motor_deg'][1]):.2f}° motor)**:
+   - At low stall-detection current (<= 20% duty), slowly seek the left and right lower-rail `61332` hard-stop pins with the keyed red `6536` shaft arm.
+   - Record the detected left and right stall encoder counts; verify symmetric span (`~{abs(val_summary['physical_hard_stop_motor_deg'][1])*2:.1f}°` total) and that stall torque is reacted directly into the motor cradle BEFORE the 8T pinion, rack, or tie rods!
 6. **Backlash / deadband & repeat-return test**:
    - Approach neutral (`0°`) from full left, measure residual wheel angle; approach neutral from full right, measure residual wheel angle. Record the total deadband (`|left_return - right_return|`).
    - Run 20 full-lock cycles on the bench under light fingertip tyre drag to verify zero pin walk-out, zero bush creep, and repeatable centering.
@@ -600,7 +608,7 @@ class FixtureGuide(KartGuide):
         self.document.set_toc(self.outline)
         self.document.set_metadata({
             "title": "LEGO 72037 RC Standalone Steering Fixture Assembly & Commissioning Guide",
-            "subject": "172-piece standalone bench prototype instructions for Option C powered steering",
+            "subject": "Standalone bench prototype instructions for Option C powered steering",
             "author": "Mario Bot project",
             "keywords": "72037, LEGO, Technic, steering fixture, 88013, 3743, 10928, assembly",
         })
@@ -628,7 +636,7 @@ def _render_fixture_step_images(painter: InstructionRenderer, step: FixtureStep,
         p_exp = painter.picture([*prev, *moved], new, view=(-0.92, -0.42, 0.55), annotate=painter.markers(arrows=arrows))
         sec_parts = [
             p for p in installed
-            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg")))
+            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg", "motor lower rail", "vertical strap", "strap ", "mount pin", "hard stop pin")))
         ]
         p_sec = painter.picture(sec_parts, new, view=(-0.94, -0.22, 0.35), annotate=painter.markers())
         return [
@@ -710,15 +718,16 @@ def generate_fixture_pdf(fixture: SteeringFixture, proc_summary: dict, val_summa
 
         # Page 1: Cover & Calculated Baseline Summary
         p = guide.page("Cover & baseline specification")
-        guide.heading(p, "LEGO 72037 RC · PROTOTYPE RELEASE", "172 PIECES · STANDALONE", "Steering fixture instructions")
+        n_fix = val_summary["fixture_placements"]
+        guide.heading(p, "LEGO 72037 RC · PROTOTYPE RELEASE", f"{n_fix} PIECES · STANDALONE", "Steering fixture instructions")
         hero = painter.picture(fixture.flat(0.0), new=None, view=(0.95, -0.72, 1.0))
-        guide.images(p, [(hero, "Standalone Option C positive-mesh 8T:3743 powered steering fixture (172 pcs)")], 96, 250)
+        guide.images(p, [(hero, f"Standalone Option C positive-mesh 8T:3743 powered steering fixture ({n_fix} pcs)")], 96, 250)
         y = guide.box(
             p,
             356,
             "BUILD AND BENCH-TEST THIS STANDALONE FIXTURE FIRST (fixture_bench_passed = false). "
             f"Preserved baseline: ±25.00° eq (±{abs(kin.motor_op_right_deg):.2f}° motor), "
-            f"hard stops ±{kin.motor_stop_deg:.2f}° motor (±{abs(st_stop.equivalent_deg):.2f}° eq), "
+            f"shaft-keyed hard stops ±{abs(val_summary['physical_hard_stop_motor_deg'][1]):.2f}° motor (±{abs(st_stop.equivalent_deg):.2f}° eq), "
             f"+{val_summary['pinion_to_rack_tooth_overlap_mm']:.3f} mm 8T:3743 radial tooth overlap, "
             "0 interferences across neutral & lock poses. Do NOT increase steering travel.",
             warning=True,
@@ -739,10 +748,10 @@ def generate_fixture_pdf(fixture: SteeringFixture, proc_summary: dict, val_summa
         # Clickable compact TOC
         guide.rule(p, y + 6)
         toc_entries = [
-            ("Parts inventory & sorting", "Exact 172-pc fixture BOM", 1),
-            ("Steps 01–07 · Frame & rack bed", "Base, bearings, channel & cradle", 2),
-            ("Steps 08–13 · Rack, 88013 & wheels", "Positive mesh, links & column", 9),
-            ("Bench sweep & commissioning", "±25° / ±29.13° check & log", 2 + len(plan)),
+            ("Parts inventory & sorting", f"Exact {n_fix}-pc fixture BOM", 1),
+            ("Steps 01–06 · Frame, cradle & bridge", "Base, bearings, channel & cradle", 2),
+            (f"Steps 07–{len(plan):02d} · Rack, 88013 & wheels", "Positive mesh, links & column", 8),
+            ("Bench sweep & commissioning", f"±25° / ±{abs(st_stop.equivalent_deg):.2f}° check & log", 2 + len(plan)),
         ]
         col_w = (guide.inner - 18) / 2
         toc_y = y + 22

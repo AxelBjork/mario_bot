@@ -111,7 +111,7 @@ def run_dynamics(kart, clearance, out_dir: Path, root: Path = Path(".")):
         config["vehicle"]["yaw_inertia_kg_m2"] = mass["yaw_pitch_roll_kg_m2"][0]
     # Populate exact 21-point integrated kart Option C symmetric motor_rad -> equivalent_rad transfer (matches Rust [f64; 21])
     # Rust requires hard_stops_motor_rad strictly outside [motor_rad[0], motor_rad[20]] and |eq_end| >= max_angle_rad (25 deg).
-    sample_limit_deg = 98.0  # -> +-26.8 deg eq (> 25 deg operating), strictly inside +-103.13 deg mechanical hard stops!
+    sample_limit_deg = 96.0  # -> +-26.3 deg eq (> 25 deg operating), strictly inside +-97.40 deg shaft-keyed hard stops!
     motor_grid = np.linspace(-sample_limit_deg, sample_limit_deg, 21)
     states = [kart.kin.solve_motor(float(m)) for m in motor_grid]
     stop_state = kart.kin.solve_motor(kart.kin.motor_stop_deg)

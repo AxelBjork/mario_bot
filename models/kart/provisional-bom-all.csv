@@ -1,90 +1,91 @@
 procurement_stage,category,bricklink_id,ldraw_part,qty,color_requirement,color_name,bricklink_color_id,sections
-PROVISIONAL_M3_1,additional_mechanical,2780,61332.dat,74,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics; technic-chassis
-PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,23,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-frame; front-steering; hub-and-electronics
-PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,14,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; technic-chassis
-PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,13,Flexible (hidden structural/drivetrain),Bright Blue,,drive-right
+PROVISIONAL_M3_1,additional_mechanical,2780,61332.dat,77,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,42,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-frame; front-steering; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,16,Flexible (hidden structural/drivetrain),Bright Blue,,drive-right; front-frame; technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,15100,15100.dat,12,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,12,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,43857,43857.dat,11,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,9,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; front-steering
 PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,8,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
-PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,8,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; front-steering
 PROVISIONAL_M3_1,additional_mechanical,41239,41239.dat,8,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right; technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,7,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame; hub-and-electronics
-PROVISIONAL_M3_1,additional_mechanical,43857,43857.dat,7,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; hub-and-electronics
-PROVISIONAL_M3_1,additional_mechanical,3706,3706.dat,6,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right; front-steering
+PROVISIONAL_M3_1,additional_mechanical,40490,40490.dat,6,Flexible (hidden structural/drivetrain),Black,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,40490,40490.dat,5,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,32056,32056.dat,4,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32073,32073.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,32278,32278.dat,4,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame
 PROVISIONAL_M3_1,additional_mechanical,32316,32316.dat,4,Flexible (hidden structural/drivetrain),Black,,technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,32524,32524.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,3705,3705.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,3706,3706.dat,4,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right; front-steering
 PROVISIONAL_M3_1,additional_mechanical,39793,39793.dat,4,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics; technic-chassis
-PROVISIONAL_M3_1,additional_mechanical,4032a,4032a.dat,4,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-steering
-PROVISIONAL_M3_1,additional_mechanical,40490,40490.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame
-PROVISIONAL_M3_1,additional_mechanical,4519,4519.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,10928,10928.dat,3,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-steering
-PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,3,Flexible (hidden structural/drivetrain),Bright Red,,front-frame; hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,6536,6536.dat,3,Flexible (hidden structural/drivetrain),Black,,hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,15100,15100.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,3005,3005.dat,2,Flexible (hidden structural/drivetrain),Black,,front-frame
-PROVISIONAL_M3_1,additional_mechanical,32002,32002.dat,2,Flexible (hidden structural/drivetrain),Bright Red,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,32002,32002.dat,2,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32062,32062.dat,2,Flexible (hidden structural/drivetrain),Black,,front-steering; hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,32063,32063.dat,2,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
 PROVISIONAL_M3_1,additional_mechanical,32065,32065.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
-PROVISIONAL_M3_1,additional_mechanical,32073,32073.dat,2,Flexible (hidden structural/drivetrain),Black,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,32140,32140.dat,2,Flexible (hidden structural/drivetrain),Black,,technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,32209,32209.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-steering
 PROVISIONAL_M3_1,additional_mechanical,32316,32316.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
-PROVISIONAL_M3_1,additional_mechanical,32524,32524.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame; hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,32525,32525.dat,2,Flexible (hidden structural/drivetrain),Black,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,32525,32525.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,3648,3648b.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right
+PROVISIONAL_M3_1,additional_mechanical,3707,3707.dat,2,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right
 PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
-PROVISIONAL_M3_1,additional_mechanical,3737,3737.dat,2,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right
 PROVISIONAL_M3_1,additional_mechanical,42003,42003.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,2,Flexible (hidden structural/drivetrain),Bright Red,,hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,60484,60484.dat,2,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right
-PROVISIONAL_M3_1,additional_mechanical,32062,32062.dat,1,Flexible (hidden structural/drivetrain),Black,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32062,32062.dat,1,Flexible (hidden structural/drivetrain),Bright Red,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32063,32063.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32140,32140.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,1,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
-PROVISIONAL_M3_1,additional_mechanical,3705,3705.dat,1,Flexible (hidden structural/drivetrain),Medium Stone Grey,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32524,32524.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
 PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,1,Flexible (hidden structural/drivetrain),Bright Yellow,,hub-and-electronics
 PROVISIONAL_M3_1,additional_mechanical,3738,3738.dat,1,Flexible (hidden structural/drivetrain),Black,,front-steering
 PROVISIONAL_M3_1,additional_mechanical,3743,3743.dat,1,Flexible (hidden structural/drivetrain),Black,,front-steering
-PROVISIONAL_M3_1,additional_mechanical,60483,60483.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
-PROVISIONAL_M3_1,additional_cosmetic,89678,89678.dat,25,Exact visible color required,Black,11,cockpit; left-pod; rear-engine; right-pod
+PROVISIONAL_M3_1,additional_mechanical,6536,6536.dat,1,Flexible (hidden structural/drivetrain),Bright Red,,front-steering
+PROVISIONAL_M3_1,additional_cosmetic,89678,89678.dat,30,Exact visible color required,Dark Stone Grey,85,cockpit; left-pod; rear-engine; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,12,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,11477,11477.dat,11,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; rear-engine; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,10,Exact visible color required,White,1,front-bumper-shoulders; left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,9,Exact visible color required,Black,11,cockpit; rear-engine
-PROVISIONAL_M3_1,additional_cosmetic,3005,3005.dat,8,Exact visible color required,Black,11,cockpit; steering-wheel-linkage
+PROVISIONAL_M3_1,additional_cosmetic,3021,3021.dat,9,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3_1,additional_cosmetic,15573,15573.dat,8,Exact visible color required,Black,11,cockpit; left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,3022,3022.dat,8,Exact visible color required,Black,11,cockpit; front-hood; rear-engine
+PROVISIONAL_M3_1,additional_cosmetic,3005,3005.dat,7,Exact visible color required,Black,11,cockpit; steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,6541,6541.dat,7,Exact visible color required,Black,11,left-pod; right-pod; steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,11477,11477.dat,6,Exact visible color required,White,1,front-bumper-shoulders; left-pod; rear-engine; right-pod
-PROVISIONAL_M3_1,additional_cosmetic,3001,3001.dat,6,Exact visible color required,Bright Blue,7,left-pod; right-pod
-PROVISIONAL_M3_1,additional_cosmetic,3021,3021.dat,6,Exact visible color required,Black,11,cockpit
-PROVISIONAL_M3_1,additional_cosmetic,3069b,3069b.dat,6,Exact visible color required,Black,11,cockpit
-PROVISIONAL_M3_1,additional_cosmetic,3020,3020.dat,5,Exact visible color required,Black,11,cockpit; rear-engine
-PROVISIONAL_M3_1,additional_cosmetic,15573,15573.dat,4,Exact visible color required,Black,11,left-pod; right-pod
+PROVISIONAL_M3_1,additional_cosmetic,3001,3001.dat,4,Exact visible color required,Bright Blue,7,left-pod; right-pod
+PROVISIONAL_M3_1,additional_cosmetic,3069,3069b.dat,4,Exact visible color required,Black,11,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,11477,11477.dat,3,Exact visible color required,Black,11,cockpit
+PROVISIONAL_M3_1,additional_cosmetic,3004,3004.dat,3,Exact visible color required,Black,11,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,3021,3021.dat,3,Exact visible color required,Bright Red,5,front-bumper-shoulders
-PROVISIONAL_M3_1,additional_cosmetic,3034,3034.dat,3,Exact visible color required,Black,11,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,11477,11477.dat,2,Exact visible color required,Bright Blue,7,rear-engine
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,2,Exact visible color required,Bright Blue,7,left-pod; right-pod
-PROVISIONAL_M3_1,additional_cosmetic,3001,3001.dat,2,Exact visible color required,White,1,left-pod; right-pod
+PROVISIONAL_M3_1,additional_cosmetic,3002,3002.dat,2,Exact visible color required,Bright Blue,7,left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,3008,3008.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
+PROVISIONAL_M3_1,additional_cosmetic,3010,3010.dat,2,Exact visible color required,White,1,left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,3020,3020.dat,2,Exact visible color required,White,1,left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,3020,3020.dat,2,Exact visible color required,Bright Blue,7,left-pod; right-pod
+PROVISIONAL_M3_1,additional_cosmetic,3020,3020.dat,2,Exact visible color required,Black,11,rear-engine
 PROVISIONAL_M3_1,additional_cosmetic,3022,3022.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
 PROVISIONAL_M3_1,additional_cosmetic,3023,3023.dat,2,Exact visible color required,Bright Blue,7,rear-engine
 PROVISIONAL_M3_1,additional_cosmetic,3031,3031.dat,2,Exact visible color required,Bright Red,5,left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,3032,3032.dat,2,Exact visible color required,White,1,front-bumper-shoulders
 PROVISIONAL_M3_1,additional_cosmetic,3034,3034.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
-PROVISIONAL_M3_1,additional_cosmetic,3070b,3070b.dat,2,Exact visible color required,Medium Stone Grey,86,cockpit
+PROVISIONAL_M3_1,additional_cosmetic,3070,3070b.dat,2,Exact visible color required,Medium Stone Grey,86,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,3710,3710.dat,2,Exact visible color required,Dark Stone Grey,85,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,3795,3795.dat,2,Exact visible color required,Bright Blue,7,left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,54200,54200.dat,2,Exact visible color required,Black,11,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,93273,93273.dat,2,Exact visible color required,Bright Red,5,front-bumper-shoulders
 PROVISIONAL_M3_1,additional_cosmetic,3021,3021.dat,1,Exact visible color required,Dark Stone Grey,85,cockpit
-PROVISIONAL_M3_1,additional_cosmetic,3035,3035.dat,1,Exact visible color required,Black,11,cockpit
-PROVISIONAL_M3_1,additional_cosmetic,32016,32016.dat,1,Exact visible color required,Black,11,exhaust-assemblies
-PROVISIONAL_M3_1,additional_cosmetic,32073,32073.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
+PROVISIONAL_M3_1,additional_cosmetic,3036,3036.dat,1,Exact visible color required,Black,11,cockpit
 PROVISIONAL_M3_1,additional_cosmetic,32192,32192.dat,1,Exact visible color required,Dark Stone Grey,85,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,3623,3623.dat,1,Exact visible color required,White,1,rear-engine
+PROVISIONAL_M3_1,additional_cosmetic,3705,3705.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,4265c,32123b.dat,1,Exact visible color required,Medium Stone Grey,86,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,4519,4519.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,63864,63864.dat,1,Exact visible color required,White,1,rear-engine

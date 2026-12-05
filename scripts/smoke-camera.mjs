@@ -196,6 +196,25 @@ for (const planner_limits of [{}, { speed_mps: 1.58, corner_accel_g: 0.60 }]) {
         + median + ' ms median within ±0.02 m/s per reversal.');
 }
 
+// Shifting the outer anchor creates a tight bend spread across sampled segments.
+const editedAnchors = course.anchors.map(([x, y], i) => [i === 2 ? x + 0.45 : x, y]);
+const editedCourse = { ...course, anchors: editedAnchors, path: sampleLoop(editedAnchors) };
+for (const planner_limits of [{}, { speed_mps: 1.58, corner_accel_g: 0.60 }]) {
+    const edited = run({ ...setup, course: editedCourse, skip_clearance: true, planner_limits },
+        start, 'observeProjected').result;
+    assert.equal(edited.status, 'completed');
+    assert.equal(edited.metrics.recoveries_completed, 1);
+    const entry = edited.commands.findIndex(frame => frame.recovery_active);
+    const reversal = edited.commands.findIndex(frame => frame.requested_pwm < 0);
+    assert(entry > 0 && reversal > entry);
+    assert(edited.commands[entry].actual_speed_mps > 0.2, 'The kart should enter recovery already moving');
+    assert(edited.commands.slice(entry, reversal).every(frame => frame.requested_pwm > 0),
+        'The rolling approach should keep drive until the first reversal request');
+    assert(edited.commands.slice(entry, reversal + 1).every(frame => frame.actual_speed_mps > 0),
+        'The kart must keep rolling until the first reversal request');
+}
+console.log('An edited smooth bend reached its first reversal without a stop at either pace.');
+
 const stretched = { ...course, path: course.path.map(([x, y]) => [x > 0 ? x * 3 : x, y]) };
 const lost = run({ ...setup, course: stretched, skip_clearance: true, seed: { at_ms: 0, pose: start } },
     null, 'observeProjected');

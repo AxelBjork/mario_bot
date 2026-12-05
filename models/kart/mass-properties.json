@@ -1,70 +1,70 @@
 {
   "method": "Explicit part-by-part LEGO/hardware mass priors and 26% ABS envelope fill, box inertias, and parallel-axis terms (identical methodology to Styling reference baseline).",
   "measured": false,
-  "explicit_parts": 2014,
-  "estimated_mass_kg": 1.3593,
+  "explicit_parts": 2058,
+  "estimated_mass_kg": 1.3653,
   "assembly_mass_kg": {
-    "drive-left": 0.168,
-    "drive-right": 0.168,
-    "technic-chassis": 0.029,
-    "hub-and-electronics": 0.0999,
-    "front-frame": 0.0389,
-    "front-steering": 0.1282,
+    "drive-left": 0.1679,
+    "drive-right": 0.1679,
+    "technic-chassis": 0.0291,
+    "hub-and-electronics": 0.1016,
+    "front-frame": 0.0451,
+    "front-steering": 0.1297,
     "steering-wheel-linkage": 0.0078,
     "front-bumper-shoulders": 0.0915,
     "front-hood": 0.0555,
-    "left-pod": 0.0484,
-    "right-pod": 0.0484,
-    "cockpit": 0.0417,
+    "left-pod": 0.0473,
+    "right-pod": 0.0473,
+    "cockpit": 0.0415,
     "rear-engine": 0.0532,
-    "exhaust-assemblies": 0.0511,
+    "exhaust-assemblies": 0.0505,
     "mario-body": 0.1763,
     "mario-head": 0.0914,
     "mario-cap": 0.062
   },
   "cg_x_down_y_forward_z_mm": [
-    0.3,
-    -34.89,
-    87.44
+    0.29,
+    -35.56,
+    88.26
   ],
-  "cg_height_mm": 70.17,
-  "cg_to_front_m": 0.1046,
-  "cg_to_rear_m": 0.1194,
-  "rear_fraction": 0.4668,
-  "left_fraction": 0.4984,
+  "cg_height_mm": 70.84,
+  "cg_to_front_m": 0.1037,
+  "cg_to_rear_m": 0.1203,
+  "rear_fraction": 0.4631,
+  "left_fraction": 0.4985,
   "axle_loads_n_front_rear": [
-    7.11,
-    6.224
+    7.191,
+    6.203
   ],
   "wheel_loads_n_fl_fr_rl_rr": [
-    3.544,
-    3.566,
-    3.103,
-    3.122
+    3.585,
+    3.606,
+    3.092,
+    3.111
   ],
   "yaw_pitch_roll_kg_m2": [
-    0.01614,
-    0.016163,
-    0.007355
+    0.016226,
+    0.016416,
+    0.007516
   ],
-  "estimated_lateral_tip_threshold_g": 1.387,
+  "estimated_lateral_tip_threshold_g": 1.373,
   "uncertainty": [
     {
       "assumptions": "all low",
-      "mass_kg": 0.8663,
+      "mass_kg": 0.8696,
       "cg_mm": [
-        0.38,
-        -30.3,
-        83.76
+        0.37,
+        -30.89,
+        84.48
       ]
     },
     {
       "assumptions": "all high",
-      "mass_kg": 1.9992,
+      "mass_kg": 2.0089,
       "cg_mm": [
-        0.26,
-        -37.81,
-        90.03
+        0.25,
+        -38.52,
+        90.92
       ]
     }
   ],
@@ -112,12 +112,12 @@
         -0.1216
       ],
       [
-        -0.0064,
-        -0.1224
+        -0.00687,
+        -0.124
       ],
       [
-        0.0064,
-        -0.1224
+        0.00687,
+        -0.124
       ],
       [
         0.22999,
@@ -180,12 +180,12 @@
         0.11902
       ],
       [
-        0.0064,
-        0.1224
+        0.00687,
+        0.124
       ],
       [
-        -0.0064,
-        0.1224
+        -0.00687,
+        0.124
       ],
       [
         -0.03163,
@@ -220,7 +220,7 @@
         0.04995
       ]
     ],
-    "width_m": 0.2448,
+    "width_m": 0.248,
     "length_m": 0.4044
   }
 }

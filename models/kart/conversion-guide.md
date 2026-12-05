@@ -87,6 +87,6 @@ count against those stock fasteners is reported honestly as `release_stock_faste
 | Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles) | 178 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
 | Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0) | 37 | `[[0, -120, 0], [0, -40, 0]]` | 0 | CLEAR |
 | Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl | 108 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
-| Service lift: `mario-and-seat-deck` | 849 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
+| Service lift: `mario-and-seat-deck` | 847 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
 | Service lift: `front-hood` | 108 | vertical lift (-Y) | 0 | CLEAR |
 | Service lift: `rear-engine-hatch` | 28 | vertical lift (-Y) | 0 | CLEAR |

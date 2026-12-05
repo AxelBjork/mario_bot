@@ -15,14 +15,15 @@ from ldraw.cad.geometry import I, Placement, X, Y, Z
 from ldraw.cad.inventory import PALETTE, catalog
 from ldraw.cad.kart_steps import (
     AFT,
-    CHAPTERS,
     FRONT_UP,
     ISO,
     MARIO_SECTIONS,
     TOP,
     UP,
     build_plan,
+    select,
 )
+from ldraw.cad.kart_procurement import export_provisional_procurement
 from ldraw.cad.pdf import ACCENT, AMBER, INK, LINE, PANEL, SECONDARY, WARM, Guide
 from ldraw.cad.render import Renderer
 from ldraw.cad.stock import build_stock_reference
@@ -52,7 +53,7 @@ NATURAL_COLOR_PARTS = {
     "44375b.dat",
     "2741.dat",
 }
-BLUE_PIN_PARTS = {"42924.dat", "3673.dat", "32002.dat"}
+BLUE_PIN_PARTS = {"42924.dat", "3673.dat", "32002.dat", "43093.dat"}
 
 PART_NAMES = {
     "10928": "8T reinforced spur gear",
@@ -64,6 +65,7 @@ PART_NAMES = {
     "22169": "88013 Powered Up L motor",
     "2741": "Original steering wheel",
     "3001": "2 × 4 brick",
+    "3002": "2 × 3 brick",
     "3004": "1 × 2 brick",
     "3005": "1 × 1 brick",
     "3008": "1 × 8 brick",
@@ -90,6 +92,7 @@ PART_NAMES = {
     "32123b": "Half bush",
     "32140": "2 × 4 L-shaped liftarm",
     "32192": "Angled connector #4 (135°)",
+    "32209": "5.5L axle with stop",
     "32278": "15L liftarm",
     "32316": "5L liftarm",
     "32523": "3L liftarm",
@@ -103,6 +106,7 @@ PART_NAMES = {
     "3701": "1 × 4 Technic brick",
     "3705": "4L axle",
     "3706": "6L axle",
+    "3707": "8L axle",
     "3710": "1 × 4 plate",
     "3713": "Full Technic bush",
     "3737": "10L axle",
@@ -117,10 +121,13 @@ PART_NAMES = {
     "42003": "Axle & pin cross block",
     "4274": "Half pin with stud",
     "42924": "3L friction pin",
+    "43093": "Axle pin w/ friction",
     "43857": "2L liftarm",
     "44294": "7L axle",
     "44771": "Original rear tyre",
+    "44861": "1 × 2 plate w/ vertical C-clip",
     "4519": "3L axle",
+    "48336": "1 × 2 plate w/ handle bar",
     "54200": "1 × 1 cheese slope",
     "56908": "Original front wheel rim",
     "60483": "2L liftarm (pin + keyed axle)",
@@ -129,7 +136,8 @@ PART_NAMES = {
     "63864": "1 × 3 smooth tile",
     "6536": "Axle & pin perpendicular sleeve",
     "6541": "1 × 1 Technic brick",
-    "89678": "Half pin with stud (3/4)",
+    "87083": "4L axle with stop",
+    "89678": "Half pin w/ friction & stud",
     "93273": "1 × 4 double curved slope",
     "e6523148_print": "Original yellow front hubcap",
     "e6523149_print": "Original yellow rear hubcap",
@@ -139,8 +147,11 @@ PART_NAMES = {
 
 BL_OVERRIDE = {
     "22169": "88013 / 22169",
+    "4032a": "4032",
     "42924": "6558 (3L pin)",
+    "43093": "43093 (axle pin)",
     "61332": "2780 (2L pin)",
+    "87083": "87083 (4L stop)",
     "32123b": "4265c",
     "e6523148_print": "35394pb01 (72037)",
     "e6523149_print": "44375bpb01 (72037)",
@@ -307,6 +318,22 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
 
     installed = [*previous, *new]
 
+    if operation.attach:
+        moving = select(
+            ((section, p) for section, pieces in kart.sections.items() for p in pieces),
+            operation.attach,
+        )
+        moving_names = {p.name for p in moving}
+        base = [p for p in previous if p.name not in moving_names]
+        delta = np.asarray(operation.spread)
+        lifted = [replace(p, p=p.p + delta) for p in moving]
+        center = np.mean([p.p for p in moving], axis=0)
+        return [
+            (painter.picture([*base, *lifted], moving, view=operation.view,
+                             annotate=painter.markers(arrows=[(center + delta, center)])), "Lower into place"),
+            (painter.picture(installed, moving, view=operation.view, annotate=painter.markers()), "In place"),
+        ]
+
     if special == "pinion-mesh":
         # Left panel: exploded horizontal insertion of 88013 + 7L shaft + 8T pinion
         moved = []
@@ -327,12 +354,48 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
         # Right panel: sectional close-up removing near (-X) spine & cheek so positive 8T-to-3743 mesh is crystal clear!
         sec_parts = [
             p for p in installed
-            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg")))
+            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg", "motor lower rail", "vertical strap", "strap ", "mount pin", "hard stop pin")))
         ]
         p_sec = painter.picture(sec_parts, new, view=(-0.94, -0.22, 0.35), annotate=painter.markers())
         return [
-            (p_exp, "Slide 88013 forward pins & push 7L shaft through 8T pinion from rear"),
-            (p_sec, "Sectional view · verify positive +1.77 mm 8T pinion-to-rack tooth mesh"),
+            (p_exp, "Slide the axle in from the rear"),
+            (p_sec, "Cutaway · gear teeth meet the rack"),
+        ]
+
+    if special in ("hub-bench", "motor-mount"):
+        body = next(p for p in new if p.part in ("t1116c01.dat", "22169.dat"))
+        pictures = []
+        for side, sign in (("Left", -1), ("Right", 1)):
+            side_parts = [p for p in new if p is not body and sign * p.p[0] > 0]
+            moved = [
+                replace(p, p=p.p + sign * (54 if "mount pin" in p.name or p.name.startswith("hub pin")
+                                           else 30) * X)
+                for p in side_parts
+            ]
+            arrows = [(start.p, end.p) for start, end in zip(moved, side_parts, strict=True)]
+            pictures.append((
+                painter.picture([*previous, body, *moved], [body, *side_parts],
+                                view=(sign, 0.48, -0.72), annotate=painter.markers(arrows=arrows)),
+                f"{side} side · use the lower holes",
+            ))
+        return pictures
+
+    if special in ("rack-guide", "button-plunger"):
+        def insertion_offset(part):
+            if "bot retainer" in part.name or part.name.endswith("drive collar"):
+                return 34.0
+            return -65.0 if "top retainer" in part.name or part.name.endswith("plunger cap") else -40.0
+
+        moved = [
+            replace(p, p=p.p + insertion_offset(p) * Y)
+            for p in new
+        ]
+        arrows = [(start.p, end.p) for start, end in zip(moved, new, strict=True)]
+        caption = "Fit the axle and both half bushes" if special == "button-plunger" else "Fit the axles and half bushes"
+        return [
+            (painter.picture([*previous, *moved], new, view=operation.view,
+                             annotate=painter.markers(arrows=arrows)), caption),
+            (painter.picture(installed, new, view=operation.view, annotate=painter.markers()), "In place"),
         ]
 
     if special == "pods-donor":
@@ -365,7 +428,7 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
             view = (sign * abs(operation.view[0]), *operation.view[1:])
             points = []
             arrows = []
-            title = f"{side.capitalize()} side · installed position"
+            title = f"{side.capitalize()} side"
             if special == "motor":
                 (motor,) = added
                 motor_outs = [
@@ -377,12 +440,17 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
                 points = [(point, "", MARK_BLUE)]
                 view = (sign, -0.12, 0.0)
                 title = f"{side.capitalize()} motor · use the circled outer socket (slower)"
-            elif special == "rear-stack" and any(p.part in ("3706.dat", "3737.dat") for p in added):
-                shifts = {"3706.dat": 60.0, "3737.dat": 85.0}
+            elif special == "rear-stack" and all(p.part == "32123b.dat" for p in added):
+                moved = [replace(p, p=p.p + sign * 36.0 * X) for p in added]
+                arrows = [(q.p, p.p) for q, p in zip(moved, added, strict=True)]
+                examples = [*_focused(operation, previous, side), *moved]
+                title = f"{side.capitalize()} gearbox · two half bushes"
+            elif special == "rear-stack":
+                shifts = {"3706.dat": 60.0, "3707.dat": 85.0, "3737.dat": 85.0}
                 moved = [replace(p, p=p.p + sign * shifts[p.part] * X) for p in added]
                 arrows = [(q.p, p.p) for q, p in zip(moved, added, strict=True)]
                 examples = [*_focused(operation, previous, side), *moved]
-                title = f"{side.capitalize()} gearbox · slide 6L input & 10L wheel axles inward"
+                title = f"{side.capitalize()} gearbox · slide both axles inward"
             elif special == "front-kingpin":
                 moved = []
                 for p in added:
@@ -419,7 +487,15 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
                     if "tyre" not in p.name and "spacer" not in p.name and "outer" not in p.name and "adapter" not in p.name
                 ]
                 examples = [*_focused(operation, previous, side), *moved]
-                title = f"{side.capitalize()} wheel · slide spindle, wheel & flush cap inward"
+                fitting_cap = any("hubcap" in p.name for p in added)
+                action = "add the cap" if fitting_cap else "slide on the wheel"
+                title = f"{side.capitalize()} wheel · {action}"
+            elif operation.spread:
+                dx, dy, dz = operation.spread
+                delta = np.array([sign * dx, dy, dz])
+                moved = [replace(p, p=p.p + delta) for p in added]
+                arrows = [(q.p, p.p) for q, p in zip(moved, added, strict=True)]
+                examples = [*_focused(operation, previous, side), *moved]
             result.append((
                 painter.picture(examples, added, view=view, annotate=painter.markers(points, arrows=arrows)),
                 title,
@@ -442,10 +518,10 @@ def detail_images(kart, painter: InstructionRenderer, chapter: str, operation, n
             [*previous, *moved], new, view=operation.view, up=up, annotate=painter.markers(arrows=arrows)
         )
         return [
-            (exploded, "Bring the new parts into place"),
-            (render, "Check the seated positions"),
+            (exploded, "Fit the highlighted parts"),
+            (render, "In place"),
         ]
-    return [(render, "Check the seated positions")]
+    return [(render, "Highlighted parts go here")]
 
 
 def part_cards_for_step(step, new: list[Placement], painter: InstructionRenderer):
@@ -633,7 +709,7 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             (1.0, -0.78, 1.0),
             None,
             "Pull all four original tyres, rims, and printed yellow hubcaps straight outward (±X) off the stock Technic spindles without removing tyres from rims. Keep front (narrow) and rear (wide) wheel pairs organized in your retained-parts tray.",
-            "Retained intact: 4 wheels, 4 tyres, 4 printed yellow hubcaps (12 pcs) — mounted onto flush RC hubcap adapters in Steps 62–63.",
+            "Retained intact: 4 wheels, 4 tyres, 4 printed yellow hubcaps (12 pcs) — mounted onto flush RC hubcap adapters in the wheels chapter.",
             "FCL status: direct_clear (0 obstructions once withdrawn past spindle length).",
         ),
         (
@@ -645,7 +721,7 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             (0.95, -0.72, -1.05),
             None,
             "FIRST release the three rear engine manifold clip/socket retainers (#913/#914/#915, highlighted red-orange) at the base of the exhaust pipes, then withdraw both unsplit exhaust barrels aft-and-outward cleanly.",
-            "Retained intact: Left & right twin exhaust barrels with yellow rings (29 pcs) — reinstalled intact onto the RC rear engine block in Step 54.",
+            "Retained intact: Left & right twin exhaust barrels with yellow rings (29 pcs) — reinstalled intact onto the RC rear engine block in the exhaust step.",
             "FCL status: clear_after_fastener_release (6 raw crossings drop to 0 after releasing #913/#914/#915).",
         ),
         (
@@ -657,8 +733,8 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             (-0.95, -0.75, 1.0),
             (0.0, -58.0, 0.0),
             "1. FIRST withdraw the upper steering column shaft pin (#1294) and unclip the five underside hood brackets (#1387/#1393/#1394/#1405/#1525, highlighted red-orange), then lift the complete red front hood with its M emblem straight upward (-Y).\n"
-            "2. With the hood removed, release the lower dashboard coupler (#827) and pull the stock steering column aft-up. Keep the black 2741 steering wheel for Step 37; sort the stock column shafts into the donor tray.",
-            "Retained intact shell: 126-pc red front hood (adapted on bench in Step 61) + 2741 steering wheel. Dismantled: stock column shafts.",
+            "2. With the hood removed, release the lower dashboard coupler (#827) and pull the stock steering column aft-up. Keep the black 2741 steering wheel for the steering wheel step; sort the stock column shafts into the donor tray.",
+            "Retained intact shell: 126-pc red front hood (adapted on the bench in the hood step) + 2741 steering wheel. Dismantled: stock column shafts.",
             "FCL status: clear_after_fastener_release (0 crossings once #1294, underside brackets, and #827 are released first).",
         ),
         (
@@ -670,7 +746,7 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             (1.0, -0.82, 0.95),
             None,
             "FIRST release the two horizontal chassis retaining pins on each side (#268/#270 left, #246/#247 right, highlighted red-orange), then slide both 110-piece red-white-blue side pods straight outward (±X) without breaking apart their curved exterior shells.",
-            "Retained intact shells: Left & right side pods (2 × 110 pcs) — only conflicting internal pins are removed on the bench in Step 49 (keep white 1×6 tie plate #264/#240!).",
+            "Retained intact shells: Left & right side pods (2 × 110 pcs) — only conflicting internal pins are removed on the bench in the pod step (keep white 1×6 tie plate #264/#240!).",
             "FCL status: clear_after_fastener_release (2 raw crossings per side drop to 0 once #268/#270 and #246/#247 are released).",
         ),
         (
@@ -682,7 +758,7 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             (0.95, -0.74, 1.05),
             (0.0, 0.0, 62.0),
             "FIRST release the three central stock front-frame retaining pins/bricks (#114, #140, #160, highlighted red-orange) linking the bumper nose to the stock front axle bulkhead, then pull the entire unsplit blue lower bumper and white front shoulders straight forward (+Z).",
-            "Retained intact unsplit shell: 207-pc blue lower bumper & white shoulders (internal front-axle remnants removed on bench in Step 57; #115/#365 lock bricks retained!).",
+            "Retained intact unsplit shell: 207-pc blue lower bumper & white shoulders (internal front-axle remnants removed on the bench in the bumper step; #115/#365 lock bricks retained!).",
             "FCL status: clear_after_fastener_release (8 raw crossings drop to 0 once #114/#140/#160 are released first).",
         ),
         (
@@ -696,7 +772,7 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             "1. FIRST unclip the left & right rear engine hinge retainers (#923/#932, highlighted red-orange) and lift the full 106-piece rear engine housing straight upward intact.\n"
             "2. Lift the 40-piece black curved seat backrest and side bolsters vertically off the exposed core (direct_clear).\n"
             "3. Disassemble the remaining exposed stock chassis core (bottom panel: structural backbone, stock unpowered front/rear axles, and manual steering linkage) completely and sort reusable Technic pins, beams, bricks, and plates into your workbench trays.",
-            "Retained intact: 106-pc engine housing (Step 53) & 40-pc seat backrest (Step 48). Dismantled for donor parts: stripped stock core (~300 pcs).",
+            "Retained intact: 106-pc engine housing & 40-pc seat backrest. Dismantled for donor parts: stripped stock core (~300 pcs).",
             "FCL status: engine clear_after_fastener_release (#923/#932); seat direct_clear (0 hits). Core is now fully exposed for donor harvesting.",
         ),
     ]
@@ -774,18 +850,11 @@ def _write_state_zero_disassembly_chapter(guide: KartGuide, painter: Instruction
             remaining.pop(s, None)
 
 
-def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, out_dir: Path):
+def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, procurement):
     total_pcs = len(kart.flat(0.0, include_mario=True, include_body=True))
-    # Pull live procurement totals if available in out_dir or compute cleanly
-    proc_path = out_dir / "provisional-procurement-summary.json"
-    if proc_path.is_file():
-        ps = json.loads(proc_path.read_text(encoding="utf-8"))
-        add_tot = ps["additional_lego_total_pieces"]
-        add_mech = ps["additional_mechanical_pieces"]
-        add_cos = ps["additional_cosmetic_pieces"]
-        donor_used = ps["donor_72037_total_used"]
-    else:
-        add_tot, add_mech, add_cos, donor_used = 445, 265, 180, 1564
+    add_tot = procurement["additional_lego_total_pieces"]
+    add_mech = procurement["additional_mechanical_pieces"]
+    add_cos = procurement["additional_cosmetic_pieces"]
 
     # Page 1: Cover & Clickable Table of Contents
     p = guide.page("Cover and contents")
@@ -800,23 +869,21 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
     y = guide.box(
         p,
         350,
-        f"PROVISIONAL WORKBENCH GUIDE (build_ready = false). All {len(plan)} build steps + 7 State-Zero disassembly "
-        "stages are CAD-verified at 0 interferences across all tiers, 0 Category D connectivity defects, 7/7 verified "
-        "body-to-chassis interfaces, and >= 8.0 mm calibration tyre clearance. Build & test steering-fixture-assembly.pdf FIRST!",
+        "Prototype guide based on the digital model. Physical assembly is still unverified. "
+        "Build and test the standalone steering fixture first.",
         warning=True,
     )
     y = guide.paragraph(
         p,
         guide.margin,
         y + 14,
-        "Color guide: In Chapter 0 (Disassembly), RED-ORANGE marks exact stock pins/clips/brackets to release FIRST before "
-        "pulling intact shells. In Chapters 1–10 (Assembly), TEAL and COBALT BLUE highlight newly added pieces against cool-grey "
-        "context (motors, donor wheels, and intact 72037 exterior shells keep natural LEGO colors).",
+        "Remove the orange parts first in the disassembly chapter. In the build steps, "
+        "teal and blue show where new pieces go. Use the part cards for their actual colors and quantities.",
         guide.inner,
         9.4,
         13.5,
     )
-    # Build clickable 2-column TOC (Page 0=Cover, 1=Prep, 2..8=Chapter 0 D1-D7, 9..=Build Steps 01..63)
+    # Cover, prep, seven disassembly pages, then the numbered build steps.
     counts = Counter(ch for ch, _, _, _ in plan)
     first_step = 1
     disasm_pages = 7
@@ -852,11 +919,9 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
         p2,
         guide.margin,
         106,
-        f"Recommended workflow: Build and bench-test the standalone 172-piece steering fixture first using "
-        f"steering-fixture/steering-fixture-assembly.pdf before committing to full disassembly. For the full conversion, "
-        f"sort the {add_tot} additional LEGO pieces using provisional-bom-mechanical.csv ({add_mech} hidden pieces — flexible color), "
-        f"provisional-bom-cosmetic.csv ({add_cos} visible pieces — exact color), and provisional-electronics.csv "
-        f"(1× BuWizz 3.0 Pro, 2× BuWizz drive motors, 1× LEGO 88013 L motor). {donor_used:,} of 1,972 stock 72037 pieces are reused.",
+        "Start with steering-fixture/steering-fixture-assembly.pdf. For the kart, sort "
+        f"{add_tot} extra LEGO pieces using the BOM CSVs ({add_mech} mechanical and {add_cos} cosmetic). "
+        "Have one BuWizz 3.0 Pro, two BuWizz drive motors, and one LEGO 88013 motor ready.",
         guide.inner,
         9.8,
         14.4,
@@ -876,9 +941,8 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
         p2,
         guide.margin,
         472,
-        "Orientation convention: Left and right always refer to the seated driver's view. The white FRONT arrow badge in the top-left corner "
-        "of every drawing points toward the nose of the kart even when viewing from underneath or behind. Where a step shows Left and Right "
-        "panels, build both mirrored sides; part quantities on the cards are always the combined total needed for that step.",
+        "Left and right are from the driver's seat. Follow the FRONT arrow to orient the drawing. "
+        "When a page shows both sides, the part cards count both sides together.",
         guide.inner,
         10.0,
         14.8,
@@ -887,9 +951,8 @@ def _write_opening(guide: KartGuide, painter: InstructionRenderer, kart, plan, o
         p2,
         guide.margin,
         y2 + 12,
-        "If starting from an assembled LEGO 72037, follow Chapter 0 (Stages D1–D7, next 7 pages) to detach intact exterior shells "
-        "without breaking them down. If building from an unopened box instead, skip Chapter 0 and build each retained exterior shell "
-        "from the official LEGO 72037 instructions linked below:",
+        "If the original kart is already built, follow Chapter 0 to lift off the stock modules. "
+        "If starting from a new box, build the stock modules using the official LEGO guide.",
         guide.inner,
         10.0,
         14.8,
@@ -918,9 +981,7 @@ def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
         p,
         guide.margin,
         344,
-        "Seat the intact 795-piece Mario figure (built via official LEGO 72037 steps 419–700) squarely onto the black 4 × 8 quick-lift "
-        "seat bucket you assembled in Steps 47–48 so his base plate locks onto all four corner stud zones and his back rests flush against "
-        "the curved black backrest.",
+        "Press the intact Mario onto the removable seat. His back should touch the curved backrest.",
         guide.inner,
         10.4,
         15.5,
@@ -929,10 +990,8 @@ def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
         p,
         guide.margin,
         y + 10,
-        "To drop the unified Mario + seat bucket into the cockpit without snagging the decorative steering wheel or rear exhausts, hold the "
-        "seat bucket tilted slightly forward (~15°), lower Mario's boots beneath the steering wheel rim into the footwell, level the seat pan, "
-        "and press firmly straight down onto the four chassis seat pedestals (y = −42 LDU). Reverse this smooth lift-and-tilt motion to remove "
-        "the bucket in one piece for USB-C charging.",
+        "Tip Mario and the seat forward slightly. Guide his boots under the steering wheel, "
+        "level the seat, and press it onto the four mounting studs.",
         guide.inner,
         10.4,
         15.5,
@@ -941,8 +1000,7 @@ def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
     guide.box(
         p,
         y + 34,
-        "Check Mario's boots against the dashboard and pedals, verify his hands clear the decorative steering wheel, and sweep both front "
-        "wheels by hand across the full ±25° operating range (and ±29.1° stops) before powering on.",
+        "Check that Mario clears the dashboard and steering wheel. Turn the front wheels by hand before powering on.",
         warning=True,
     )
 
@@ -964,14 +1022,13 @@ def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
     y2 = 368
     for title, body in (
         ("1. Service access check",
-         "With Mario seated, press the external yellow left-side thumb pad at the cockpit coaming pocket to toggle BuWizz power. "
-         "Lift the unified Mario seat bucket as one module to plug in USB-C charging; lift the red front hood vertically to inspect the 88013."),
-        ("2. Raised-wheel mechanical & electrical bench check",
-         "Raise both rear wheels off the bench. Confirm independent left/right drive direction, smooth 3:1 gearbox mesh without rattle, "
-         "and steering calibration starting conservatively at ±15° equivalent before stepping out to ±25.0° (±92.2° motor, red stops at ±103.1°)."),
-        ("3. Low-speed floor commissioning",
-         "Confirm flush yellow hubcap retention, quick-lift seat pan grip under gentle starts and braking, cable clearance under steering load, "
-         "and minimum ground clearance (>= 10.4 mm overall, 11.9 mm body/chassis). Record measured hardware results before marking build_ready = true."),
+         "Press the yellow power button with Mario seated. Lift the seat for USB-C charging and lift the hood to reach the steering motor."),
+        ("2. Check the kart with the wheels raised",
+         "Check both drive directions. The gears should turn freely and the cables should stay clear. "
+         "Use the commissioning checklist to set the steering limits."),
+        ("3. Check the kart at low speed",
+         "Follow commissioning-checklist.md for the floor trial. Check the wheels, seat, and cables "
+         "after gentle starts and stops. Record the results before driving faster."),
     ):
         guide.text(p2, guide.margin, y2, title, 10.6, INK, True)
         y2 = guide.paragraph(p2, guide.margin, y2 + 15, body, guide.inner, 9.8, 14.5) + 10
@@ -984,7 +1041,7 @@ def _write_closing(guide: KartGuide, painter: InstructionRenderer, kart):
 
 
 def build_assembly_pdf(kart, out_dir: Path, *, wiring: dict | None = None) -> dict:
-    """Render all 63 incremental steps + opening/closing pages into an A4 PDF and step-index JSON."""
+    """Render the disassembly, build steps, and final checks into a PDF and step index."""
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = build_plan(kart)
     if wiring is None:
@@ -993,9 +1050,11 @@ def build_assembly_pdf(kart, out_dir: Path, *, wiring: dict | None = None) -> di
     manifest = []
     rolling = []
     with TemporaryDirectory(prefix="72037-kart-pdf-") as tmp:
-        painter = InstructionRenderer(kart.lib, Path(tmp))
+        scratch = Path(tmp)
+        procurement = export_provisional_procurement(kart, scratch / "procurement")
+        painter = InstructionRenderer(kart.lib, scratch)
         guide = KartGuide(painter)
-        _write_opening(guide, painter, kart, plan, out_dir)
+        _write_opening(guide, painter, kart, plan, procurement)
 
         for idx, (chapter, op_item, new, previous) in enumerate(plan, 1):
             page = guide.page(f"{idx:02d} {op_item.title}")
@@ -1005,7 +1064,12 @@ def build_assembly_pdf(kart, out_dir: Path, *, wiring: dict | None = None) -> di
             card_rows = (len(cards) + (1 if len(cards) <= 2 else 2)) // (2 if len(cards) <= 2 else 3) if cards else 0
             # Adapt diagram height cleanly so every page stays generously spaced and never overflows y=798
             single_h = 285 if card_rows >= 3 or op_item.note else 320
-            dual_h = 158 if (card_rows >= 3 or (card_rows >= 2 and op_item.note)) else 178
+            if op_item.donor_module:
+                dual_h = 158 if card_rows >= 3 else 178
+            elif card_rows >= 3 or op_item.note:
+                dual_h = 210
+            else:
+                dual_h = 250 if card_rows <= 1 else 235
             y = guide.diagrams(page, images, 98, single_h=single_h, dual_h=dual_h) + 16
             y = guide.paragraph(page, guide.margin, y, op_item.instruction, guide.inner, 10.2, 14.8)
             if op_item.note:

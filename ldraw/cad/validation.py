@@ -114,12 +114,13 @@ def _shaft_coaxiality_and_engagement(kart):
         v = pt - line_p
         return float(np.linalg.norm(v - np.dot(v, line_dir) * line_dir))
 
-    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 -> 44294 shaft -> 10928 8T pinion -> collars & 6541 bearings
+    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 -> 44294 shaft -> 10928 8T pinion -> collars, stop arm & 6541 bearings
     for name, local_offset in (
         ("88013 centerline steering motor", np.zeros(3)),
         ("steering primary shaft", np.zeros(3)),
         ("steering 8T reinforced pinion", np.zeros(3)),
-        ("steering shaft front collar", np.zeros(3)),
+        ("steering shaft front spacer", np.zeros(3)),
+        ("steering shaft hard stop arm", np.zeros(3)),
         ("steering shaft rear collar", np.zeros(3)),
         ("pinion front bearing brick", np.array([0.0, 10.0, 0.0])),
         ("pinion rear bearing brick", np.array([0.0, 10.0, 0.0])),
@@ -129,24 +130,26 @@ def _shaft_coaxiality_and_engagement(kart):
         err = _dist_to_line(bore_pt, np.array([0.0, -60.0, 440.0]), Z)
         checks.append({"axis": "steering_primary_Z", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
-    # 2. Simplified short decorative 45-deg dashboard steering column (independent of powered steering per M3 Sec 3)
+    # 2. Simplified short decorative 45-deg dashboard steering column (independent of powered steering)
     for name in (
         "column dashboard angle mount",
-        "steering column short axle 5M",
+        "steering column short axle 4M",
         "steering column dash collar",
         "original 2741 steering wheel",
     ):
         err = _dist_to_line(flat0[name].p, kart.kin.column_base, kart.kin.col_dir)
         checks.append({"axis": "decorative_steering_column_45deg", "part": name, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
-    # 3. 88013 genuine side mounting pinhole registration (x=+-30, y=-60, z=490 & 630)
+    # 3. 88013 GENUINE lower X-axis side mounting pinholes (local (+-20, +20, 0/140) -> world Y=-40, Z=490 & 630!)
     motor = flat0["88013 centerline steering motor"]
     for side in (-1, 1):
-        for z_pin in (490.0, 630.0):
+        for z_pin, x_center in ((490.0, 40.0), (630.0, 30.0)):
             pname = f"88013 mount pin {side}/{int(z_pin)}"
-            target = motor.p + motor.r @ np.array([side * 30.0, 0.0, z_pin - 490.0])
-            err = float(np.linalg.norm(flat0[pname].p - target))
-            checks.append({"axis": "88013_mount_pinhole", "part": pname, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
+            # Check coaxial alignment with genuine 22169 lower side X-axis bore line at local Y=+20, Z=(z_pin-490)
+            bore_origin = motor.p + motor.r @ np.array([side * 20.0, 20.0, z_pin - 490.0])
+            bore_axis = motor.r @ X
+            err = _dist_to_line(flat0[pname].p, bore_origin, bore_axis)
+            checks.append({"axis": "88013_real_lower_X_pinhole", "part": pname, "radial_error_mm": round(err * 0.4, 4), "pass": err < 0.05})
 
     return {
         "total_checks": len(checks),

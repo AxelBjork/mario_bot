@@ -61,7 +61,7 @@
       },
       {
         "group": "steering_column",
-        "shaft": "steering column short axle 5M",
+        "shaft": "steering column short axle 4M",
         "support": "column dashboard angle mount",
         "support_bore_count": 3,
         "bore_axis_angle_error_deg": 0.0,
@@ -74,7 +74,7 @@
       },
       {
         "group": "steering_column",
-        "shaft": "steering column short axle 5M",
+        "shaft": "steering column short axle 4M",
         "support": "original 2741 steering wheel",
         "support_bore_count": 1,
         "bore_axis_angle_error_deg": 0.0,

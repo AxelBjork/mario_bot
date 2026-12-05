@@ -266,18 +266,20 @@ def validate_conversion_dependencies(kart) -> dict:
     flat0 = kart.flat(0.0, include_mario=True, include_body=True)
     kart_objs = {p.name: (p, *_mesh_obj(lib, p)) for p in flat0}
 
-    seat_pivot = np.array([0.0, -50.0, 180.0])
+    seat_pivot = np.array([0.0, -58.0, 180.0])
     service_trajectories = {
         "mario-and-seat-deck": (
             "unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts)",
             [
-                (0.0, -10.0, 0.0, 0.0),
-                (0.0, -10.0, -45.0, 0.0),
-                (0.0, -34.0, -58.0, -8.0),
-                (0.0, -68.0, -72.0, -15.0),
-                (0.0, -124.0, -88.0, -18.0),
-                (0.0, -150.0, -125.0, -12.0),
-                (0.0, -205.0, -150.0, 0.0),
+                (0.0, -6.0, -8.0, 0.0),
+                (0.0, -10.0, -24.0, 0.0),
+                (0.0, -16.0, -45.0, -2.0),
+                (0.0, -35.0, -65.0, -6.0),
+                (0.0, -65.0, -78.0, -16.0),
+                (0.0, -95.0, -80.0, -22.0),
+                (0.0, -135.0, -92.0, -16.0),
+                (0.0, -175.0, -115.0, -10.0),
+                (0.0, -215.0, -140.0, 0.0),
             ],
             seat_pivot,
         ),

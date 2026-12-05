@@ -10,6 +10,9 @@ OPTIONAL_SPARES_M3_1,3673,3673.dat,4,Flexible,Medium Stone Grey,Frictionless ste
 OPTIONAL_SPARES_M3_1,32002,32002.dat,4,Flexible,Medium Stone Grey,3/4 frictionless rack pivot & hard-stop pin spares
 OPTIONAL_SPARES_M3_1,4265c,32123b.dat,6,Flexible,Medium Stone Grey,Half-bush thrust collar spares
 OPTIONAL_SPARES_M3_1,3713,3713.dat,4,Flexible,Medium Stone Grey,Full-bush spacer spares
-OPTIONAL_SPARES_M3_1,44294,44294.dat,2,Flexible,Black,7L steering shaft / kingpin axle spares
-OPTIONAL_SPARES_M3_1,3706,3706.dat,2,Flexible,Black,6L front spindle / drive input axle spares
-OPTIONAL_SPARES_M3_1,3737,3737.dat,2,Flexible,Black,10L rear wheel drive axle spares
+OPTIONAL_SPARES_M3_1,44294,44294.dat,2,Flexible,Black,7L steering shaft axle spares
+OPTIONAL_SPARES_M3_1,3706,3706.dat,2,Flexible,Black,6L kingpin / drive input axle spares
+OPTIONAL_SPARES_M3_1,32209,32209.dat,2,Flexible,Dark Stone Grey,5.5L axle-with-stop front wheel spindle spares
+OPTIONAL_SPARES_M3_1,3707,3707.dat,2,Flexible,Black,8L rear wheel drive axle spares
+OPTIONAL_SPARES_M3_1,87083,87083.dat,2,Flexible,Dark Stone Grey,4L axle-with-stop rack guide spares
+OPTIONAL_SPARES_M3_1,43093,43093.dat,2,Flexible,Bright Blue,Axle-pin with friction outrigger spares

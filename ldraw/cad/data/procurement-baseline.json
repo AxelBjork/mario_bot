@@ -345,7 +345,7 @@
       "qty": 6
     },
     {
-      "bricklink_id": "3069b",
+      "bricklink_id": "3069",
       "ldraw_part": "3069b.dat",
       "color_name": "Black",
       "bricklink_color_id": "11",
@@ -464,7 +464,7 @@
       "qty": 2
     },
     {
-      "bricklink_id": "3070b",
+      "bricklink_id": "3070",
       "ldraw_part": "3070b.dat",
       "color_name": "Medium Stone Grey",
       "bricklink_color_id": "86",
@@ -506,7 +506,7 @@
       "qty": 1
     },
     {
-      "bricklink_id": "3069b",
+      "bricklink_id": "3069",
       "ldraw_part": "3069b.dat",
       "color_name": "White",
       "bricklink_color_id": "1",

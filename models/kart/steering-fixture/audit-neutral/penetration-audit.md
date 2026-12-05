@@ -1,21 +1,21 @@
-# LEGO 72037 Integrated Kart — Full 172 × 172 BVH Penetration & Containment Audit
+# LEGO 72037 Integrated Kart — Full 196 × 196 BVH Penetration & Containment Audit
 
 *(Read-only geometric audit; no model files were modified. Grazing contacts `<= 0.4 mm` are NOT auto-accepted.)*
 
 ## Executive Summary
 
-- **Placements audited**: **172** (**14,706** unordered pairs; 0 pairs skipped)
-- **3D R-tree broad-phase candidates**: `226` AABB-overlapping pairs (`> 0.10 mm` on all 3 axes)
-- **Raw geometric intersections**: `167` (`167` core straddles + `0` containment hits)
-- **LDCad shadow library**: `9b1131f` (`https://github.com/RolandMelkert/LDCadShadowLibrary.git`, `31/39` direct files + `8` manual metadata)
-- **Runtime**: `1.34 s`
+- **Placements audited**: **196** (**19,110** unordered pairs; 0 pairs skipped)
+- **3D R-tree broad-phase candidates**: `228` AABB-overlapping pairs (`> 0.10 mm` on all 3 axes)
+- **Raw geometric intersections**: `179` (`179` core straddles + `0` containment hits)
+- **LDCad shadow library**: `9b1131f` (`https://github.com/RolandMelkert/LDCadShadowLibrary.git`, `36/45` direct files + `10` manual metadata)
+- **Runtime**: `3.02 s`
 
 ### Strict Contact Taxonomy
 
 | Taxonomy Bucket | Pair Count |
 |---|---:|
-| Raw geometric intersections (straddle + containment) | 167 |
-| Confirmed intentional mating contacts (strict orientation + radial + engagement) | 167 |
+| Raw geometric intersections (straddle + containment) | 179 |
+| Confirmed intentional mating contacts (strict orientation + radial + engagement) | 179 |
 | Stock-relative contacts awaiting independent stock-reference audit | 0 |
 | **Confirmed physical interferences (all tiers incl. grazing `<= 0.4 mm`)** | **0** (severe `>1.5 mm`: **0**, moderate `0.4–1.5 mm`: **0**, grazing `<=0.4 mm`: **0**) |
 

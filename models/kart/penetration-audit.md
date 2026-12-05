@@ -1,22 +1,22 @@
-# LEGO 72037 Integrated Kart — Full 2,014 × 2,014 BVH Penetration & Containment Audit
+# LEGO 72037 Integrated Kart — Full 2,058 × 2,058 BVH Penetration & Containment Audit
 
 *(Read-only geometric audit; no model files were modified. Grazing contacts `<= 0.4 mm` are NOT auto-accepted.)*
 
 ## Executive Summary
 
-- **Placements audited**: **2,014** (**2,027,091** unordered pairs; 0 pairs skipped)
-- **3D R-tree broad-phase candidates**: `5,126` AABB-overlapping pairs (`> 0.10 mm` on all 3 axes)
-- **Raw geometric intersections**: `1,972` (`1,972` core straddles + `0` containment hits)
-- **LDCad shadow library**: `9b1131f` (`https://github.com/RolandMelkert/LDCadShadowLibrary.git`, `156/242` direct files + `22` manual metadata)
-- **Runtime**: `6.57 s`
+- **Placements audited**: **2,058** (**2,116,653** unordered pairs; 0 pairs skipped)
+- **3D R-tree broad-phase candidates**: `5,149` AABB-overlapping pairs (`> 0.10 mm` on all 3 axes)
+- **Raw geometric intersections**: `2,011` (`2,011` core straddles + `0` containment hits)
+- **LDCad shadow library**: `9b1131f` (`https://github.com/RolandMelkert/LDCadShadowLibrary.git`, `157/242` direct files + `25` manual metadata)
+- **Runtime**: `14.01 s`
 
 ### Strict Contact Taxonomy
 
 | Taxonomy Bucket | Pair Count |
 |---|---:|
-| Raw geometric intersections (straddle + containment) | 1,972 |
-| Confirmed intentional mating contacts (strict orientation + radial + engagement) | 531 |
-| Stock-relative contacts awaiting independent stock-reference audit | 1,441 |
+| Raw geometric intersections (straddle + containment) | 2,011 |
+| Confirmed intentional mating contacts (strict orientation + radial + engagement) | 560 |
+| Stock-relative contacts awaiting independent stock-reference audit | 1,451 |
 | **Confirmed physical interferences (all tiers incl. grazing `<= 0.4 mm`)** | **0** (severe `>1.5 mm`: **0**, moderate `0.4–1.5 mm`: **0**, grazing `<=0.4 mm`: **0**) |
 
 ### Classifier Limitations
@@ -47,7 +47,7 @@
 | Penetration (mm) | Check | Section A | Part A (`LDraw`) | Section B | Part B (`LDraw`) | AABB Overlap (mm) |
 |---:|---|---|---|---|---|---|
 
-## Unmodified Stock-Relative Contacts (Top 15 of `1441` — audited in `stock-reference-audit.md`)
+## Unmodified Stock-Relative Contacts (Top 15 of `1451` — audited in `stock-reference-audit.md`)
 
 | Penetration (mm) | Section | Part A (`LDraw`) | Part B (`LDraw`) |
 |---:|---|---|---|

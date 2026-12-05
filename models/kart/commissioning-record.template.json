@@ -23,14 +23,14 @@
       92.22
     ],
     "motor_hard_stop_deg": [
-      -103.13,
-      103.13
+      -97.4,
+      97.4
     ],
-    "hard_stop_equivalent_deg": 29.13,
+    "hard_stop_equivalent_deg": 26.83,
     "pinion_to_rack_overlap_mm": 1.772,
-    "overall_ground_clearance_mm": 10.447,
-    "body_chassis_ground_clearance_mm": 11.919,
-    "calibration_swept_min_clearance_mm": 8.05
+    "overall_ground_clearance_mm": 10.448,
+    "body_chassis_ground_clearance_mm": 11.753,
+    "calibration_swept_min_clearance_mm": 9.23
   },
   "gate_1_standalone_steering_fixture": {
     "status": "OPEN",

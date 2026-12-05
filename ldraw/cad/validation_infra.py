@@ -61,15 +61,34 @@ MANUAL_CONNECTION_METADATA: dict[str, list[ManualFeature]] = {
         ManualFeature("cyl_female", (-30.0, 52.0, 80.0), (1.0, 0.0, 0.0), 10.0, "round", "BuWizz lower-left front pinhole"),
         ManualFeature("cyl_female", (30.0, 52.0, 80.0), (1.0, 0.0, 0.0), 10.0, "round", "BuWizz lower-right front pinhole"),
     ],
-    # LEGO Powered Up Technic Large Motor 88013 (22169.dat): rotary axle output + genuine side/front pinholes
+    # LEGO Powered Up Technic Large Motor 88013 (22169.dat): rotary axle output + genuine verified side/front/rear pinholes
+    # Verified directly from LDraw 22169.dat connhole/connhol3/47157 primitives:
+    # X-axis side mounting pinholes lie at local Y = +-20 (Z = 0 & 140), NOT local Y = 0 (which has Z-axis holes only!).
     "22169.dat": [
         ManualFeature("axle_female", (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 10.0, "keyed", "88013 front rotary axle hub (47157.dat)"),
-        ManualFeature("cyl_female", (-20.0, 0.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-front side pinhole"),
-        ManualFeature("cyl_female", (20.0, 0.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-front side pinhole"),
-        ManualFeature("cyl_female", (-20.0, 0.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-rear side pinhole"),
-        ManualFeature("cyl_female", (20.0, 0.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-rear side pinhole"),
-        ManualFeature("cyl_female", (0.0, -20.0, 0.0), (0.0, 1.0, 0.0), 10.0, "round", "88013 top-front pinhole"),
-        ManualFeature("cyl_female", (0.0, 20.0, 0.0), (0.0, 1.0, 0.0), 10.0, "round", "88013 bottom-front pinhole"),
+        ManualFeature("cyl_female", (-20.0, -20.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-top-front X pinhole"),
+        ManualFeature("cyl_female", (20.0, -20.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-top-front X pinhole"),
+        ManualFeature("cyl_female", (-20.0, 20.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-bottom-front X pinhole"),
+        ManualFeature("cyl_female", (20.0, 20.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-bottom-front X pinhole"),
+        ManualFeature("cyl_female", (-20.0, -20.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-top-rear X pinhole"),
+        ManualFeature("cyl_female", (20.0, -20.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-top-rear X pinhole"),
+        ManualFeature("cyl_female", (-20.0, 20.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 left-bottom-rear X pinhole"),
+        ManualFeature("cyl_female", (20.0, 20.0, 140.0), (1.0, 0.0, 0.0), 10.0, "round", "88013 right-bottom-rear X pinhole"),
+        ManualFeature("cyl_female", (-20.0, 0.0, 0.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 left-front Z pinhole"),
+        ManualFeature("cyl_female", (20.0, 0.0, 0.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 right-front Z pinhole"),
+        ManualFeature("cyl_female", (0.0, -20.0, 0.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 top-front Z pinhole"),
+        ManualFeature("cyl_female", (0.0, 20.0, 0.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 bottom-front Z pinhole"),
+        ManualFeature("cyl_female", (-20.0, 0.0, 140.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 left-rear Z pinhole"),
+        ManualFeature("cyl_female", (20.0, 0.0, 140.0), (0.0, 0.0, 1.0), 10.0, "round", "88013 right-rear Z pinhole"),
+    ],
+    # Technic Axle Pin with Friction (43093.dat): round friction pin in X[-20,0], keyed cross-axle in X[0,+19.5]
+    "43093.dat": [
+        ManualFeature("cyl_male", (-10.0, 0.0, 0.0), (1.0, 0.0, 0.0), 10.0, "round", "43093 round friction pin half (X[-20,0])"),
+        ManualFeature("axle_male", (10.0, 0.0, 0.0), (1.0, 0.0, 0.0), 9.75, "keyed", "43093 keyed cross-axle half (X[0,+19.5])"),
+    ],
+    # Technic Steering Wheel Small (2741.dat): keyed cross-axle hub spans local Y[-8,+8] ONLY; Y[-15,-8] is narrow bar hole!
+    "2741.dat": [
+        ManualFeature("axle_female", (0.0, 0.0, 0.0), (0.0, 1.0, 0.0), 8.0, "keyed", "2741 rear keyed axle hub (local Y[-8,+8])"),
     ],
     # Reinforced 8T spur gear (10928.dat)
     "10928.dat": [
@@ -162,6 +181,10 @@ MANUAL_CONNECTION_METADATA: dict[str, list[ManualFeature]] = {
     ],
     "48336.dat": [
         ManualFeature("cyl_male", (0.0, 2.0, -20.0), (1.0, 0.0, 0.0), 18.0, "round", "48336 horizontal 3.18 mm handle bar"),
+    ],
+    # Stock seat-pan vertical open C-clip plate (44861.dat, #101/#102) locking #1066 backrest handle bar
+    "44861.dat": [
+        ManualFeature("cyl_female", (10.0, -6.0, 0.0), (0.0, 0.0, 1.0), 8.0, "round", "44861 vertical open C-clip (3.18 mm bar)"),
     ],
 }
 

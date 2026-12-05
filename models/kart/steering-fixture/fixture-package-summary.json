@@ -2,23 +2,33 @@
   "package": "LEGO 72037 RC \u2014 Standalone Steering Fixture Release Package (M3.1)",
   "fixture_passed_digital_validation": true,
   "fixture_bench_passed": false,
-  "piece_count": 172,
+  "piece_count": 196,
   "donor_72037_direct": 7,
-  "donor_72037_repurposed": 56,
-  "additional_lego_pieces": 108,
-  "additional_unique_lots": 30,
+  "donor_72037_repurposed": 65,
+  "additional_lego_pieces": 123,
+  "additional_unique_lots": 29,
   "pdf_path": "steering-fixture-assembly.pdf",
-  "pdf_size_kb": 1759.3,
+  "pdf_size_kb": 1686.7,
   "validation": {
-    "fixture_placements": 172,
+    "fixture_placements": 196,
     "tested_poses": 33,
     "max_linkage_closure_error_mm": 0.0,
     "rack_z_drift_mm": 0.0,
     "pinion_to_rack_tooth_overlap_mm": 1.772,
     "pinion_to_rack_positive_mesh_passed": true,
     "rack_vs_pinion_mesh_clashes": 0,
+    "physical_hard_stop_motor_deg": [
+      -97.75,
+      97.75
+    ],
+    "physical_hard_stop_rack_ldu": 17.061,
+    "kinematic_toggle_limit_ldu": 19.084,
+    "toggle_margin_at_physical_stop_ldu": 2.023,
+    "inner_transmission_angle_at_stop_deg": 159.34,
+    "physical_hard_stop_verified_before_toggle": true,
     "neutral_interferences_all_tiers": 0,
     "neutral_phys_components": 1,
+    "neutral_snap_components": 1,
     "neutral_floating_parts": 0,
     "dynamic_pose_interferences": {
       "op_left_-25eq": {
@@ -31,13 +41,13 @@
         "interference_count": 0,
         "interferences": []
       },
-      "stop_left_-29eq": {
-        "motor_deg": -103.13,
+      "stop_left": {
+        "motor_deg": -97.4,
         "interference_count": 0,
         "interferences": []
       },
-      "stop_right_+29eq": {
-        "motor_deg": 103.13,
+      "stop_right": {
+        "motor_deg": 97.4,
         "interference_count": 0,
         "interferences": []
       }

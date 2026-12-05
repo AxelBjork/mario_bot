@@ -71,9 +71,12 @@ OPTIONAL_SPARES = [
     ("32002.dat", 71, 4, "3/4 frictionless rack pivot & hard-stop pin spares"),
     ("32123b.dat", 71, 6, "Half-bush thrust collar spares"),
     ("3713.dat", 71, 4, "Full-bush spacer spares"),
-    ("44294.dat", 0, 2, "7L steering shaft / kingpin axle spares"),
-    ("3706.dat", 0, 2, "6L front spindle / drive input axle spares"),
-    ("3737.dat", 0, 2, "10L rear wheel drive axle spares"),
+    ("44294.dat", 0, 2, "7L steering shaft axle spares"),
+    ("3706.dat", 0, 2, "6L kingpin / drive input axle spares"),
+    ("32209.dat", 72, 2, "5.5L axle-with-stop front wheel spindle spares"),
+    ("3707.dat", 0, 2, "8L rear wheel drive axle spares"),
+    ("87083.dat", 72, 2, "4L axle-with-stop rack guide spares"),
+    ("43093.dat", 1, 2, "Axle-pin with friction outrigger spares"),
 ]
 
 

@@ -156,10 +156,11 @@ def _stud_engagement_detail(studs_a, pa, ra, local_lo_b, local_hi_b, pb, rb) -> 
         b_ax = inv_rb @ w_ax
 
         # Valid top-stud into underside of B: b_ax aligned with -Y_local_B (dot <= -0.996 -> <=5 deg)
+        # Stud center MUST sit strictly inside B's underside walls (>= 5.5 LDU inward from outer X/Z wall edges — catches 10-LDU off-grid wall clashes!)
         if b_ax[1] < -0.996:
             if (
-                local_lo_b[0] - 2.0 <= b_pos[0] <= local_hi_b[0] + 2.0
-                and local_lo_b[2] - 2.0 <= b_pos[2] <= local_hi_b[2] + 2.0
+                local_lo_b[0] + 5.5 <= b_pos[0] <= local_hi_b[0] - 5.5
+                and local_lo_b[2] + 5.5 <= b_pos[2] <= local_hi_b[2] - 5.5
                 and local_hi_b[1] - 10.0 <= b_pos[1] <= local_hi_b[1] + 4.5
             ):
                 engaged.append((w_pos, w_ax))

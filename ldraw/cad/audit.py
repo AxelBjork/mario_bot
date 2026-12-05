@@ -106,8 +106,8 @@ def check_shaft_bearings(kart) -> dict:
         ("steering_primary", "steering primary shaft", "pinion rear bearing brick"),
         ("steering_primary", "steering primary shaft", "steering 8T reinforced pinion"),
         # Short decorative dashboard steering column (45-deg angle connector + 2741 wheel)
-        ("steering_column", "steering column short axle 5M", "column dashboard angle mount"),
-        ("steering_column", "steering column short axle 5M", "original 2741 steering wheel"),
+        ("steering_column", "steering column short axle 4M", "column dashboard angle mount"),
+        ("steering_column", "steering column short axle 4M", "original 2741 steering wheel"),
         # Front kingpins (vertical Y)
         ("front_kingpins", "left kingpin", "left end bearing -20"),
         ("front_kingpins", "left kingpin", "left end bearing 20"),

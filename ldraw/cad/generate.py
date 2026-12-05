@@ -180,7 +180,8 @@ def write_review(
     wr = val_report["wiring_and_service_access"]
     ds = val_report["donor_reconciliation_summary"]
 
-    key_targets = [-103.132, -92.22, -60.0, -30.0, 0.0, 30.0, 60.0, 92.22, 103.132]
+    stop_deg = abs(dim["motor_hard_stop_deg"][1])
+    key_targets = [-stop_deg, -92.22, -60.0, -30.0, 0.0, 30.0, 60.0, 92.22, stop_deg]
     picked_rows = []
     for tgt in key_targets:
         best = min(table, key=lambda r: abs(r["motor_deg"] - tgt))
@@ -324,7 +325,7 @@ def write_review(
         lines += [
             f"- **Front Styling Study (`front-styling-study.json`)**: {styling_study['selection_rationale']}",
             "",
-            "| Styling Variant | Total Pcs | Operating Min Clearance | Calibration (±29.13°) Min Clearance | Interferences | Phys Comps | Selected |",
+            f"| Styling Variant | Total Pcs | Operating Min Clearance | Calibration (±{dim['hard_stop_equivalent_deg']:.2f}°) Min Clearance | Interferences | Phys Comps | Selected |",
             "| --- | ---: | ---: | ---: | ---: | ---: | :---: |",
         ]
         for key in ("alt_a", "alt_b", "hybrid"):
@@ -345,13 +346,13 @@ def write_review(
     if electronics_spec:
         cg = electronics_spec["power_button_actuator"]["contact_and_travel_geometry"]
         lines += [
-            f"- **External Power-Button Actuator (`electronics-access-spec.json`)**: Guided vertical-sliding `32524` bridge on stationary `3705` 4L post keyed in `60483` rail mount — **`{cg['nominal_rest_gap_above_dome_mm']:.2f} mm`** nominal rest clearance above BuWizz silicone dome, **`{cg['positive_downward_hard_stop_travel_mm']:.2f} mm`** positive downward hard over-travel stop (`32524` on `60483` face protecting PCB), **`{cg['positive_upward_retention_travel_mm']:.2f} mm`** positive upward retention stop (`32123b` top collar), and elastomeric BuWizz tactile switch return. Actual actuation force and cable flexibility remain physical commissioning tests.",
+            f"- **External Power-Button Actuator (`electronics-access-spec.json`)**: 2-post parallel-guided `32063` 6L thin push-bridge on dual stationary `3705` 4L posts mounted in dual-pinned `32140` L-beam (`+3.88 mm` laterally clear of USB-C) — **`{cg['nominal_rest_gap_above_dome_mm']:.2f} mm`** nominal rest clearance above BuWizz silicone dome, positively clamped dual-collar plunger drive, **`{cg['positive_downward_hard_stop_travel_mm']:.2f} mm`** chassis-grounded downward hard stop (protecting PCB), **`{cg['positive_upward_retention_travel_mm']:.2f} mm`** upward retention stop, and elastomeric BuWizz switch return. Actual actuation force and cable flexibility remain physical commissioning tests.",
             "",
         ]
     lines += [
         "| Validation Gate | Measured / Checked Result | Pass |",
         "|---|---|---|",
-        f"| Standalone steering fixture (172 pcs) | `{fix['tested_poses']}` poses, `+{fix['pinion_to_rack_tooth_overlap_mm']:.3f} mm` mesh overlap, `0` static/dynamic clashes | `{fix['standalone_fixture_passed']}` |",
+        f"| Standalone steering fixture ({fix['fixture_placements']} pcs) | `{fix['tested_poses']}` poses, `+{fix['pinion_to_rack_tooth_overlap_mm']:.3f} mm` mesh overlap, shaft hard stop `±{abs(fix['physical_hard_stop_motor_deg'][1]):.2f}°` (`{fix['toggle_margin_at_physical_stop_ldu']:.2f}` LDU before toggle), `0` static/dynamic clashes | `{fix['standalone_fixture_passed']}` |",
         f"| Shaft coaxiality & 88013 mounts | `{coax['total_checks']} / {coax['total_checks']}` checks, max error `{coax['max_radial_error_mm']:.3f} mm` | `{coax['all_coaxial_and_seated']}` |",
         f"| Front-wheel swept clearance (op / cal) | `{sw['operating_range_crossing_count']}` / `{sw['calibration_reserve_crossing_count']}` crossings (`{sw['operating_min_distance_mm']:.2f}` / `{sw['calibration_min_distance_mm']:.2f} mm` min) | `{sw['meets_recommended_margin']}` |",
         f"| Rear 3:1 gearboxes (61-sample sweep) | `{gw['rear_left_tooth_clashes']}` left / `{gw['rear_right_tooth_clashes']}` right clashes with full bodywork | `{gw['rear_left_tooth_clashes'] == 0 and gw['rear_right_tooth_clashes'] == 0}` |",
@@ -385,17 +386,18 @@ def write_review(
             lines += [
                 f"- **M3-to-M3.1 Procurement Delta (`procurement-delta.csv`, `procurement-delta.json`)**: Total placements `{dlt['delta_total_placements']:+d}`, donor reuse `{dlt['delta_donor_total_used']:+d}`, additional LEGO net **`{dlt['delta_additional_total_pieces']:+d}`** (`{dlt['delta_additional_mechanical_pieces']:+d}` mechanical, `{dlt['delta_additional_cosmetic_pieces']:+d}` cosmetic; `+{dlt['added_pieces_gross']}` gross added / `-{dlt['removed_pieces_gross']}` gross removed across `{dlt['changed_lot_count']}` changed lots).",
             ]
-    pdf_pages = pdf_res["pages"] if pdf_res else 74
-    pdf_steps = pdf_res["steps"] if pdf_res else 63
+    manual = f"`{PDF_NAME}`"
+    if pdf_res:
+        manual += f" ({pdf_res['pages']} pages, {pdf_res['steps']} numbered build steps)"
     lines += [
-        f"- **Illustrated Printable A4 Manuals**: `{PDF_NAME}` ({pdf_pages}-page main conversion manual with 7-page incremental red-orange fastener-release State-Zero Chapter 0 + {pdf_steps} incremental build steps & 3D part cards) and `steering-fixture/steering-fixture-assembly.pdf` (16-page standalone fixture manual); see also `conversion-guide.md` and `renders/conversion-stages-sheet.png`.",
+        f"- **Illustrated A4 manuals**. {manual} covers stock disassembly and the full build. The standalone steering fixture has its own guide at `steering-fixture/steering-fixture-assembly.pdf`.",
         "",
         "---",
         "",
         "## 6. Mass Properties & Updated Rust `kart-sim` Simulation (`mass-properties.json`, `driving-comparison.json`)",
         "",
         f"- **Explicit CAD Mass Estimate** *(unmeasured)*: **`{mass['estimated_mass_kg']:.4f} kg`** (sensitivity band `{mass['uncertainty'][0]['mass_kg']:.4f}-{mass['uncertainty'][1]['mass_kg']:.4f} kg`), CG height **`{mass['cg_height_mm']:.2f} mm`**, **`{mass['rear_fraction']*100:.2f}%`** rear load, **`{mass['left_fraction']*100:.2f}%`** left balance, lateral tip threshold **`{mass['estimated_lateral_tip_threshold_g']:.3f} g`**.",
-        "- **Steering Transfer**: `physics-config.json` uses the exact 21-point symmetric Option C transfer (`hard_stops_motor_rad = [-1.800, +1.800] rad`, `±29.13°` mechanical stops).",
+        f"- **Steering Transfer**: `physics-config.json` uses the exact 21-point symmetric Option C transfer (`hard_stops_motor_rad = [{-stop_deg*0.0174532925:.3f}, +{stop_deg*0.0174532925:.3f}] rad`, `±{dim['hard_stop_equivalent_deg']:.2f}°` shaft-keyed mechanical stops).",
         "",
         "| Simulated Variant (Unchanged Rust `kart-sim`) | Min Turn Radius | Track Status | Lap Time | CTE RMSE / Max | Peak Current / Motor | Peak Lat. g |",
         "|---|---:|---|---:|---|---:|---:|",
@@ -412,8 +414,8 @@ def write_review(
         "",
         "## 7. Physical Commissioning Gate Before Setting `build_ready = true` (`commissioning-checklist.md`)",
         "",
-        "1. **Gate 1 — Standalone Steering Fixture (`steering-fixture/fixture-commissioning.md`)**: Build the 172-pc fixture first, verify `±25.0°` steering, `±103.13°` hard-stop stall retention without tooth skip, backlash deadband, and 20-cycle pin retention.",
-        "2. **Gate 2 — State-Zero Conversion & Full Vehicle Build (`72037-kart-assembly.pdf`)**: Execute Chapter 0 D1–D7 fastener-release disassembly, build Steps 01–63, verify all 7 body-to-chassis interfaces, measure wheelbase/track/ground clearance/actual mass.",
+        f"1. **Gate 1 — Standalone Steering Fixture (`steering-fixture/fixture-commissioning.md`)**: Build the {fix['fixture_placements']}-pc fixture first, verify `±25.0°` steering, `±{abs(fix['physical_hard_stop_motor_deg'][1]):.2f}°` shaft-keyed hard-stop stall retention without tooth skip, backlash deadband, and 20-cycle pin retention.",
+        "2. **Gate 2 — State-Zero Conversion & Full Vehicle Build (`72037-kart-assembly.pdf`)**. Follow Chapter 0 and the numbered build steps. Verify all 7 body-to-chassis interfaces, then measure wheelbase, track, ground clearance, and mass.",
         "3. **Gate 3 — Power Actuator, USB-C & Cable Flexibility (`electronics-access-spec.json`)**: Verify real thumb-pad actuation force, tactile click, clean elastomeric return, `2.40 mm` over-travel stop, inverted retainer, single-module USB-C access, and PF/PU cable strain relief.",
         "4. **Gate 4 & 5 — Raised-Wheel Calibration & Floor Driving (`commissioning-record.template.json`)**: Calibrate conservatively (`±15° -> ±25.0°`), verify 360° tyre clearance at lock, run low-speed floor tests & BLE watchdog checks, and record measured results before marking `build_ready = true`.",
         "",

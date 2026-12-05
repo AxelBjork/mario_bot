@@ -36,8 +36,8 @@
       "radial_tooth_overlap_mm": 1.772,
       "symmetry": "Exact 100% left/right symmetric (motor +-92.22 deg -> eq +-25.00 deg)",
       "equivalent_range_deg": 25.0,
-      "mechanical_stop_equivalent_deg": 29.13,
-      "calibration_reserve_equivalent_deg": 4.13,
+      "mechanical_stop_equivalent_deg": 26.83,
+      "calibration_reserve_equivalent_deg": 1.83,
       "ackermann_at_25deg_outer_inner_deg": [
         21.42,
         29.88

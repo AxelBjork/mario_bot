@@ -50,7 +50,7 @@ PIN_PARTS = {
     "15100.dat", "3673.dat", "32138.dat",
 }
 AXLE_PARTS = {
-    "32062.dat", "4519.dat", "3705.dat", "3705b.dat", "32073.dat", "3706.dat",
+    "32062.dat", "4519.dat", "3705.dat", "3705b.dat", "87083.dat", "32073.dat", "3706.dat",
     "44294.dat", "3707.dat", "3737.dat", "6587.dat", "32209.dat", "60485.dat",
     "3708.dat", "55013.dat", "6536.dat", "32123b.dat", "3713.dat", "4265c.dat",
     "18654.dat", "62519.dat", "62520.dat", "32013.dat", "32034.dat", "32016.dat",
@@ -63,6 +63,7 @@ BALL_FEMALE_PARTS = {"93571.dat", "14418.dat", "14419.dat", "92690.dat"}
 BALL_CLIP_PARTS = BALL_MALE_PARTS | BALL_FEMALE_PARTS | {
     "60470b.dat", "60470.dat", "61252.dat", "48729b.dat", "48729.dat",
     "2555.dat", "4085d.dat", "15712.dat", "63868.dat", "30237b.dat",
+    "44861.dat", "48336.dat",
 }
 
 SNAP_CYL_RE = re.compile(r"0\s+!LDCAD\s+SNAP_CYL\b(.*)$", re.IGNORECASE)
@@ -101,23 +102,38 @@ def expand_ldcad_grid(grid_str: str | None) -> list[np.ndarray]:
     return [np.array([x, 0.0, z]) for x in xs for z in zs]
 
 
-def _parse_secs_length(secs_str: str | None) -> float:
-    """Estimate total axial length (LDU) from an LDCad SNAP_CYL [secs=...] token string."""
+def _parse_secs_info(secs_str: str | None) -> tuple[float, float]:
+    """Return (total_length_ldu, max_radius_ldu) from an LDCad SNAP_CYL [secs=...] token string."""
     if not secs_str:
-        return 20.0
+        return 20.0, 6.0
     toks = secs_str.split()
     total = 0.0
+    max_r = 0.0
     i = 0
     while i + 2 < len(toks):
         try:
-            # Format: <type> <radius> <length> [repeat...]
-            _rad = float(toks[i + 1])
-            seg_len = float(toks[i + 2])
-            total += abs(seg_len)
+            rad = abs(float(toks[i + 1]))
+            seg_len = abs(float(toks[i + 2]))
+            total += seg_len
+            max_r = max(max_r, rad)
             i += 3
         except ValueError:
             i += 1
-    return total if total > 1.0 else 20.0
+    return (total if total > 1.0 else 20.0), (max_r if max_r > 0.1 else 6.0)
+
+
+# Pure fastener shafts/pins that can NEVER mate coaxially with each other (blocks pin-in-pin / pin-in-axle double occupancy!)
+PURE_FASTENER_PARTS = (PIN_PARTS | AXLE_PARTS) - {
+    "15100.dat", "6536.dat", "32123b.dat", "3713.dat", "4265c.dat",
+    "18654.dat", "62519.dat", "62520.dat", "32013.dat", "32034.dat",
+    "32016.dat", "22961.dat", "10197.dat",
+}
+
+# Only strip true top-stud caps when building core meshes; KEEP stud4*.dat structural underside tubes (e.g. 4032a, 35394, 44375b)!
+TOP_STUD_PRIMITIVES = {
+    "stud.dat", "stud2.dat", "stud2a.dat", "stud3.dat", "stud3a.dat",
+    "stud10.dat", "stud15.dat", "stud17.dat", "stud20.dat", "studp01.dat",
+}
 
 
 def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, shadow_root: Path = SHADOW):
@@ -145,6 +161,7 @@ def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, 
                 "axis": ax,
                 "half_length": float(mf.half_length),
                 "mode": mf.mode,
+                "radius_class": "bar" if (base_part in ("22484.dat", "35480.dat", "60470b.dat", "48336.dat", "44861.dat")) else "technic",
                 "source": "manual_metadata",
             })
 
@@ -158,9 +175,10 @@ def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, 
                 "axis": ax,
                 "half_length": float(b.half_length),
                 "mode": str(b.mode),
+                "radius_class": "technic",
                 "source": "ldraw_inspection",
             })
-        if base_part in (PIN_PARTS | AXLE_PARTS) - {"15100.dat", "6536.dat", "32123b.dat", "3713.dat", "18654.dat", "62519.dat", "62520.dat"}:
+        if base_part in PURE_FASTENER_PARTS - {"43093.dat"}:
             lo, hi = lib.bounds(base_part)
             ext = hi - lo
             idx = int(np.argmax(ext))
@@ -172,10 +190,13 @@ def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, 
                 "axis": ax,
                 "half_length": 0.5 * float(ext[idx]),
                 "mode": "keyed" if base_part in AXLE_PARTS else "round",
+                "radius_class": "technic",
                 "source": "ldraw_bounds",
             })
 
     # 3. LDCad shadow SNAP_CYL / SNAP_INCL + LDraw hole primitives
+    # Skip raw shadow parsing for split/custom-verified parts whose authoritative bore geometry is in MANUAL_CONNECTION_METADATA
+    skip_shadow_for = {"43093.dat", "2741.dat"}
     def walk(name: str, r: np.ndarray, p: np.ndarray, depth: int = 0):
         if depth > 10:
             return
@@ -194,9 +215,10 @@ def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, 
                     "axis": ax / nrm,
                     "half_length": 10.0,
                     "mode": "keyed" if ("axle" in base or "bush" in base) else "round",
+                    "radius_class": "technic",
                     "source": "ldraw_primitive",
                 })
-        if shadow_root.is_dir():
+        if shadow_root.is_dir() and base not in skip_shadow_for:
             for sub in ("parts", "p"):
                 sp = shadow_root / sub / pl
                 if sp.is_file():
@@ -210,23 +232,27 @@ def parse_shadow_snaps_detailed(lib, part: str, insp: Inspection | None = None, 
                             pos = np.array([float(v) for v in pos_s[:3]]) if len(pos_s) >= 3 else np.zeros(3)
                             ori_s = props.get("ori", "1 0 0 0 1 0 0 0 1").split()
                             ori = np.array([float(v) for v in ori_s[:9]]).reshape(3, 3) if len(ori_s) >= 9 else I
-                            seg_len = _parse_secs_length(props.get("secs"))
+                            seg_len, max_r = _parse_secs_info(props.get("secs"))
+                            secs_s = props.get("secs", "").upper()
+                            mode = "keyed" if "A" in secs_s.split() else "round"
+                            # Exclude System stud/anti-stud cylinders (R 6 4, length <= 5 LDU) so bricks/plates never masquerade as Technic bores!
+                            if mode == "round" and seg_len <= 5.0 and base not in ("4032a.dat", "32123b.dat"):
+                                continue
+                            # Exclude inner hollow bar-holes on Technic pins (R 4, gender=F) from matching Technic 4.8 mm pins/axles!
+                            rad_cls = "bar" if max_r <= 4.5 else "technic"
                             axis = r @ (ori @ Y)
                             nrm = np.linalg.norm(axis)
                             if nrm > 1e-6:
                                 axis = axis / nrm
-                                # Center of SNAP_CYL if origin is at one end vs center
-                                center_shift = 0.0 if props.get("center", "").lower() == "true" else 0.0
-                                secs_s = props.get("secs", "").upper()
-                                mode = "keyed" if "A" in secs_s.split() else "round"
                                 for goff in expand_ldcad_grid(props.get("grid")):
-                                    local_p = pos + ori @ (goff + np.array([0.0, center_shift, 0.0]))
+                                    local_p = pos + ori @ goff
                                     feats.append({
                                         "gender": gender,
                                         "pos": p + r @ local_p,
                                         "axis": axis,
                                         "half_length": 0.5 * seg_len,
                                         "mode": mode,
+                                        "radius_class": rad_cls,
                                         "source": "ldcad_shadow",
                                     })
                             continue
@@ -297,6 +323,9 @@ def verify_coaxial_mate(
     """
     if not feats_a or not feats_b:
         return None
+    # NEVER whitelist coaxial pin-in-pin, pin-in-axle, or axle-in-axle double occupancy!
+    if part_a in PURE_FASTENER_PARTS and part_b in PURE_FASTENER_PARTS:
+        return None
 
     cos_lim = math.cos(math.radians(max_angle_deg))
     wb = [
@@ -306,6 +335,7 @@ def verify_coaxial_mate(
             pb_rot @ f["axis"],
             f["half_length"],
             f["mode"],
+            f.get("radius_class", "technic"),
             f["source"],
         )
         for f in feats_b
@@ -322,14 +352,23 @@ def verify_coaxial_mate(
     best = None
     for fa in feats_a:
         ga = fa["gender"]
+        rad_a = fa.get("radius_class", "technic")
         wa_pos = pa_pos + pa_rot @ fa["pos"]
         wa_ax = pa_rot @ fa["axis"]
         wa_ax = wa_ax / np.linalg.norm(wa_ax)
-        for gb, wb_pos, wb_ax, hl_b, mode_b, src_b in wb:
+        for gb, wb_pos, wb_ax, hl_b, mode_b, rad_b, src_b in wb:
             wb_ax = wb_ax / np.linalg.norm(wb_ax)
-            # Require strict opposite gender M <-> F
+            # Require strict opposite gender M <-> F and compatible diameter class (bar != technic 4.8 mm pin!)
             if not ((ga == "M" and gb == "F") or (ga == "F" and gb == "M")):
                 continue
+            if rad_a != rad_b:
+                continue
+            male_mode = fa["mode"] if ga == "M" else mode_b
+            female_mode = mode_b if ga == "M" else fa["mode"]
+            # STRICT round-vs-keyed compatibility: a round pin can NEVER enter a keyed cross-axle bore!
+            if male_mode == "round" and female_mode == "keyed":
+                continue
+
             dot = abs(float(np.dot(wa_ax, wb_ax)))
             if dot < cos_lim:
                 continue
@@ -339,25 +378,28 @@ def verify_coaxial_mate(
             if radial_ldu > radial_tol_ldu:
                 continue
 
-            # Measure actual world axial engagement between male part and female bore
+            # Measure actual world axial engagement using the male FEATURE's own axial interval (so 43093 pin/axle halves stay distinct!)
             proj_a = ca @ wa_ax
             proj_b = cb @ wa_ax
-            # Bore interval around female center along wa_ax
             if ga == "M":
-                m_lo, m_hi = float(proj_a.min()), float(proj_a.max())
+                m_c = float(np.dot(wa_pos, wa_ax))
+                m_lo = max(float(proj_a.min()), m_c - fa["half_length"] - 0.5)
+                m_hi = min(float(proj_a.max()), m_c + fa["half_length"] + 0.5)
                 f_c = float(np.dot(wb_pos, wa_ax))
-                f_lo = max(float(proj_b.min()), f_c - hl_b - 2.0)
-                f_hi = min(float(proj_b.max()), f_c + hl_b + 2.0)
+                f_lo = max(float(proj_b.min()), f_c - hl_b - 1.5)
+                f_hi = min(float(proj_b.max()), f_c + hl_b + 1.5)
                 male_part, female_part = part_a, part_b
-                f_center_w, f_part_pos = wb_pos, pb_pos
+                f_center_w, f_part_pos, f_part_rot = wb_pos, pb_pos, pb_rot
                 m_proj = proj_a
             else:
-                m_lo, m_hi = float(proj_b.min()), float(proj_b.max())
+                m_c = float(np.dot(wb_pos, wa_ax))
+                m_lo = max(float(proj_b.min()), m_c - hl_b - 0.5)
+                m_hi = min(float(proj_b.max()), m_c + hl_b + 0.5)
                 f_c = float(np.dot(wa_pos, wa_ax))
-                f_lo = max(float(proj_a.min()), f_c - fa["half_length"] - 2.0)
-                f_hi = min(float(proj_a.max()), f_c + fa["half_length"] + 2.0)
+                f_lo = max(float(proj_a.min()), f_c - fa["half_length"] - 1.5)
+                f_hi = min(float(proj_a.max()), f_c + fa["half_length"] + 1.5)
                 male_part, female_part = part_b, part_a
-                f_center_w, f_part_pos = wa_pos, pa_pos
+                f_center_w, f_part_pos, f_part_rot = wa_pos, pa_pos, pa_rot
                 m_proj = proj_b
 
             ov_ldu = max(0.0, min(m_hi, f_hi) - max(m_lo, f_lo))
@@ -365,17 +407,19 @@ def verify_coaxial_mate(
             if ov_mm < min_engagement_mm:
                 continue
 
-            # Reject pins/axles protruding far beyond blind electronics housings into solid internals
+            # Reject pins/axles protruding far beyond blind housings (motors, hub, and 2741 steering wheel front cap!)
             over_inserted = False
             if female_part in ("t1190c01.dat", "t1116c01.dat", "22169.dat"):
-                # Direction pointing from bore into housing body center
                 inward = f_part_pos - f_center_w
                 inward_sign = 1.0 if float(np.dot(inward, wa_ax)) >= 0 else -1.0
-                # Max intrusion past bore center toward housing interior
                 intrusion_ldu = float(np.max((m_proj - f_c) * inward_sign))
-                # Standard LEGO pin/axle seating in 1-stud motor pinhole/socket is <= 12..14 LDU past center
                 max_allow = 16.0 if female_part == "t1190c01.dat" else 13.0
                 if intrusion_ldu > max_allow:
+                    over_inserted = True
+            elif female_part == "2741.dat":
+                # In 2741.dat, keyed cross-axle bore ends at local Y = -8.0 (front rim face is at -Y); axle MUST NOT pass -8.5!
+                local_m = ((ca if ga == "M" else cb) - f_part_pos) @ f_part_rot
+                if float(local_m[:, 1].min()) < -9.0:
                     over_inserted = True
 
             if over_inserted:
@@ -387,7 +431,7 @@ def verify_coaxial_mate(
                 "axis_angle_error_deg": round(ang_deg, 3),
                 "radial_error_mm": round(radial_ldu * LDU_TO_MM, 3),
                 "engagement_depth_mm": round(ov_mm, 3),
-                "mode": "keyed" if (fa["mode"] == "keyed" or mode_b == "keyed") else "round",
+                "mode": "keyed" if (male_mode == "keyed" and female_mode == "keyed") else "round",
                 "male_part": male_part,
                 "female_part": female_part,
                 "source": f"{fa['source']}+{src_b}",
@@ -428,7 +472,7 @@ def build_core_mesh_cache(lib):
         for record in lib.records(part):
             if isinstance(record, Reference):
                 base = record.part.lower().replace("\\", "/").split("/")[-1]
-                if base.startswith("stud") and base.endswith(".dat"):
+                if base in TOP_STUD_PRIMITIVES:
                     continue
                 v = core_mesh(record.part)
                 if len(v):
@@ -708,7 +752,7 @@ def run_penetration_audit(
             category = "legal_mate_ball_socket"
             taxonomy = "confirmed_intentional_mating_contacts"
             mate_reason = "verified_ball_in_socket"
-        elif coax_detail is not None and is_pin_or_axle:
+        elif coax_detail is not None and (is_pin_or_axle or "22484.dat" in (part_a, part_b) or "48336.dat" in (part_a, part_b)):
             category = "legal_mate_coaxial_pin_axle"
             taxonomy = "confirmed_intentional_mating_contacts"
             mate_reason = f"verified_coaxial_{coax_detail['mode']}_eng_{coax_detail['engagement_depth_mm']}mm"
@@ -716,10 +760,6 @@ def run_penetration_audit(
             category = "stock_internal_unchanged"
             taxonomy = "stock_relative_contacts_awaiting_verification"
             mate_reason = "unmodified_stock_relative_requires_stock_audit"
-        elif coax_detail is not None:
-            category = "legal_mate_shadow_snap"
-            taxonomy = "confirmed_intentional_mating_contacts"
-            mate_reason = f"verified_shadow_snap_{coax_detail['mode']}_eng_{coax_detail['engagement_depth_mm']}mm"
         else:
             category = "kart_interference"
             taxonomy = "confirmed_physical_interferences"
@@ -737,6 +777,15 @@ def run_penetration_audit(
                 category = "legal_mate_motor_face_chamfer"
                 taxonomy = "confirmed_intentional_mating_contacts"
                 mate_reason = "verified_motor_mount_face_flush_chamfer_le_0_01mm"
+            elif (
+                category == "kart_interference"
+                and geom_kind != "solid_containment"
+                and pen_mm <= 0.003
+            ):
+                # Coplanar stud4 underside-tube mesh chord tangency (<= 0.003 mm = 3 microns, zero geometric overlap)
+                category = "legal_mate_flush_stud_tangent"
+                taxonomy = "confirmed_intentional_mating_contacts"
+                mate_reason = "verified_flush_coplanar_stud_tube_tangent_le_0_003mm"
         else:
             pen_mm, sep_axis = 0.0, [0.0, 0.0, 0.0]
 

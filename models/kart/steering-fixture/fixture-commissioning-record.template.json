@@ -6,12 +6,12 @@
   "test_date_utc": null,
   "buwizz_firmware_version": null,
   "calculated_baseline": {
-    "fixture_piece_count": 172,
+    "fixture_piece_count": 196,
     "pinion_to_rack_overlap_mm": 1.772,
     "equivalent_operating_deg": 25.0,
     "motor_operating_deg": 92.22,
-    "motor_hard_stop_deg": 103.13,
-    "equivalent_hard_stop_deg": 29.13
+    "motor_hard_stop_deg": 97.4,
+    "equivalent_hard_stop_deg": 26.83
   },
   "physical_measurements": {
     "dry_run_smooth_travel_pass": null,

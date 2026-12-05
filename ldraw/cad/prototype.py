@@ -173,7 +173,7 @@ class PrototypeKart:
         for side in (-1, 1):
             for z in (240, 300):
                 x = side * 100
-                self.add(section, f"seat stud pin {side}/{z}", "89678", BLACK, (x, -10, z),
+                self.add(section, f"seat stud pin {side}/{z}", "89678", DARK, (x, -10, z),
                          axes(-Y, X, Z))
                 for y in (-34, -58):
                     self.add(section, f"seat stack brick {side}/{z}/{y}",

@@ -89,10 +89,13 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(cc["category_c_interfaces_verified"], "7/7")
         for asm, info in cc["category_c_body_to_chassis_interfaces"].items():
             self.assertTrue(info["verified"], f"Interface {asm} not snap-verified")
-        defects = self.conn.get("defects", {})
-        self.assertEqual(defects.get("incorrectly_oriented_pins_count", 0), 0)
-        self.assertEqual(defects.get("axles_outside_intended_bores_count", 0), 0)
-        self.assertEqual(defects.get("unintended_degrees_of_freedom_count", 0), 0)
+        defects = self.conn["mechanical_connectivity_defects"]
+        self.assertEqual(defects["incorrectly_oriented_pins_count"], 0)
+        self.assertEqual(defects["axles_outside_intended_bores_count"], 0)
+        self.assertEqual(defects["axles_inserted_too_deeply_count"], 0)
+        self.assertEqual(defects["insufficient_axle_engagement_count"], 0)
+        self.assertEqual(defects["unsupported_shafts_count"], 0)
+        self.assertEqual(defects["unintended_degrees_of_freedom_count"], 0)
 
         # Bore-axis bearings & positive gear engagement
         self.assertTrue(self.mech["mechanical_audit_passed"])
@@ -107,11 +110,14 @@ class IntegratedKartTests(unittest.TestCase):
 
     def test_m3_positive_mesh_steering_and_independent_decorative_column(self):
         ssc = self.val["steering_system_and_column"]
+        fix = self.val["standalone_steering_fixture"]
         self.assertTrue(ssc["decorative_steering_column_independent"])
         self.assertTrue(ssc["pinion_to_rack_positive_mesh_passed"])
         self.assertGreater(ssc["pinion_to_rack_tooth_overlap_mm"], 1.5)
         self.assertTrue(ssc["symmetric_left_right_transfer"])
-        self.assertGreater(ssc["hard_stop_equivalent_deg"], 28.0)
+        self.assertGreater(ssc["hard_stop_equivalent_deg"], 26.0)
+        self.assertTrue(fix["physical_hard_stop_verified_before_toggle"])
+        self.assertGreater(fix["toggle_margin_at_physical_stop_ldu"], 1.5)
 
         # Rust physics-config uses actual M3 symmetric Option C steering_transfer (21 samples, strictly monotonic)
         st = self.phys["steering_transfer"]
@@ -164,13 +170,29 @@ class IntegratedKartTests(unittest.TestCase):
         root = ET.fromstring(xml_path.read_text(encoding="utf-8"))
         self.assertEqual(root.tag, "INVENTORY")
         self.assertGreater(len(root.findall("ITEM")), 20)
+        # Verify valid BrickLink IDs (no invalid 4032a, no duplicate lots) and Dark Bluish Gray (72 / BL 85) on 89678 pins
+        xml_items = root.findall("ITEM")
+        xml_keys = [(el.findtext("ITEMID"), el.findtext("COLOR")) for el in xml_items]
+        self.assertEqual(len(xml_keys), len(set(xml_keys)), "Duplicate lots in bricklink-wanted-provisional.xml")
+        self.assertFalse(any(el.findtext("ITEMID") == "4032a" for el in xml_items), "Invalid BrickLink ID 4032a in kart XML")
+        pins_89678 = [p for p in self.kart.flat() if p.part == "89678.dat" and "(#" not in p.name]
+        self.assertGreaterEqual(len(pins_89678), 25)
+        self.assertTrue(all(p.color == 72 for p in pins_89678))
+        xml_89678 = [el for el in xml_items if el.findtext("ITEMID") == "89678"]
+        self.assertEqual(len(xml_89678), 1)
+        self.assertEqual(xml_89678[0].findtext("COLOR"), "85")
+        self.assertEqual(xml_89678[0].findtext("MINQTY"), str(len(pins_89678)))
 
     def test_standalone_steering_fixture_package_and_commissioning_files(self):
         fix_dir = MODEL_DIR / "steering-fixture"
         pkg = json.loads((fix_dir / "fixture-package-summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(pkg["piece_count"], 172)
+        self.assertEqual(pkg["piece_count"], self.val["standalone_steering_fixture"]["fixture_placements"])
         self.assertTrue(pkg["fixture_passed_digital_validation"])
         self.assertFalse(pkg["fixture_bench_passed"])
+        fix_xml = ET.fromstring((fix_dir / "fixture-bricklink-wanted.xml").read_text(encoding="utf-8"))
+        fix_keys = [(el.findtext("ITEMID"), el.findtext("COLOR")) for el in fix_xml.findall("ITEM")]
+        self.assertEqual(len(fix_keys), len(set(fix_keys)), "Duplicate lots in fixture-bricklink-wanted.xml")
+        self.assertFalse(any(k[0] == "4032a" for k in fix_keys), "Invalid BrickLink ID 4032a in fixture XML")
         for fn in (
             "steering-fixture.mpd",
             "fixture-bom.csv",

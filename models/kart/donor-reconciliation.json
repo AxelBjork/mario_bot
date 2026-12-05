@@ -1,21 +1,21 @@
 {
-  "total_placements": 2014,
-  "unique_placement_names": 2014,
+  "total_placements": 2058,
+  "unique_placement_names": 2058,
   "section_counts": {
     "drive-left": 50,
     "drive-right": 50,
     "technic-chassis": 62,
-    "hub-and-electronics": 38,
-    "front-frame": 115,
-    "front-steering": 47,
+    "hub-and-electronics": 46,
+    "front-frame": 136,
+    "front-steering": 54,
     "steering-wheel-linkage": 12,
     "front-bumper-shoulders": 215,
     "front-hood": 108,
     "left-pod": 129,
     "right-pod": 129,
-    "cockpit": 95,
+    "cockpit": 104,
     "rear-engine": 139,
-    "exhaust-assemblies": 30,
+    "exhaust-assemblies": 29,
     "mario-body": 440,
     "mario-head": 263,
     "mario-cap": 92
@@ -25,50 +25,49 @@
   "mario_explicit_donor_pieces": 795,
   "mario_all_reconciled": true,
   "counts_by_source": {
-    "donor_72037": 1467,
+    "donor_72037": 1470,
     "rc_electronics": 4,
-    "donor_72037_repurposed": 103,
-    "additional_lego": 440
+    "donor_72037_repurposed": 112,
+    "additional_lego": 472
   },
-  "donor_72037_total_used": 1570,
+  "donor_72037_total_used": 1582,
   "donor_72037_total_stock": 1972,
-  "donor_72037_unused_remaining": 402,
+  "donor_72037_unused_remaining": 390,
   "rc_electronics_items": {
     "t1190c01.dat": 2,
     "t1116c01.dat": 1,
     "22169.dat": 1
   },
   "includes_88013_steering_motor": true,
-  "additional_lego_pieces_total": 440,
-  "additional_lego_unique_lots": 153,
+  "additional_lego_pieces_total": 472,
+  "additional_lego_unique_lots": 155,
   "additional_lego_by_section": {
-    "drive-left": 16,
-    "drive-right": 32,
-    "technic-chassis": 50,
-    "hub-and-electronics": 35,
-    "front-frame": 95,
-    "front-steering": 34,
+    "drive-left": 15,
+    "drive-right": 31,
+    "technic-chassis": 48,
+    "hub-and-electronics": 43,
+    "front-frame": 113,
+    "front-steering": 39,
     "steering-wheel-linkage": 11,
     "front-bumper-shoulders": 30,
     "front-hood": 1,
     "left-pod": 28,
     "right-pod": 28,
-    "cockpit": 49,
-    "rear-engine": 30,
-    "exhaust-assemblies": 1
+    "cockpit": 55,
+    "rear-engine": 30
   },
   "provisional_top_additional_lots": [
     {
       "part": "61332.dat",
       "color": 0,
       "section": "front-frame",
-      "qty": 34
+      "qty": 40
     },
     {
       "part": "61332.dat",
       "color": 0,
       "section": "technic-chassis",
-      "qty": 20
+      "qty": 17
     },
     {
       "part": "61332.dat",
@@ -77,22 +76,40 @@
       "qty": 16
     },
     {
+      "part": "32123b.dat",
+      "color": 71,
+      "section": "front-frame",
+      "qty": 14
+    },
+    {
       "part": "42924.dat",
       "color": 1,
       "section": "drive-right",
       "qty": 13
     },
     {
+      "part": "32123b.dat",
+      "color": 71,
+      "section": "front-steering",
+      "qty": 13
+    },
+    {
       "part": "89678.dat",
-      "color": 0,
+      "color": 72,
       "section": "rear-engine",
       "qty": 12
     },
     {
-      "part": "32123b.dat",
-      "color": 71,
-      "section": "front-steering",
+      "part": "89678.dat",
+      "color": 72,
+      "section": "cockpit",
       "qty": 10
+    },
+    {
+      "part": "3021.dat",
+      "color": 0,
+      "section": "cockpit",
+      "qty": 9
     },
     {
       "part": "42924.dat",
@@ -107,14 +124,20 @@
       "qty": 8
     },
     {
+      "part": "32123b.dat",
+      "color": 71,
+      "section": "hub-and-electronics",
+      "qty": 7
+    },
+    {
       "part": "11477.dat",
       "color": 4,
       "section": "front-bumper-shoulders",
       "qty": 7
     },
     {
-      "part": "42924.dat",
-      "color": 71,
+      "part": "40490.dat",
+      "color": 0,
       "section": "front-frame",
       "qty": 6
     },
@@ -122,18 +145,6 @@
       "part": "15068.dat",
       "color": 15,
       "section": "front-bumper-shoulders",
-      "qty": 6
-    },
-    {
-      "part": "3069b.dat",
-      "color": 0,
-      "section": "cockpit",
-      "qty": 6
-    },
-    {
-      "part": "3021.dat",
-      "color": 0,
-      "section": "cockpit",
       "qty": 6
     },
     {
@@ -146,6 +157,12 @@
       "part": "43857.dat",
       "color": 72,
       "section": "hub-and-electronics",
+      "qty": 5
+    },
+    {
+      "part": "3713.dat",
+      "color": 71,
+      "section": "front-steering",
       "qty": 5
     },
     {
@@ -162,18 +179,6 @@
     },
     {
       "part": "3022.dat",
-      "color": 0,
-      "section": "cockpit",
-      "qty": 5
-    },
-    {
-      "part": "89678.dat",
-      "color": 0,
-      "section": "cockpit",
-      "qty": 5
-    },
-    {
-      "part": "3005.dat",
       "color": 0,
       "section": "cockpit",
       "qty": 5
@@ -209,8 +214,8 @@
       "qty": 4
     },
     {
-      "part": "40490.dat",
-      "color": 0,
+      "part": "42924.dat",
+      "color": 71,
       "section": "front-frame",
       "qty": 4
     },
@@ -221,20 +226,14 @@
       "qty": 4
     },
     {
-      "part": "32123b.dat",
-      "color": 71,
+      "part": "32073.dat",
+      "color": 0,
       "section": "front-frame",
       "qty": 4
     },
     {
       "part": "3713.dat",
       "color": 71,
-      "section": "front-frame",
-      "qty": 4
-    },
-    {
-      "part": "4519.dat",
-      "color": 0,
       "section": "front-frame",
       "qty": 4
     }

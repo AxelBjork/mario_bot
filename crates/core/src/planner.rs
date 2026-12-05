@@ -30,6 +30,7 @@ enum Phase {
     ApproachingRecovery {
         origin: Pose,
         since_ms: f64,
+        require_full_turn: bool,
     },
     Recovery(Maneuver),
     Blocked,
@@ -269,9 +270,10 @@ impl TrajectoryPlanner {
                     self.estimated_curvature += alpha * (commanded - self.estimated_curvature);
                     return target;
                 }
-                if (unturnable_corner
-                    || path.sharp_corner_near(projection.station, course.drive.lookahead))
-                    && self.simulated_clearance_m.is_some()
+                // Edited loops can run out of steering over several small
+                // segments. Try a rolling entry whenever pursuit is blocked
+                // and a moving kart has declared recovery clearance.
+                if self.simulated_clearance_m.is_some()
                     && motion.is_some_and(|motion| motion.signed_speed_mps > MIN_SHIFT_SPEED_MPS)
                     && self
                         .last_recovery_station
@@ -280,6 +282,8 @@ impl TrajectoryPlanner {
                     self.phase = Phase::ApproachingRecovery {
                         origin: pose,
                         since_ms: now_ms,
+                        require_full_turn: unturnable_corner
+                            || path.sharp_corner_near(projection.station, course.drive.lookahead),
                     };
                     return self.approach_recovery(course, pose, projection, motion, now_ms);
                 }
@@ -354,7 +358,12 @@ impl TrajectoryPlanner {
         motion: Option<Motion>,
         now_ms: f64,
     ) -> Target {
-        let Phase::ApproachingRecovery { origin, since_ms } = self.phase else {
+        let Phase::ApproachingRecovery {
+            origin,
+            since_ms,
+            require_full_turn,
+        } = self.phase
+        else {
             return STOP;
         };
         let Some(motion) = motion else {
@@ -380,7 +389,7 @@ impl TrajectoryPlanner {
                 pose,
                 projection.station,
                 radius,
-                true,
+                require_full_turn,
                 now_ms,
                 reverse_lead,
                 true,
@@ -392,7 +401,7 @@ impl TrajectoryPlanner {
                     pose,
                     projection.station,
                     radius,
-                    true,
+                    require_full_turn,
                     now_ms,
                     None,
                     false,
@@ -414,7 +423,10 @@ impl TrajectoryPlanner {
                 }
             }
         }
-        target(course.drive, 0.22_f64.min(course.drive.speed), 0.0)
+        // Keep a little more rolling speed on sampled bends, where pursuit
+        // can lose steering authority before the kart has slowed.
+        let approach_speed: f64 = if require_full_turn { 0.22 } else { 0.24 };
+        target(course.drive, approach_speed.min(course.drive.speed), 0.0)
     }
 }
 

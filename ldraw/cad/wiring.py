@@ -78,9 +78,12 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
         ],
         "steering PU lead": [
             pu_exit,
-            (0.0, -12.0, 565.0),
-            (0.0, 0.0, 540.0),
-            (22.0, 0.0, 460.0),
+            (0.0, -60.0, 648.0),
+            (36.0, -56.0, 650.0),
+            (36.0, -20.0, 646.0),
+            (36.0, -20.0, 490.0),
+            (24.0, 0.0, 476.0),
+            (22.0, 0.0, 444.0),
             (22.0, 16.0, 430.0),
             (22.0, 16.0, 368.0),
             (66.0, 16.0, 368.0),
@@ -142,9 +145,9 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
 
     # Check route segments & plugs against static parts AND moving parts across steer_angles
     own_motor_map = {
-        "left PF lead": "drive-left motor",
-        "right PF lead": "drive-right motor",
-        "steering PU lead": motor.name,
+        "left PF lead": ("drive-left motor", left_exit),
+        "right PF lead": ("drive-right motor", right_exit),
+        "steering PU lead": (motor.name, pu_exit),
     }
     clip_names = {"cable clip left PF", "cable clip right PF", "cable clip front PU"}
     route_reports = []
@@ -152,16 +155,24 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
     for rname, boxes in route_boxes.items():
         pts = np.asarray(smoothed[rname])
         length_mm = float(np.sum(np.linalg.norm(np.diff(pts, axis=0), axis=1)) * 0.4)
-        ignore_base = {hub.name, own_motor_map[rname]} | clip_names
+        motor_nm, exit_pt = own_motor_map[rname]
         r_hits = set()
-        for seg in boxes:
-            r_hits.update(_box_hits(seg, static_objs, ignore=ignore_base))
+        for seg_idx, seg in enumerate(boxes):
+            # Only exempt own motor on the short grommet-exit stub (midpoint within 18 LDU of molded exit),
+            # never allowing a long cable segment to tunnel back through the solid motor housing!
+            seg_mid = 0.5 * (seg.minimum + seg.maximum)
+            near_exit = seg_idx == 0 and float(np.linalg.norm(seg_mid - exit_pt)) <= 18.0
+            seg_ignore = ({hub.name, motor_nm} | clip_names) if near_exit else ({hub.name} | clip_names)
+            r_hits.update(_box_hits(seg, static_objs, ignore=seg_ignore))
         # Also check moving steering parts at all steer_angles
         for ang in steer_angles:
             moving = [p for p in kart.flat(ang, include_mario=False, include_body=False) if p.motion]
             mov_objs = {p.name: (p, _mesh_obj(kart.lib, p), *_aabb(kart.lib, p)) for p in moving}
-            for seg in boxes:
-                r_hits.update(_box_hits(seg, mov_objs, ignore=ignore_base))
+            for seg_idx, seg in enumerate(boxes):
+                seg_mid = 0.5 * (seg.minimum + seg.maximum)
+                near_exit = seg_idx == 0 and float(np.linalg.norm(seg_mid - exit_pt)) <= 18.0
+                seg_ignore = ({hub.name, motor_nm} | clip_names) if near_exit else ({hub.name} | clip_names)
+                r_hits.update(_box_hits(seg, mov_objs, ignore=seg_ignore))
         if r_hits:
             route_crossings[rname] = sorted(r_hits)
         route_reports.append({
@@ -184,18 +195,13 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
     # Service access audit (as-assembled vs after removing ONE module)
     seat_module = kart.service_modules["mario-and-seat-deck"]
     actuator_parts = {
-        "power button thumb pad",
-        "power button thumb axle",
-        "power button bridge bar",
-        "power button rocker bar",
-        "power button plunger cap",
-        "power button plunger axle",
-        "power button guide shaft",
-        "power button guide retainer",
+        p.name for p in flat0 if p.name.startswith("power button ")
     }
     access_reports = {}
     for zone in service_zones:
-        all_hits = set(_box_hits(zone, static_objs, ignore={hub.name} | actuator_parts))
+        # NEVER ignore power-button actuator hardware when checking USB-C charging access!
+        zone_ignore = {hub.name} | (actuator_parts if "Power button" in zone.name else set())
+        all_hits = set(_box_hits(zone, static_objs, ignore=zone_ignore))
         after_one_mod = sorted(all_hits - seat_module)
         access_reports[zone.name] = {
             **zone.encode(),
@@ -243,26 +249,34 @@ def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
     hub_lo, _ = _bounds("BuWizz hub")
     plunger_lo, plunger_hi = _bounds("power button plunger axle")
     bridge_lo, bridge_hi = _bounds("power button bridge bar")
-    mount_lo, mount_hi = _bounds("power button guide mount")
-    retainer_lo, retainer_hi = _bounds("power button guide retainer")
+    stop_lo, stop_hi = _bounds("power button outer stop collar")
+    retainer_lo, retainer_hi = _bounds("power button outer guide retainer")
     pad_lo, pad_hi = _bounds("power button thumb pad")
 
     # Note LDraw Y points DOWN (+Y down, -Y up).
     rest_gap_ldu = float(hub_lo[1] - plunger_hi[1])
-    downward_stop_ldu = float(mount_lo[1] - bridge_hi[1])
+    downward_stop_ldu = float(stop_lo[1] - bridge_hi[1])
     upward_stop_ldu = float(bridge_lo[1] - retainer_hi[1])
 
     actuator_bom = []
     for nm in (
         "power button guide mount",
-        "power button mount pin 280",
-        "power button guide shaft",
+        "power button mount pin 260",
+        "power button outer guide shaft",
+        "power button outer guide bot lock",
+        "power button outer stop collar",
+        "power button outer guide retainer",
+        "power button inner guide shaft",
+        "power button inner guide bot lock",
+        "power button inner stop collar",
+        "power button inner guide retainer",
         "power button bridge bar",
-        "power button guide retainer",
         "power button thumb axle",
         "power button thumb pad",
+        "power button thumb lock collar",
         "power button plunger axle",
         "power button plunger cap",
+        "power button plunger drive collar",
     ):
         pt = by_name[nm]
         lo, hi = _bounds(nm)
@@ -278,7 +292,7 @@ def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
         "specification": "LEGO 72037 RC — Electronics Access & External Power-Button Actuator Spec",
         "coordinate_convention": "LDraw (+X right, +Y down, +Z forward; 1 LDU = 0.40 mm)",
         "power_button_actuator": {
-            "concept": "Guided vertical-sliding left-cockpit push-bridge operating BuWizz 3.0 Pro dome with Mario seated",
+            "concept": "2-post parallel-guided positive-drive left-cockpit push-bridge operating BuWizz 3.0 Pro dome with Mario seated (zero USB-C obstruction)",
             "buwizz_button_center_ldu": [round(float(v), 2) for v in btn_pos],
             "buwizz_button_top_surface_y_ldu": round(float(hub_lo[1]), 2),
             "plunger_contact_face_xy_z_ldu": [
@@ -297,11 +311,12 @@ def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
                 "estimated_buwizz_dome_actuation_travel_mm": [1.0, 1.2],
                 "positive_downward_hard_stop_travel_mm": round(downward_stop_ldu * 0.4, 3),
                 "positive_downward_hard_stop_travel_ldu": round(downward_stop_ldu, 2),
-                "downward_stop_mechanism": "32524 bridge bar underside (y=-36.0 LDU) bottoms squarely on stationary 60483 keyed guide mount top face (y=-30.0 LDU), limiting total press travel to 2.40 mm and preventing PCB over-travel crush.",
+                "downward_stop_mechanism": "6L thin 32063 bridge bar underside (y=-46.0 LDU) bottoms squarely on dual chassis-grounded 32123b stop collars (y=-40.0 LDU) resting on stationary 32140 mount, limiting total press travel to 2.40 mm and preventing PCB over-travel crush.",
                 "positive_upward_retention_travel_mm": round(upward_stop_ldu * 0.4, 3),
                 "positive_upward_retention_travel_ldu": round(upward_stop_ldu, 2),
-                "upward_retention_mechanism": "Top 32123b half-bush collar pinned on stationary 4L 3705 vertical post (y=-64.0 LDU, bottom face y=-59.0 LDU) arrests bridge bar top face (y=-56.0 LDU) within 1.20 mm so bridge cannot lift off post when inverted.",
-                "anti_rotation_guide": "60483 2L keyed liftarm pinned to left upper chassis rail at z=280 locks the vertical 3705 4L post; bridge bar slides freely through round pin-hole bore at x=-100.",
+                "upward_retention_mechanism": "Dual top 32123b half-bush retainers pinned on the two stationary 4L 3705 vertical posts (y=-64.0 LDU, bottom face y=-59.0 LDU) arrest bridge bar top face (y=-56.0 LDU) within 1.20 mm so bridge cannot lift off posts when inverted.",
+                "positive_plunger_drive": "32062 plunger axle is keyed inside 32063's right cross-axle end hole (x=-20) AND positively trapped top (y=-61) and bottom (y=-41) by two 32123b collars so downward thumb pressure transmits 100% directly into the BuWizz dome.",
+                "anti_rotation_guide": "Stationary 32140 L-beam is dual-pinned to the left upper chassis rail (z=260 & 3L splice pin z=280) and carries TWO parallel 4L 3705 vertical guide posts (x=-80 & x=-40, 16 mm apart), geometrically locking bridge yaw while allowing smooth vertical slide through round interior pinholes.",
                 "return_mechanism": "Self-returning elastomeric silicone tactile switch inside BuWizz 3.0 Pro lifts the lightweight sliding bridge (~4 g) back to its 0.20 mm rest clearance upon release.",
             },
             "mario_seated_fingertip_access_pass": sa["Power button external fingertip actuator (Mario seated)"]["pass"],

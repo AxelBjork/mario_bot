@@ -1,13 +1,13 @@
 {
-  "model": "Standalone M3 Steering Fixture (Neutral 0 deg)",
+  "model": "Standalone Steering Fixture (Neutral 0 deg)",
   "read_only": true,
-  "placements_checked": 172,
-  "total_pairs_evaluated": 14706,
-  "broad_phase_aabb_pairs": 226,
-  "narrow_phase_core_straddle_pairs": 167,
+  "placements_checked": 196,
+  "total_pairs_evaluated": 19110,
+  "broad_phase_aabb_pairs": 228,
+  "narrow_phase_core_straddle_pairs": 179,
   "narrow_phase_containment_pairs": 0,
-  "raw_geometric_intersections": 167,
-  "runtime_seconds": 1.34,
+  "raw_geometric_intersections": 179,
+  "runtime_seconds": 3.02,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
@@ -19,15 +19,16 @@
     "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
-      "unique_parts_in_model": 39,
-      "parts_with_direct_shadow_file": 31,
-      "parts_missing_direct_shadow_file": 8,
-      "parts_with_verified_manual_metadata": 8,
-      "direct_shadow_coverage_pct": 79.5,
+      "unique_parts_in_model": 45,
+      "parts_with_direct_shadow_file": 36,
+      "parts_missing_direct_shadow_file": 9,
+      "parts_with_verified_manual_metadata": 10,
+      "direct_shadow_coverage_pct": 80.0,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "22169.dat",
         "3005.dat",
+        "3069b.dat",
         "32123b.dat",
         "3713.dat",
         "41897.dat",
@@ -44,6 +45,7 @@
         "18654.dat",
         "22169.dat",
         "22484.dat",
+        "2741.dat",
         "32064a.dat",
         "32123b.dat",
         "35480.dat",
@@ -51,6 +53,8 @@
         "3713.dat",
         "39793.dat",
         "4032a.dat",
+        "43093.dat",
+        "44861.dat",
         "48336.dat",
         "53585.dat",
         "56908.dat",
@@ -92,8 +96,8 @@
     }
   },
   "contact_taxonomy": {
-    "raw_geometric_intersections": 167,
-    "confirmed_intentional_mating_contacts": 167,
+    "raw_geometric_intersections": 179,
+    "confirmed_intentional_mating_contacts": 179,
     "stock_relative_contacts_awaiting_verification": 0,
     "confirmed_physical_interferences": 0,
     "unresolved_contacts": 0
@@ -106,9 +110,8 @@
     "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
   ],
   "counts_by_category": {
-    "legal_mate_coaxial_pin_axle": 163,
-    "legal_mate_tyre_rim": 2,
-    "legal_mate_shadow_snap": 2
+    "legal_mate_coaxial_pin_axle": 177,
+    "legal_mate_tyre_rim": 2
   },
   "interference_tiers": {
     "total": 0,
