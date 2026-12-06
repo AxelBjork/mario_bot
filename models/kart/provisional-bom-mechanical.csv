@@ -1,6 +1,7 @@
 procurement_stage,category,bricklink_id,ldraw_part,qty,color_requirement,nominal_cad_color,bricklink_color_id,sections
 PROVISIONAL_M3_1,additional_mechanical,2780,61332.dat,77,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics; technic-chassis
-PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,42,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-frame; front-steering; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,43,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-frame; front-steering; hub-and-electronics; steering-wheel-linkage
+PROVISIONAL_M3_1,additional_mechanical,89678,89678.dat,26,Flexible (hidden structural/drivetrain),Dark Stone Grey,,cockpit; left-pod; rear-engine; right-pod
 PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,16,Flexible (hidden structural/drivetrain),Bright Blue,,drive-right; front-frame; technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,15100,15100.dat,12,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
 PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,12,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; technic-chassis

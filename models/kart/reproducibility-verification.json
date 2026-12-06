@@ -1,0 +1,106 @@
+{
+  "verification_type": "Clean extraction and full regeneration from the bundled review source",
+  "verified_at_utc": "2026-12-05T22:52:54+00:00",
+  "archive": "72037-kart-review.zip",
+  "extraction_input": "Source members staged with the review archive bundler and checked byte-for-byte against the review ZIP.",
+  "source_members_matching_extraction_archive": 129,
+  "archive_members_verified_against_manifest": 109,
+  "dependencies": {
+    "external": [
+      "Python dependencies from ldraw/requirements.txt",
+      "Official LDraw library and LDCad shadow"
+    ],
+    "ldcad_shadow_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "toolchain": {
+      "python": "3.10.12",
+      "python_packages": {
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "moderngl": "5.13.0",
+        "python-fcl": "0.7.0.11",
+        "Rtree": "1.4.1"
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+    }
+  },
+  "commands": [
+    {
+      "command": "bash scripts/kart check --strict --output build/kart-check",
+      "exit_code": 0
+    },
+    {
+      "command": "bash scripts/kart report --models-3d --output build/kart",
+      "exit_code": 0
+    },
+    {
+      "command": "bash scripts/kart test",
+      "exit_code": 0,
+      "python_tests_passed": 20,
+      "rust_tests_passed": 24
+    }
+  ],
+  "source_tree_sha256_archived": "5c5bffb8e2ba756f8b8d94e24cbf065139630657000ed13b4359b3555cc099aa",
+  "source_tree_sha256_regenerated": "5c5bffb8e2ba756f8b8d94e24cbf065139630657000ed13b4359b3555cc099aa",
+  "matching_artifact_sha256": {
+    "72037-kart.mpd": "a17f38e4f1c5818f4ede19ae75dfcf5c253e8b917e34e9436c8e11c90cac595c",
+    "3d-models/stock-and-kart.mpd": "0da382ecef6ea5cebee5b2b43dd032ecaf6f9d6c618bb259693ae91905632135",
+    "construction-steps.json": "afa5d511ae5f3f83ab68504a35c3ec5720e00a65e68c75d2067cbc44d134fea7",
+    "provisional-bom-all.csv": "a2d2c2cfd89e2216fadb6ec89321c2cbd549ea43daad8051892f2199887c7ec6",
+    "provisional-bom-mechanical.csv": "6ddc64a8a7a46f56e027fade02772984522e83945e3f13cd4faa227e1d883db1",
+    "provisional-bom-cosmetic.csv": "005a4a55886bbc9f9d62c5586deae9f9e8205110b409c9cc003f914b9d9490ed",
+    "provisional-optional-spares.csv": "d5b10adb08f0ff449808658b010fd23819a2c658ebb5f3ea9f368721e85efd20",
+    "bricklink-wanted-provisional.xml": "3c7f6a9139eec7a982f078d8e2be3c2491e847b5296ac6c11e2d12ec9386ad2a",
+    "donor-allocation-ledger.csv": "66f729e9c007bfb2437fb187666b358224a4c3f8705d5dccab09df4dfff492de",
+    "procurement-delta.csv": "78cca589334ba1b5cec7a6655783b4773e845bfc1a82b6c46b2c6ca37ce68124",
+    "procurement-delta.json": "6df162b24d83bb7805a06c2d829a5c9bc91cd0b4dbd05765aa865cc96be77872",
+    "donor-reconciliation.json": "531f2d6b51ccfab667ba7fe71fe7a6e59bde306e60efaba08052bb7d583f487f",
+    "validation.json": "377666c4ec40a4e1e15ee0c8876bf53c20f751035b261414dfa575d30dc6c4a3",
+    "unresolved-contact-register.json": "4e6bcf47102bd1d027c6594f32493bfaf8d0dafe4dc074a99afda8a42aa46bac",
+    "electronics-access-spec.json": "b0b7c199effae031ca677d7953c9fdca10bca9fcc69cf0c51120d954b8d382cb",
+    "physics-config.json": "7f2e287e16ce3790f6ce2037eb5c5b2c50297fc145153872b1064a48a32a9778",
+    "steering-fixture/steering-fixture.mpd": "18d1c2c3aa2dcbd80f3b7015606eeb070947f29db8655f82a39258dac2549f49",
+    "steering-fixture/fixture-bom.csv": "653b1b7f54c87205f53cd7ca04e6aae457bf543f903cf301d1f29feb12ad3718",
+    "steering-fixture/fixture-bricklink-wanted.xml": "5f902cdc1eeed0fd9b045c523a7fc495bbcf6ca8a794736e98361edf94b7ecda"
+  },
+  "regenerated_placements": 2058,
+  "regenerated_deep_audit_metrics": {
+    "shadow_library_rev": "9b1131f",
+    "mechanical_audit_passed": true,
+    "bearings_passed": "26/26",
+    "gears_engaged": "3/3",
+    "penetration_severe_gt_1_5mm": 0,
+    "penetration_moderate_0_4_to_1_5mm": 0,
+    "penetration_grazing_le_0_4mm": 0,
+    "penetration_total_all_tiers": 0,
+    "containment_pairs": 0,
+    "clean_of_all_interferences": true,
+    "floating_bricks": 0,
+    "physical_components": 1,
+    "verified_snap_components": 46,
+    "verified_snap_main_component_size": 1747,
+    "category_a_original_intact": 24,
+    "category_b_dbix_or_metadata": 47,
+    "category_c_interfaces_verified": "7/7",
+    "category_c_all_verified": true,
+    "category_d_unconnected_new_parts": 0,
+    "category_d_resolved": true,
+    "stock_reference_unresolved": 0,
+    "stock_reference_audit_passed": true,
+    "non_mario_dbix_defects": 116,
+    "non_mario_dbix_invalidating_interfaces": 0
+  },
+  "regenerated_fixture": {
+    "piece_count": 196,
+    "additional_lego_pieces": 123,
+    "fixture_passed_digital_validation": true,
+    "fixture_bench_passed": false,
+    "pdf_path": "steering-fixture-assembly.pdf"
+  },
+  "regenerated_additional_lego_pieces": 468,
+  "matching_pdf_page_counts_and_text": {
+    "72037-kart-assembly.pdf": 128,
+    "steering-fixture/steering-fixture-assembly.pdf": 15
+  },
+  "passed": true
+}

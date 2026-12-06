@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import struct
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
@@ -21,6 +22,7 @@ from ldraw.cad.penetration import (
     monotone_clear_depth_mm,
     parse_shadow_snaps,
 )
+from ldraw.cad.stock_audit import run_stock_reference_audit
 from ldraw.cad.validation_infra import shadow_library_record
 
 
@@ -29,6 +31,35 @@ class ToolingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.kart = Kart()
         cls.lib = cls.kart.lib
+
+    def test_stock_overlap_gate_checks_the_shared_region(self):
+        a = Placement("Stock bracket (#1)", "3001.dat", 0, np.zeros(3))
+        b = Placement("Stock plate (#2)", "3001.dat", 0, np.array([20., 0., 0.]))
+        new = Placement("New mount", "3005.dat", 0, np.array([-50., 0., 0.]))
+        kart = SimpleNamespace(lib=self.lib, sections={"pod": [a, b, new]}, service_modules={})
+        contact = {
+            "ldraw_a": a.part, "ldraw_b": b.part, "part_a": a.name, "part_b": b.name,
+            "section_a": "pod", "section_b": "pod", "penetration_mm": 4.0,
+            "core_overlap_bounds_ldu": [[-20., 0., -20.], [40., 24., 20.]],
+        }
+        source = {"_stock_records_all": [contact]}
+        result = run_stock_reference_audit(source, kart=kart, quiet=True)
+        row, = result["non_mario_source_reconstruction_defects"]
+        self.assertIn("pod::New mount", row["adjacent_new_parts"])
+        self.assertEqual(row["overlap_bounds_clearance_to_adjacent_parts_mm"]["pod::New mount"], 8.0)
+        self.assertTrue(result["stock_reference_audit_passed"])
+
+        new.name = "New plate"
+        new.p = np.array([0., 0., 0.])
+        result = run_stock_reference_audit(source, kart=kart, quiet=True)
+        self.assertFalse(result["stock_reference_audit_passed"])
+        row, = result["non_mario_defects_requiring_interface_review"]
+        self.assertEqual(row["new_parts_within_overlap_bounds"], ["pod::New plate"])
+
+        result = run_stock_reference_audit(
+            {"stock_internal_unchanged_summary": {"top_15": [contact]}}, kart=kart, quiet=True,
+        )
+        self.assertFalse(result["stock_reference_audit_passed"])
 
     def test_mechanical_audit_checks_real_bore_axes_and_gear_interlock(self):
         bearings = check_shaft_bearings(self.kart)

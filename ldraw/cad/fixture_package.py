@@ -1,16 +1,16 @@
 """Standalone Steering Fixture Release Package (M3.1 Section 2).
 
-Preserves the accepted 172-piece Option C steering fixture baseline:
+The 196-piece Option C steering fixture has:
   - Equivalent steering: +-25.00 deg
   - Motor operating endpoints: approximately +-92.22 deg
-  - Mechanical hard stops: approximately +-103.13 motor deg (+-29.13 deg equivalent)
+  - Shaft-keyed hard stops: approximately +-97.75 motor deg at FCL contact
   - Positive rack & pinion radial tooth overlap: +1.772 mm (10928 8T + 3743 1x4 at 14.0 LDU pitch)
   - Symmetric articulated 6M (32063) tie rods (0.000 mm rack Z-drift)
 
 Exports to `<out_dir>/steering-fixture/`:
   - steering-fixture.mpd (editable LDraw MPD)
   - fixture-bom.csv (exact aggregated fixture BOM)
-  - fixture-donor-allocation.csv (exact 172-placement donor vs additional allocation ledger)
+  - fixture-donor-allocation.csv (placement-level donor and additional allocation ledger)
   - fixture-electronics.csv (bench electronics required: 88013 + BuWizz 3.0 Pro)
   - fixture-bricklink-wanted.xml (standalone BrickLink wanted list for additional parts only)
   - steering-fixture-assembly.pdf (illustrated A4 fixture-only construction & commissioning booklet)
@@ -79,7 +79,7 @@ class FixtureStep:
 
 
 def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list[Placement]]]:
-    """Partition all 172 placements of SteeringFixture into 14 small incremental workbench steps."""
+    """Partition all fixture placements into incremental workbench steps."""
     all_parts = fixture.flat(0.0)
     remaining = list(all_parts)
 
@@ -323,7 +323,7 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict]):
 
 
 def _export_fixture_procurement(fixture: SteeringFixture, out_dir: Path) -> dict:
-    """Reconcile exact 172-pc SteeringFixture against disassembled donor 72037 pool & export BOM/XML."""
+    """Allocate fixture parts from the disassembled donor and export BOM and XML."""
     _, _, _, records, _, _, stock_secs = build_stock_reference()
     stock = inventory(BASE / "stock-inventory.csv")
 
@@ -589,7 +589,7 @@ def _write_fixture_commissioning_files(fixture: SteeringFixture, proc_summary: d
 
 
 class FixtureGuide(KartGuide):
-    """A4 printable instruction booklet customized for the standalone 172-pc steering fixture."""
+    """Render the printable A4 instructions for the standalone steering fixture."""
 
     def page(self, name):
         p = self.document.new_page(width=self.width, height=self.height)
@@ -691,7 +691,7 @@ def _render_fixture_step_images(painter: InstructionRenderer, step: FixtureStep,
             view = (sign * 0.95, -0.58, 0.95)
             out.append((
                 painter.picture([*s_prev, *moved], s_new, view=view, annotate=painter.markers(arrows=arrows)),
-                f"{side.capitalize()} front wheel · slide 6L spindle, wheel & flush hubcap inward",
+                f"{side.capitalize()} front wheel · fit the 5.5L spindle, wheel and hubcap",
             ))
         return out
 
@@ -805,7 +805,7 @@ def generate_fixture_pdf(fixture: SteeringFixture, proc_summary: dict, val_summa
                 guide.text(p, x0 + col_w - 16, yy, str(buy_q), 7.2, ACCENT if buy_q else SECONDARY, buy_q > 0)
                 yy += 11.2
 
-        # Step Pages (13 incremental build steps covering all 172 placements!)
+        # Incremental build steps.
         built = []
         for idx, (step, new_parts) in enumerate(plan, 1):
             p = guide.page(f"Step {idx:02d} — {step.title}")

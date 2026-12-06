@@ -813,6 +813,11 @@ def run_penetration_audit(
             "involves_ball_or_clip": is_ball_clip,
             "sep_axis": [round(float(v), 3) for v in sep_axis],
         })
+        if category == "stock_internal_unchanged":
+            records[-1]["core_overlap_bounds_ldu"] = [
+                np.maximum(bounds_lo[i], bounds_lo[j]).tolist(),
+                np.minimum(bounds_hi[i], bounds_hi[j]).tolist(),
+            ]
 
     kart_hits = sorted([r for r in records if r["category"] == "kart_interference"], key=lambda r: -r["penetration_mm"])
     stock_hits = sorted([r for r in records if r["category"] == "stock_internal_unchanged"], key=lambda r: -r["penetration_mm"])

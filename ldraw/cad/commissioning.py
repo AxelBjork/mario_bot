@@ -124,7 +124,7 @@ def export_vehicle_commissioning(kart, val_report: dict, out_dir: Path) -> dict:
         "## Gate 4 — Raised-Wheel Powered Steering Calibration (Never Exceed ±25° Commanded)",
         "",
         "- [ ] Begin calibration conservatively at **±15° equivalent** before stepping outward to **±25.0° equivalent** (`±92.22°` motor).",
-        f"- [ ] Confirm gentle stop detection against the red `32002` pins at approximately `±{abs(dim['motor_hard_stop_deg'][1]):.2f}°` motor (`±{dim['hard_stop_equivalent_deg']:.2f}°` eq) without forcing the rack.",
+        f"- [ ] Confirm the keyed `6536` stop arm reaches the stationary `61332` cradle pins near `±{abs(fix['physical_hard_stop_motor_deg'][1]):.2f}°` motor. Check gently before powering the steering.",
         f"- [ ] Spin both front wheels 360° at full left and full right lock and confirm clear visual tyre clearance to the M3.1 red/white nose fairings and side-pod leading edges (CAD minimum calibration margin: `{sw['calibration_min_distance_mm']:.2f} mm`).",
         "",
         "## Gate 5 — Low-Speed Floor Commissioning & Acceptance Sign-Off",

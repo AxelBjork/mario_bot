@@ -199,7 +199,7 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>4265c</ITEMID>
-    <MINQTY>44</MINQTY>
+    <MINQTY>45</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -234,10 +234,9 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>89678</ITEMID>
-    <COLOR>85</COLOR>
-    <MINQTY>30</MINQTY>
+    <MINQTY>26</MINQTY>
     <CONDITION>N</CONDITION>
-    <REMARKS>PROVISIONAL M3.1 Cosmetic (Dark Stone Grey - exact color)</REMARKS>
+    <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
@@ -542,14 +541,6 @@
     <MINQTY>1</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Cosmetic (Black - exact color)</REMARKS>
-  </ITEM>
-  <ITEM>
-    <ITEMTYPE>P</ITEMTYPE>
-    <ITEMID>4265c</ITEMID>
-    <COLOR>86</COLOR>
-    <MINQTY>1</MINQTY>
-    <CONDITION>N</CONDITION>
-    <REMARKS>PROVISIONAL M3.1 Cosmetic (Medium Stone Grey - exact color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>

@@ -11,6 +11,17 @@ for architecture, open decisions, and experiment plans.
 - [Technology stack and development environment](TECH_STACK.md)
 - [Project review and work packages](WORK_PACKAGES.md)
 
+## Ordered parts inventory
+
+- [Machine-readable inventory](ordered-parts.xml) records 570 parts across 76 lots. Each item lists a BrickLink part ID, color ID, condition (`N` for new or `U` for used), and ordered quantity (`QTY`).
+- [Illustrated inventory](ordered-parts.pdf) shows the same lots with part images and receipt checkboxes.
+
+These are the project references for ordered LEGO parts. The quantities come
+from the 5 December 2026 order and can be checked against the delivery. Keep
+both references in sync when the project adds parts to this stock. The
+[design inventory rules](../DESIGN.md#parts-inventory) cover the donor and
+electronics.
+
 ## Guides near their code or artifacts
 
 These documents stay beside the code or model packages they describe:

@@ -7,7 +7,7 @@
   "narrow_phase_core_straddle_pairs": 179,
   "narrow_phase_containment_pairs": 0,
   "raw_geometric_intersections": 179,
-  "runtime_seconds": 3.02,
+  "runtime_seconds": 4.09,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",

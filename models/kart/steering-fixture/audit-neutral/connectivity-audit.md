@@ -1,6 +1,6 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **196** (`2.49 s`)
+- **Placements checked**: **196** (`2.06 s`)
 - **LDCad shadow library**: `9b1131f` (`36/45` direct files + `10` manual connection specs)
 - **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `196`, floating bricks: **`0`**, detached islands: **`0`**)
 - **Verified LEGO snap graph**: **1** component(s) (main: `196`, touching without recognized snap: **`0`**)

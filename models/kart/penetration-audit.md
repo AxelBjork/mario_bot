@@ -8,7 +8,7 @@
 - **3D R-tree broad-phase candidates**: `5,149` AABB-overlapping pairs (`> 0.10 mm` on all 3 axes)
 - **Raw geometric intersections**: `2,011` (`2,011` core straddles + `0` containment hits)
 - **LDCad shadow library**: `9b1131f` (`https://github.com/RolandMelkert/LDCadShadowLibrary.git`, `157/242` direct files + `25` manual metadata)
-- **Runtime**: `14.01 s`
+- **Runtime**: `17.01 s`
 
 ### Strict Contact Taxonomy
 

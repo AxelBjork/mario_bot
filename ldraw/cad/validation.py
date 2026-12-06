@@ -9,51 +9,13 @@ import fcl
 
 from ldraw.cad.audit import _pinion_rack_mesh_check
 from ldraw.cad.geometry import X, Y, Z, rotation
-from ldraw.cad.reference_data import BASE, inventory
+from ldraw.cad.kart_procurement import OVERLAY_BASE, allocate_kart_parts
 from ldraw.cad.chassis_checks import REQUEST
 from ldraw.cad.conversion_guide import validate_conversion_dependencies
 from ldraw.cad.steering import PINION_PITCH_R_LDU, SteeringFixture
-from ldraw.cad.stock import build_stock_reference
 from ldraw.cad.swept_envelope import measure_swept_clearances
-from ldraw.cad.inventory import ELECTRONICS, PALETTE, catalog
 from ldraw.cad.footprint import mesh_points
 from ldraw.cad.wiring import compute_wiring
-
-
-EXTRAS_COLOR_MAP = {
-    **PALETTE,
-    2: ("Dark Green", 6),
-    25: ("Bright Orange", 4),
-    27: ("Bright Yellowish Green", 34),
-    31: ("Light Purple", 154),
-    57: ("Transparent Bright Orange", 18),
-    78: ("Light Nougat", 90),
-    70: ("Reddish Brown", 88),
-}
-
-OVERLAY_BASE = {
-    "e6523148_print.dat": "35394.dat",
-    "e6523149_print.dat": "44375b.dat",
-    "e6523150_print.dat": "6957.dat",
-    "e6523152_print.dat": "87079.dat",
-    "e6523153_print.dat": "87079.dat",
-    "e6559604_print.dat": "24593.dat",
-}
-
-WHEEL_SOURCE_LINE = {
-    "left original rim": 776,
-    "left original tyre": 777,
-    "left original yellow hubcap": 778,
-    "right original rim": 1969,
-    "right original tyre": 1972,
-    "right original yellow hubcap": 1973,
-    "drive-left rim": 807,
-    "drive-left tyre": 803,
-    "drive-left stock rear hubcap (plain CAD geometry)": 801,
-    "drive-right rim": 802,
-    "drive-right tyre": 812,
-    "drive-right stock rear hubcap (plain CAD geometry)": 811,
-}
 
 
 def _mesh_obj(lib, p):
@@ -65,15 +27,6 @@ def _mesh_obj(lib, p):
     m.addSubModel(pts, np.arange(len(pts)).reshape(-1, 3))
     m.endModel()
     return fcl.CollisionObject(m), pts.min(0), pts.max(0)
-
-
-def _source_id(name: str) -> int | None:
-    if "(#" in name and name.endswith(")"):
-        try:
-            return int(name.rsplit("(#", 1)[1][:-1])
-        except ValueError:
-            return None
-    return None
 
 
 def _tyre_ground_clearance(lib, placements):
@@ -230,68 +183,15 @@ def _gear_and_wheel_rotation_sweeps(kart):
 
 def _reconcile_inventory(kart):
     """Exact placement-by-placement reconciliation against LEGO 72037 stock inventory (zero double-allocation)."""
-    _, _, _, records, _, _, _ = build_stock_reference()
-    stock = inventory(BASE / "stock-inventory.csv")
-    remaining = Counter({eid: r["qty"] for eid, r in stock.items()})
-
-    seen_source_lines = set()
-    rows = []
-    double_allocations = []
-    ordered = [(sec, p) for sec, plist in kart.sections.items() for p in plist]
-
-    def _explicit_line(p):
-        sid = _source_id(p.name)
-        return sid if sid is not None else WHEEL_SOURCE_LINE.get(p.name)
-
-    for sec, p in sorted(ordered, key=lambda x: _explicit_line(x[1]) is None):
-        base_part = OVERLAY_BASE.get(p.part, p.part)
-        sid = _explicit_line(p)
-        eid = ""
-        source = "additional_lego"
-        bl_num, alts = catalog(base_part)
-        if sid is not None:
-            if sid in seen_source_lines:
-                double_allocations.append({"placement": p.name, "source_line": sid})
-            seen_source_lines.add(sid)
-            if sid in records:
-                eid = records[sid]["element_id"]
-                if remaining[eid] <= 0:
-                    double_allocations.append({"placement": p.name, "element_id": eid})
-                else:
-                    remaining[eid] -= 1
-                source = "donor_72037"
-        elif base_part in ELECTRONICS:
-            source = "rc_electronics"
-        else:
-            is_visible = sec in ("front-hood", "front-bumper-shoulders", "left-pod", "right-pod", "cockpit", "rear-engine", "exhaust-assemblies")
-            col_name = EXTRAS_COLOR_MAP.get(p.color, ("Other", 0))[0]
-            candidates = sorted(
-                (r["lego_color"] != col_name, -remaining[e], e)
-                for e, r in stock.items()
-                if remaining[e] > 0
-                and (r["lego_design"] in alts or e in alts)
-                and (not is_visible or r["lego_color"] == col_name)
-            )
-            if candidates:
-                eid = candidates[0][2]
-                remaining[eid] -= 1
-                source = "donor_72037_repurposed"
-
-        rows.append({
-            "placement": p.name,
-            "section": sec,
-            "ldraw_part": p.part,
-            "base_part": base_part,
-            "color": p.color,
-            "source": source,
-            "element_id": eid,
-            "source_line": sid,
-        })
+    rows, stock, remaining, double_allocations = allocate_kart_parts(kart)
 
     counts_by_source = Counter(r["source"] for r in rows)
     mario_rows = [r for r in rows if r["section"] in ("mario-body", "mario-head", "mario-cap")]
     elec_rows = [r for r in rows if r["source"] == "rc_electronics"]
-    additional_grouped = Counter((r["base_part"], r["color"], r["section"]) for r in rows if r["source"] == "additional_lego")
+    additional_grouped = Counter(
+        (r["base_part"], r["ldraw_color"], r["section"])
+        for r in rows if r["source"] == "additional_lego"
+    )
 
     return {
         "total_placements": len(rows),
@@ -322,12 +222,12 @@ def validate_kart(kart, out_dir: Path | None = None):
     flat0 = kart.flat(0.0, include_mario=True, include_body=True)
     clearance = _tyre_ground_clearance(kart.lib, flat0)
 
-    # 1. Standalone Option C steering fixture validation (33 poses across full +-103.13 deg hard-stop envelope!)
+    # 1. Standalone Option C steering fixture validation (33 poses across the nominal hard-stop envelope)
     fix_dir = (out_dir / "steering-fixture") if out_dir is not None else Path("build/kart-ref-pages/tmp-fixture")
     fixture = SteeringFixture(kart.lib)
     fix_summary, fix_study, fix_table = fixture.export_and_validate(fix_dir)
 
-    # 2. Full vehicle steering sweep: ALL 33 mechanically derived poses across [-103.13 .. +103.13] deg motor angle
+    # 2. Full vehicle steering sweep: all 33 mechanically derived steering poses
     static_body = [
         p for sec, plist in kart.sections.items()
         if sec not in ("front-steering", "steering-wheel-linkage")
@@ -468,15 +368,13 @@ def validate_kart(kart, out_dir: Path | None = None):
         "gear_mesh_and_wheel_rotation": gears_wheels,
         "steering_system_and_column": {
             "powered_architecture": (
-                "Horizontal centerline 88013 (22169.dat, 4x genuine side pinholes at z=490/630) -> "
-                "double-bearing 6541 pinion housing -> 10928 8T reinforced pinion -> right-side-up 3743 1x4 linear rack "
-                "(exact 14.0 LDU LEGO Technic pitch, +1.772 mm positive radial tooth interlock, 0.000 mm Y/Z drift) -> "
-                "captured 32523 slider channel with physical 32002/32123b hard stops -> dual symmetric 6M 32063 tie rods"
+                "The horizontal 88013 uses four lower side pinholes. Its shaft carries a keyed 6536 stop arm "
+                "that contacts stationary 61332 cradle pins before linkage toggle. Two 6541 bearings support "
+                "the 10928 8T pinion, which drives the 3743 rack in a captured 32523 slider with two 32063 tie rods"
             ),
             "decorative_column_architecture": (
-                "Simplified short 45-deg dashboard-integrated steering column (32192 angle connector pinned between "
-                "flanking 6541 dashboard blocks + anti-rotation axle + short 5L 32073 axle + retained 2741 steering wheel); "
-                "mechanically independent of powered steering per M3 Section 3."
+                "A 32192 angle connector between 6541 dashboard blocks carries the 2741 wheel on a 4L axle. "
+                "The wheel faces Mario and the column is mechanically independent of powered steering."
             ),
             "decorative_steering_column_independent": True,
             "pinion_to_rack_tooth_overlap_mm": fix_summary["pinion_to_rack_tooth_overlap_mm"],

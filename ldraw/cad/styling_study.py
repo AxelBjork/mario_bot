@@ -41,8 +41,7 @@ VARIANT_META = {
             "Combines Alternative A's sculpted red central cheeks, raised inboard white shoulders, and continuous "
             "red hood-to-dashboard cowl with Alternative B's deliberate dark-grey exposed crossbar suspension "
             "detailing, rounded bumper wing fillets, and full-width contoured red/white/blue forward side-pod "
-            "leading edges. Preserves 100% open-wheel Mario Kart silhouette with zero fenders and >7 mm "
-            "clearance even at full +-29.13 deg calibration lock."
+            "leading edges. The bodywork leaves all four wheels open."
         ),
     },
 }
@@ -146,9 +145,8 @@ def run_front_styling_study(out_dir: Path, *, library=None, run_full_audits: boo
             "the red hood, 88013 cradle, and black dashboard, but leaves the forward side-pod edge abrupt. "
             "Alternative B frames the rear of the front wheel opening cleanly with contoured red/white/blue "
             "side-pod aero noses and deliberate dark-grey mechanical accents, but leaves the central nose "
-            "sides sparse. The Selected Hybrid combines both without adding fenders over the tyres, achieving "
-            "zero static or dynamic interferences, 1 physical component, and >6 mm clearance margin even at "
-            "full +-29.13 deg calibration lock."
+            "sides sparse. The selected hybrid combines the central nose and framed wheel openings, "
+            f"with {results['hybrid']['calibration_swept_min_clearance_mm']:.2f} mm of modeled clearance at calibration lock."
         ),
         "variants": results,
         "comparison_sheet": str(comp_path),

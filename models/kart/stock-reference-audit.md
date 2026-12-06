@@ -1,14 +1,15 @@
 # LEGO 72037 Stock-Reference Contact Audit
 
-*(Independent audit of unchanged imported stock-relative contacts; stock-relative contacts are NOT blindly accepted as legal.)*
+Contacts retained from the original LDraw reconstruction are reviewed for their effect on the RC conversion.
 
 - **Total unmodified stock-relative contacts audited**: **1,451**
 - **Unresolved stock interferences affecting mounting/constructibility**: **`0`**
-- **Non-Mario DBIX source reconstruction defects documented**: **`116`** (invalidating new RC mounting or removal paths: **`8`**)
+- **Non-Mario DBIX reconstruction defects requiring interface review** — 0 of 116
+- **Stock-reference gate** — PASS
 
 ## Digital Constructibility Scope Statement
 
-> Genuine new mechanical interference is 0 across all tiers (>1.5 mm, 0.4-1.5 mm, <=0.4 mm grazing, and containment), and 8 of 116 inherited non-Mario DBIX source reconstruction defects invalidate new RC mounting interfaces or service-module removal paths. However, inherited DBIX source offsets remain inside unmodified stock 72037 exterior shells (e.g. Studio-vs-LDraw 3573/42918/79491/2436b offsets); full-vehicle digital constructibility is therefore NOT claimed unconditionally and requires physical prototype verification.
+> The assembled-pose overlap screen flags 0 of 116 inherited non-Mario DBIX reconstruction defects for possible interference with new geometry. The screen compares the shared core bounds of each stock pair with the full bounds of each new part. The conversion audit checks install and removal waypoints separately. Inherited stock offsets still require physical dry-fit.
 
 ## Classification Breakdown
 
@@ -37,7 +38,7 @@
 | `front-bumper-shoulders <-> front-hood` | 5 |
 | `rear-engine <-> exhaust-assemblies` | 1 |
 
-## Non-Mario DBIX Source Reconstruction Defects (Top 60)
+## Non-Mario DBIX Source Reconstruction Defects (Top 40)
 
 | Pen (mm) | Section | Part A | Part B | Note |
 |---:|---|---|---|---|

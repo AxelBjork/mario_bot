@@ -56,24 +56,24 @@ instruction PDF builders, regression tests, and Rust `kart-sim` simulator under 
 ## 2. Run Full Verification & Regeneration
 
 ```bash
-cd source
+# From the extracted source/ directory
 # Run scoped CAD checks, bore-axis/gear audit, Category A-D connectivity, N x N BVH penetration, & stock-reference audit
-scripts/kart check --strict
+bash scripts/kart check --strict --output build/kart-check
 
 # Regenerate all editable MPDs, standalone steering fixture package + PDF, audits, procurement BOM/XML/ledger/delta,
-# Rust kart-sim driving runs, renders, 74-page main assembly PDF, synchronized review.md, and SHA-256 manifest
-scripts/kart report --output build/kart
+# Rust kart-sim driving runs, renders, both manuals, and SHA-256 manifest
+bash scripts/kart report --models-3d --output build/kart
 
 # Run Python CAD unit tests + Rust kart-sim tests
-scripts/kart test
+bash scripts/kart test
 ```
 
 ## 3. Verifying Integrity
 
-Compare `build/kart/artifact-manifest.json` (`cad_source_sha256`) against `build/kart/review.md`
-and the archived `artifact-manifest.json`: all placement counts (`2,014`), zero interferences across
-all tiers, Category D (`0`), Category C (`7/7`), standalone fixture (`172` pcs), and procurement
-totals reproduce deterministically from `source/`.
+Compare the CAD source hash and the editable MPD, BOM, and construction-step hashes in
+`build/kart/artifact-manifest.json` with the archived manifest. Check the deep-audit metrics in
+both manifests and the PDFs against their page counts. PDF container metadata, render output, and
+audit runtimes can vary with the environment.
 """
 
 
@@ -84,6 +84,7 @@ def _collect_source_bundle(root: Path) -> dict[str, Path]:
     for rel in (
         "Cargo.toml",
         "Cargo.lock",
+        "rust-toolchain.toml",
         "ldraw/__init__.py",
         "ldraw/requirements.txt",
         "ldraw/README.md",

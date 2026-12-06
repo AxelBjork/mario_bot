@@ -8,7 +8,7 @@ import numpy as np
 from ldraw.cad.mass_data import PRIOR_MASSES_G
 from ldraw.cad.footprint import projected_hull
 from ldraw.cad.footprint import mesh_points
-from ldraw.cad.validation import OVERLAY_BASE
+from ldraw.cad.kart_procurement import OVERLAY_BASE
 
 
 def compute_mass_properties(kart):

@@ -129,7 +129,8 @@ def write_unresolved_contact_register(
     # Live Stage D+E M3 Final entry
     t = current_pen["interference_tiers"]
     pg = current_conn["physical_contact_graph"]
-    defects = current_conn.get("defects", {})
+    defects = current_conn["mechanical_connectivity_defects"]
+    classification = current_conn["connectivity_classification"]
     sb, ge = current_mech["shaft_bearings"], current_mech["gear_engagement"]
     m3_row = {
         "stage_id": "m3_1_prototype_release",
@@ -145,12 +146,17 @@ def write_unresolved_contact_register(
         "section_clusters": len(current_pen.get("interference_by_section_pair_all", [])),
         "physical_components": pg["component_count"],
         "floating_parts": pg["floating_brick_count"],
-        "bad_pins": defects.get("incorrectly_oriented_pins_count", 0),
-        "bad_axles": defects.get("axles_outside_intended_bores_count", 0),
-        "bad_dofs": defects.get("unintended_degrees_of_freedom_count", 0),
+        "bad_pins": defects["incorrectly_oriented_pins_count"],
+        "bad_axles": defects["axles_outside_intended_bores_count"],
+        "bad_dofs": defects["unintended_degrees_of_freedom_count"],
         "bearings": f"{sb['passed_checks']}/{sb['total_checks']}",
         "gears": f"{ge['passed_checks']}/{ge['total_checks']}",
-        "notes": "Zero interferences all tiers, 0 Category D connectivity defects, 7/7 verified body-to-chassis interfaces, 0/55 invalidating non-Mario DBIX defects, refined front bodywork, Mario cap fix, and 2.40 mm power-actuator stop.",
+        "notes": (
+            f"{classification['category_d_new_part_defects_count']} Category D defects, "
+            f"{classification['category_c_interfaces_verified']} verified body-to-chassis interfaces, "
+            f"{current_stock_audit['non_mario_defects_invalidating_new_mounting_or_removal_count']}/"
+            f"{current_stock_audit['non_mario_source_reconstruction_defects_count']} non-Mario stock overlaps requiring interface review."
+        ),
     }
     progression.append(m3_row)
 
@@ -201,7 +207,7 @@ def write_unresolved_contact_register(
             "unresolved_contacts_remaining": len(unresolved_contacts),
             "every_raw_contact_explained": (
                 tax["confirmed_physical_interferences"] == 0
-                and current_stock_audit["unresolved_stock_interferences_count"] == 0
+                and current_stock_audit["stock_reference_audit_passed"]
                 and (
                     tax["confirmed_intentional_mating_contacts"]
                     + current_stock_audit["total_stock_relative_contacts_audited"]

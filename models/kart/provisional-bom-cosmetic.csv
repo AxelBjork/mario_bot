@@ -1,5 +1,4 @@
 procurement_stage,category,bricklink_id,ldraw_part,qty,color_requirement,color_name,bricklink_color_id,sections
-PROVISIONAL_M3_1,additional_cosmetic,89678,89678.dat,30,Exact visible color required,Dark Stone Grey,85,cockpit; left-pod; rear-engine; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,12,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,11477,11477.dat,11,Exact visible color required,Bright Red,5,front-bumper-shoulders; left-pod; rear-engine; right-pod
 PROVISIONAL_M3_1,additional_cosmetic,15068,15068.dat,10,Exact visible color required,White,1,front-bumper-shoulders; left-pod; right-pod
@@ -38,6 +37,5 @@ PROVISIONAL_M3_1,additional_cosmetic,3036,3036.dat,1,Exact visible color require
 PROVISIONAL_M3_1,additional_cosmetic,32192,32192.dat,1,Exact visible color required,Dark Stone Grey,85,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,3623,3623.dat,1,Exact visible color required,White,1,rear-engine
 PROVISIONAL_M3_1,additional_cosmetic,3705,3705.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
-PROVISIONAL_M3_1,additional_cosmetic,4265c,32123b.dat,1,Exact visible color required,Medium Stone Grey,86,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,4519,4519.dat,1,Exact visible color required,Black,11,steering-wheel-linkage
 PROVISIONAL_M3_1,additional_cosmetic,63864,63864.dat,1,Exact visible color required,White,1,rear-engine

@@ -68,7 +68,7 @@ OPTIONAL_SPARES = [
     ("61332.dat", 0, 10, "Standard 2L friction pin spares"),
     ("42924.dat", 1, 6, "3L long friction pin spares"),
     ("3673.dat", 71, 4, "Frictionless steering pivot pin spares"),
-    ("32002.dat", 71, 4, "3/4 frictionless rack pivot & hard-stop pin spares"),
+    ("32002.dat", 71, 4, "3/4 frictionless knuckle tie-rod pivot pin spares"),
     ("32123b.dat", 71, 6, "Half-bush thrust collar spares"),
     ("3713.dat", 71, 4, "Full-bush spacer spares"),
     ("44294.dat", 0, 2, "7L steering shaft axle spares"),
@@ -98,9 +98,16 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict]):
             w.writerow(r)
 
 
-def export_provisional_procurement(kart, out_dir: Path) -> dict:
-    """Reconcile actual M3 model against donor 72037 and export provisional BOMs, unused donor list, & BrickLink XML."""
-    out_dir.mkdir(parents=True, exist_ok=True)
+def _requires_exact_color(section, placement):
+    if placement.part == "89678.dat" and section in {"cockpit", "left-pod", "right-pod", "rear-engine"}:
+        return False  # Half-pins sit inside the seat pedestals, side pods, and engine mounts.
+    if placement.name == "steering column dash collar":
+        return False
+    return section in VISIBLE_SECTIONS
+
+
+def allocate_kart_parts(kart):
+    """Reserve explicit donor pieces first, then allocate exact-color and hidden parts."""
     _, _, _, records, _, _, _ = build_stock_reference()
     stock = inventory(BASE / "stock-inventory.csv")
     remaining = Counter({eid: r["qty"] for eid, r in stock.items()})
@@ -119,7 +126,7 @@ def export_provisional_procurement(kart, out_dir: Path) -> dict:
         ordered,
         key=lambda x: (
             _explicit_line(x[1]) is None,
-            x[0] not in VISIBLE_SECTIONS,
+            not _requires_exact_color(x[0], x[1]),
             x[0],
             x[1].name,
         ),
@@ -132,7 +139,7 @@ def export_provisional_procurement(kart, out_dir: Path) -> dict:
         source = "additional_lego"
         bl_num, alts = catalog(base_part)
         col_name, bl_color = EXTRAS_COLOR_MAP.get(p.color, ("Other", 0))
-        is_visible = sec in VISIBLE_SECTIONS
+        is_visible = _requires_exact_color(sec, p)
 
         if sid is not None:
             if sid in seen_source_lines:
@@ -174,6 +181,14 @@ def export_provisional_procurement(kart, out_dir: Path) -> dict:
             "element_id": eid,
             "source_line": sid,
         })
+
+    return rows, stock, remaining, double_allocations
+
+
+def export_provisional_procurement(kart, out_dir: Path) -> dict:
+    """Export the donor ledger, purchase lists, procurement delta, and BrickLink XML."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows, stock, remaining, double_allocations = allocate_kart_parts(kart)
 
     # Partition additional LEGO pieces into Mechanical (flexible color allowed) vs Cosmetic (exact color required)
     mech_counter = Counter()
@@ -455,7 +470,7 @@ def export_provisional_procurement(kart, out_dir: Path) -> dict:
 
     counts_by_source = Counter(r["source"] for r in rows)
     summary = {
-        "procurement_status": "PROTOTYPE RELEASE — READY FOR PROTOTYPE PROCUREMENT (build_ready = false pending physical commissioning)",
+        "procurement_status": "Provisional prototype parts list. See the review and commissioning checklist for release gates.",
         "previous_mechanical_boms_assumed_purchased": False,
         "owner_already_ordered": ["LEGO 72037 Donor Set", "BuWizz 3.0 Pro", "2x BuWizz Motors"],
         "electronics_still_to_source": ["1x LEGO Technic Large Motor 88013 (22169.dat)"],

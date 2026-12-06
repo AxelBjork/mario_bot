@@ -36,3 +36,5 @@ Use the same course and turn fixtures when comparing profiles. [Benchmark inputs
 The OpenCV calibration and mapping server, browser vision worker, and synthetic camera trials have toolchain checks in `scripts/smoke-toolchains.sh`. See the [technology stack guide](docs/TECH_STACK.md) for setup.
 
 The [model index](models/README.md) lists the two CAD packages. Use the [bench prototype](models/prototype/README.md) for a simpler chassis with optional bodywork and a reconciled purchase list. The [Integrated design](models/kart/review.md) is the active bodywork and steering development model. Earlier models are available through Git history.
+
+The [ordered parts inventory](docs/README.md#ordered-parts-inventory) provides a machine-readable list and an illustrated parts guide for hardware builds.

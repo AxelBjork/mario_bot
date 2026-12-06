@@ -46,7 +46,7 @@ def _sha256(path: Path) -> str:
 def _git_info() -> dict:
     def _run(args):
         try:
-            return subprocess.check_output(args, text=True).strip()
+            return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL).strip()
         except Exception:
             return "unknown"
     return {
@@ -131,6 +131,7 @@ def _write_manifest(
             "category_d_unconnected_new_parts": cc.get("category_d_new_part_defects_count", 0),
             "category_d_resolved": cc.get("category_d_resolved", False),
             "stock_reference_unresolved": st_aud["unresolved_stock_interferences_count"],
+            "stock_reference_audit_passed": st_aud["stock_reference_audit_passed"],
             "non_mario_dbix_defects": st_aud.get("non_mario_source_reconstruction_defects_count", 0),
             "non_mario_dbix_invalidating_interfaces": st_aud.get("non_mario_defects_invalidating_new_mounting_or_removal_count", 0),
         }
@@ -179,6 +180,7 @@ def write_review(
     el = val_report["electronics_clearance"]
     wr = val_report["wiring_and_service_access"]
     ds = val_report["donor_reconciliation_summary"]
+    digital_checks_passed = False
 
     stop_deg = abs(dim["motor_hard_stop_deg"][1])
     key_targets = [-stop_deg, -92.22, -60.0, -30.0, 0.0, 30.0, 60.0, 92.22, stop_deg]
@@ -200,7 +202,7 @@ def write_review(
     ]
     if repro_check:
         lines.append(
-            f"- **Clean-Extraction Reproducibility Test (`reproducibility-verification.json`)**: **`{'PASSED' if repro_check.get('passed') else 'OPEN'}`** — extracted review archive into clean directory `{repro_check.get('extract_dir', '')}`, regenerated CAD + audits + procurement from bundled `source/`, verified identical `{repro_check.get('regenerated_placements')}` placements, `{repro_check.get('regenerated_interferences_all_tiers')}` interferences, `Cat D = {repro_check.get('regenerated_category_d_defects')}`, and exact SHA-256 match (`{repro_check.get('source_sha256_match')}`)."
+            f"- **Clean-extraction reproducibility** — {'PASSED' if repro_check['passed'] else 'OPEN'}. See [the verification record](reproducibility-verification.json)."
         )
 
     if deep_audits:
@@ -216,6 +218,20 @@ def write_review(
         sh = pen["shadow_library"]
         cov = sh["coverage"]
         deps = sh["dependencies"]
+        connectivity_passed = (
+            pg["fully_physically_connected"]
+            and cc["category_d_resolved"]
+            and bool(ifaces)
+            and all(info["verified"] for info in ifaces.values())
+        )
+        penetration_passed = pen["clean_of_all_interferences"] and pen["narrow_phase_containment_pairs"] == 0
+        digital_checks_passed = (
+            val_report["scoped_cad_checks_passed"]
+            and mech["mechanical_audit_passed"]
+            and penetration_passed
+            and connectivity_passed
+            and st_aud["stock_reference_audit_passed"]
+        )
         lines += [
             "",
             "### Permanent Full-Vehicle Validation Infrastructure & LDCad Shadow Provenance",
@@ -233,9 +249,9 @@ def write_review(
             "|---|---|---|---|",
             f"| Shaft bearing bore-axis & engagement | `{mech['shaft_bearings']['passed_checks']} / {mech['shaft_bearings']['total_checks']}` passed | **{'PASS' if mech['shaft_bearings']['all_bearings_valid'] else 'OPEN'}** | `mechanical-audit.json` |",
             f"| Positive gear & rack tooth engagement | `{mech['gear_engagement']['passed_checks']} / {mech['gear_engagement']['total_checks']}` passed (`8T:3743` overlap `{fix['pinion_to_rack_tooth_overlap_mm']:+.3f} mm`) | **{'PASS' if mech['gear_engagement']['all_gears_engaged'] else 'OPEN'}** | `mechanical-audit.json` |",
-            f"| Full `N x N` BVH penetration + containment (`{pen['total_pairs_evaluated']:,}` pairs) | Severe `>1.5 mm`: **`{tiers['severe_gt_1_5mm']}`**, Moderate `0.4-1.5 mm`: **`{tiers['moderate_0_4_to_1_5mm']}`**, Grazing `<=0.4 mm`: **`{tiers['grazing_le_0_4mm']}`**, Containment: **`{pen['narrow_phase_containment_pairs']}`** | **{'PASS' if pen['clean_of_all_interferences'] and pen['narrow_phase_containment_pairs'] == 0 else 'OPEN'}** | `penetration-audit.md` |",
-            f"| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`{sg['main_component_size']:,} / {conn['placements_checked']:,}`** (`{sg['component_count']}` comps); **Cat D new defects: `{cc.get('category_d_new_part_defects_count', 0)}`**; **Cat C body interfaces: `{cc.get('category_c_interfaces_verified', '0/0')}`**; Phys comps: **`{pg['component_count']}`**, Floating: **`{pg['floating_brick_count']}`** | **{'PASS' if pg['fully_physically_connected'] and cc.get('category_d_resolved') else 'OPEN'}** | `connectivity-audit.md` |",
-            f"| Stock-reference DBIX defect audit | `{st_aud['total_stock_relative_contacts_audited']:,}` stock contacts audited; `{st_aud.get('non_mario_source_reconstruction_defects_count', 0)}` non-Mario DBIX source defects documented -> **`{st_aud.get('non_mario_defects_invalidating_new_mounting_or_removal_count', 0)}`** invalidate new mounts/removal paths | **{'PASS (Conditional)' if st_aud['unresolved_stock_interferences_count'] == 0 else 'OPEN'}** | `stock-reference-audit.md` |",
+            f"| Full `N x N` BVH penetration + containment (`{pen['total_pairs_evaluated']:,}` pairs) | Severe `>1.5 mm`: **`{tiers['severe_gt_1_5mm']}`**, Moderate `0.4-1.5 mm`: **`{tiers['moderate_0_4_to_1_5mm']}`**, Grazing `<=0.4 mm`: **`{tiers['grazing_le_0_4mm']}`**, Containment: **`{pen['narrow_phase_containment_pairs']}`** | **{'PASS' if penetration_passed else 'OPEN'}** | `penetration-audit.md` |",
+            f"| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`{sg['main_component_size']:,} / {conn['placements_checked']:,}`** (`{sg['component_count']}` comps); **Cat D new defects: `{cc.get('category_d_new_part_defects_count', 0)}`**; **Cat C body interfaces: `{cc.get('category_c_interfaces_verified', '0/0')}`**; Phys comps: **`{pg['component_count']}`**, Floating: **`{pg['floating_brick_count']}`** | **{'PASS' if connectivity_passed else 'OPEN'}** | `connectivity-audit.md` |",
+            f"| Stock-reference DBIX defect audit | `{st_aud['total_stock_relative_contacts_audited']:,}` stock contacts audited, **`{st_aud['non_mario_defects_invalidating_new_mounting_or_removal_count']} / {st_aud['non_mario_source_reconstruction_defects_count']}`** non-Mario overlaps require interface review | **{'PASS' if st_aud['stock_reference_audit_passed'] else 'OPEN'}** | `stock-reference-audit.md` |",
             "",
             "### Connectivity Classification (Categories A / B / C / D — Physical Contact != Verified LEGO Snap)",
             "",
@@ -284,7 +300,7 @@ def write_review(
         f"| Mechanical hard stops | > ±25° | **±{dim['hard_stop_equivalent_deg']:.2f}° eq** (`±{abs(dim['motor_hard_stop_deg'][1]):.2f}°` motor; **`+{dim['calibration_reserve_equivalent_deg']:.2f}°`** reserve) | Preserved |",
         f"| Ackermann @ +25° (L / R / err) | Approx. Ackermann | **{dim['ackermann_at_plus_25deg_left_right_deg'][0]:.2f}° / {dim['ackermann_at_plus_25deg_left_right_deg'][1]:.2f}°** (`{dim['ackermann_error_at_25deg_deg']:+.2f}°` err) | Preserved |",
         f"| Overall ground clearance | >= 10.0 mm | **{gc['minimum_mm']:.3f} mm** (`{gc['limiting_part']}`) | Pass |",
-        f"| Body & chassis clearance | >= 10.0 mm | **{gc['body_and_chassis_minimum_mm']:.3f} mm** (`{gc['body_and_chassis_limiting_part']}`) | Pass (>11.9 mm) |",
+        f"| Body & chassis clearance | >= 10.0 mm | **{gc['body_and_chassis_minimum_mm']:.3f} mm** (`{gc['body_and_chassis_limiting_part']}`) | {'Pass' if gc['body_and_chassis_minimum_mm'] >= 10.0 else 'Open'} |",
         f"| Overall bounding box (W x H x L) | — | **{dim['overall_bbox_width_height_length_mm'][0]:.1f} x {dim['overall_bbox_width_height_length_mm'][1]:.1f} x {dim['overall_bbox_width_height_length_mm'][2]:.1f} mm** | Verified |",
         f"| Rear gear reduction / bearing span / overhang | 3:1 / 24 mm / 16 mm | **{dim['rear_gear_reduction']} / {dim['rear_bearing_span_mm']:.0f} mm / {dim['rear_wheel_overhang_mm']:.0f} mm** | Preserved |",
         "",
@@ -292,14 +308,14 @@ def write_review(
         "",
         "## 2. Standalone Powered Steering Fixture Release Package (`steering-fixture/`)",
         "",
-        f"- **Powered Architecture (Preserved Unchanged)**: {ssc['powered_architecture']}.",
+        f"- **Powered steering** — {ssc['powered_architecture']}.",
         f"- **Decorative Column (Section 6)**: {ssc['decorative_column_architecture']}",
         f"- **Standalone Digital Audit**: `standalone_fixture_passed = {fix['standalone_fixture_passed']}` (`{fix['fixture_placements']}` placements, `{fix['tested_poses']}` poses, `0.000 mm` linkage closure error & rack Z-drift, **`{fix['pinion_to_rack_tooth_overlap_mm']:+.3f} mm`** positive radial tooth interlock, `{fix['rack_vs_pinion_mesh_clashes']}` tooth clashes, `{fix['neutral_interferences_all_tiers']}` neutral & `0` dynamic pose interferences, `{fix['neutral_phys_components']}` physical component).",
         f"- **Shaft Coaxiality & 88013 Pinhole Seating**: **{coax['total_checks']} / {coax['total_checks']}** checks passed (`max_radial_error_mm = {coax['max_radial_error_mm']:.3f} mm`).",
     ]
     if fixture_pkg:
         lines += [
-            f"- **Standalone Fixture Deliverables (`steering-fixture/`)**: Editable `steering-fixture.mpd` (**{fixture_pkg['piece_count']}** pcs: `{fixture_pkg['donor_72037_direct']}` direct + `{fixture_pkg['donor_72037_repurposed']}` repurposed donor + **`{fixture_pkg['additional_lego_pieces']}`** additional LEGO pieces across `{fixture_pkg['additional_unique_lots']}` lots + `1`× `88013`), `fixture-bom.csv`, `fixture-donor-allocation.csv`, `fixture-electronics.csv`, `fixture-bricklink-wanted.xml`, 16-page illustrated A4 manual `steering-fixture-assembly.pdf`, `fixture-commissioning.md`, and `fixture-commissioning-record.template.json` (`fixture_bench_passed = {str(fixture_pkg['fixture_bench_passed']).lower()}`).",
+            f"- **Standalone Fixture Deliverables (`steering-fixture/`)**: Editable `steering-fixture.mpd` (**{fixture_pkg['piece_count']}** pcs: `{fixture_pkg['donor_72037_direct']}` direct + `{fixture_pkg['donor_72037_repurposed']}` repurposed donor + **`{fixture_pkg['additional_lego_pieces']}`** additional LEGO pieces across `{fixture_pkg['additional_unique_lots']}` lots + `1`× `88013`), `fixture-bom.csv`, `fixture-donor-allocation.csv`, `fixture-electronics.csv`, `fixture-bricklink-wanted.xml`, illustrated A4 manual `steering-fixture-assembly.pdf`, `fixture-commissioning.md`, and `fixture-commissioning-record.template.json` (`fixture_bench_passed = {str(fixture_pkg['fixture_bench_passed']).lower()}`).",
         ]
     lines += [
         "",
@@ -319,8 +335,10 @@ def write_review(
         "## 3. Localized Front-Bodywork, Dashboard, Rear & Mario Cap Refinements (Sections 5–7)",
         "",
         f"- **3D Swept Clearance (M3.1 Refined Hybrid)**: Operating (±25.0° eq) min distance = **`{sw['operating_min_distance_mm']:.2f} mm`** (`{sw['operating_range_crossing_count']}` crossings); Calibration (±{dim['hard_stop_equivalent_deg']:.2f}° eq) min distance = **`{sw['calibration_min_distance_mm']:.2f} mm`** (`{sw['calibration_reserve_crossing_count']}` crossings) — well above the `>= {sw['recommended_margin_mm']:.1f} mm` recommended clearance margin with **open wheels and zero fenders over tyres**.",
-        "- **Matched M3-vs-M3.1 Visual Comparison**: See `renders/compare-front-refinement.png` (continuous brick-locked 8-stud red inner nose fairings, monolithic 4×6 white shoulders, vertical red hood-to-dashboard cowl ramp, integrated black dashboard binnacle, full-height pod leading noses, grounded rear engine shrouds, flush even-X rear valance, and corrected Studio-vs-LDraw `3573`/`11153` Mario cap dome geometry).",
+
     ]
+    if (out_dir / "renders/compare-front-refinement.png").is_file():
+        lines.append("- [Matched M3 and M3.1 front bodywork renders](renders/compare-front-refinement.png)")
     if styling_study:
         lines += [
             f"- **Front Styling Study (`front-styling-study.json`)**: {styling_study['selection_rationale']}",
@@ -370,9 +388,9 @@ def write_review(
         "## 5. Prototype Procurement Package, M3-to-M3.1 Delta & Conversion Instructions (Sections 8 & 10)",
         "",
         "> [!IMPORTANT]",
-        "> **READY FOR PROTOTYPE PROCUREMENT (`build_ready = false` until physical commissioning passes).**",
-        "> Start by sourcing and testing the standalone steering fixture (`steering-fixture/fixture-bricklink-wanted.xml`),",
-        "> or procure the full reconciled prototype package (`bricklink-wanted-provisional.xml`) directly.",
+        "> **Digital prototype gates passed.** Assemble and test the standalone steering fixture first. The full-vehicle BOM is available for the prototype conversion."
+        if digital_checks_passed else
+        "> **Digital prototype gates are open.** Use the audit results above to resolve the outstanding checks.",
         "",
         f"- **Donor 72037 Reused**: **{ds['donor_72037_total_used']:,} / {ds['donor_72037_total_stock']:,}** pieces (`{ds['counts_by_source']['donor_72037']}` direct + `{ds['counts_by_source']['donor_72037_repurposed']}` repurposed; `{ds['donor_72037_unused_remaining']}` unused pieces in `unused-donor-parts.csv`; full placement-level ledger in `donor-allocation-ledger.csv`).",
         "- **RC Electronics (`provisional-electronics.csv`)**: 1× LEGO 72037, 1× BuWizz 3.0 Pro (`t1116c01.dat`), 2× BuWizz Drive Motors (`t1190c01.dat`) *(already ordered)*; **1× LEGO 88013 Powered Up Technic Large Motor (`22169.dat`)** *(required to source)*.",
@@ -642,6 +660,16 @@ def generate_all(out_dir: Path = OUT_DIR, *, export_3d: bool = False, deep_audit
     src_sha, source_checksums = source_tree_sha256()
     repro_path = out_dir / "reproducibility-verification.json"
     repro_check = json.loads(repro_path.read_text(encoding="utf-8")) if repro_path.is_file() else None
+    if repro_check and (
+        repro_check.get("source_tree_sha256_regenerated") != src_sha
+        or not all(
+            (out_dir / rel).is_file() and _sha256(out_dir / rel) == digest
+            for rel, digest in repro_check.get("matching_artifact_sha256", {}).items()
+        )
+        or not repro_check.get("matching_artifact_sha256")
+    ):
+        repro_path.unlink()
+        repro_check = None
     write_review(
         out_dir, val_report, reconciliation, conversion, mass, driving, fix_study, fix_table, git_rev, src_sha,
         deep_audits=deep_results, styling_study=styling_study, procurement=procurement, register=register,

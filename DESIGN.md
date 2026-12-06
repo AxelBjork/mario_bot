@@ -102,9 +102,22 @@ The current software prototype uses a kinematic model and bounded-curvature rece
 | LEGO Mario & Standard Kart 72037 | Donor for the original Mario figure, wheels, hubcaps and printed nose badge. |
 | BuWizz 3.0 Pro (`t1116c01.dat`) and two BuWizz Motors (`t1190c01.dat`) | One motor per Power Functions port and rear wheel. These motors provide no drive encoder feedback. |
 | Powered Up Technic L motor 88013 (`22169.dat`) | One vertical position-controlled output drives the single front tie bar. Center Steer calibration is open. |
-| Technic construction parts | Available |
+| Technic construction parts | Ordered stock is documented below. [Parts inventory](#parts-inventory) |
 | Android phone, desktop, and Wi-Fi | Available |
 | ArUco track anchors and kart marker | To print |
+
+### Parts inventory
+
+Use the ordered inventory as the source for part availability whenever the
+project adds or revises a build. It records 570 ordered pieces across 76 lots,
+including exact colors and conditions. Reconcile each build BOM against these
+quantities and the available pieces from the 72037 donor set. Build BOMs
+describe what each model consumes. Account for parts already assigned to a
+build when planning a second build. [Inventory XML](docs/ordered-parts.xml) ·
+[Illustrated inventory](docs/ordered-parts.pdf) · [72037 donor inventory](ldraw/cad/data/stock-inventory.csv)
+
+The BuWizz equipment and the 88013 steering motor are tracked separately in the
+electronics list. [Electronics list](models/kart/provisional-electronics.csv)
 
 ### Bench prototype
 
@@ -114,7 +127,26 @@ Physical assembly and driving remain pending. Start with both rear wheels raised
 
 ### Integrated design
 
-The post-audit V5 M3.1 prototype-release integrated kart retains the 224 mm wheelbase, 184 mm front track, 208 mm rear track, 10.448 mm overall (11.753 mm body/chassis) nominal ground clearance, two independent 3:1 rear drives with flush 8L (`3707`) wheel axles and symmetric 3L pin collars, and substantial original-derived bodywork including all 795 Mario pieces (with corrected `3573`/`11153` cap dome geometry) and removable service modules (`2,058` explicit CAD placements). Following four independent mechanical/CAD audits, the validation suite itself was hardened (keeping `stud4*.dat` structural underside tubes, removing fabricated `22169.dat` X-holes, enforcing strict round-vs-keyed and non-fastener-on-fastener coaxial verification, tightening stud-engagement margin to `+5.5 LDU`, seating PF plug envelopes flush onto the BuWizz top deck, and removing the USB-C actuator ignore bypass) and every identified P0/P1 mechanical, electrical, bodywork, BOM, and assembly-sequence defect was resolved: the 88013 steering motor pins exclusively into its 4 genuine lower X-holes (`y = -40, z = 490/630`) via twin 9L lower rails and vertical straps; a shaft-keyed `6536` hard-stop arm against stationary lower-rail pins arrests calibration stall torque at `±97.75°` motor (`±26.83°` nominal / `±26.96°` FCL contact, `2.023 LDU` before linkage toggle lock) ahead of the 8T `10928` pinion (`+1.772 mm` radial overlap with `3743` rack); the `32065` rack guide rails are positively retained (with flush-counterbored 4L `87083` stop-axles on the front rail) and `3069b` glide tiles hold down the rack beneath the grounded `6541` bearings; all 4 wheel hubcap stacks seat flush without interference (using 5.5L `32209` front spindles and 8L `3707` rear axles matched to the 7.5° axle roll); the `2741` decorative steering wheel faces Mario on a 4L axle; a 2-post parallel-guided `32063` power-button actuator (`0.20 mm` rest gap, positive dual-collar plunger drive, `2.40 mm` chassis hard stop, `1.20 mm` retainer) leaves the USB-C port unobstructed (`+3.88 mm` lateral clearance); the monolithic `3036` seat pan and Mario are raised 1 plate (`+3.20 mm` above PF Port 0 plug) on dual-pinned pedestals with 4 on-grid `15573` jumpers and restored donor `#101/#102/#1066` clip-and-bar backrest retention; all side-pod, dashboard, coaming, and stray left-exhaust (`#879`) overlaps are eliminated; and the standalone `196`-piece steering fixture (`models/kart/steering-fixture/`) and 128-page A4 conversion manual (`models/kart/72037-kart-assembly.pdf`, including pre-fitted BuWizz dock ears before bay drop-in) pass every hardened digital check (`0` interferences across all tiers, `0` containment, `0` Category D defects, `7/7` Category C interfaces, `1,747 / 2,058` main snap component, `0` wiring/plug/USB-C crossings, `10.16 mm` operating / `9.23 mm` calibration swept clearance, `472` additional LEGO pieces across `75` BrickLink XML lots with zero `4032a` or duplicate items) and clean-extraction reproducibility (`models/kart/reproducibility-verification.json`). All checks remain digital only; standalone fixture bench testing, physical conversion, power-actuator force/cable flexibility checks, steering calibration under load, and floor driving remain open (`build_ready = false`, `fixture_bench_passed = false`). [Integrated kart review](models/kart/review.md) · [Standalone steering fixture](models/kart/steering-fixture/fixture-commissioning.md) · [Commissioning checklist](models/kart/commissioning-checklist.md) · [Historical CAD and review tags](models/README.md)
+The V5 M3.1 prototype uses two independent 3:1 rear drives and an 88013-powered front rack. The wheelbase is 224 mm, with 184 mm front and 208 mm rear track. The model preserves all 795 Mario pieces and removable donor bodywork. [Integrated kart review](models/kart/review.md) · [Historical CAD and review tags](models/README.md)
+
+#### Independent audit closeout
+
+The four audit submissions found that the earlier CAD could neither assemble nor steer as drawn. Stage 1 recorded eight assembly or operating blockers and five significant risks. Stage 2 traced how the validators missed them and found additional release problems in the fixture, BrickLink exports, and assembly instructions.
+
+| Audit finding | Change and verification |
+| --- | --- |
+| The 88013 mounting pins entered solid walls. The pinion bearings floated, rack pivots collided, and the linkage reached toggle ahead of its stops. | The motor uses four genuine lower side bores with supported pinion bearings and captured rack guides. The shaft-keyed 6536 arm contacts stationary cradle pins at ±97.75° motor in the FCL model, 2.023 LDU before toggle. Operating steering is ±25° equivalent. |
+| Chassis holes were double-occupied or used the wrong pin type. Front and rear wheel caps clashed with bushes or protruding axles. | Corrected the fasteners and bracing, seated all four cap stacks, and used 5.5L 32209 front spindles and 8L 3707 rear axles. The nominal clearance is 10.448 mm overall and 11.753 mm under the body and chassis. |
+| The cockpit was off-grid, the backrest lacked retention, the decorative wheel faced away from Mario, and custom panels and exhaust parts overlapped. | The raised seat locates on four jumpers and dual-pinned pedestals, with the donor backrest clip-and-bar joint restored. The decorative wheel faces Mario. The modified dash, side-pod and exhaust geometry passes the assembled-pose penetration audit. |
+| The hub was difficult to insert, the button lacked a reliable load path, and the plug and cable checks missed obstructions. | The manual pre-fits the BuWizz mounting ears before lowering the hub. A guided two-post actuator has a nominal 0.20 mm rest gap and 2.40 mm stop travel. CAD checks reported zero wiring or drive-plug crossings. The sampled lift-and-tilt waypoints are clear, and lifting the seat module clears the modeled USB-C charging path. |
+| Earlier validators accepted incompatible mates and incomplete checks. The review also treated eight inherited stock contacts near mounts as blockers. | Validators use verified motor bores, typed coaxial mates, retained underside tubes, and explicit plug envelopes. The stock audit now checks the overlap region itself. The eight flagged pod and rear-engine overlap regions are each at least 1.60 mm from the adjacent mounting geometry. The separate FCL conversion checks cover the sampled install and service paths. |
+| The fixture inherited steering defects, and the wanted lists and manual contained assembly and ordering errors. | The 196-piece fixture uses the revised mechanism. The BrickLink exports consolidate lots and map the LDraw round plate to catalog ID 4032. The 468-piece add-on BOM reuses four donor half-pins and purchases the remaining 26 with flexible colors. The main manual covers all 1,263 non-Mario placements in 117 numbered steps and references the donor instructions for Mario. |
+
+Strict digital verification covered 2,058 placements and 2,116,653 pairs at the assembled pose. It reported zero new interferences across all severity tiers and containment, one physical component, zero Category D connectivity defects, seven of seven Category C interfaces, 26 of 26 bearing checks, and three of three gear checks. Steering validation sampled 33 poses. The modeled front wheel-to-body clearance was 10.16 mm in the operating range and 9.23 mm in the calibration range. The donor reconstruction still contains internal offsets, including within Mario and the exterior shells. [Stock-reference audit](models/kart/stock-reference-audit.md) · [Conversion checks](models/kart/conversion-dependencies.json)
+
+The strict check and all 44 automated tests passed. A clean extraction of the bundled source reproduced the CAD source hash, 19 deterministic outputs, and both instruction manuals' page counts and text. [Reproducibility record](models/kart/reproducibility-verification.json)
+
+Physical commissioning remains open. Test the standalone fixture for backlash, retention, free sweep and repeatable stops. Dry-fit original body modules and verify the hood, backrest, and wheel caps under load. Check the real plug boots, cable lengths and strain relief, button travel, cooling, drivetrain end float, and loaded clearance before low-speed operation. Keep `build_ready = false` and `fixture_bench_passed = false` until the measured results are recorded. [Fixture commissioning](models/kart/steering-fixture/fixture-commissioning.md) · [Vehicle commissioning checklist](models/kart/commissioning-checklist.md)
 
 ## Open decisions
 
@@ -285,3 +317,43 @@ Automated tests rasterize AprilTag pixels and run the actual detector. They also
 The demo limits PWM to 75% (1.58 m/s steady speed) and requests up to 1.50 m/s by default. Its 2.943 m/s² (0.30 g) lateral acceleration target is a planner setting; slider limits extend to 1.58 m/s and 0.60 g. Courses without `corner_accel_mps2` use the original 0.22 m/s² target. On the fixed-camera demo, projected feedback completed a 6.50 s simulated lap (6.52 s with rendered AprilTag pixels and a 2.7 cm modeled clearance bound) with no recovery maneuvers; full-pace 1.58 m/s and 0.60 g completed in 5.68 s projected (5.62 s fast preview). This tuning is simulation evidence for hardware evaluation and still requires physical validation on the built kart.
 
 On the development host, the warmed Node/WASM smoke test took 629 ms for the rendered-pixel lap and 194 ms for projected corners with the same footprint scoring. The editor configuration took 22 ms with that scoring reserved for tests. These timings exclude worker startup.
+
+## Planned simulator telemetry and 3D map
+
+The simulator will show telemetry for the current run, write detailed logs to the HTTPS server's local filesystem, and render the track and kart together in a fixed 3D view. Implement the chart and logging first, then the 3D map. Both stages use simulated data and can be verified without a phone or kart.
+
+### Current-run chart
+
+Extend the existing lap speed chart with a selector for speed, steering, PWM, motor current, acceleration, cross-track error, and pose age. Default to speed. Pair requested and actual speed or steering, requested and applied PWM, and left and right motor currents. Show signed forward and lateral acceleration on the acceleration chart. Offer pose age for camera-feedback runs, measured from the latest accepted capture. Use the existing playback clock for the chart cursor, map, and readouts. Keep reversal requests and tracking stops marked on the timeline.
+
+The current run is the result installed when a simulation finishes and its trace is ready for playback. Pausing and scrubbing change the time being inspected. **Run track** and **Run from here** compute a fresh result against the simulated plant. The chart can downsample for display and the dashboard can smooth forward g. Full-resolution raw values go into the server logs.
+
+### Server-side run logs
+
+Write each finished simulation into `runs/sim-server/<run-id>/` on the HTTPS host. Include completed, stalled, time-limit, and tracking-loss results when they contain samples. The browser continues to calculate projected-camera runs locally and posts the accepted result and structured observations to a same-origin logging endpoint in the background. Server-computed previews use the same CSV writer directly. The browser submits the cached demo trace only when it is used for playback. Loading scenario metadata, scrubbing, and looping playback create no additional log.
+
+| File | Contents |
+| --- | --- |
+| `samples.csv` | One row per control tick plus the final plant state. Include time, course progress, actual and estimated rear-axle pose, requested speed and steering, requested and applied PWM, motor current, wheel and motor angular speed, torque, acceleration, and cross-track error. Leave command fields empty on the final state row. |
+| `observations.csv` | One row per camera capture, including capture time, fitted pose when available, and whether and when that pose was accepted. |
+| `tags.csv` | One row per detected tag per capture with its ID and ordered image-space corner coordinates. |
+| `events.csv` | Recovery transitions, requested reversals, physical speed-zero crossings during reversals, tracking stop, and final outcome. Record the tick at which each event was observed. |
+| `metadata.json` | Log schema version, run ID and source, actual starting pose, sampled path and editor anchors when supplied, lane width, effective speed and cornering limits, physics, seed, sample cadence, and outcome. |
+
+Use elapsed simulation time in milliseconds to join records and encode units in CSV column names. A blank sample field represents unavailable data. The camera tables apply to projected-camera runs. The source distinguishes those runs from fast previews that use plant ground truth. Camera logging consists of structured observations and tag corners.
+
+Validate the posted payload against the simulator's trace bounds. Ignore superseded worker results, and deduplicate a submission retry using its run ID. Write files into a temporary directory, then rename it into place once the run is complete on disk. Report write or submission failures through diagnostic logs so playback can continue. Keep the saved files in the ignored local run directory for analysis with CSV tools. The web interface operates on its current trace.
+
+### Fixed 3D map
+
+Render the floor, lane, draft path, AprilTags, camera footprint, driven trail, and V5 kart in one Three.js scene. Use a fixed orthographic camera tilted 20° from vertical. Project pointer positions onto the floor and keep keyboard-accessible anchor handles. Reuse the ghost path and **Run track** interaction so touch and mouse edits remain drafts until the operator applies them. The 3D viewing camera is independent of the simulated observation camera used by the vision worker. [Three.js WebGL renderer](https://threejs.org/docs/pages/WebGLRenderer.html) · [Three.js raycasting](https://threejs.org/docs/pages/Raycaster.html)
+
+Derive a browser-specific GLB from the existing V5 CAD export, batch static geometry by material, and compress the result. The inspected local `kart.glb` source export was about 27 MB with 2,088 mesh primitive placements. Make the editor usable before loading the 3D asset and use the SVG map while it loads, if it cannot load, or if WebGL is unavailable. [CAD export workflow](ldraw/README.md) · [glTF loader](https://threejs.org/docs/pages/GLTFLoader.html)
+
+Align the rendered model to the rear-axle midpoint and animate it from the current trace's pose and heading. The dashboard identifies the V5 visual model and the active simulation physics profile separately. The demo physics are prototype-derived, so planning and clearance use the effective simulation profile.
+
+### Verification
+
+- Check the default lap, tight edited bend, and camera blackout in the chart. Verify signed telemetry, cursor and map synchronization, reversal timing, tracking-stop timing, and raw values against the resulting CSV. Exercise both projected-camera and server-preview sources.
+- Test logs for a timed-out run, an obsolete worker result, a repeated submission, and a failed disk write. Verify that only complete logs appear under their final paths and that each saved run carries the settings and timestamps needed for independent analysis.
+- Check rear-axle alignment and heading, mouse and touch editing, keyboard anchor editing, scrub synchronization, and SVG fallback in Chromium. Record asset transfer size, draw calls, and playback frame time before enabling 3D by default.

@@ -153,10 +153,10 @@ def cmd_check(args) -> int:
     ge = mech["gear_engagement"]
     pg = conn["physical_contact_graph"]
     sg = conn["verified_snap_graph"]
-    cc = conn.get("connectivity_classification", {})
-    cat_d_ok = cc.get("category_d_resolved", True)
-    cat_c_ifaces = cc.get("category_c_body_to_chassis_interfaces", {})
-    cat_c_ok = (not cat_c_ifaces) or all(v.get("verified") for v in cat_c_ifaces.values())
+    cc = conn["connectivity_classification"]
+    cat_d_ok = cc["category_d_resolved"]
+    cat_c_ifaces = cc["category_c_body_to_chassis_interfaces"]
+    cat_c_ok = bool(cat_c_ifaces) and all(v["verified"] for v in cat_c_ifaces.values())
 
     print("\n================ KART ENGINEERING SCORECARD ================")
     print(f"  [{'PASS' if val['scoped_cad_checks_passed'] else 'FAIL'}] Scoped CAD checks       : wheels/wiring/donor/lifts/clearance")
@@ -168,18 +168,15 @@ def cmd_check(args) -> int:
         print(f"         -> {f['pair']} ({f['reason']}, overlap={f['radial_tooth_overlap_mm']:+.3f} mm)")
     print(f"  [{'PASS' if pg['fully_physically_connected'] and cat_d_ok and cat_c_ok else 'OPEN'}] Connectivity (A/B/C/D)  : phys={pg['component_count']} (floating={pg['floating_brick_count']}), snap_main={sg['main_component_size']}/{conn['placements_checked']}, Cat D={cc.get('category_d_new_part_defects_count', 0)}, Cat C={cc.get('category_c_interfaces_verified', '0/0')}")
     pen_clean = True
+    stock_clean = True
     if pen is not None:
         t = pen["interference_tiers"]
         cont = pen.get("narrow_phase_containment_pairs", 0)
-        inv_dbix = st_aud.get("non_mario_defects_invalidating_new_mounting_or_removal_count", 0)
-        pen_clean = (
-            pen["clean_of_all_interferences"]
-            and cont == 0
-            and st_aud["unresolved_stock_interferences_count"] == 0
-            and inv_dbix == 0
-        )
+        inv_dbix = st_aud["non_mario_defects_invalidating_new_mounting_or_removal_count"]
+        pen_clean = pen["clean_of_all_interferences"] and cont == 0
+        stock_clean = st_aud["stock_reference_audit_passed"]
         print(f"  [{'PASS' if pen_clean else 'OPEN'}] N x N BVH penetration   : severe(>1.5mm)={t['severe_gt_1_5mm']}, moderate(0.4..1.5mm)={t['moderate_0_4_to_1_5mm']}, grazing(<=0.4mm)={t['grazing_le_0_4mm']}, contain={cont}")
-        print(f"  [{'PASS' if st_aud['unresolved_stock_interferences_count'] == 0 and inv_dbix == 0 else 'OPEN'}] Stock-reference audit   : {st_aud['total_stock_relative_contacts_audited']} audited, {st_aud['unresolved_stock_interferences_count']} unresolved, {inv_dbix}/{st_aud.get('non_mario_source_reconstruction_defects_count', 0)} non-Mario DBIX invalidating")
+        print(f"  [{'PASS' if stock_clean else 'OPEN'}] Stock-reference audit   : {st_aud['total_stock_relative_contacts_audited']} audited, {st_aud['unresolved_stock_interferences_count']} unresolved, {inv_dbix}/{st_aud['non_mario_source_reconstruction_defects_count']} non-Mario overlaps requiring interface review")
     print(f"  [INFO] Build ready             : {val['build_ready']} (physical bench test required)")
     print(f"  Reports                        : {out_dir}")
     print("============================================================")
@@ -191,6 +188,7 @@ def cmd_check(args) -> int:
         and cat_d_ok
         and cat_c_ok
         and pen_clean
+        and stock_clean
     )
     return 1 if (args.strict and not all_clean) else 0
 

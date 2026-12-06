@@ -239,8 +239,8 @@
     "all_gears_and_wheels_clear": true
   },
   "steering_system_and_column": {
-    "powered_architecture": "Horizontal centerline 88013 (22169.dat, 4x genuine side pinholes at z=490/630) -> double-bearing 6541 pinion housing -> 10928 8T reinforced pinion -> right-side-up 3743 1x4 linear rack (exact 14.0 LDU LEGO Technic pitch, +1.772 mm positive radial tooth interlock, 0.000 mm Y/Z drift) -> captured 32523 slider channel with physical 32002/32123b hard stops -> dual symmetric 6M 32063 tie rods",
-    "decorative_column_architecture": "Simplified short 45-deg dashboard-integrated steering column (32192 angle connector pinned between flanking 6541 dashboard blocks + anti-rotation axle + short 5L 32073 axle + retained 2741 steering wheel); mechanically independent of powered steering per M3 Section 3.",
+    "powered_architecture": "The horizontal 88013 uses four lower side pinholes. Its shaft carries a keyed 6536 stop arm that contacts stationary 61332 cradle pins before linkage toggle. Two 6541 bearings support the 10928 8T pinion, which drives the 3743 rack in a captured 32523 slider with two 32063 tie rods",
+    "decorative_column_architecture": "A 32192 angle connector between 6541 dashboard blocks carries the 2741 wheel on a 4L axle. The wheel faces Mario and the column is mechanically independent of powered steering.",
     "decorative_steering_column_independent": true,
     "pinion_to_rack_tooth_overlap_mm": 1.772,
     "pinion_to_rack_positive_mesh_passed": true,
@@ -966,35 +966,35 @@
     "mario_all_reconciled": true,
     "counts_by_source": {
       "donor_72037": 1470,
-      "rc_electronics": 4,
-      "donor_72037_repurposed": 112,
-      "additional_lego": 472
+      "additional_lego": 468,
+      "donor_72037_repurposed": 116,
+      "rc_electronics": 4
     },
-    "donor_72037_total_used": 1582,
+    "donor_72037_total_used": 1586,
     "donor_72037_total_stock": 1972,
-    "donor_72037_unused_remaining": 390,
+    "donor_72037_unused_remaining": 386,
     "rc_electronics_items": {
       "t1190c01.dat": 2,
-      "t1116c01.dat": 1,
-      "22169.dat": 1
+      "22169.dat": 1,
+      "t1116c01.dat": 1
     },
     "includes_88013_steering_motor": true,
-    "additional_lego_pieces_total": 472,
-    "additional_lego_unique_lots": 155,
+    "additional_lego_pieces_total": 468,
+    "additional_lego_unique_lots": 154,
     "additional_lego_by_section": {
-      "drive-left": 15,
-      "drive-right": 31,
-      "technic-chassis": 48,
-      "hub-and-electronics": 43,
-      "front-frame": 113,
-      "front-steering": 39,
-      "steering-wheel-linkage": 11,
+      "cockpit": 51,
       "front-bumper-shoulders": 30,
       "front-hood": 1,
-      "left-pod": 28,
-      "right-pod": 28,
-      "cockpit": 55,
-      "rear-engine": 30
+      "left-pod": 26,
+      "rear-engine": 30,
+      "right-pod": 26,
+      "steering-wheel-linkage": 10,
+      "drive-left": 15,
+      "drive-right": 31,
+      "front-frame": 105,
+      "front-steering": 38,
+      "hub-and-electronics": 45,
+      "technic-chassis": 60
     }
   },
   "conversion_dependencies_summary": {

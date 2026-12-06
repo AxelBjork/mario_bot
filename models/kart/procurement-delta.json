@@ -5,32 +5,21 @@
   "m3_1_total_placements": 2058,
   "delta_total_placements": 62,
   "m3_donor_total_used": 1559,
-  "m3_1_donor_total_used": 1582,
-  "delta_donor_total_used": 23,
+  "m3_1_donor_total_used": 1586,
+  "delta_donor_total_used": 27,
   "m3_additional_total_pieces": 433,
-  "m3_1_additional_total_pieces": 472,
-  "delta_additional_total_pieces": 39,
+  "m3_1_additional_total_pieces": 468,
+  "delta_additional_total_pieces": 35,
   "m3_additional_mechanical_pieces": 268,
-  "m3_1_additional_mechanical_pieces": 294,
-  "delta_additional_mechanical_pieces": 26,
+  "m3_1_additional_mechanical_pieces": 321,
+  "delta_additional_mechanical_pieces": 53,
   "m3_additional_cosmetic_pieces": 165,
-  "m3_1_additional_cosmetic_pieces": 178,
-  "delta_additional_cosmetic_pieces": 13,
-  "added_pieces_gross": 119,
-  "removed_pieces_gross": 80,
-  "changed_lot_count": 63,
+  "m3_1_additional_cosmetic_pieces": 147,
+  "delta_additional_cosmetic_pieces": -18,
+  "added_pieces_gross": 116,
+  "removed_pieces_gross": 81,
+  "changed_lot_count": 64,
   "lots": [
-    {
-      "change": "ADDED",
-      "category": "additional_cosmetic",
-      "bricklink_id": "89678",
-      "ldraw_part": "89678.dat",
-      "color_name": "Dark Stone Grey",
-      "bricklink_color_id": "85",
-      "m3_qty": 0,
-      "m3_1_qty": 30,
-      "delta_qty": 30
-    },
     {
       "change": "REMOVED",
       "category": "additional_cosmetic",
@@ -461,6 +450,17 @@
       "delta_qty": 1
     },
     {
+      "change": "REMOVED",
+      "category": "additional_cosmetic",
+      "bricklink_id": "4265c",
+      "ldraw_part": "32123b.dat",
+      "color_name": "Medium Stone Grey",
+      "bricklink_color_id": "86",
+      "m3_qty": 1,
+      "m3_1_qty": 0,
+      "delta_qty": -1
+    },
+    {
       "change": "ADDED",
       "category": "additional_cosmetic",
       "bricklink_id": "63864",
@@ -472,6 +472,17 @@
       "delta_qty": 1
     },
     {
+      "change": "ADDED",
+      "category": "additional_mechanical",
+      "bricklink_id": "89678",
+      "ldraw_part": "89678.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 0,
+      "m3_1_qty": 26,
+      "delta_qty": 26
+    },
+    {
       "change": "INCREASED",
       "category": "additional_mechanical",
       "bricklink_id": "4265c",
@@ -479,8 +490,8 @@
       "color_name": "Flexible",
       "bricklink_color_id": "",
       "m3_qty": 26,
-      "m3_1_qty": 44,
-      "delta_qty": 18
+      "m3_1_qty": 45,
+      "delta_qty": 19
     },
     {
       "change": "REMOVED",

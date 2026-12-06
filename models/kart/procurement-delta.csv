@@ -1,5 +1,4 @@
 change,category,bricklink_id,ldraw_part,color_name,bricklink_color_id,m3_qty,m3_1_qty,delta_qty
-ADDED,additional_cosmetic,89678,89678.dat,Dark Stone Grey,85,0,30,30
 REMOVED,additional_cosmetic,89678,89678.dat,Black,11,25,0,-25
 ADDED,additional_cosmetic,15573,15573.dat,Black,11,0,8,8
 INCREASED,additional_cosmetic,3021,3021.dat,Black,11,3,9,6
@@ -39,8 +38,10 @@ REMOVED,additional_cosmetic,32073,32073.dat,Black,11,1,0,-1
 REMOVED,additional_cosmetic,3460,3460.dat,White,1,1,0,-1
 ADDED,additional_cosmetic,3623,3623.dat,White,1,0,1,1
 ADDED,additional_cosmetic,3705,3705.dat,Black,11,0,1,1
+REMOVED,additional_cosmetic,4265c,32123b.dat,Medium Stone Grey,86,1,0,-1
 ADDED,additional_cosmetic,63864,63864.dat,White,1,0,1,1
-INCREASED,additional_mechanical,4265c,32123b.dat,Flexible,,26,44,18
+ADDED,additional_mechanical,89678,89678.dat,Flexible,,0,26,26
+INCREASED,additional_mechanical,4265c,32123b.dat,Flexible,,26,45,19
 REMOVED,additional_mechanical,4519,4519.dat,Flexible,,5,0,-5
 ADDED,additional_mechanical,3705,3705.dat,Flexible,,0,4,4
 REMOVED,additional_mechanical,4032a,4032a.dat,Flexible,,4,0,-4

@@ -102,7 +102,8 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(self.mech["shaft_bearings"]["failed_checks"], 0)
         self.assertEqual(self.mech["gear_engagement"]["failed_checks"], 0)
 
-        # Stock-reference audit (0 unresolved & 0 non-Mario DBIX defects invalidating new mounts/paths) & regression closure
+        # Stock-reference geometry and contact accounting
+        self.assertTrue(self.stock_aud["stock_reference_audit_passed"])
         self.assertEqual(self.stock_aud["unresolved_stock_interferences_count"], 0)
         self.assertEqual(self.stock_aud["non_mario_defects_invalidating_new_mounting_or_removal_count"], 0)
         self.assertTrue(self.reg["zero_unresolved_interferences"])
@@ -170,18 +171,21 @@ class IntegratedKartTests(unittest.TestCase):
         root = ET.fromstring(xml_path.read_text(encoding="utf-8"))
         self.assertEqual(root.tag, "INVENTORY")
         self.assertGreater(len(root.findall("ITEM")), 20)
-        # Verify valid BrickLink IDs (no invalid 4032a, no duplicate lots) and Dark Bluish Gray (72 / BL 85) on 89678 pins
+        # Check consolidated catalog IDs and flexible color for concealed fasteners.
         xml_items = root.findall("ITEM")
         xml_keys = [(el.findtext("ITEMID"), el.findtext("COLOR")) for el in xml_items]
         self.assertEqual(len(xml_keys), len(set(xml_keys)), "Duplicate lots in bricklink-wanted-provisional.xml")
         self.assertFalse(any(el.findtext("ITEMID") == "4032a" for el in xml_items), "Invalid BrickLink ID 4032a in kart XML")
-        pins_89678 = [p for p in self.kart.flat() if p.part == "89678.dat" and "(#" not in p.name]
+        pins_89678 = [row for row in ledger_rows if row["ldraw_part"] == "89678.dat"]
         self.assertGreaterEqual(len(pins_89678), 25)
-        self.assertTrue(all(p.color == 72 for p in pins_89678))
+        self.assertTrue(all(row["visible_exact_color_required"] == "False" for row in pins_89678))
         xml_89678 = [el for el in xml_items if el.findtext("ITEMID") == "89678"]
         self.assertEqual(len(xml_89678), 1)
-        self.assertEqual(xml_89678[0].findtext("COLOR"), "85")
-        self.assertEqual(xml_89678[0].findtext("MINQTY"), str(len(pins_89678)))
+        self.assertIsNone(xml_89678[0].find("COLOR"))
+        self.assertEqual(int(xml_89678[0].findtext("MINQTY")),
+                         sum(row["source"] == "additional_lego" for row in pins_89678))
+        self.assertEqual(self.rec["additional_lego_pieces_total"], self.proc["additional_lego_total_pieces"])
+        self.assertEqual(self.rec["donor_72037_total_used"], self.proc["donor_72037_total_used"])
 
     def test_standalone_steering_fixture_package_and_commissioning_files(self):
         fix_dir = MODEL_DIR / "steering-fixture"

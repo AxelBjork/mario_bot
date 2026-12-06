@@ -128,7 +128,7 @@
       "bad_dofs": 0,
       "bearings": "26/26",
       "gears": "3/3",
-      "notes": "Zero interferences all tiers, 0 Category D connectivity defects, 7/7 verified body-to-chassis interfaces, 0/55 invalidating non-Mario DBIX defects, refined front bodywork, Mario cap fix, and 2.40 mm power-actuator stop."
+      "notes": "0 Category D defects, 7/7 verified body-to-chassis interfaces, 0/116 non-Mario stock overlaps requiring interface review."
     }
   ],
   "m3_final_contact_accounting": {
