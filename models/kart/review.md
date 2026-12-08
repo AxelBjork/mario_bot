@@ -3,16 +3,15 @@
 ## 1. Status, Integrity & Consistent Revision Baseline
 
 - **Scoped CAD Gates**: `scoped_cad_checks_passed = true` | **Physical Commissioning Status**: **`build_ready = false`** (standalone fixture bench test, physical conversion, steering calibration under load, cable strain relief, and floor driving remain open).
-- **Source Git Revision**: `feature/prune_files@a2f8b5e (a2f8b5e7c40df361495457bb709b683182a66f45)` (`ldraw/cad/` source-tree SHA-256: `5c5bffb8e2ba756f8b8d94e24cbf065139630657000ed13b4359b3555cc099aa` — computed once via `ldraw.cad.paths.source_tree_sha256()` and written identically to `review.md` and `artifact-manifest.json`).
+- **Source Git Revision**: `feature/prune_files@544ed2d (544ed2ded9c9e914179ff9bbb110a6f71baec5dd)` (`ldraw/cad/` source-tree SHA-256: `4b20a9c913f040f565c849bee84735d0200e05f91b1ddda8d4652e85d18e92ef` — computed once via `ldraw.cad.paths.source_tree_sha256()` and written identically to `review.md` and `artifact-manifest.json`).
 - **Consistent Export**: Every editable MPD, `.ldr` subassembly, standalone steering fixture package, validation JSON, deep audit report, stock-reference audit, stage regression register, styling study, swept-envelope report, prototype procurement CSV/XML/ledger/delta, illustrated conversion & fixture PDFs, Rust dynamics run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.
 - **Exported CAD Placement Count**: **2,058** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).
-- **Clean-extraction reproducibility** — PASSED. See [the verification record](reproducibility-verification.json).
 
 ### Permanent Full-Vehicle Validation Infrastructure & LDCad Shadow Provenance
 
 - **LDCad Shadow Library**: `https://github.com/RolandMelkert/LDCadShadowLibrary.git` @ **`9b1131fb1991f8c0bfc072325e4e12f6271aba35`** (`9b1131f`, `2026-09-10 21:58:44 +0200`)
 - **Install Procedure**: `scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)`
-- **Shadow Coverage**: `157 / 242` unique parts (`64.9%`) direct shadow files + `25` verified manual geometry definitions; `85` missing direct shadow files are **never silently excluded**.
+- **Shadow Coverage**: `157 / 244` unique parts (`64.3%`) direct shadow files + `25` verified manual geometry definitions; `87` missing direct shadow files are **never silently excluded**.
 - **Toolchain Versions**: Python `3.10.12`, `Pillow==12.3.0`, `Rtree==1.4.1`, `moderngl==5.13.0`, `numpy==2.2.6`, `python-fcl==0.7.0.11`, `rustc 1.100.1 (20ddd0171 2026-11-25)`.
 
 ### Deep Engineering Audits (Read-Only First-Principles Geometry & Connectivity Checks)
@@ -22,12 +21,12 @@
 | Shaft bearing bore-axis & engagement | `26 / 26` passed | **PASS** | `mechanical-audit.json` |
 | Positive gear & rack tooth engagement | `3 / 3` passed (`8T:3743` overlap `+1.772 mm`) | **PASS** | `mechanical-audit.json` |
 | Full `N x N` BVH penetration + containment (`2,116,653` pairs) | Severe `>1.5 mm`: **`0`**, Moderate `0.4-1.5 mm`: **`0`**, Grazing `<=0.4 mm`: **`0`**, Containment: **`0`** | **PASS** | `penetration-audit.md` |
-| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`1,747 / 2,058`** (`46` comps); **Cat D new defects: `0`**; **Cat C body interfaces: `7/7`**; Phys comps: **`1`**, Floating: **`0`** | **PASS** | `connectivity-audit.md` |
-| Stock-reference DBIX defect audit | `1,451` stock contacts audited, **`0 / 116`** non-Mario overlaps require interface review | **PASS** | `stock-reference-audit.md` |
+| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`1,748 / 2,058`** (`47` comps); **Cat D new defects: `0`**; **Cat C body interfaces: `7/7`**; Phys comps: **`1`**, Floating: **`0`** | **PASS** | `connectivity-audit.md` |
+| Stock-reference DBIX defect audit | `1,411` stock contacts audited, **`0 / 116`** non-Mario overlaps require interface review | **PASS** | `stock-reference-audit.md` |
 
 ### Connectivity Classification (Categories A / B / C / D — Physical Contact != Verified LEGO Snap)
 
-- **Category A (Original intact assemblies verified by official 72037 instructions)**: `24` findings (mostly internal Mario figure sub-clusters retained untouched).
+- **Category A (Original intact assemblies verified by official 72037 instructions)**: `23` findings (mostly internal Mario figure sub-clusters retained untouched).
 - **Category B (Imported DBIX CAD reconstruction / snap-metadata limitations)**: `47` findings (explicitly documented, never counted as resolved snaps).
 - **Category C (Modified original body-to-chassis interfaces)**: **`7/7` VERIFIED** with real typed LEGO snap edges (bumper dual 5L axles, hood 22484/14418 towball hinge, left/right pod 32140 L-beam + 15573 jumper bridges, seat spine tie, rear engine transom bridge, twin exhaust manifolds).
 - **Category D (Newly constructed parts lacking valid physical connection)**: **`0`** (`category_d_resolved = True`; unattached M3 bumper wing tips removed and all M3.1 fairings/cowl/shrouds/valance positively stud-locked).
@@ -69,7 +68,7 @@
 | Ackermann @ +25° (L / R / err) | Approx. Ackermann | **21.42° / 29.88°** (`-0.19°` err) | Preserved |
 | Overall ground clearance | >= 10.0 mm | **10.448 mm** (`drive-left stock rear hubcap (plain CAD geometry)`) | Pass |
 | Body & chassis clearance | >= 10.0 mm | **11.753 mm** (`rack guide rear bot retainer -1`) | Pass |
-| Overall bounding box (W x H x L) | — | **248.0 x 233.7 x 404.4 mm** | Verified |
+| Overall bounding box (W x H x L) | — | **248.0 x 235.9 x 404.4 mm** | Verified |
 | Rear gear reduction / bearing span / overhang | 3:1 / 24 mm / 16 mm | **3:1 / 24 mm / 16 mm** | Preserved |
 
 ---
@@ -146,7 +145,7 @@
 
 ## 6. Mass Properties & Updated Rust `kart-sim` Simulation (`mass-properties.json`, `driving-comparison.json`)
 
-- **Explicit CAD Mass Estimate** *(unmeasured)*: **`1.3653 kg`** (sensitivity band `0.8696-2.0089 kg`), CG height **`70.84 mm`**, **`46.31%`** rear load, **`49.85%`** left balance, lateral tip threshold **`1.373 g`**.
+- **Explicit CAD Mass Estimate** *(unmeasured)*: **`1.3653 kg`** (sensitivity band `0.8696-2.0089 kg`), CG height **`70.84 mm`**, **`46.32%`** rear load, **`49.85%`** left balance, lateral tip threshold **`1.373 g`**.
 - **Steering Transfer**: `physics-config.json` uses the exact 21-point symmetric Option C transfer (`hard_stops_motor_rad = [-1.700, +1.700] rad`, `±26.83°` shaft-keyed mechanical stops).
 
 | Simulated Variant (Unchanged Rust `kart-sim`) | Min Turn Radius | Track Status | Lap Time | CTE RMSE / Max | Peak Current / Motor | Peak Lat. g |

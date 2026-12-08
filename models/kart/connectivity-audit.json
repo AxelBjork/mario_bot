@@ -1,6 +1,6 @@
 {
   "placements_checked": 2058,
-  "runtime_seconds": 12.25,
+  "runtime_seconds": 11.15,
   "shadow_library_installed": true,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
@@ -13,11 +13,11 @@
     "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
-      "unique_parts_in_model": 242,
+      "unique_parts_in_model": 244,
       "parts_with_direct_shadow_file": 157,
-      "parts_missing_direct_shadow_file": 85,
+      "parts_missing_direct_shadow_file": 87,
       "parts_with_verified_manual_metadata": 25,
-      "direct_shadow_coverage_pct": 64.9,
+      "direct_shadow_coverage_pct": 64.3,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "11153.dat",
@@ -101,6 +101,8 @@
         "e6523150_print.dat",
         "e6523152_print.dat",
         "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
         "e6559604_print.dat",
         "t1116c01.dat",
         "t1190c01.dat"
@@ -158,6 +160,14 @@
           "base_part": "87079.dat"
         },
         {
+          "overlay": "e6523155_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
+          "overlay": "e6540217_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
           "overlay": "e6559604_print.dat",
           "base_part": "24593.dat"
         }
@@ -168,6 +178,8 @@
         "e6523150_print.dat",
         "e6523152_print.dat",
         "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
         "e6559604_print.dat"
       ],
       "note": "Parts without direct LDCad shadow files are NEVER silently excluded: stud/antistud geometry is extracted from LDraw primitives, Technic bores from LDraw hole primitives, and specialized electronics/gears/balls from verified MANUAL_CONNECTION_METADATA."
@@ -186,19 +198,19 @@
     }
   },
   "edge_counts": {
-    "surface_contact_only": 4478,
-    "cyl_pin_axle": 666,
+    "surface_contact_only": 4502,
+    "cyl_pin_axle": 667,
     "gear_mesh": 36,
     "tyre_rim": 4,
-    "stud_antistud": 2439,
+    "stud_antistud": 2420,
     "sliding_actuator_contact": 8,
     "linear_slide_guide": 23,
     "clip_hinge": 10,
     "ball_socket": 3
   },
   "kinematic_class_counts": {
-    "surface_contact_only": 4478,
-    "rigid": 2885,
+    "surface_contact_only": 4502,
+    "rigid": 2867,
     "keyed_torque": 120,
     "freely_rotating_bearing": 65,
     "rotational_joint": 55,
@@ -215,9 +227,9 @@
     "detached_islands": []
   },
   "verified_snap_graph": {
-    "component_count": 46,
-    "main_component_size": 1747,
-    "touching_without_recognized_snap_count": 21,
+    "component_count": 47,
+    "main_component_size": 1748,
+    "touching_without_recognized_snap_count": 23,
     "touching_without_recognized_snap_by_section": {
       "front-bumper-shoulders": 2,
       "front-hood": 1,
@@ -226,7 +238,7 @@
       "cockpit": 2,
       "rear-engine": 4,
       "mario-body": 4,
-      "mario-head": 2
+      "mario-head": 4
     },
     "touching_without_recognized_snap": [
       {
@@ -479,12 +491,38 @@
           "Original step source 82 (#82)",
           "Original step source 1581 (#1581)"
         ]
+      },
+      {
+        "id": "mario-head::Original step source 1794 (#1794)",
+        "name": "Original step source 1794 (#1794)",
+        "part": "11153.dat",
+        "section": "mario-head",
+        "physical_neighbors": 7,
+        "sample_neighbors": [
+          "Original step source 1572 (#1572)",
+          "Original step source 1573 (#1573)",
+          "Original step source 1797 (#1797)",
+          "Original step source 1802 (#1802)"
+        ]
+      },
+      {
+        "id": "mario-head::Original step source 1797 (#1797)",
+        "name": "Original step source 1797 (#1797)",
+        "part": "11153.dat",
+        "section": "mario-head",
+        "physical_neighbors": 7,
+        "sample_neighbors": [
+          "Original step source 1572 (#1572)",
+          "Original step source 1573 (#1573)",
+          "Original step source 1794 (#1794)",
+          "Original step source 1795 (#1795)"
+        ]
       }
     ]
   },
   "connectivity_classification": {
     "policy": "Physical surface contact <= 0.25 mm is NEVER treated as verified mechanical attachment. Every snap-graph finding is classified into Categories A, B, C, or D.",
-    "category_a_original_intact_count": 24,
+    "category_a_original_intact_count": 23,
     "category_b_dbix_or_metadata_count": 47,
     "category_c_interfaces_verified": "7/7",
     "category_d_new_part_defects_count": 0,
@@ -816,19 +854,6 @@
       },
       {
         "finding_type": "disconnected_snap_component",
-        "size": 3,
-        "sections": {
-          "mario-head": 3
-        },
-        "sample_parts": [
-          "Original step source 1568 (#1568)",
-          "Original step source 1592 (#1592)",
-          "Original step source 1613 (#1613)"
-        ],
-        "reason": "Intact original LEGO 72037 Mario figure subassembly (retained assembled by owner; official instructions Bags 10-16)."
-      },
-      {
-        "finding_type": "disconnected_snap_component",
         "size": 2,
         "sections": {
           "mario-body": 2
@@ -1106,6 +1131,30 @@
         "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
       },
       {
+        "finding_type": "disconnected_snap_component",
+        "size": 1,
+        "sections": {
+          "mario-head": 1
+        },
+        "sample_parts": [
+          "Original step source 1794 (#1794)"
+        ],
+        "part": "11153.dat",
+        "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
+      },
+      {
+        "finding_type": "disconnected_snap_component",
+        "size": 1,
+        "sections": {
+          "mario-head": 1
+        },
+        "sample_parts": [
+          "Original step source 1797 (#1797)"
+        ],
+        "part": "11153.dat",
+        "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
+      },
+      {
         "finding_type": "invalid_stud_orientation",
         "stud_part": "Original step source 1530 (#1530)",
         "section_a": "mario-head",
@@ -1127,22 +1176,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           20.0,
-          -411.97,
-          193.94
-        ],
-        "axis_error_deg": 38.5,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1542 (#1542)",
-        "section_a": "mario-head",
-        "target_part": "Original step source 1742 (#1742)",
-        "section_b": "mario-cap",
-        "position_ldu": [
-          40.0,
-          -401.0,
-          170.0
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1157,48 +1192,6 @@
           40.0,
           -417.0,
           170.0
-        ],
-        "axis_error_deg": 38.5,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1548 (#1548)",
-        "section_a": "mario-head",
-        "target_part": "Original step source 1715 (#1715)",
-        "section_b": "mario-cap",
-        "position_ldu": [
-          20.0,
-          -415.0,
-          192.0
-        ],
-        "axis_error_deg": 38.5,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1715 (#1715)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1548 (#1548)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          20.0,
-          -411.97,
-          193.94
-        ],
-        "axis_error_deg": 38.5,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1729 (#1729)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1548 (#1548)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          10.0,
-          -421.84,
-          186.1
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1225,22 +1218,50 @@
         "section_b": "mario-head",
         "position_ldu": [
           -20.0,
-          -411.97,
-          193.94
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
       },
       {
         "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1550 (#1550)",
+        "stud_part": "Original step source 1548 (#1548)",
         "section_a": "mario-head",
-        "target_part": "Original step source 1703 (#1703)",
+        "target_part": "Original step source 1715 (#1715)",
         "section_b": "mario-cap",
         "position_ldu": [
-          -40.0,
-          -401.0,
-          170.0
+          20.0,
+          -415.0,
+          192.0
+        ],
+        "axis_error_deg": 38.5,
+        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
+      },
+      {
+        "finding_type": "invalid_stud_orientation",
+        "stud_part": "Original step source 1715 (#1715)",
+        "section_a": "mario-cap",
+        "target_part": "Original step source 1548 (#1548)",
+        "section_b": "mario-head",
+        "position_ldu": [
+          20.0,
+          -413.03,
+          193.29
+        ],
+        "axis_error_deg": 38.5,
+        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
+      },
+      {
+        "finding_type": "invalid_stud_orientation",
+        "stud_part": "Original step source 1729 (#1729)",
+        "section_a": "mario-cap",
+        "target_part": "Original step source 1548 (#1548)",
+        "section_b": "mario-head",
+        "position_ldu": [
+          10.0,
+          -422.89,
+          185.45
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1309,8 +1330,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           -20.0,
-          -411.97,
-          193.94
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1337,8 +1358,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           30.0,
-          -417.18,
-          177.03
+          -418.23,
+          176.38
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1365,8 +1386,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           -30.0,
-          -417.18,
-          177.03
+          -418.23,
+          176.38
         ],
         "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
@@ -1401,34 +1422,6 @@
       },
       {
         "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1765 (#1765)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1653 (#1653)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          -86.0,
-          -403.27,
-          124.2
-        ],
-        "axis_error_deg": 16.0,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
-        "stud_part": "Original step source 1751 (#1751)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1656 (#1656)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          86.0,
-          -403.27,
-          124.2
-        ],
-        "axis_error_deg": 16.0,
-        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
-      },
-      {
-        "finding_type": "invalid_stud_orientation",
         "stud_part": "Original step source 1659 (#1659)",
         "section_a": "mario-head",
         "target_part": "Original step source 1725 (#1725)",
@@ -1453,6 +1446,34 @@
           109.5
         ],
         "axis_error_deg": 16.0,
+        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
+      },
+      {
+        "finding_type": "invalid_stud_orientation",
+        "stud_part": "Original step source 1758 (#1758)",
+        "section_a": "mario-head",
+        "target_part": "Original step source 1709 (#1709)",
+        "section_b": "mario-cap",
+        "position_ldu": [
+          -10.0,
+          -441.0,
+          214.0
+        ],
+        "axis_error_deg": 38.5,
+        "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
+      },
+      {
+        "finding_type": "invalid_stud_orientation",
+        "stud_part": "Original step source 1758 (#1758)",
+        "section_a": "mario-head",
+        "target_part": "Original step source 1714 (#1714)",
+        "section_b": "mario-cap",
+        "position_ldu": [
+          10.0,
+          -441.0,
+          214.0
+        ],
+        "axis_error_deg": 38.5,
         "reason": "Unmodified stock Mario head-to-cap angled hinge stud orientation from imported DBIX geometry (intact owner figure)."
       },
       {
@@ -1805,7 +1826,7 @@
     "axles_inserted_too_deeply_count": 0,
     "insufficient_axle_engagement_count": 0,
     "unsupported_shafts_count": 0,
-    "invalid_stud_orientations_count": 26,
+    "invalid_stud_orientations_count": 24,
     "unsupported_decorative_clusters_count": 24,
     "unintended_degrees_of_freedom_count": 0,
     "incorrectly_oriented_pins": [],
@@ -1833,20 +1854,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           20.0,
-          -411.97,
-          193.94
-        ],
-        "axis_error_deg": 38.5
-      },
-      {
-        "stud_part": "Original step source 1542 (#1542)",
-        "section_a": "mario-head",
-        "target_part": "Original step source 1742 (#1742)",
-        "section_b": "mario-cap",
-        "position_ldu": [
-          40.0,
-          -401.0,
-          170.0
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5
       },
@@ -1859,42 +1868,6 @@
           40.0,
           -417.0,
           170.0
-        ],
-        "axis_error_deg": 38.5
-      },
-      {
-        "stud_part": "Original step source 1548 (#1548)",
-        "section_a": "mario-head",
-        "target_part": "Original step source 1715 (#1715)",
-        "section_b": "mario-cap",
-        "position_ldu": [
-          20.0,
-          -415.0,
-          192.0
-        ],
-        "axis_error_deg": 38.5
-      },
-      {
-        "stud_part": "Original step source 1715 (#1715)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1548 (#1548)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          20.0,
-          -411.97,
-          193.94
-        ],
-        "axis_error_deg": 38.5
-      },
-      {
-        "stud_part": "Original step source 1729 (#1729)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1548 (#1548)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          10.0,
-          -421.84,
-          186.1
         ],
         "axis_error_deg": 38.5
       },
@@ -1917,20 +1890,44 @@
         "section_b": "mario-head",
         "position_ldu": [
           -20.0,
-          -411.97,
-          193.94
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5
       },
       {
-        "stud_part": "Original step source 1550 (#1550)",
+        "stud_part": "Original step source 1548 (#1548)",
         "section_a": "mario-head",
-        "target_part": "Original step source 1703 (#1703)",
+        "target_part": "Original step source 1715 (#1715)",
         "section_b": "mario-cap",
         "position_ldu": [
-          -40.0,
-          -401.0,
-          170.0
+          20.0,
+          -415.0,
+          192.0
+        ],
+        "axis_error_deg": 38.5
+      },
+      {
+        "stud_part": "Original step source 1715 (#1715)",
+        "section_a": "mario-cap",
+        "target_part": "Original step source 1548 (#1548)",
+        "section_b": "mario-head",
+        "position_ldu": [
+          20.0,
+          -413.03,
+          193.29
+        ],
+        "axis_error_deg": 38.5
+      },
+      {
+        "stud_part": "Original step source 1729 (#1729)",
+        "section_a": "mario-cap",
+        "target_part": "Original step source 1548 (#1548)",
+        "section_b": "mario-head",
+        "position_ldu": [
+          10.0,
+          -422.89,
+          185.45
         ],
         "axis_error_deg": 38.5
       },
@@ -1989,8 +1986,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           -20.0,
-          -411.97,
-          193.94
+          -413.03,
+          193.29
         ],
         "axis_error_deg": 38.5
       },
@@ -2013,8 +2010,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           30.0,
-          -417.18,
-          177.03
+          -418.23,
+          176.38
         ],
         "axis_error_deg": 38.5
       },
@@ -2037,8 +2034,8 @@
         "section_b": "mario-head",
         "position_ldu": [
           -30.0,
-          -417.18,
-          177.03
+          -418.23,
+          176.38
         ],
         "axis_error_deg": 38.5
       },
@@ -2067,30 +2064,6 @@
         "axis_error_deg": 16.0
       },
       {
-        "stud_part": "Original step source 1765 (#1765)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1653 (#1653)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          -86.0,
-          -403.27,
-          124.2
-        ],
-        "axis_error_deg": 16.0
-      },
-      {
-        "stud_part": "Original step source 1751 (#1751)",
-        "section_a": "mario-cap",
-        "target_part": "Original step source 1656 (#1656)",
-        "section_b": "mario-head",
-        "position_ldu": [
-          86.0,
-          -403.27,
-          124.2
-        ],
-        "axis_error_deg": 16.0
-      },
-      {
         "stud_part": "Original step source 1659 (#1659)",
         "section_a": "mario-head",
         "target_part": "Original step source 1725 (#1725)",
@@ -2113,6 +2086,30 @@
           109.5
         ],
         "axis_error_deg": 16.0
+      },
+      {
+        "stud_part": "Original step source 1758 (#1758)",
+        "section_a": "mario-head",
+        "target_part": "Original step source 1709 (#1709)",
+        "section_b": "mario-cap",
+        "position_ldu": [
+          -10.0,
+          -441.0,
+          214.0
+        ],
+        "axis_error_deg": 38.5
+      },
+      {
+        "stud_part": "Original step source 1758 (#1758)",
+        "section_a": "mario-head",
+        "target_part": "Original step source 1714 (#1714)",
+        "section_b": "mario-cap",
+        "position_ldu": [
+          10.0,
+          -441.0,
+          214.0
+        ],
+        "axis_error_deg": 38.5
       },
       {
         "stud_part": "Original step source 1758 (#1758)",
@@ -2409,10 +2406,10 @@
       "coincident_but_unconnected": 4
     },
     "mario-cap": {
-      "invalid_stud_orientations": 9
+      "invalid_stud_orientations": 7
     },
     "mario-head": {
-      "coincident_but_unconnected": 2,
+      "coincident_but_unconnected": 4,
       "invalid_stud_orientations": 17
     },
     "rear-engine": {
@@ -18961,17 +18958,17 @@
     },
     {
       "id_a": "mario-head::Original step source 1537 (#1537)",
-      "id_b": "mario-cap::Original step source 1757 (#1757)",
+      "id_b": "mario-cap::Original step source 1700 (#1700)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        62.0,
-        -405.0,
+        60.0,
+        -429.0,
         194.0
       ],
       "axis": [
-        1.0,
         0.0,
+        1.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
@@ -19001,17 +18998,17 @@
     },
     {
       "id_a": "mario-head::Original step source 1537 (#1537)",
-      "id_b": "mario-cap::Original step source 1700 (#1700)",
+      "id_b": "mario-cap::Original step source 1737 (#1737)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        60.0,
-        -429.0,
+        62.0,
+        -415.0,
         194.0
       ],
       "axis": [
-        0.0,
         1.0,
+        0.0,
         0.0
       ],
       "engagement_depth_mm": 1.6,
@@ -19021,12 +19018,12 @@
     },
     {
       "id_a": "mario-head::Original step source 1537 (#1537)",
-      "id_b": "mario-cap::Original step source 1737 (#1737)",
+      "id_b": "mario-cap::Original step source 1757 (#1757)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
         62.0,
-        -415.0,
+        -405.0,
         194.0
       ],
       "axis": [
@@ -19160,24 +19157,24 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "mario-head::Original step source 1594 (#1594)",
-      "id_b": "mario-cap::Original step source 1757 (#1757)",
-      "connection_type": "stud_antistud",
+      "id_a": "mario-head::Original step source 1592 (#1592)",
+      "id_b": "mario-cap::Original step source 1723 (#1723)",
+      "connection_type": "cyl_pin_axle",
       "kinematic_class": "rigid",
       "position_ldu": [
-        54.0,
-        -415.0,
-        194.0
+        -0.0,
+        -407.5,
+        129.96
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
-      "engagement_depth_mm": 1.6,
+      "engagement_depth_mm": 8.0,
       "radial_error_mm": 0.0,
       "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
+      "source": "ldraw_bounds+ldraw_inspection"
     },
     {
       "id_a": "mario-head::Original step source 1594 (#1594)",
@@ -19202,6 +19199,26 @@
     {
       "id_a": "mario-head::Original step source 1594 (#1594)",
       "id_b": "mario-cap::Original step source 1737 (#1737)",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        54.0,
+        -415.0,
+        194.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "mario-head::Original step source 1594 (#1594)",
+      "id_b": "mario-cap::Original step source 1757 (#1757)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
@@ -19281,6 +19298,26 @@
     },
     {
       "id_a": "mario-head::Original step source 1599 (#1599)",
+      "id_b": "mario-cap::Original step source 1756 (#1756)",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -62.0,
+        -405.0,
+        194.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "mario-head::Original step source 1599 (#1599)",
       "id_b": "mario-cap::Original step source 1621 (#1621)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
@@ -19340,26 +19377,6 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "mario-head::Original step source 1599 (#1599)",
-      "id_b": "mario-cap::Original step source 1756 (#1756)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -62.0,
-        -405.0,
-        194.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        -0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
       "id_a": "mario-head::Original step source 1601 (#1601)",
       "id_b": "mario-cap::Original step source 1615 (#1615)",
       "connection_type": "stud_antistud",
@@ -19373,6 +19390,26 @@
         -0.0,
         0.0,
         1.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "mario-head::Original step source 1602 (#1602)",
+      "id_b": "mario-cap::Original step source 1756 (#1756)",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -54.0,
+        -415.0,
+        194.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
@@ -19402,26 +19439,6 @@
     {
       "id_a": "mario-head::Original step source 1602 (#1602)",
       "id_b": "mario-cap::Original step source 1702 (#1702)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -54.0,
-        -415.0,
-        194.0
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        -0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
-      "id_a": "mario-head::Original step source 1602 (#1602)",
-      "id_b": "mario-cap::Original step source 1756 (#1756)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
@@ -19501,26 +19518,6 @@
     },
     {
       "id_a": "mario-head::Original step source 1648 (#1648)",
-      "id_b": "mario-cap::Original step source 1649 (#1649)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -80.0,
-        -409.86,
-        109.5
-      ],
-      "axis": [
-        -0.0,
-        -0.3827,
-        0.9239
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
-      "id_a": "mario-head::Original step source 1648 (#1648)",
       "id_b": "mario-cap::Original step source 1746 (#1746)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
@@ -19540,19 +19537,39 @@
       "source": "stud_geometry"
     },
     {
+      "id_a": "mario-head::Original step source 1648 (#1648)",
+      "id_b": "mario-cap::Original step source 1649 (#1649)",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -80.0,
+        -409.86,
+        109.5
+      ],
+      "axis": [
+        -0.0,
+        -0.3827,
+        0.9239
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
       "id_a": "mario-head::Original step source 1650 (#1650)",
       "id_b": "mario-cap::Original step source 1746 (#1746)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -84.0,
-        -404.5,
-        96.57
+        -82.0,
+        -402.58,
+        91.95
       ],
       "axis": [
-        -1.0,
+        1.0,
         0.0,
-        -0.0
+        0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
@@ -19625,14 +19642,14 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        84.0,
-        -404.5,
-        96.57
+        82.0,
+        -402.58,
+        91.95
       ],
       "axis": [
-        1.0,
-        0.0,
-        0.0
+        -1.0,
+        -0.0,
+        -0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
@@ -19701,11 +19718,11 @@
     },
     {
       "id_a": "mario-head::Original step source 1758 (#1758)",
-      "id_b": "mario-cap::Original step source 1698 (#1698)",
+      "id_b": "mario-cap::Original step source 1699 (#1699)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        10.0,
+        -10.0,
         -433.0,
         214.0
       ],
@@ -19721,11 +19738,11 @@
     },
     {
       "id_a": "mario-head::Original step source 1758 (#1758)",
-      "id_b": "mario-cap::Original step source 1699 (#1699)",
+      "id_b": "mario-cap::Original step source 1698 (#1698)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -10.0,
+        10.0,
         -433.0,
         214.0
       ],
@@ -19781,18 +19798,18 @@
     },
     {
       "id_a": "mario-head::Original step source 1774 (#1774)",
-      "id_b": "mario-cap::Original step source 1765 (#1765)",
+      "id_b": "mario-cap::Original step source 1707 (#1707)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -78.67,
-        -405.16,
-        150.42
+        -80.0,
+        -408.98,
+        159.66
       ],
       "axis": [
-        1.0,
+        -1.0,
         0.0,
-        0.0
+        -0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
@@ -19828,26 +19845,6 @@
         -72.0,
         -405.16,
         150.42
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        -0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
-      "id_a": "mario-head::Original step source 1775 (#1775)",
-      "id_b": "mario-cap::Original step source 1746 (#1746)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -72.0,
-        -401.33,
-        141.18
       ],
       "axis": [
         -1.0,
@@ -19900,39 +19897,19 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "mario-head::Original step source 1787 (#1787)",
-      "id_b": "mario-cap::Original step source 1770 (#1770)",
+      "id_a": "mario-head::Original step source 1788 (#1788)",
+      "id_b": "mario-cap::Original step source 1741 (#1741)",
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        72.0,
-        -401.33,
-        141.18
+        80.0,
+        -408.98,
+        159.66
       ],
       "axis": [
         1.0,
         -0.0,
         0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
-      "id_a": "mario-head::Original step source 1788 (#1788)",
-      "id_b": "mario-cap::Original step source 1751 (#1751)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        78.67,
-        -405.16,
-        150.42
-      ],
-      "axis": [
-        -1.0,
-        0.0,
-        -0.0
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,
@@ -20020,26 +19997,6 @@
       "source": "stud_geometry"
     },
     {
-      "id_a": "mario-head::Original step source 1802 (#1802)",
-      "id_b": "mario-cap::Original step source 1574 (#1574)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        -15.0,
-        -408.57,
-        64.58
-      ],
-      "axis": [
-        -0.0,
-        0.9239,
-        0.3827
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
       "id_a": "mario-head::Original step source 1806 (#1806)",
       "id_b": "mario-cap::Original step source 1746 (#1746)",
       "connection_type": "stud_antistud",
@@ -20053,26 +20010,6 @@
         -1.0,
         0.0,
         -0.0
-      ],
-      "engagement_depth_mm": 1.6,
-      "radial_error_mm": 0.0,
-      "axis_angle_error_deg": 0.0,
-      "source": "stud_geometry"
-    },
-    {
-      "id_a": "mario-head::Original step source 1809 (#1809)",
-      "id_b": "mario-cap::Original step source 1574 (#1574)",
-      "connection_type": "stud_antistud",
-      "kinematic_class": "rigid",
-      "position_ldu": [
-        15.0,
-        -408.57,
-        64.58
-      ],
-      "axis": [
-        -0.0,
-        0.9239,
-        0.3827
       ],
       "engagement_depth_mm": 1.6,
       "radial_error_mm": 0.0,

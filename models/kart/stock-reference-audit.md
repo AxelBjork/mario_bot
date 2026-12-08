@@ -2,7 +2,7 @@
 
 Contacts retained from the original LDraw reconstruction are reviewed for their effect on the RC conversion.
 
-- **Total unmodified stock-relative contacts audited**: **1,451**
+- **Total unmodified stock-relative contacts audited**: **1,411**
 - **Unresolved stock interferences affecting mounting/constructibility**: **`0`**
 - **Non-Mario DBIX reconstruction defects requiring interface review** — 0 of 116
 - **Stock-reference gate** — PASS
@@ -15,18 +15,18 @@ Contacts retained from the original LDraw reconstruction are reviewed for their 
 
 | Disposition | Pair Count |
 |---|---:|
-| `library_mesh_artifact` | 628 |
-| `source_reconstruction_defect` | 621 |
-| `intentional_mating_geometry` | 202 |
+| `library_mesh_artifact` | 650 |
+| `source_reconstruction_defect` | 568 |
+| `intentional_mating_geometry` | 193 |
 
 ## By Section Pair
 
 | Section Pair | Count |
 |---|---:|
 | `mario-body <-> mario-body` | 453 |
-| `mario-head <-> mario-head` | 249 |
-| `mario-head <-> mario-cap` | 213 |
-| `mario-cap <-> mario-cap` | 188 |
+| `mario-head <-> mario-head` | 225 |
+| `mario-head <-> mario-cap` | 210 |
+| `mario-cap <-> mario-cap` | 175 |
 | `front-hood <-> front-hood` | 103 |
 | `front-bumper-shoulders <-> front-bumper-shoulders` | 69 |
 | `right-pod <-> right-pod` | 47 |
@@ -87,14 +87,10 @@ Contacts retained from the original LDraw reconstruction are reviewed for their 
 
 | Pen (mm) | Section | Part A | Part B |
 |---:|---|---|---|
-| 9.63 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1702 (#1702) (`67329.dat`) |
-| 9.63 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1737 (#1737) (`67329.dat`) |
-| 8.00 | `mario-cap` | Original step source 1704 (#1704) (`3573.dat`) | Original step source 1708 (#1708) (`3573.dat`) |
-| 8.00 | `mario-cap` | Original step source 1707 (#1707) (`3573.dat`) | Original step source 1709 (#1709) (`3573.dat`) |
-| 8.00 | `mario-cap` | Original step source 1714 (#1714) (`3573.dat`) | Original step source 1741 (#1741) (`3573.dat`) |
-| 8.00 | `mario-cap` | Original step source 1718 (#1718) (`3573.dat`) | Original step source 1740 (#1740) (`3573.dat`) |
-| 7.94 | `mario-head` | Original step source 1543 (#1543) (`86996.dat`) | Original step source 1742 (#1742) (`22885.dat`) |
-| 7.94 | `mario-head` | Original step source 1555 (#1555) (`86996.dat`) | Original step source 1703 (#1703) (`22885.dat`) |
+| 9.23 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1737 (#1737) (`67329.dat`) |
+| 9.23 | `mario-cap` | Original step source 1697 (#1697) (`4162.dat`) | Original step source 1702 (#1702) (`67329.dat`) |
+| 8.00 | `mario-cap` | Original step source 1707 (#1707) (`3573.dat`) | Original step source 1765 (#1765) (`99207.dat`) |
+| 8.00 | `mario-cap` | Original step source 1708 (#1708) (`3573.dat`) | Original step source 1765 (#1765) (`99207.dat`) |
 | 7.90 | `mario-body` | Original step source 392 (#392) (`3573.dat`) | Original step source 409 (#409) (`3941.dat`) |
 | 7.90 | `mario-body` | Original step source 392 (#392) (`3573.dat`) | Original step source 421 (#421) (`44728.dat`) |
 | 7.90 | `mario-body` | Original step source 392 (#392) (`3573.dat`) | Original step source 408 (#408) (`3002.dat`) |
@@ -108,7 +104,11 @@ Contacts retained from the original LDraw reconstruction are reviewed for their 
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1288 (#1288) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1276 (#1276) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1207 (#1207) (`3623.dat`) | Original step source 1289 (#1289) (`5907.dat`) |
-| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1868 (#1868) (`5906.dat`) |
-| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1280 (#1280) (`5907.dat`) |
 | 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1283 (#1283) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1280 (#1280) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1237 (#1237) (`3623.dat`) | Original step source 1868 (#1868) (`5906.dat`) |
 | 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1293 (#1293) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1292 (#1292) (`5907.dat`) |
+| 7.90 | `mario-body` | Original step source 1238 (#1238) (`3623.dat`) | Original step source 1290 (#1290) (`5907.dat`) |
+| 7.90 | `mario-head` | Original step source 1585 (#1585) (`73825.dat`) | Original step source 1586 (#1586) (`32064a.dat`) |
+| 7.90 | `mario-head` | Original step source 1586 (#1586) (`32064a.dat`) | Original step source 1637 (#1637) (`99207.dat`) |

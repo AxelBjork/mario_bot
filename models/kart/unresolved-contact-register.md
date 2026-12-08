@@ -19,9 +19,9 @@ Grazing contacts `<= 0.4 mm` are **never** auto-accepted.
 
 | Contact Class | Pair Count | Audit Basis |
 | --- | ---: | --- |
-| Raw geometric core intersections (`N x N` BVH + containment) | **2,011** | Read-only FCL straddle + ray-parity containment |
-| Confirmed intentional LEGO mating contacts | **560** | Verified coaxial pins/axles/studs/balls/wheels/gears (`penetration.py`) |
-| Stock-relative contacts audited independently (`stock-reference-audit.md`) | **1,451** | `intentional_mating_geometry`=202, `library_mesh_artifact`=628, `source_reconstruction_defect`=621 |
+| Raw geometric core intersections (`N x N` BVH + containment) | **1,972** | Read-only FCL straddle + ray-parity containment |
+| Confirmed intentional LEGO mating contacts | **561** | Verified coaxial pins/axles/studs/balls/wheels/gears (`penetration.py`) |
+| Stock-relative contacts audited independently (`stock-reference-audit.md`) | **1,411** | `intentional_mating_geometry`=193, `library_mesh_artifact`=650, `source_reconstruction_defect`=568 |
 | Confirmed physical interferences (all tiers incl. `<= 0.4 mm`) | **0** | **`unresolved_contacts_remaining = 0`** |
 
 - **Every raw geometric contact explained**: `True`

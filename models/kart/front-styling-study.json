@@ -84,11 +84,11 @@
       "floating_bricks": 0
     }
   },
-  "comparison_sheet": "/home/axelb/repos/mario_bot/build/kart-audit-final/renders/kart-front-styling-comparison.png",
+  "comparison_sheet": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/kart-front-styling-comparison.png",
   "swept_envelope_renders": {
-    "swept-envelope-top.png": "/home/axelb/repos/mario_bot/build/kart-audit-final/renders/swept-envelope-top.png",
-    "swept-envelope-side.png": "/home/axelb/repos/mario_bot/build/kart-audit-final/renders/swept-envelope-side.png",
-    "swept-envelope-3q.png": "/home/axelb/repos/mario_bot/build/kart-audit-final/renders/swept-envelope-3q.png",
-    "sheet": "/home/axelb/repos/mario_bot/build/kart-audit-final/renders/kart-swept-envelope-sheet.png"
+    "swept-envelope-top.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-top.png",
+    "swept-envelope-side.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-side.png",
+    "swept-envelope-3q.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-3q.png",
+    "sheet": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/kart-swept-envelope-sheet.png"
   }
 }

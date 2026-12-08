@@ -36,6 +36,7 @@ class MatchedRenderer(Renderer):
         scale_ldu: float = 900.0,
         anchor_world: np.ndarray | None = None,
     ):
+        placements = list(placements)
         faces, colors = self.scene(placements)
         fwd = np.asarray(forward, dtype=float)
         fwd /= np.linalg.norm(fwd)
@@ -64,11 +65,11 @@ class MatchedRenderer(Renderer):
         normalized = view_c * (2.0 / (aspect * scale_ldu), 2.0 / scale_ldu, -1.8 / z_span)
         normalized[:, :, 1] -= 0.04
 
-        normals = np.cross(view[:, 1] - view[:, 0], view[:, 2] - view[:, 0])
+        normals = self.surface_normals(placements, view, camera)
         values = np.concatenate(
             (
                 normalized,
-                np.repeat(normals[:, None, :], 3, axis=1),
+                normals,
                 np.repeat(colors[:, None, :], 3, axis=1),
             ),
             axis=2,

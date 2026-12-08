@@ -14,8 +14,6 @@ from ldraw.cad.reference_data import (
     DECORATIONS,
     NOSE_INDEX,
     REFERENCE,
-    STOCK_BASE_LINE,
-    STOCK_SOURCE,
     STOCK_TO_KART,
     StockLibrary,
     is_stand,
@@ -24,6 +22,8 @@ from ldraw.cad.reference_data import (
 from ldraw.cad.decoration import PARTS_DIR, ensure_prints
 
 PRINT_MESHES = {
+    42: "e6523155_print.dat",
+    76: "e6540217_print.dat",
     778: "e6523148_print.dat",
     1973: "e6523148_print.dat",
     801: "e6523149_print.dat",
@@ -183,21 +183,16 @@ def fix_stock_pose(raw, mario):
     parts[NOSE_INDEX] = replace(parts[NOSE_INDEX], p=jumper.p + 10.0 * X)
     parts[1532] = replace(parts[1532], part=PRINT_MESHES[1532])
     parts[1534] = replace(parts[1534], part=PRINT_MESHES[1534])
+    for idx in (42, 76):
+        parts[idx] = replace(parts[idx], part=PRINT_MESHES[idx])
 
     # 1b. Mario rear head connectors (step 666, p. 308), rear cap 11153.dat slopes
     #     (steps 656/658, p. 303 & step 690, p. 316), and Studio-vs-LDraw 3573.dat cap bows:
     #     - DBIX displaced white #3 connectors L1568/L1613 backward by +60 LDU; seat them
     #       onto the blue hinge pin axis [+-20, -498.4, -80.0].
-    #     - DBIX misplaced the 4 rear cap 11153.dat slopes (L1794/L1797 lower row, L1809/L1802
-    #       upper row) off their true back-of-head bracket frame (ry = parts[1807].r[:,1] =
-    #       [0, -0.3827, -0.9239]); seat all four symmetrically at x=+-40 flush onto the rear
-    #       bracket (#1803/#1810/#1807/#1795/#1572) so they form a smooth closed rear rim
-    #       without jutting backward, and mirror side slope L1770 to x=-80 matching L1746.
-    #     - DBIX exported 3573.dat (1x4x1.667 curved bow) with a bottom-referenced Studio
-    #       origin instead of LDraw's top-referenced [0..+40] origin, burying Mario's front
-    #       brow (#1704/#1709/#1714/#1718) and side cap (#1707/#1708/#1740/#1741) bows inside
-    #       his head and exposing raw anti-stud undersides. Shift them outward along their local
-    #       normals into their true smooth rounded cap dome envelope.
+    #     The thick ends of each rear 11153 pair meet on the centerline and the thin
+    #     ends taper into the corners. The bottom of each 3573 bow is 40 LDU below
+    #     its LDraw origin. Keep the longitudinal registration of the corner seams.
     for idx, sx in ((1568, 20.0), (1613, -20.0)):
         parts[idx] = replace(parts[idx], p=np.array([sx, -498.4, -80.0]))
     ry_bh = parts[1807].r[:, 1]  # [0, -0.3827, -0.9239] (+Y into head, -Y out back of cap)
@@ -205,45 +200,45 @@ def fix_stock_pose(raw, mario):
     u_up = np.array([0.0, -0.9238795, 0.3826834])
     r_left = axes(np.cross(ry_bh, X), ry_bh, X)
     r_right = axes(np.cross(ry_bh, -X), ry_bh, -X)
-    base_low = np.array([0.0, -480.9, -11.5]) + 12.0 * u_out - 4.0 * u_up
+    base_low = np.array([0.0, -480.9, -11.5]) + 24.0 * u_out - 10.0 * u_up
     base_hi = base_low + 20.0 * u_up
     parts[1794] = replace(parts[1794], p=base_low + np.array([-40.0, 0.0, 0.0]), r=r_left)
     parts[1797] = replace(parts[1797], p=base_low + np.array([40.0, 0.0, 0.0]), r=r_right)
     parts[1809] = replace(parts[1809], p=base_hi + np.array([-40.0, 0.0, 0.0]), r=r_left)
     parts[1802] = replace(parts[1802], p=base_hi + np.array([40.0, 0.0, 0.0]), r=r_right)
-    parts[1770] = replace(parts[1770], p=np.array([-80.0, -518.2, -70.8]))
-    for idx in (1704, 1709, 1714, 1718):
+    parts[1770] = replace(parts[1770], p=parts[1746].p - 160.0 * X)
+    for idx in (1704, 1707, 1708, 1709, 1714, 1718, 1740, 1741):
         p = parts[idx]
-        parts[idx] = replace(p, p=p.p + p.r @ np.array([0.0, -24.0, -26.0]))
-    for idx in (1707, 1708, 1740, 1741):
-        p = parts[idx]
-        parts[idx] = replace(p, p=p.p + p.r @ np.array([0.0, -32.0, -6.0]))
+        parts[idx] = replace(p, p=p.p - 40.0 * p.r[:, 1])
 
-    # 1c. Mario cap upper shell (steps 691-696, pp. 317-318):
-    #     - Center & mount L1712 (e6523150_print.dat) upright flush onto the front brow studs.
-    #     - Seat L1731 (5274.dat) crown shell cleanly onto L1724/L1732 ([0, -40, 70] in L1723 frame).
-    #     - Close the upper cap forward by +23 deg around L1723.p so the rear crown seals
-    #       tightly against the rear cap ring and the front visor meets the forehead cleanly.
+    # 1c. The removable upper cap shares a source frame with its axle and pivot.
+    # Match the installed profile in steps 691–696. The pivot stays on the
+    # transverse blue pin and the crown slides one stud down the yellow axle.
+    pivot = parts[1723].p
+    cap_frame = parts[1723].r
     cap = {
         n
-        for n, line in enumerate(STOCK_SOURCE.read_text(encoding="utf-8-sig").splitlines(), 1)
-        if n in mario and "0.8788" in line
+        for n in mario
+        if np.allclose(cap_frame.T @ parts[n].r, np.rint(cap_frame.T @ parts[n].r), atol=0.001)
     }
-    piv = parts[1723].p.copy()
-    r0 = parts[1723].r
     parts[1712] = replace(
         parts[1712],
         part=PRINT_MESHES[1712],
-        p=piv + r0 @ np.array([0.0, 38.5, -154.0]),
-        r=r0 @ axes(-X, Z, Y),
+        p=pivot + cap_frame @ np.array([0.0, 30.5, -151.0]),
+        r=cap_frame @ axes(-X, Z, Y),
     )
-    cover = parts[1731]
-    parts[1731] = replace(cover, p=cover.p + r0 @ np.array([0.0, -40.0, 70.0]))
+    parts[1731] = replace(
+        parts[1731],
+        p=pivot + cap_frame @ np.array([0.0, -46.5, 11.0]),
+    )
     roll = rotation(X, 23.0)
-    seat_shift = np.array([0.0, 13.5, 15.0])
+    axle_shift = 20.0 * (roll @ cap_frame[:, 2])
     for n in cap:
         p = parts[n]
-        parts[n] = replace(p, p=piv + roll @ (p.p - piv) + seat_shift, r=roll @ p.r)
+        p_seated = pivot + roll @ (p.p - pivot)
+        if n not in (1720, 1723):
+            p_seated += axle_shift
+        parts[n] = replace(p, p=p_seated, r=roll @ p.r)
 
     # 1d. Mario neck ball-socket connector L1604 (93571.dat) & neck axle L1174 (24316.dat):
     #     DBIX placed 93571 horizontally at the ball origin so its axle end missed head axle L1605 by 40 LDU

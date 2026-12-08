@@ -113,17 +113,23 @@ def write_glb_scene(path: Path, library, groups: list[tuple[str, dict[str, list]
         local_gltf[:, :, 1] = (-tris[:, :, 1]) * LDU_TO_M
         local_gltf[:, :, 2] = tris[:, :, 2] * LDU_TO_M
         resolved = np.where(vcols == 16, base_color, vcols).astype(np.int32)
+        smooth = library.smooth_shell_normals(part)
 
         prims = []
         for c in np.unique(resolved):
-            sub = local_gltf[resolved == c]
+            use_color = resolved == c
+            sub = local_gltf[use_color]
             normals = np.cross(sub[:, 1] - sub[:, 0], sub[:, 2] - sub[:, 0])
             size = np.linalg.norm(normals, axis=1)
             keep = size > 1e-12
             if not np.any(keep):
                 continue
             pos_acc = add_accessor(sub[keep].reshape(-1, 3), bounds=True)
-            nrm_acc = add_accessor(np.repeat((normals[keep] / size[keep, None]).astype(np.float32), 3, axis=0))
+            if smooth is None:
+                vertex_normals = np.repeat(normals[keep] / size[keep, None], 3, axis=0)
+            else:
+                vertex_normals = (smooth[use_color][keep] @ S_MAT).reshape(-1, 3)
+            nrm_acc = add_accessor(vertex_normals)
             prims.append({"attributes": {"POSITION": pos_acc, "NORMAL": nrm_acc}, "material": get_material(int(c))})
 
         if not prims:

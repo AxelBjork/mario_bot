@@ -7,8 +7,8 @@
     "front_wheel_radius_m": 0.028000059999999997,
     "rear_wheel_radius_m": 0.0344472,
     "cg_height_m": 0.07084,
-    "cg_to_rear_m": 0.1203,
-    "cg_to_front_m": 0.1037,
+    "cg_to_rear_m": 0.1202,
+    "cg_to_front_m": 0.1038,
     "ground_clearance_m": 0.01045
   },
   "drive": {

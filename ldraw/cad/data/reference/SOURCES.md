@@ -19,12 +19,14 @@ separate from the RC conversion. [Official instructions](https://www.lego.com/en
 - Subsets for figure membership are cross-checked against the repo's
   stock Mario ledger and the complete 72037 inventory. The model applies source
   frame fixes for the front wheels, rear tyres, emblem and two alternate curved
-  wedge files. The stock cap restores its articulated branch to a provisional
-  seated pose. Check the mating crown surfaces against official step 695
-  before treating that registration as exact.
+  wedge files. Official steps 656–658, 666–667 and 691–696 were used to check
+  the rear rim, hinge pin, axle and crown. The seated cap profile and exterior
+  seams were compared with photographs of a physical build. Minor gaps remain
+  in the reconstructed crown seams. [Physical build photos](https://www.newelementary.com/2025/09/review-72037-mario-kart-mario-standard.html?m=0)
 - Eye artwork is projected from the official catalogue images onto the genuine
   87079 mould. The cap logo is projected from the original M tile pattern onto
-  the genuine 6957 dome. Those files represent the original physical decorated
-  elements. They add print polygons only. Other decorated identities are
+  the genuine 6957 dome. The left and right ear prints are approximated as
+  mirrored curves on their 5520 tiles. These overlays represent the original
+  physical decorated elements and add print polygons only. Other decorated identities are
   explicit inventory records with provisional unprinted carrier geometry where
   the matching LDraw patterns remain unavailable. [BrickLink donor inventory](https://www.bricklink.com/catalogItemInv.asp?S=72037-1)

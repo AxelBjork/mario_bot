@@ -56,7 +56,21 @@ class Renderer:
             colors[color_codes == code] = np.array(rgb) / 255
         return np.concatenate(faces), colors
 
+    def surface_normals(self, placements, view, camera):
+        normals = np.cross(view[:, 1] - view[:, 0], view[:, 2] - view[:, 0])
+        normals = np.repeat(normals[:, None, :], 3, axis=1)
+        start = 0
+        for placement in placements:
+            triangles, _ = self.lib.mesh(placement.part)
+            end = start + len(triangles)
+            smooth = self.lib.smooth_shell_normals(placement.part)
+            if smooth is not None:
+                normals[start:end] = smooth @ (camera @ placement.r).T
+            start = end
+        return normals
+
     def save(self, positions, path, forward, up, title, *, annotate=None):
+        positions = list(positions)
         faces, colors = self.scene(positions)
         forward = np.asarray(forward, dtype=float)
         forward /= np.linalg.norm(forward)
@@ -72,9 +86,9 @@ class Renderer:
         scale = 1.10 * max((high[0] - low[0]) / aspect, high[1] - low[1])
         normalized = view * (2 / (aspect * scale), 2 / scale, -1.8 / max(high[2] - low[2], 1))
         normalized[:, :, 1] -= .065
-        normals = np.cross(view[:, 1] - view[:, 0], view[:, 2] - view[:, 0])
+        normals = self.surface_normals(positions, view, camera)
         values = np.concatenate((normalized,
-                                 np.repeat(normals[:, None, :], 3, axis=1),
+                                 normals,
                                  np.repeat(colors[:, None, :], 3, axis=1)), axis=2)
         buffer = self.context.buffer(values.astype("f4").tobytes())
         vertices = self.context.vertex_array(self.program, [

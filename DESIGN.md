@@ -129,6 +129,8 @@ Physical assembly and driving remain pending. Start with both rear wheels raised
 
 The V5 M3.1 prototype uses two independent 3:1 rear drives and an 88013-powered front rack. The wheelbase is 224 mm, with 184 mm front and 208 mm rear track. The model preserves all 795 Mario pieces and removable donor bodywork. [Integrated kart review](models/kart/review.md) · [Historical CAD and review tags](models/README.md)
 
+Mario's stock CAD now seats the cap on its hinge pin and axle, with the crown, rear rim and M badge corrected against the set instructions and physical build photos. The ear tiles use approximate printed artwork, and the original nose mesh uses smooth shading. The correction preserves Mario's inventory and seat mount. [Stock model sources](ldraw/cad/data/reference/SOURCES.md)
+
 #### Independent audit closeout
 
 The four audit submissions found that the earlier CAD could neither assemble nor steer as drawn. Stage 1 recorded eight assembly or operating blockers and five significant risks. Stage 2 traced how the validators missed them and found additional release problems in the fixture, BrickLink exports, and assembly instructions.
@@ -144,7 +146,7 @@ The four audit submissions found that the earlier CAD could neither assemble nor
 
 Strict digital verification covered 2,058 placements and 2,116,653 pairs at the assembled pose. It reported zero new interferences across all severity tiers and containment, one physical component, zero Category D connectivity defects, seven of seven Category C interfaces, 26 of 26 bearing checks, and three of three gear checks. Steering validation sampled 33 poses. The modeled front wheel-to-body clearance was 10.16 mm in the operating range and 9.23 mm in the calibration range. The donor reconstruction still contains internal offsets, including within Mario and the exterior shells. [Stock-reference audit](models/kart/stock-reference-audit.md) · [Conversion checks](models/kart/conversion-dependencies.json)
 
-The strict check and all 44 automated tests passed. A clean extraction of the bundled source reproduced the CAD source hash, 19 deterministic outputs, and both instruction manuals' page counts and text. [Reproducibility record](models/kart/reproducibility-verification.json)
+The audit baseline at `544ed2d` passed the strict check and all 44 automated tests. A clean extraction of that review bundle reproduced the CAD source hash, 19 deterministic outputs, and both instruction manuals' page counts and text.
 
 Physical commissioning remains open. Test the standalone fixture for backlash, retention, free sweep and repeatable stops. Dry-fit original body modules and verify the hood, backrest, and wheel caps under load. Check the real plug boots, cable lengths and strain relief, button travel, cooling, drivetrain end float, and loaded clearance before low-speed operation. Keep `build_ready = false` and `fixture_bench_passed = false` until the measured results are recorded. [Fixture commissioning](models/kart/steering-fixture/fixture-commissioning.md) · [Vehicle commissioning checklist](models/kart/commissioning-checklist.md)
 

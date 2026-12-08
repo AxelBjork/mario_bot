@@ -9,7 +9,7 @@
     "mass_delta_kg": 0.3449,
     "styled_reference_cg_height_mm": 80.06,
     "kart_cg_height_mm": 70.84,
-    "kart_rear_load_fraction": 0.4631,
+    "kart_rear_load_fraction": 0.4632,
     "kart_lateral_tip_threshold_g": 1.373
   },
   "runs": [
@@ -627,8 +627,8 @@
         },
         "vehicle": {
           "cg_height_m": 0.07084,
-          "cg_to_front_m": 0.1037,
-          "cg_to_rear_m": 0.1203,
+          "cg_to_front_m": 0.1038,
+          "cg_to_rear_m": 0.1202,
           "friction_coefficient": 1.0,
           "front_track_m": 0.184,
           "front_wheel_radius_m": 0.028000059999999997,
@@ -801,8 +801,8 @@
         },
         "vehicle": {
           "cg_height_m": 0.07084,
-          "cg_to_front_m": 0.1037,
-          "cg_to_rear_m": 0.1203,
+          "cg_to_front_m": 0.1038,
+          "cg_to_rear_m": 0.1202,
           "friction_coefficient": 1.0,
           "front_track_m": 0.184,
           "front_wheel_radius_m": 0.028000059999999997,

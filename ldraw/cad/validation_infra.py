@@ -27,6 +27,8 @@ PRINT_OVERLAY_BASE = {
     "e6523150_print.dat": "6957.dat",
     "e6523152_print.dat": "87079.dat",
     "e6523153_print.dat": "87079.dat",
+    "e6523155_print.dat": "5520.dat",
+    "e6540217_print.dat": "5520.dat",
     "e6559604_print.dat": "24593.dat",
 }
 

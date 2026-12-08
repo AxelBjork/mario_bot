@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from ldraw.cad.inventory import ELECTRONICS, PALETTE, catalog
 from ldraw.cad.reference_data import BASE, inventory
 from ldraw.cad.stock import build_stock_reference
+from ldraw.cad.validation_infra import PRINT_OVERLAY_BASE as OVERLAY_BASE
 
 PROCUREMENT_BASELINE_PATH = BASE / "procurement-baseline.json"
 
@@ -21,15 +22,6 @@ EXTRAS_COLOR_MAP = {
     57: ("Transparent Bright Orange", 18),
     78: ("Light Nougat", 90),
     70: ("Reddish Brown", 88),
-}
-
-OVERLAY_BASE = {
-    "e6523148_print.dat": "35394.dat",
-    "e6523149_print.dat": "44375b.dat",
-    "e6523150_print.dat": "6957.dat",
-    "e6523152_print.dat": "87079.dat",
-    "e6523153_print.dat": "87079.dat",
-    "e6559604_print.dat": "24593.dat",
 }
 
 WHEEL_SOURCE_LINE = {

@@ -23,6 +23,7 @@ from ldraw.cad.penetration import (
     parse_shadow_snaps,
 )
 from ldraw.cad.stock_audit import run_stock_reference_audit
+from ldraw.cad.stock import build_stock_reference
 from ldraw.cad.validation_infra import shadow_library_record
 
 
@@ -31,6 +32,24 @@ class ToolingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.kart = Kart()
         cls.lib = cls.kart.lib
+
+    def test_stock_mario_cap_seats_on_its_pin_and_axle(self):
+        _, parts, _, records, mario, cap, _ = build_stock_reference()
+        pivot, pin, axle = (parts[i] for i in (1723, 1592, 1720))
+        self.assertEqual(len(mario), 795)
+        self.assertEqual(len(cap), 64)
+        np.testing.assert_allclose(pivot.p, pin.p, atol=0.01)
+        np.testing.assert_allclose(pivot.r[:, 0], pin.r[:, 0], atol=0.001)
+        axis = axle.r[:, 0]
+        for idx in (1719, 1721):
+            brick = parts[idx]
+            offset = brick.p + 10 * brick.r[:, 1] - axle.p
+            length = float(offset @ axis)
+            self.assertLess(float(np.linalg.norm(offset - length * axis)), 0.6)
+            self.assertLess(abs(length) + 10, 29.5)
+        self.assertEqual(parts[42].part, "e6523155_print.dat")
+        self.assertEqual(parts[76].part, "e6540217_print.dat")
+        self.assertEqual([records[i]["element_id"] for i in (42, 76)], ["6523155", "6540217"])
 
     def test_stock_overlap_gate_checks_the_shared_region(self):
         a = Placement("Stock bracket (#1)", "3001.dat", 0, np.zeros(3))

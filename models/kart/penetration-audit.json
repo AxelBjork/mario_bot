@@ -3,11 +3,11 @@
   "read_only": true,
   "placements_checked": 2058,
   "total_pairs_evaluated": 2116653,
-  "broad_phase_aabb_pairs": 5149,
-  "narrow_phase_core_straddle_pairs": 2011,
+  "broad_phase_aabb_pairs": 5112,
+  "narrow_phase_core_straddle_pairs": 1972,
   "narrow_phase_containment_pairs": 0,
-  "raw_geometric_intersections": 2011,
-  "runtime_seconds": 17.01,
+  "raw_geometric_intersections": 1972,
+  "runtime_seconds": 12.89,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
@@ -19,11 +19,11 @@
     "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
-      "unique_parts_in_model": 242,
+      "unique_parts_in_model": 244,
       "parts_with_direct_shadow_file": 157,
-      "parts_missing_direct_shadow_file": 85,
+      "parts_missing_direct_shadow_file": 87,
       "parts_with_verified_manual_metadata": 25,
-      "direct_shadow_coverage_pct": 64.9,
+      "direct_shadow_coverage_pct": 64.3,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "11153.dat",
@@ -107,6 +107,8 @@
         "e6523150_print.dat",
         "e6523152_print.dat",
         "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
         "e6559604_print.dat",
         "t1116c01.dat",
         "t1190c01.dat"
@@ -164,6 +166,14 @@
           "base_part": "87079.dat"
         },
         {
+          "overlay": "e6523155_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
+          "overlay": "e6540217_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
           "overlay": "e6559604_print.dat",
           "base_part": "24593.dat"
         }
@@ -174,6 +184,8 @@
         "e6523150_print.dat",
         "e6523152_print.dat",
         "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
         "e6559604_print.dat"
       ],
       "note": "Parts without direct LDCad shadow files are NEVER silently excluded: stud/antistud geometry is extracted from LDraw primitives, Technic bores from LDraw hole primitives, and specialized electronics/gears/balls from verified MANUAL_CONNECTION_METADATA."
@@ -192,9 +204,9 @@
     }
   },
   "contact_taxonomy": {
-    "raw_geometric_intersections": 2011,
-    "confirmed_intentional_mating_contacts": 560,
-    "stock_relative_contacts_awaiting_verification": 1451,
+    "raw_geometric_intersections": 1972,
+    "confirmed_intentional_mating_contacts": 561,
+    "stock_relative_contacts_awaiting_verification": 1411,
     "confirmed_physical_interferences": 0,
     "unresolved_contacts": 0
   },
@@ -206,11 +218,11 @@
     "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
   ],
   "counts_by_category": {
-    "legal_mate_coaxial_pin_axle": 546,
+    "legal_mate_coaxial_pin_axle": 547,
     "legal_mate_motor_face_chamfer": 4,
     "legal_mate_tyre_rim": 4,
     "legal_mate_flush_stud_tangent": 5,
-    "stock_internal_unchanged": 1451,
+    "stock_internal_unchanged": 1411,
     "legal_mate_ball_socket": 1
   },
   "interference_tiers": {
@@ -224,66 +236,24 @@
   "interference_by_section_pair_gt_0_4mm": [],
   "interference_by_section_pair_all": [],
   "stock_internal_unchanged_summary": {
-    "total": 1451,
-    "severe_gt_1_5mm": 624,
-    "moderate_0_4_to_1_5mm": 155,
-    "grazing_le_0_4mm": 672,
+    "total": 1411,
+    "severe_gt_1_5mm": 557,
+    "moderate_0_4_to_1_5mm": 167,
+    "grazing_le_0_4mm": 687,
     "top_15": [
-      {
-        "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1702 (#1702)",
-        "geometry_check": "surface_straddle",
-        "taxonomy": "stock_relative_contacts_awaiting_verification",
-        "category": "stock_internal_unchanged",
-        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 9.629,
-        "aabb_overlap_mm": [
-          8.0,
-          3.2,
-          8.0
-        ],
-        "straddle_triangles": 201,
-        "id_a": "mario-cap::Original step source 1697 (#1697)",
-        "part_a": "Original step source 1697 (#1697)",
-        "ldraw_a": "4162.dat",
-        "section_a": "mario-cap",
-        "id_b": "mario-cap::Original step source 1702 (#1702)",
-        "part_b": "Original step source 1702 (#1702)",
-        "ldraw_b": "67329.dat",
-        "section_b": "mario-cap",
-        "coaxial_shadow_snap": false,
-        "coaxial_verification": null,
-        "involves_ball_or_clip": false,
-        "sep_axis": [
-          -0.0,
-          -0.622,
-          0.783
-        ],
-        "core_overlap_bounds_ldu": [
-          [
-            -60.00000000000002,
-            -441.0,
-            184.0001
-          ],
-          [
-            -40.000000000000014,
-            -433.0,
-            204.0001
-          ]
-        ]
-      },
       {
         "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1737 (#1737)",
         "geometry_check": "surface_straddle",
         "taxonomy": "stock_relative_contacts_awaiting_verification",
         "category": "stock_internal_unchanged",
         "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 9.629,
+        "penetration_mm": 9.232,
         "aabb_overlap_mm": [
           8.0,
           3.2,
           8.0
         ],
-        "straddle_triangles": 197,
+        "straddle_triangles": 186,
         "id_a": "mario-cap::Original step source 1697 (#1697)",
         "part_a": "Original step source 1697 (#1697)",
         "ldraw_a": "4162.dat",
@@ -297,8 +267,8 @@
         "involves_ball_or_clip": false,
         "sep_axis": [
           -0.0,
-          -0.622,
-          0.783
+          0.783,
+          0.622
         ],
         "core_overlap_bounds_ldu": [
           [
@@ -314,254 +284,128 @@
         ]
       },
       {
-        "pair_id": "mario-cap::Original step source 1704 (#1704) || mario-cap::Original step source 1708 (#1708)",
+        "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1702 (#1702)",
         "geometry_check": "surface_straddle",
         "taxonomy": "stock_relative_contacts_awaiting_verification",
         "category": "stock_internal_unchanged",
         "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 8.001,
+        "penetration_mm": 9.232,
         "aabb_overlap_mm": [
-          15.2,
-          11.74,
-          11.87
+          8.0,
+          3.2,
+          8.0
         ],
-        "straddle_triangles": 48,
-        "id_a": "mario-cap::Original step source 1704 (#1704)",
-        "part_a": "Original step source 1704 (#1704)",
-        "ldraw_a": "3573.dat",
+        "straddle_triangles": 180,
+        "id_a": "mario-cap::Original step source 1697 (#1697)",
+        "part_a": "Original step source 1697 (#1697)",
+        "ldraw_a": "4162.dat",
         "section_a": "mario-cap",
-        "id_b": "mario-cap::Original step source 1708 (#1708)",
-        "part_b": "Original step source 1708 (#1708)",
-        "ldraw_b": "3573.dat",
+        "id_b": "mario-cap::Original step source 1702 (#1702)",
+        "part_b": "Original step source 1702 (#1702)",
+        "ldraw_b": "67329.dat",
         "section_b": "mario-cap",
         "coaxial_shadow_snap": false,
         "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
-          0.0,
-          -0.783,
-          -0.622
+          -0.0,
+          0.783,
+          0.622
         ],
         "core_overlap_bounds_ldu": [
           [
-            -106.00000000000003,
-            -469.289517516442,
-            177.1387835026523
+            -60.00000000000002,
+            -441.0,
+            184.0001
           ],
           [
-            -68.00000000000001,
-            -439.94196889729056,
-            206.80530299687885
+            -40.000000000000014,
+            -433.0,
+            204.0001
           ]
         ]
       },
       {
-        "pair_id": "mario-cap::Original step source 1707 (#1707) || mario-cap::Original step source 1709 (#1709)",
+        "pair_id": "mario-cap::Original step source 1707 (#1707) || mario-cap::Original step source 1765 (#1765)",
         "geometry_check": "surface_straddle",
         "taxonomy": "stock_relative_contacts_awaiting_verification",
         "category": "stock_internal_unchanged",
         "classification_reason": "unmodified_stock_relative_requires_stock_audit",
         "penetration_mm": 8.001,
         "aabb_overlap_mm": [
-          15.2,
-          11.74,
-          11.87
+          9.6,
+          17.5,
+          10.91
         ],
-        "straddle_triangles": 51,
+        "straddle_triangles": 4,
         "id_a": "mario-cap::Original step source 1707 (#1707)",
         "part_a": "Original step source 1707 (#1707)",
         "ldraw_a": "3573.dat",
         "section_a": "mario-cap",
-        "id_b": "mario-cap::Original step source 1709 (#1709)",
-        "part_b": "Original step source 1709 (#1709)",
-        "ldraw_b": "3573.dat",
+        "id_b": "mario-cap::Original step source 1765 (#1765)",
+        "part_b": "Original step source 1765 (#1765)",
+        "ldraw_b": "99207.dat",
         "section_b": "mario-cap",
         "coaxial_shadow_snap": false,
         "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
-          -0.0,
-          0.783,
-          0.622
+          1.0,
+          0.0,
+          0.0
         ],
         "core_overlap_bounds_ldu": [
           [
-            -106.00000000000003,
-            -453.63672888076445,
-            189.5875184117773
+            -100.00000000000001,
+            -429.25684795633924,
+            138.84596592448582
           ],
           [
-            -68.00000000000001,
-            -424.2895709927415,
-            219.2549584108573
+            -76.00000000000001,
+            -385.5011453392298,
+            166.12482025001668
           ]
         ]
       },
       {
-        "pair_id": "mario-cap::Original step source 1714 (#1714) || mario-cap::Original step source 1741 (#1741)",
+        "pair_id": "mario-cap::Original step source 1708 (#1708) || mario-cap::Original step source 1765 (#1765)",
         "geometry_check": "surface_straddle",
         "taxonomy": "stock_relative_contacts_awaiting_verification",
         "category": "stock_internal_unchanged",
         "classification_reason": "unmodified_stock_relative_requires_stock_audit",
         "penetration_mm": 8.001,
         "aabb_overlap_mm": [
-          15.2,
-          11.74,
-          11.87
+          9.6,
+          11.24,
+          15.89
         ],
-        "straddle_triangles": 50,
-        "id_a": "mario-cap::Original step source 1714 (#1714)",
-        "part_a": "Original step source 1714 (#1714)",
+        "straddle_triangles": 3,
+        "id_a": "mario-cap::Original step source 1708 (#1708)",
+        "part_a": "Original step source 1708 (#1708)",
         "ldraw_a": "3573.dat",
         "section_a": "mario-cap",
-        "id_b": "mario-cap::Original step source 1741 (#1741)",
-        "part_b": "Original step source 1741 (#1741)",
-        "ldraw_b": "3573.dat",
+        "id_b": "mario-cap::Original step source 1765 (#1765)",
+        "part_b": "Original step source 1765 (#1765)",
+        "ldraw_b": "99207.dat",
         "section_b": "mario-cap",
         "coaxial_shadow_snap": false,
         "coaxial_verification": null,
         "involves_ball_or_clip": false,
         "sep_axis": [
           -0.0,
-          0.783,
-          0.622
+          -0.622,
+          0.783
         ],
         "core_overlap_bounds_ldu": [
           [
-            67.99999999999999,
-            -453.63672888076445,
-            189.5875184117773
+            -100.00000000000001,
+            -429.25684795633924,
+            126.39631051050736
           ],
           [
-            105.99999999999997,
-            -424.2895709927415,
-            219.2549584108573
-          ]
-        ]
-      },
-      {
-        "pair_id": "mario-cap::Original step source 1718 (#1718) || mario-cap::Original step source 1740 (#1740)",
-        "geometry_check": "surface_straddle",
-        "taxonomy": "stock_relative_contacts_awaiting_verification",
-        "category": "stock_internal_unchanged",
-        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 8.001,
-        "aabb_overlap_mm": [
-          15.2,
-          11.74,
-          11.87
-        ],
-        "straddle_triangles": 48,
-        "id_a": "mario-cap::Original step source 1718 (#1718)",
-        "part_a": "Original step source 1718 (#1718)",
-        "ldraw_a": "3573.dat",
-        "section_a": "mario-cap",
-        "id_b": "mario-cap::Original step source 1740 (#1740)",
-        "part_b": "Original step source 1740 (#1740)",
-        "ldraw_b": "3573.dat",
-        "section_b": "mario-cap",
-        "coaxial_shadow_snap": false,
-        "coaxial_verification": null,
-        "involves_ball_or_clip": false,
-        "sep_axis": [
-          -0.0,
-          0.783,
-          0.622
-        ],
-        "core_overlap_bounds_ldu": [
-          [
-            67.99999999999999,
-            -469.289517516442,
-            177.1387835026523
-          ],
-          [
-            105.99999999999997,
-            -439.94196889729056,
-            206.80530299687882
-          ]
-        ]
-      },
-      {
-        "pair_id": "mario-head::Original step source 1543 (#1543) || mario-cap::Original step source 1742 (#1742)",
-        "geometry_check": "surface_straddle",
-        "taxonomy": "stock_relative_contacts_awaiting_verification",
-        "category": "stock_internal_unchanged",
-        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 7.94,
-        "aabb_overlap_mm": [
-          8.0,
-          6.4,
-          8.0
-        ],
-        "straddle_triangles": 144,
-        "id_a": "mario-head::Original step source 1543 (#1543)",
-        "part_a": "Original step source 1543 (#1543)",
-        "ldraw_a": "86996.dat",
-        "section_a": "mario-head",
-        "id_b": "mario-cap::Original step source 1742 (#1742)",
-        "part_b": "Original step source 1742 (#1742)",
-        "ldraw_b": "22885.dat",
-        "section_b": "mario-cap",
-        "coaxial_shadow_snap": false,
-        "coaxial_verification": null,
-        "involves_ball_or_clip": false,
-        "sep_axis": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "core_overlap_bounds_ldu": [
-          [
-            29.99999999999998,
-            -417.0,
-            160.0001
-          ],
-          [
-            49.99999999999998,
-            -401.0,
-            180.0001
-          ]
-        ]
-      },
-      {
-        "pair_id": "mario-head::Original step source 1555 (#1555) || mario-cap::Original step source 1703 (#1703)",
-        "geometry_check": "surface_straddle",
-        "taxonomy": "stock_relative_contacts_awaiting_verification",
-        "category": "stock_internal_unchanged",
-        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
-        "penetration_mm": 7.94,
-        "aabb_overlap_mm": [
-          8.0,
-          6.4,
-          8.0
-        ],
-        "straddle_triangles": 145,
-        "id_a": "mario-head::Original step source 1555 (#1555)",
-        "part_a": "Original step source 1555 (#1555)",
-        "ldraw_a": "86996.dat",
-        "section_a": "mario-head",
-        "id_b": "mario-cap::Original step source 1703 (#1703)",
-        "part_b": "Original step source 1703 (#1703)",
-        "ldraw_b": "22885.dat",
-        "section_b": "mario-cap",
-        "coaxial_shadow_snap": false,
-        "coaxial_verification": null,
-        "involves_ball_or_clip": false,
-        "sep_axis": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "core_overlap_bounds_ldu": [
-          [
-            -50.00000000000002,
-            -417.0,
-            160.0001
-          ],
-          [
-            -30.00000000000002,
-            -401.0,
-            180.0001
+            -76.00000000000001,
+            -401.1539339749074,
+            166.12482025001668
           ]
         ]
       },
@@ -856,6 +700,174 @@
             -110.00000000000006,
             -18.44999999999999,
             668.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1310 (#1310) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          3.2
+        ],
+        "straddle_triangles": 64,
+        "id_a": "front-bumper-shoulders::Original step source 1310 (#1310)",
+        "part_a": "Original step source 1310 (#1310)",
+        "ldraw_a": "3710.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -150.00000000000006,
+            -38.44999999999999,
+            668.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            676.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1311 (#1311) || front-bumper-shoulders::Original step source 1312 (#1312)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          9.6
+        ],
+        "straddle_triangles": 162,
+        "id_a": "front-bumper-shoulders::Original step source 1311 (#1311)",
+        "part_a": "Original step source 1311 (#1311)",
+        "ldraw_a": "86876.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1312 (#1312)",
+        "part_b": "Original step source 1312 (#1312)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -130.00000000000006,
+            -38.44999999999999,
+            676.0001
+          ],
+          [
+            -90.00000000000007,
+            -18.44999999999999,
+            700.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1311 (#1311) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          8.0,
+          8.0,
+          9.6
+        ],
+        "straddle_triangles": 72,
+        "id_a": "front-bumper-shoulders::Original step source 1311 (#1311)",
+        "part_a": "Original step source 1311 (#1311)",
+        "ldraw_a": "86876.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -130.00000000000006,
+            -38.44999999999999,
+            676.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            700.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1312 (#1312) || front-bumper-shoulders::Original step source 1399 (#1399)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          8.0,
+          8.0,
+          9.6
+        ],
+        "straddle_triangles": 43,
+        "id_a": "front-bumper-shoulders::Original step source 1312 (#1312)",
+        "part_a": "Original step source 1312 (#1312)",
+        "ldraw_a": "3573.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1399 (#1399)",
+        "part_b": "Original step source 1399 (#1399)",
+        "ldraw_b": "86876.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          -1.0,
+          -0.0,
+          -0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -90.00000000000007,
+            -38.44999999999999,
+            676.0001
+          ],
+          [
+            -70.00000000000007,
+            -18.44999999999999,
+            700.0001
           ]
         ]
       }

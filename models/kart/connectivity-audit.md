@@ -1,17 +1,17 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **2,058** (`12.25 s`)
-- **LDCad shadow library**: `9b1131f` (`157/242` direct files + `25` manual connection specs)
+- **Placements checked**: **2,058** (`11.15 s`)
+- **LDCad shadow library**: `9b1131f` (`157/244` direct files + `25` manual connection specs)
 - **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `2058`, floating bricks: **`0`**, detached islands: **`0`**)
-- **Verified LEGO snap graph**: **46** component(s) (main: `1747`, touching without recognized snap: **`21`**)
+- **Verified LEGO snap graph**: **47** component(s) (main: `1748`, touching without recognized snap: **`23`**)
 - **Single-connection custom parts**: **`19`**
 
 ## Kinematic & Connection Breakdown
 
 | Kinematic Class | Edges |
 |---|---:|
-| `surface_contact_only` | 4,478 |
-| `rigid` | 2,885 |
+| `surface_contact_only` | 4,502 |
+| `rigid` | 2,867 |
 | `keyed_torque` | 120 |
 | `freely_rotating_bearing` | 65 |
 | `rotational_joint` | 55 |
@@ -29,8 +29,8 @@
 | Axles / pins inserted too deeply into blind housings | **0** |
 | Insufficient axle engagement (< 2.0 mm) | **0** |
 | Unsupported rotating shafts (< 2 verified supports) | **0** |
-| Invalid stud orientations | **26** |
-| Coincident but mechanically unconnected parts | **21** |
+| Invalid stud orientations | **24** |
+| Coincident but mechanically unconnected parts | **23** |
 | Unsupported decorative clusters (detached in snap graph) | **24** |
 | Structural beams with unintended pivot DOF (< 2 pin locks) | **0** |
 
@@ -40,7 +40,7 @@
 
 | Category | Meaning | Count / Status |
 |---|---|---:|
-| **Category A** | Original intact 72037 assemblies verified via official instructions | `24` clusters |
+| **Category A** | Original intact 72037 assemblies verified via official instructions | `23` clusters |
 | **Category B** | Known imported DBIX reconstruction or LDCad shadow metadata limits | `47` items |
 | **Category C** | Modified original-to-new bodywork mounting interfaces | `7/7` verified |
 | **Category D** | Newly constructed parts lacking a valid physical LEGO connection | **`0`** (`RESOLVED`) |
@@ -66,12 +66,12 @@
 | `front-hood` | coincident_but_unconnected=1 |
 | `left-pod` | coincident_but_unconnected=3 |
 | `mario-body` | coincident_but_unconnected=4 |
-| `mario-cap` | invalid_stud_orientations=9 |
-| `mario-head` | coincident_but_unconnected=2, invalid_stud_orientations=17 |
+| `mario-cap` | invalid_stud_orientations=7 |
+| `mario-head` | coincident_but_unconnected=4, invalid_stud_orientations=17 |
 | `rear-engine` | coincident_but_unconnected=4 |
 | `right-pod` | coincident_but_unconnected=3 |
 
-## Coincident Without Recognized LEGO Snap (`21` total; first 60 shown)
+## Coincident Without Recognized LEGO Snap (`23` total; first 60 shown)
 
 | Section | Part | LDraw | Physical Neighbors |
 |---|---|---|---:|
@@ -96,3 +96,5 @@
 | `mario-body` | Original step source 1905 (#1905) | `48729b.dat` | 2 |
 | `mario-head` | Original step source 40 (#40) | `48729b.dat` | 6 |
 | `mario-head` | Original step source 81 (#81) | `48729b.dat` | 6 |
+| `mario-head` | Original step source 1794 (#1794) | `11153.dat` | 7 |
+| `mario-head` | Original step source 1797 (#1797) | `11153.dat` | 7 |

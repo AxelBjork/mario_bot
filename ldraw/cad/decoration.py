@@ -54,8 +54,8 @@ def generate_cap_dome(lib: Library, out: Path):
             for bx, bz in sub:
                 # 7212p01 has +Z = top of M; 6957 has z=-60 = curved top, z=0 = flat bottom.
                 # Map +Z_badge -> -Z_dome so M is upright when flat edge is at bottom.
-                dx = -bx * 0.72
-                dz = -31.0 - bz * 0.42
+                dx = -bx * 0.64
+                dz = -30.0 - bz * 0.53
                 h = surface(dx, dz)
                 if h is None:
                     break
@@ -182,12 +182,40 @@ def generate_clean_eye_tiles(lib: Library):
         (PARTS_DIR / out_name).write_text("\n".join(out_lines) + "\n", encoding="utf-8")
 
 
+def generate_ear_print(out: Path, *, mirror: bool):
+    """Approximate the two medium-nougat curves on the stock ear tile."""
+    lines = [
+        "0 Rounded Ear Tile with Medium Nougat Print",
+        f"0 Name: {out.name}",
+        "0 BFC CERTIFY CCW",
+        "1 16 0 0 0 1 0 0 0 1 0 0 0 1 5520.dat",
+    ]
+    for center, radii, angles in (
+        ((0.0, 3.0), (15.0, 16.0), (18.0, 169.0)),
+        ((2.5, 6.0), (8.5, 10.0), (37.0, 155.0)),
+    ):
+        start, end = angles
+        samples = np.deg2rad(np.linspace(start, end, 17))
+        arc = np.stack((np.cos(samples), -np.sin(samples)), axis=-1)
+        outer = center + arc * (np.asarray(radii) + 0.7)
+        inner = center + arc * (np.asarray(radii) - 0.7)
+        for i in range(len(samples) - 1):
+            points = np.array([outer[i], outer[i + 1], inner[i + 1], inner[i]])
+            if mirror:
+                points = points[::-1] * [-1, 1]
+            xyz = np.column_stack((points[:, 0], np.full(4, -0.10), points[:, 1]))
+            lines.append("4 84 " + " ".join(f"{v:.4f}" for v in xyz.flat))
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def ensure_prints(lib: Library):
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
     generate_cap_dome(lib, PARTS_DIR / "e6523150_print.dat")
     generate_hubcap(lib, "35394.dat", PARTS_DIR / "e6523148_print.dat", is_rear=False)
     generate_hubcap(lib, "44375b.dat", PARTS_DIR / "e6523149_print.dat", is_rear=True)
     generate_exhaust_stripe(lib, PARTS_DIR / "e6559604_print.dat")
+    generate_ear_print(PARTS_DIR / "e6523155_print.dat", mirror=False)
+    generate_ear_print(PARTS_DIR / "e6540217_print.dat", mirror=True)
     generate_clean_eye_tiles(lib)
 
 

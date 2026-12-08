@@ -123,6 +123,34 @@ class Library:
         faces, _ = self.mesh(part)
         return faces.min(axis=(0, 1)), faces.max(axis=(0, 1))
 
+    @lru_cache(maxsize=None)
+    def smooth_shell_normals(self, part):
+        """Shade the molded nose smoothly while retaining its mesh and hard edges."""
+        if part != "7256.dat":
+            return None
+        triangles, _ = self.mesh(part)
+        normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+        lengths = np.linalg.norm(normals, axis=1, keepdims=True)
+        normals = np.divide(normals, lengths, out=np.zeros_like(normals), where=lengths > 0)
+        _, vertex_ids = np.unique(triangles.reshape(-1, 3).round(3), axis=0, return_inverse=True)
+        vertex_ids = vertex_ids.reshape(-1, 3)
+        neighbors = {}
+        for i, ids in enumerate(vertex_ids):
+            for vertex_id in ids:
+                neighbors.setdefault(vertex_id, []).append(i)
+
+        smoothed = np.repeat(normals[:, None, :], 3, axis=1)
+        crease = np.cos(np.deg2rad(40))
+        for i, ids in enumerate(vertex_ids):
+            for j, vertex_id in enumerate(ids):
+                nearby = normals[neighbors[vertex_id]]
+                similar = (nearby @ normals[i]) >= crease
+                normal = nearby[similar].sum(axis=0)
+                length = np.linalg.norm(normal)
+                if length > 0:
+                    smoothed[i, j] = normal / length
+        return smoothed
+
     def references(self, part, feature, p=O, r=I, trail=()):
         """Yield all references whose basename matches, with composed placements."""
         for record in self.records(part):

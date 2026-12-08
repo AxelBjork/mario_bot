@@ -7,7 +7,7 @@
   "narrow_phase_core_straddle_pairs": 179,
   "narrow_phase_containment_pairs": 0,
   "raw_geometric_intersections": 179,
-  "runtime_seconds": 4.09,
+  "runtime_seconds": 2.95,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
@@ -78,6 +78,8 @@
         "e6523150_print.dat",
         "e6523152_print.dat",
         "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
         "e6559604_print.dat"
       ],
       "note": "Parts without direct LDCad shadow files are NEVER silently excluded: stud/antistud geometry is extracted from LDraw primitives, Technic bores from LDraw hole primitives, and specialized electronics/gears/balls from verified MANUAL_CONNECTION_METADATA."
