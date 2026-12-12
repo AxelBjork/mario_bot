@@ -1,12 +1,12 @@
 """Ordered LEGO-set-grade workbench build steps for LEGO 72037 RC V5 Milestone 3.
 
-Every non-Mario placement in Kart() (1,263 pieces) is assigned to exactly one step
+Every non-Mario placement in Kart() (1,268 pieces) is assigned to exactly one step
 with strict dependency checking (zero missing pieces, zero duplicates, zero
 out-of-order context). Steps follow single-layer LEGO Technic/System pacing so
 pins and inner bricks are always visible before outer layers cover them.
 
 Intact original LEGO 72037 exterior shells are prepared via illustrated bench-prep
-pages (showing the exact donor parts to remove) and installed as complete modules.
+pages (showing the exact donor parts to remove) with temporary openings for the lock axles.
 """
 from dataclasses import dataclass
 from fnmatch import fnmatchcase
@@ -158,7 +158,45 @@ HUB_CRADLE_SUBASSEMBLY = parts(
     "hub vertical dock *",
     "hub pin *",
     "hub rear integrated pin *",
+    "hub rear fork *",
+    "hub rear rail pin *",
+    "hub dock lower pin *",
+    "hub right-angle dock *",
+    "controller rail anchor *",
 )
+JOINTS = parts(S, "* articulated tie rod 6M", "* rack pivot *")
+MOTOR = parts(S, "88013 centerline steering motor")
+LOWER_RAILS = MOTOR + parts(F, "88013 motor lower rail *", "88013 mount pin *")
+CRADLE = LOWER_RAILS + parts(
+    F, "88013 strap *", "88013 rail vertical strap *", "88013 cradle spine *",
+    "cradle leg top *", "pinion bearing cheek */470",
+)
+STOP_BRACKETS = parts(F, "steering hard stop bracket *", "steering hard stop pin *")
+BUTTON_BAR = parts(H, "power button bridge bar", "power button plunger *", "power button thumb *")
+
+# Donor source IDs ordered from the exposed shoulder down to the axle corridor.
+BUMPER_TRIM = (122, 123, 124, 127)
+BUMPER_TOP = (125, 126, 375, *range(1322, 1335), 1391, 1392)
+BUMPER_PANEL = (*range(698, 705), *range(706, 710), *range(715, 718),
+                1281, 1395, 1396, 1397, 1520, 1522, 1523, 1524, 1859)
+BUMPER_UNDER = (199, 697, 711)
+BUMPER_CORE = (705, 710, 712, 713, 714)
+BUMPER_LAYERS = (BUMPER_TOP, BUMPER_PANEL, BUMPER_TRIM, BUMPER_UNDER, BUMPER_CORE)
+
+
+def bumper_layer(ids):
+    return parts(FB, *(f"*(#{i})" for i in ids))
+
+
+def open_bumper(name):
+    if "(#" not in name:
+        return False
+    source_id = int(name.split("(#")[1].rstrip(")"))
+    return all(source_id not in layer for layer in BUMPER_LAYERS)
+
+
+OPEN_BUMPER = ((FB, open_bumper),)
+
 REAR_POD_SKIRT_SUBASSEMBLY = pods(
     "pod rear blue *",
     "pod rear white *",
@@ -188,22 +226,22 @@ CHAPTERS = (
                 subassembly="LEFT & RIGHT DRIVE UNITS",
             ),
             op(
-                "Insert four blue 3L pins into the bottom of each motor",
-                rear("motor pin 40/*"),
-                "Push four blue 3L pins halfway into the bottom mounting holes of each motor, long end pointing inward.",
+                "Align the 9L inner bottom rails",
+                rear("motor rail 40"),
+                "Hold the inner 9L rails against the bottom row of motor holes. Keep the outside faces open.",
                 view=LOW_AFT,
                 spread=(36, 0, 0),
-                paired=True,
                 subassembly="LEFT & RIGHT DRIVE UNITS",
+                paired=True,
             ),
             op(
-                "Press the 9L inner bottom rails onto the pins",
-                rear("motor rail 40"),
-                "Slide one dark-grey 9L beam flat against each motor onto the four blue pins, leaving one stud of each pin sticking out.",
+                "Pin the inner bottom rails to the motors",
+                rear("motor pin 40/*"),
+                "Push each long end through the 9L rail first and into the motor. The collar stays outside the rail with one stud of pin exposed.",
                 view=LOW_AFT,
-                spread=(44, 0, 0),
-                paired=True,
+                spread=(48, 0, 0),
                 subassembly="LEFT & RIGHT DRIVE UNITS",
+                paired=True,
             ),
             op(
                 "Snap the 15L outer bottom rails onto the pins",
@@ -215,22 +253,22 @@ CHAPTERS = (
                 subassembly="LEFT & RIGHT DRIVE UNITS",
             ),
             op(
-                "Insert four blue 3L pins into the top of each motor",
-                rear("motor pin -40/*"),
-                "Turn each motor upright and push four blue 3L pins into the top mounting holes, long end inward.",
+                "Align the 9L inner top rails",
+                rear("motor rail -40"),
+                "Hold the inner 9L rails against the top row of motor holes. Keep the outside faces open.",
                 view=AFT,
                 spread=(36, 0, 0),
-                paired=True,
                 subassembly="LEFT & RIGHT DRIVE UNITS",
+                paired=True,
             ),
             op(
-                "Press the 9L inner top rails onto the pins",
-                rear("motor rail -40"),
-                "Slide one dark-grey 9L beam flat against the top of each motor onto the four blue pins.",
+                "Pin the inner top rails to the motors",
+                rear("motor pin -40/*"),
+                "Push each long end through the 9L rail first and into the motor. The collar stays outside the rail with one stud of pin exposed.",
                 view=AFT,
-                spread=(44, 0, 0),
-                paired=True,
+                spread=(48, 0, 0),
                 subassembly="LEFT & RIGHT DRIVE UNITS",
+                paired=True,
             ),
             op(
                 "Snap the 11L outer top rails onto the pins",
@@ -594,11 +632,11 @@ CHAPTERS = (
             op(
                 "Slide the front crossbox onto the front rails",
                 (),
-                "Set the completed front crossbox assembly onto the front rails so each rail nests neatly between the 15L main crossbar and the 3L upper caps.",
+                "From the front, slide the crossbox back along both open 9L rails. Nest the rails between the crossbar and upper caps before adding either lock axle.",
                 context=parts(C, "pinned middle cross tie *") + parts(F, "front longitudinal rail *", "front chassis spacer rail *"),
                 attach=FRONT_CROSSBOX_PARTS,
                 view=ISO,
-                spread=(0, -48, 0),
+                spread=(0, 0, 100),
                 zoom_focus=True,
             ),
             op(
@@ -750,11 +788,22 @@ CHAPTERS = (
                 subassembly="STEERING RACK SUBASSEMBLY",
             ),
             op(
+                "Fit both rods on the loose rack",
+                JOINTS,
+                "Fit each rod below the plate before adding the lower half bush. Test one joint first using the illustrated A/B comparison at the end of this guide.",
+                context=RACK_SLIDER_SUBASSEMBLY,
+                view=ISO,
+                subassembly="STEERING RACK SUBASSEMBLY",
+                context_only=True,
+                special="front-tie-rods",
+                note="A is shown throughout. Choose one configuration for both pivots. Check seating, free rotation and retention before closing the guides.",
+            ),
+            op(
                 "Drop the steering rack into its channel",
                 (),
-                "Lower the completed rack assembly straight down between the two thin guide rails. Slide it left and right by hand to check smooth travel.",
+                "Lower the rack with both rods extended straight down between the two thin guide rails. Slide it left and right by hand to check smooth travel.",
                 context=parts(F, "rack bottom slide bed", "rack guide rail *", "rack guide * spacer *", "rack guide * retainer *"),
-                attach=RACK_SLIDER_SUBASSEMBLY,
+                attach=RACK_SLIDER_SUBASSEMBLY + JOINTS,
                 view=ISO,
                 spread=(0, -44, 0),
                 zoom_focus=True,
@@ -770,33 +819,22 @@ CHAPTERS = (
                 context_only=True,
             ),
             op(
+                "Seat the outer tie pins in the rod ends",
+                parts(S, "* knuckle tie pin"),
+                "Centre the rack. Fit the SHORT end of each tan 32002 down into the outer rod hole. Leave its collar on top and long end up for the two arms.",
+                context=JOINTS + parts(S, "* kingpin", "* knuckle"),
+                view=ISO,
+                spread=(0, -36, 0),
+                context_only=True,
+            ),
+            op(
                 "Stack the spacers and steering arms on the kingpins",
                 parts(S, "* crank lower spacer -40", "* keyed arm *", "* upper kingpin bush"),
-                "Slide one full bush and two dark-grey 3 × 3 keyed elbows down each kingpin (pointing back and inward). Cap each top with a half bush.",
-                context=parts(F, "* end bearing *", "crossbar *") + parts(S, "* knuckle", "* kingpin", "* lower kingpin bush"),
+                "With the knuckles straight, slide on each full bush. Lower both keyed arms over the kingpin and protruding rod pin together. Cap the kingpin and hand-cycle both ways.",
+                context=JOINTS + parts(S, "* knuckle tie pin") + parts(F, "* end bearing *", "crossbar *") + parts(S, "* knuckle", "* kingpin", "* lower kingpin bush"),
                 view=ISO,
                 special="steering-arms",
                 zoom_focus=True,
-            ),
-            op(
-                "Connect both 6M tie rods to the steering rack",
-                parts(S, "* articulated tie rod 6M", "* rack pivot *"),
-                "Attach one light-grey thin 6L liftarm to each end of the rack using a black 2L axle with a half bush both above and below the joint.",
-                context=parts(F, "rack bottom slide bed", "rack guide rail *", "crossbar *")
-                + parts(S, "guided *", "rack upper glide tile *", "* keyed arm *", "* knuckle", "* kingpin"),
-                view=ISO,
-                special="front-tie-rods",
-                context_only=True,
-            ),
-            op(
-                "Pin the tie rods to the steering arms",
-                parts(S, "* knuckle tie pin"),
-                "Center the rack and point both steering blocks straight ahead. Push a light-grey 3/4 pin down through each steering arm into the outer hole of its tie rod.",
-                context=parts(F, "rack bottom slide bed", "rack guide rail *", "crossbar *")
-                + parts(S, "guided *", "* articulated tie rod 6M", "* rack pivot *", "* keyed arm *", "* knuckle", "* kingpin"),
-                view=TOP,
-                note="Check: Slide the rack all the way left and right by hand. Both knuckles should swing smoothly and evenly without binding.",
-                context_only=True,
             ),
             op(
                 "Add four pins on top of the front rails",
@@ -808,21 +846,24 @@ CHAPTERS = (
                 zoom_focus=True,
             ),
             op(
-                "Attach four angle connectors for the motor legs",
-                parts(F, "cradle base angle conn *"),
-                "Press four black right-angle connectors onto those pins with their side pins pointing inward toward the center.",
-                context=parts(F, "front longitudinal rail *", "front nose dropper *", "cradle base rail pin *"),
-                view=ISO,
-                spread=(0, -38, 0),
-                zoom_focus=True,
+                "Fit the angles to the loose motor legs",
+                parts(F, "cradle leg bottom brick *", "cradle base angle conn *"),
+                "From outside, seat two angle connectors in the side of each 1 × 4 Technic brick. Leave the vertical holes open.",
+                view=LOW,
+                spread=(32, 0, 0),
+                subassembly="CRADLE FEET",
+                context_only=True,
+                paired=True,
+                anchor=parts(F, "cradle leg bottom brick *"),
             ),
             op(
-                "Press the two 1 × 4 Technic bricks onto the side pins",
-                parts(F, "cradle leg bottom brick *"),
-                "Press one black 1 × 4 Technic brick onto each pair of inward-facing pins.",
-                context=parts(F, "front longitudinal rail *", "cradle base *"),
+                "Lower the motor feet over the rail pins",
+                (),
+                "Press the two paired connectors on each foot down together onto the exposed pins. Both bricks sit on the inboard side.",
+                context=parts(F, "front longitudinal rail *", "cradle base rail pin *"),
                 view=ISO,
-                spread=(0, -36, 0),
+                spread=(0, -46, 0),
+                attach=parts(F, "cradle leg bottom brick *", "cradle base angle conn *"),
                 zoom_focus=True,
             ),
             op(
@@ -844,64 +885,108 @@ CHAPTERS = (
                 zoom_focus=True,
             ),
             op(
-                "Add four 1 × 1 Technic bricks and inward pins",
-                parts(F, "cradle leg top brick *", "cradle leg top pin *"),
-                "Press two black 1 × 1 Technic bricks onto each leg with their holes facing sideways, then push a black 2L pin inward into each hole.",
-                context=parts(F, "cradle leg bottom brick *", "cradle leg plate *"),
-                view=ISO,
-                spread=(0, -36, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Attach the two 7L upper steering motor rails",
-                parts(F, "88013 cradle spine *"),
-                "Press one black 7L beam onto each pair of inward pins. These two beams form the backbone of the steering motor cradle.",
-                context=parts(F, "cradle leg *"),
-                view=ISO,
-                spread=(0, -40, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Add four pins and hang the four 2L vertical straps",
-                parts(F, "88013 strap top pin *", "88013 rail vertical strap *"),
-                "Push four black 2L pins outward from the 7L cradle rails and hang four dark-grey 2L liftarms straight down.",
-                context=parts(F, "88013 cradle spine *", "cradle leg *"),
-                view=ISO,
-                spread=(0, -32, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Pin the two 9L lower motor rails to the front straps",
-                parts(F, "88013 motor lower rail *", "88013 strap bot pin *"),
-                "Set two black 9L rails inside the straps and pin only the two FRONT straps. Leave the two REAR strap holes open for the blue motor pins.",
-                context=parts(F, "88013 cradle spine *", "88013 rail vertical strap *", "88013 strap top pin *"),
+                "Start the two forward motor pins",
+                MOTOR + parts(F, "88013 mount pin */630"),
+                "Point the output to the rear. Insert the two black 2L pins into the forward lower side holes. Leave the collars against the motor faces.",
                 view=LOW,
-                spread=(0, 36, 0),
-                zoom_focus=True,
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                special="motor-mount",
             ),
             op(
-                "Pin the side walls of the open-window gear bearing box",
-                parts(F, "pinion bearing cheek pin *", "pinion bearing cheek *"),
-                "Push two black pins inward at the rear holes of the 7L cradle rails, press on the two front 1 × 1 Technic cheek bricks (holes sideways), and position the two rear 1 × 1 Technic cheek bricks behind the rack.",
-                context=parts(F, "88013 cradle spine *", "cradle leg top *") + parts(S, "guided linear gear rack 1x4", "rack upper glide tile *"),
+                "Fit the lower 9L rails",
+                parts(F, "88013 motor lower rail *"),
+                "Press the rails inward over the black pin ends. Keep the lower holes near the output open.",
+                context=MOTOR + parts(F, "88013 mount pin */630"),
+                view=LOW,
+                spread=(36, 0, 0),
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                paired=True,
+            ),
+            op(
+                "Seat the blue 3L pins and front strap pins",
+                parts(F, "88013 mount pin */490", "88013 strap bot pin *"),
+                "At the output end, push the long blue ends through the rails into the motor. Fit black strap pins at the front strap holes. All four collars sit outside the rails.",
+                context=MOTOR + parts(F, "88013 mount pin */630", "88013 motor lower rail *"),
+                view=LOW,
+                spread=(48, 0, 0),
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                paired=True,
+            ),
+            op(
+                "Pin the loose upper rails from both faces",
+                parts(F, "88013 cradle spine *", "88013 strap top pin *", "cradle leg top pin *", "pinion bearing cheek pin *"),
+                "On each loose 7L rail put one pin in the rear end from inside for the bearing cheek. Fit the four other pins from outside for the legs and straps.",
                 view=AFT,
-                spread=(0, -38, 0),
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                special="cradle-pins",
+            ),
+            op(
+                "Seat the cheek bricks and top leg bricks",
+                parts(F, "cradle leg top brick *", "pinion bearing cheek -1/470", "pinion bearing cheek 1/470"),
+                "Push the end cheeks onto the inner tips and the two leg bricks onto the outer pins between the strap positions. Keep all studs up.",
+                context=parts(F, "88013 cradle spine *", "88013 strap top pin *", "cradle leg top pin *", "pinion bearing cheek pin *"),
+                view=AFT,
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                special="cradle-pins",
+            ),
+            op(
+                "Join the upper and lower rails with straps",
+                parts(F, "88013 rail vertical strap *"),
+                "Hold each prepared 7L rail above its 9L rail. Press both 2L straps inward over the exposed pin pairs before mounting the motor on its legs.",
+                context=LOWER_RAILS + parts(F, "88013 strap *", "88013 cradle spine *", "cradle leg top *", "pinion bearing cheek */470"),
+                view=AFT,
+                spread=(36, 0, 0),
+                subassembly="STEERING MOTOR CRADLE",
+                context_only=True,
+                paired=True,
+            ),
+            op(
+                "Seat the complete motor cradle",
+                (),
+                "Lower the motor and both rail pairs together. Press the four top leg bricks onto the plates. Check the tie rods and rack still move under the rails.",
+                context=parts(F, "cradle leg plate *") + RACK_SLIDER_SUBASSEMBLY + JOINTS,
+                view=AFT,
+                spread=(0, -80, 0),
+                attach=CRADLE,
                 zoom_focus=True,
             ),
             op(
-                "Set the two center gear-bearing bricks and lower roof rails",
-                parts(F, "pinion front bearing brick", "pinion rear bearing brick", "pinion roof side rail *", "pinion roof center pad *"),
-                "Place the two center 1 × 1 Technic bricks with their holes facing FRONT-TO-BACK, then bridge the cheek bricks on both sides with two black 1 × 4 plates and cap each center bearing with a black 1 × 1 plate (leaving an open window above the 8T pinion).",
-                context=parts(F, "88013 cradle spine *", "pinion bearing cheek *") + parts(S, "guided linear gear rack 1x4", "rack upper glide tile *"),
+                "Align the loose bearing bricks",
+                parts(F, "pinion bearing cheek */430", "pinion front bearing brick", "pinion rear bearing brick"),
+                "Hold the rear cheeks and two centre bearings loosely in position, with the centre holes facing front to back. Leave the roof open.",
+                context=parts(F, "88013 cradle spine *", "pinion bearing cheek */470") + RACK_SLIDER_SUBASSEMBLY,
+                view=AFT,
+                spread=(0, -40, 0),
+                context_only=True,
+            ),
+            op(
+                "Set the 8T pinion before closing the roof",
+                parts(S, "steering 8T reinforced pinion"),
+                "Centre the rack. Set the 8T gear between the bearings, teeth engaged. Use the 7L shaft from the rear as a temporary alignment tool if needed.",
+                context=parts(F, "pinion * bearing brick", "pinion bearing cheek *") + RACK_SLIDER_SUBASSEMBLY,
+                view=AFT,
+                spread=(0, -46, 0),
+                context_only=True,
+            ),
+            op(
+                "Bridge the bearings around the pinion",
+                parts(F, "pinion roof side rail *", "pinion roof center pad *"),
+                "Bridge the cheeks with the two 1 × 4 plates and cap the centre bricks with 1 × 1 plates. Keep the gear in mesh.",
+                context=parts(F, "pinion * bearing brick", "pinion bearing cheek *") + parts(S, "steering 8T reinforced pinion", "guided *"),
                 view=AFT,
                 spread=(0, -42, 0),
-                zoom_focus=True,
+                context_only=True,
             ),
             op(
                 "Lock the top of the gear housing with three 1 × 3 ties",
                 parts(F, "pinion roof tie *", "pinion roof column pad *"),
                 "Press three black 1 × 3 plates crosswise across the roof rails and add two black 1 × 1 pads at the back corners to support the steering column.",
-                context=parts(F, "88013 cradle spine *", "pinion front bearing brick", "pinion rear bearing brick", "pinion bearing cheek *", "pinion roof side rail *", "pinion roof center pad *"),
+                context=parts(S, "steering 8T reinforced pinion") + parts(F, "88013 cradle spine *", "pinion front bearing brick", "pinion rear bearing brick", "pinion bearing cheek *", "pinion roof side rail *", "pinion roof center pad *"),
                 view=AFT,
                 spread=(0, -38, 0),
                 zoom_focus=True,
@@ -916,42 +1001,45 @@ CHAPTERS = (
                 zoom_focus=True,
             ),
             op(
-                "Attach the two dark-grey 2 × 4 L-beam hard-stop brackets",
-                parts(F, "steering hard stop brk pin *", "steering hard stop bracket *"),
-                "Insert a blue axle-pin (round end inward) into each rear 1 × 1 cheek brick, then press a dark-grey 2 × 4 L-beam onto both the blue axle-pin and the outward right-angle connector with its short bend pointing DOWN at the rear.",
+                "Fit the rear cheek axle-pins",
+                parts(F, "steering hard stop brk pin *"),
+                "Press the round ends of the blue axle-pins inward into the rear cheeks. Leave their cross ends and the black anchor pins exposed.",
                 context=parts(F, "pinion bearing cheek *", "pinion roof side rail *", "steering hard stop top *"),
                 view=AFT,
-                spread=(0, -34, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Insert the two steering hard-stop pins",
-                parts(F, "steering hard stop pin *"),
-                "Push one black 2L pin inward through the bottom bend hole of each dark-grey 2 × 4 L-beam so the two pin tips face each other cleanly behind the gear box.",
-                context=parts(F, "steering hard stop bracket *", "pinion rear bearing brick", "pinion bearing cheek *"),
-                view=(0.88, 0.72, -1.05),
-                special="stop-pins",
-                context_only=True,
-            ),
-            op(
-                "Mount the 88013 steering motor between the rails",
-                parts(S, "88013 centerline steering motor") + parts(F, "88013 mount pin *"),
-                "Set the LEGO 88013 motor between the lower rails with its spinning output socket facing the REAR. Lock it using two blue 3L pins through the rear straps and two black 2L pins at the front.",
-                context=parts(F, "88013 motor lower rail *", "88013 rail vertical strap *", "88013 cradle spine *"),
-                view=LOW,
-                special="motor-mount",
+                spread=(36, 0, 0),
                 paired=True,
                 context_only=True,
             ),
             op(
+                "Start the stop pins on the inside faces",
+                STOP_BRACKETS,
+                "On the bench, push each black pin outwards into the bottom hole of the loose L-beam from its inner face. The projecting tips must face one another.",
+                view=LOW_AFT,
+                spread=(-32, 0, 0),
+                subassembly="STOP BRACKETS",
+                context_only=True,
+                paired=True,
+                anchor=parts(F, "steering hard stop bracket *"),
+            ),
+            op(
+                "Press on both prepared stop brackets",
+                (),
+                "Slide each bracket in from the side over the blue axle and black anchor. The short bends point down. Keep both black stop tips inboard.",
+                context=parts(F, "pinion bearing cheek *", "pinion roof side rail *", "steering hard stop top *", "steering hard stop brk pin *"),
+                view=AFT,
+                spread=(40, 0, 0),
+                attach=STOP_BRACKETS,
+                paired=True,
+            ),
+            op(
                 "Slide the 7L axle through the steering gear, spacers, and stop arm",
-                parts(S, "steering primary shaft", "steering 8T reinforced pinion", "steering shaft front spacer", "steering shaft rear spacer", "steering shaft hard stop arm"),
-                "Center the rack. Hold the 8T gear between the bearings, two full bushes behind the rear bearing, and the RED stop arm pointing UP (12 o'clock). Slide the 7L axle forward into the motor.",
+                parts(S, "steering primary shaft", "steering shaft front spacer", "steering shaft rear spacer", "steering shaft hard stop arm"),
+                "Retain the gear in mesh. Withdraw any alignment shaft. Thread the 7L axle from the rear through the upright red arm, both bushes, rear bearing, gear and front bearing into the motor.",
                 context=parts(F, "pinion *", "steering hard stop *", "88013 motor lower rail *", "88013 cradle spine *")
-                + parts(S, "88013 centerline steering motor", "guided linear gear rack 1x4"),
+                + parts(S, "steering 8T reinforced pinion", "88013 centerline steering motor", "guided linear gear rack 1x4"),
                 view=ISO_L,
                 special="pinion-mesh",
-                note="Double-check: With the rack centered, the red 6536 arm must point straight UP (12 o'clock) so it sweeps ±97.75° left/right before stopping solidly on the lower pins.",
+                note="With the rack centred the red arm must point up. Turn slowly each way. Both stops must engage before binding or linkage toggle.",
                 context_only=True,
             ),
             op(
@@ -999,25 +1087,6 @@ CHAPTERS = (
         "Electronics, power button and wiring",
         (
             op(
-                "Insert four pins for the BuWizz hub bay",
-                parts(H, "hub rear rail pin *", "controller rail anchor *"),
-                "Push two black 2L pins at the back and two underneath near the front of the central chassis rails.",
-                context=parts(C, "longitudinal rail *", "upper side rail *", "90-degree rear chassis joint *"),
-                view=ISO,
-                spread=(0, -34, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Attach the hub bay forks and corner docks",
-                parts(H, "hub rear fork -1", "hub rear fork 1", "hub right-angle dock *"),
-                "Fit the dark-grey 3L fork on the LEFT rear, the shorter 2L fork on the RIGHT rear, and two 3 × 3 corner docks underneath at the front.",
-                context=parts(C, "longitudinal rail *", "upper side rail *") + parts(H, "hub rear rail pin *", "controller rail anchor *"),
-                view=ISO,
-                spread=(0, -38, 0),
-                note="Note the left/right difference: the left rear fork is 3L and the right rear fork is 2L because the hub sits slightly off-center.",
-                zoom_focus=True,
-            ),
-            op(
                 "Pin the four 2L mounting ears onto the BuWizz hub",
                 parts(H, "BuWizz hub", "hub pin *", "hub vertical dock *"),
                 "On the bench, push four black 2L pins into the lower side holes of the BuWizz 3.0 Pro hub and press a dark-grey 2L liftarm onto each pin.",
@@ -1033,27 +1102,49 @@ CHAPTERS = (
                 "Press a dark-grey right-angle connector onto the bottom hole of each rear 2L ear, with its vertical hole facing straight up.",
                 context=parts(H, "BuWizz hub", "hub pin *", "hub vertical dock *"),
                 view=LOW_AFT,
-                spread=(0, 34, 0),
+                spread=(34, 0, 0),
+                paired=True,
                 context_only=True,
                 subassembly="BUWIZZ HUB SUBASSEMBLY",
             ),
             op(
-                "Lower the BuWizz hub into the chassis bay",
-                (),
-                "Lower the hub assembly straight down between the chassis rails: power button & USB-C port on TOP, Powered Up ports facing FRONT.",
-                context=parts(C, "longitudinal rail *", "upper side rail *") + parts(H, "hub rear fork -1", "hub rear fork 1", "hub right-angle dock *"),
-                attach=HUB_CRADLE_SUBASSEMBLY,
-                view=ISO,
-                spread=(0, -55, 0),
-                zoom_focus=True,
+                "Start the upper and side pins on the ears",
+                parts(H, "hub rear fork pin *", "hub dock lower pin *"),
+                "Push the rear pins down into the loose angle connectors from above. Push the front pair inward into the lower ear holes from outside.",
+                context=parts(H, "BuWizz hub", "hub vertical dock *", "hub rear integrated pin *", "hub pin *"),
+                view=LOW_AFT,
+                subassembly="BUWIZZ HUB SUBASSEMBLY",
+                context_only=True,
+                special="hub-pins",
             ),
             op(
-                "Lock the BuWizz hub with four black pins",
-                parts(H, "hub rear fork pin *", "hub dock lower pin *"),
-                "Press two black pins down into the rear forks and push two black pins inward from the sides into the front corner docks.",
-                context=parts(C, "longitudinal rail *") + parts(H, "BuWizz hub", "hub vertical dock *", "hub rear fork -1", "hub rear fork 1", "hub right-angle dock *", "hub rear integrated pin *"),
+                "Fit the rear forks and front docks",
+                parts(H, "hub rear fork -1", "hub rear fork 1", "hub right-angle dock *"),
+                "Lower the 3L left and 2L right forks over the upward pins. Press the front corner docks inward onto the side pins.",
+                context=parts(H, "BuWizz hub", "hub vertical dock *", "hub rear integrated pin *", "hub pin *", "hub rear fork pin *", "hub dock lower pin *"),
+                view=AFT,
+                subassembly="BUWIZZ HUB SUBASSEMBLY",
+                context_only=True,
+                special="hub-pins",
+            ),
+            op(
+                "Start all four upward chassis pins",
+                parts(H, "hub rear rail pin *", "controller rail anchor *"),
+                "Press the pins down into the loose forks and corner docks from their top faces. All four tips must project up.",
+                context=parts(H, "BuWizz hub", "hub vertical dock *", "hub rear integrated pin *", "hub rear fork *", "hub right-angle dock *", "hub dock lower pin *", "hub pin *"),
+                view=ISO,
+                spread=(0, -40, 0),
+                subassembly="BUWIZZ HUB SUBASSEMBLY",
+                context_only=True,
+            ),
+            op(
+                "Raise the complete hub from below",
+                (),
+                "Support the chassis. Offer the hub from beneath, power button up and PU ports forward. Align all four pins with the rails before pressing home. Keep the bridge off.",
+                context=parts(C, "longitudinal rail *", "upper side rail *"),
                 view=LOW,
-                spread=(0, 34, 0),
+                spread=(0, 104, 0),
+                attach=HUB_CRADLE_SUBASSEMBLY,
                 zoom_focus=True,
             ),
             op(
@@ -1075,48 +1166,59 @@ CHAPTERS = (
                 context_only=True,
             ),
             op(
-                "Slide on the 6L power-button bar and top caps",
-                parts(H, "power button bridge bar", "power button * guide retainer"),
-                "Slide the dark-grey thin 6L bar down over both vertical axles and cap both axle tips with light-grey half bushes so the bar glides smoothly up and down.",
-                context=parts(H, "BuWizz hub", "power button guide mount", "power button * guide shaft", "power button * stop collar"),
-                view=ISO_L,
-                spread=(0, -40, 0),
-                zoom_focus=True,
-            ),
-            op(
-                "Fit the red plunger above the hub's power button",
-                parts(H, "power button plunger *"),
-                "Insert the red 2L axle in the inner hole right above the BuWizz power dome, locked with one red half bush above the bar and one below it.",
-                context=parts(H, "BuWizz hub", "power button guide mount", "power button bridge bar", "power button * guide shaft"),
-                view=(-1.0, -0.22, 0.62),
-                special="button-plunger",
-                context_only=True,
-            ),
-            op(
-                "Add the yellow external power button cap",
-                parts(H, "power button thumb *"),
-                "Insert a black 2L axle at the outside end of the bar, top it with a bright YELLOW full bush, and lock it underneath with a light-grey half bush.",
-                context=parts(H, "BuWizz hub", "power button guide mount", "power button bridge bar", "power button plunger *", "power button * guide shaft"),
-                view=ISO_L,
-                special="button-thumb",
-                note="Check: Press the yellow cap down — it should travel smoothly, click the hub button, and leave the USB-C port open.",
-                zoom_focus=True,
-            ),
-            op(
-                "Clip on the three black cable guides",
+                "Fit the three black 6536 connectors",
                 parts(H, "cable clip *"),
-                "Pin one black 6536 clip on each rear motor top rail and one on the front right chassis rail to keep motor wires tidy.",
+                "Pin one connector to each rear motor top rail and one to the front right rail. These closed holes are reference points. Keep the leads alongside and check restraint separately.",
                 context=parts(C, "longitudinal rail *", "upper side rail *") + rear("motor rail -40") + parts(H, "BuWizz hub"),
                 view=ISO,
                 spread=(0, -34, 0),
                 zoom_focus=True,
             ),
             op(
-                "Route and plug in all three motor cables",
+                "Route the leads before closing the button bridge",
                 (),
-                "Plug the left and right rear drive motors into separate Power Functions ports (orange & purple lines). Route the front steering motor cable along the right rail (teal line) into Powered Up Port 3.",
+                "Plug left drive into PF 1 (orange), right into PF 0 (purple), steering into PU 3 (teal). Dress the left lead below the moving bar, between its guides. Check motor directions.",
+                view=ISO,
                 special="wiring",
-                note="Quick bench check: Prop the chassis up so the wheels are off the table, power on the BuWizz, and confirm both rear motors spin freely and steering sweeps smoothly before adding bodywork.",
+                note="Check slack at each boot. Keep loops clear of gears, tyres and rack at both locks. Lift Mario and seat for plug access.",
+            ),
+            op(
+                "Build the plunger on the loose bar",
+                parts(H, "power button bridge bar", "power button plunger *"),
+                "Insert the red 2L axle at the hub end of the loose 6L bar. Press one red half bush above and one below while both faces are accessible.",
+                view=ISO_L,
+                subassembly="BUTTON BRIDGE",
+                context_only=True,
+                special="button-plunger",
+            ),
+            op(
+                "Add the yellow thumb pad",
+                parts(H, "power button thumb *"),
+                "Fit the black axle at the outside end. Lock the yellow full bush on top and the half bush underneath.",
+                context=parts(H, "power button bridge bar", "power button plunger *"),
+                view=ISO_L,
+                subassembly="BUTTON BRIDGE",
+                context_only=True,
+                special="button-thumb",
+            ),
+            op(
+                "Lower the assembled bar onto the guides",
+                (),
+                "Slip both open holes over the guide shafts. Centre the red plunger over the switch and check that the bar clears the left cable.",
+                context=parts(H, "BuWizz hub", "power button guide mount", "power button * guide shaft", "power button * stop collar"),
+                view=ISO_L,
+                spread=(0, -54, 0),
+                attach=BUTTON_BAR,
+                zoom_focus=True,
+            ),
+            op(
+                "Cap both guide shafts last",
+                parts(H, "power button * guide retainer"),
+                "Press a half bush onto each guide tip. Leave the bar free to slide. Check switch operation, return and cable clearance before fitting the seat.",
+                context=BUTTON_BAR + parts(H, "BuWizz hub", "power button * guide shaft", "power button * stop collar"),
+                view=ISO_L,
+                spread=(0, -36, 0),
+                zoom_focus=True,
             ),
         ),
     ),
@@ -1279,7 +1381,7 @@ CHAPTERS = (
             op(
                 "Clip the retained 72037 backrest onto the seat pan",
                 parts(CK, "*(#*)*"),
-                "Snap the two donor black 1 × 2 C-clip plates onto the rear 2 × 2 riser, press the donor grey 1 × 2 bar plate onto the back of the curved 72037 seat back, and clip the backrest + white side bolsters firmly onto the pan.",
+                "Snap the two donor black 1 × 2 C-clip plates onto the rear 2 × 2 riser, press the donor grey 1 × 2 bar plate onto the back of the curved 72037 seat back, then clip on the backrest. Seat the two white caps separately, half a stud forward of the black pads.",
                 context=parts(CK, "seat deck *"),
                 view=ISO,
                 spread=(0, -44, 0),
@@ -1559,29 +1661,118 @@ CHAPTERS = (
             op(
                 "Prepare the 72037 front bumper & shoulders on the bench",
                 (),
-                "Turn the intact 72037 blue front bumper & white shoulders over to inspect the inner/rear side. Remove ONLY the 29 highlighted red-orange internal parts (leave the curved blue bumper and white shoulder shell intact!).",
+                "Remove the 29 highlighted internal parts. Keep the other 178 parts. Temporarily open the right side in the next five views to clear both axle paths.",
                 view=ISO,
                 special="bench-prep-bumper",
                 note="Starting from a new box? Build Bag 8 (steps 306–358) in the official LEGO 72037 manual first, then remove the highlighted inner parts shown above.",
                 context_only=True,
             ),
             op(
+                "Lift the right shoulder and loose tiles",
+                (),
+                "With the nose forward, lift off the right white shoulder with its two mounts. Take the square and round tiles too. Set these 18 pieces aside.",
+                view=ISO,
+                special="open-bumper-0",
+                context_only=True,
+            ),
+            op(
+                "Release the right outer face",
+                (),
+                "Ease the 23-piece side panel straight out to the right off the side studs. Keep the hinged details together.",
+                view=ISO,
+                special="open-bumper-1",
+                context_only=True,
+            ),
+            op(
+                "Lift the four top trim pieces",
+                (),
+                "Keep these two plates and two tiles as one flat unit. You will slide the inner edge under the motor rail when refitting.",
+                view=ISO,
+                special="open-bumper-2",
+                context_only=True,
+            ),
+            op(
+                "Free the right underside",
+                (),
+                "From below, release the grey 1 × 3 brick and the two blue lower pieces. Keep all three for refitting.",
+                view=LOW,
+                special="open-bumper-3",
+                context_only=True,
+            ),
+            op(
+                "Expose both lock paths",
+                (),
+                "Lift off the five highlighted support pieces, including the blue 1 × 4 brick. Leave the two central Technic bricks in place.",
+                view=ISO,
+                special="open-bumper-4",
+                context_only=True,
+            ),
+            op(
                 "Slide the adapted front bumper onto the carrier rails",
-                parts(FB, "*(#*)*"),
-                "Slide the bench-adapted blue bumper & white shoulder shell straight backward onto the two black 7L bumper carrier rails.",
+                OPEN_BUMPER,
+                "With the right side open, slide the remaining shell back onto the two carrier rails. Align both pairs of holes in the central Technic bricks.",
                 context=parts(F, "front bumper carrier rail *", "front nose lower crossbeam *", "88013 cradle spine *"),
                 view=ISO,
-                spread=(0, 0, 62),
-                donor_module="72037 front bumper (178 pcs)",
+                spread=(0, 0, 110),
+                donor_module="Open bumper (125 pcs)",
                 zoom_focus=True,
             ),
             op(
                 "Lock the front bumper with two 5L axles and spacers",
                 parts(F, "front bumper lock *"),
-                "Pass two black 5L axles sideways through the bumper carrier rails and inner bumper Technic bricks, placing two light-grey half bushes between the rails on each axle.",
-                context=parts(F, "front bumper carrier rail *", "front nose lower crossbeam *") + parts(FB, "*(#*)*"),
+                "Feed each 5L axle from the open right side. Hold a half bush in each gap between rail and central brick as the tip reaches it. Centre both axles before replacing the shell.",
+                context=parts(F, "front bumper carrier rail *", "front nose lower crossbeam *") + OPEN_BUMPER,
                 view=LOW,
                 special="bumper-lock",
+                zoom_focus=True,
+            ),
+            op(
+                "Rebuild the inner right support",
+                bumper_layer(BUMPER_CORE),
+                "Seat the blue 1 × 4 brick first. Replace the bracket and top plates, keeping the side studs facing out.",
+                context=parts(F, "front bumper lock *") + OPEN_BUMPER,
+                view=ISO,
+                spread=(0, -52, 0),
+                donor_module="Support group (5 pcs)",
+                zoom_focus=True,
+            ),
+            op(
+                "Refit the right underside",
+                bumper_layer(BUMPER_UNDER),
+                "Press the grey 1 × 3 brick and two lower pieces back up from below. Check both axles stay centred.",
+                context=parts(F, "front bumper lock *") + OPEN_BUMPER,
+                view=LOW,
+                spread=(0, 50, 0),
+                donor_module="Lower group (3 pcs)",
+                zoom_focus=True,
+            ),
+            op(
+                "Slide the trim under the motor rail",
+                bumper_layer(BUMPER_TRIM),
+                "Lower the flat trim one stud to the right of its seat. With a plate and a half of height to spare, slide it left beneath the 9L motor rail. Press straight down onto the studs.",
+                context=parts(F, "88013 motor lower rail 1") + bumper_layer(BUMPER_CORE),
+                view=ISO,
+                special="bumper-trim",
+                donor_module="Top trim (4 pcs)",
+            ),
+            op(
+                "Close the right outer panel",
+                bumper_layer(BUMPER_PANEL),
+                "Press the side panel in from the right onto the exposed side studs. Support the inner brick as you press.",
+                context=parts(F, "front bumper lock *") + OPEN_BUMPER,
+                view=ISO,
+                spread=(54, 0, 0),
+                donor_module="Outer panel (23 pcs)",
+                zoom_focus=True,
+            ),
+            op(
+                "Restore the right shoulder",
+                bumper_layer(BUMPER_TOP),
+                "Restore the square and round tiles, then fit the white shoulder with its two mounts. Check against the left side.",
+                context=parts(F, "front bumper lock *") + OPEN_BUMPER,
+                view=ISO,
+                spread=(0, -60, 0),
+                donor_module="Shoulder group (18 pcs)",
                 zoom_focus=True,
             ),
             op(
@@ -1732,9 +1923,9 @@ CHAPTERS = (
                 subassembly="RED FRONT HOOD PREP",
             ),
             op(
-                "Drop the removable red front hood onto the nose",
+                "Engage the removable hood at both ball joints",
                 parts(FH, "*(#*)*"),
-                "Turn the completed red front hood right-side up and lower it straight down onto the nose. It lifts straight off whenever you want quick access to the steering motor.",
+                "Align the hollow studs with both inclined bars, then seat the hood gently. For removal, support the hood, release both ball joints or follow the bar angle, then lift away.",
                 context=parts(FB, "*(#*)*", "* nose cheek *", "* raised shoulder *", "* cowl bridge *", "cowl bridge *")
                 + parts(S, "88013 centerline steering motor"),
                 view=ISO,
@@ -1801,14 +1992,14 @@ def select(ordered, rules):
     out = []
     seen = set()
     for sec, p in ordered:
-        if any(r_sec == sec and fnmatchcase(p.name, r_pat) for r_sec, r_pat in rules):
+        if any(r_sec == sec and (r_pat(p.name) if callable(r_pat) else fnmatchcase(p.name, r_pat)) for r_sec, r_pat in rules):
             if p.name not in seen:
                 out.append(p)
                 seen.add(p.name)
     return out
 
 
-def build_plan(kart):
+def build_plan(kart, chapters=CHAPTERS):
     """Validate 100% exact placement coverage and return ordered (chapter, Operation, new, previous) list."""
     ordered = [
         (sec, p)
@@ -1818,7 +2009,7 @@ def build_plan(kart):
     ]
     accounted = set()
     plan = []
-    for chapter, operations in CHAPTERS:
+    for chapter, operations in chapters:
         recent = []
         for step in operations:
             for rule in (*step.take, *step.context, *step.attach):

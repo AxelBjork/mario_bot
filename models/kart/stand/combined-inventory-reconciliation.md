@@ -9,6 +9,17 @@
 | RC Electronics (BuWizz 3.0 Pro, 2× BuWizz Motor, 88013) | 4 | 4 | 0 | 0 | **0** |
 | **Total** | **2546** | **2063** | **92** | **391** | **0** |
 
+## Choose one rack pivot configuration
+
+The main ledger and MPDs show A. B returns two donor 32062 axles and four ordered 4265c half bushes, then uses two spare tan 32002 pins (colour 2). Both keep the two outer arm pins. Reuse the temporary fixture in the kart.
+
+| Pivot | Kart | Kart donor | Kart order | Electronics | Donor left | Order left | Tan 32002 left | 4265c left | Fits with stand |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| A | 2063 | 1600 | 459 | 4 | 310 | 81 | 2 | 3 | True |
+| B | 2059 | 1598 | 457 | 4 | 312 | 83 | 0 | 7 | True |
+
+Select at the bench after testing seating, free rotation, pullout resistance and rack movement. Neither option has been physically validated.
+
 ## Contingency Impact vs. Previous Baseline Kart
 
 - Previous baseline kart (`−8.0 mm` trail) consumed **468** of 570 ordered pieces (leaving **102** spares).

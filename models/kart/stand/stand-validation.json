@@ -94,6 +94,7 @@
       "cg_strictly_inside_footprint": true
     }
   },
+  "stability_limitations": "Static estimates use the table footprint and estimated kart CG with centred loading. The kart can rock or slip on the narrower saddle before the base tips. Check table grip and motor reaction forces on the bench. Restrain the chassis for short, low-power unloaded tests.",
   "physical_stability_and_motor_reaction_tested": false,
   "stand_cad_validation_passed": true
 }

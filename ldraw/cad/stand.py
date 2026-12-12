@@ -72,8 +72,16 @@ STAND_DESCRIPTIONS = {
 }
 
 
+STABILITY_LIMITS = (
+    "Static estimates use the table footprint and estimated kart CG with centred loading. "
+    "The kart can rock or slip on the narrower saddle before the base tips. "
+    "Check table grip and motor reaction forces on the bench. "
+    "Restrain the chassis for short, low-power unloaded tests."
+)
+
+
 class AdaptedStand:
-    """Adapted LEGO 72037 Horizontal Display and Commissioning Stand (93 pieces)."""
+    """Adapted LEGO 72037 Horizontal Display and Commissioning Stand (92 pieces)."""
 
     def __init__(self, library=None):
         self.lib = library or KartLibrary(Path("build/ldraw/library/ldraw"))
@@ -143,7 +151,7 @@ class AdaptedStand:
                 self._add("stand-technic-spine", f"gusset top bush front {lbl} {btag}", "32123b", (side * bx, 84.0, 290.0), 71, r_bush_x)
 
         # 3. Cross-laminated horizontal cradle deck & smooth structural support rails (top face = exact Y = +50.0)
-        #    Leaves central BuWizz bay (X=[-60..+60], Z=[160..360]) recessed >=3.2-6.4 mm & drive motors recessed >=3.6 mm!
+        #    Leaves central BuWizz bay (X=[-60..+60], Z=[160..360]) recessed >=3.2-6.4 mm & drive motors recessed 2.0 mm!
         self._add("stand-cradle-deck", "rear wing plate left 4x8", "3035", (-100.0, Y_WINGS, 110.0), 71, I)
         self._add("stand-cradle-deck", "rear wing plate right 4x8", "3035", (100.0, Y_WINGS, 110.0), 71, I)
         self._add("stand-cradle-deck", "rear wing center filler 2x4", "3020", (0.0, Y_WINGS, 110.0), 0, rotation(Y, 90.0))
@@ -174,8 +182,8 @@ class AdaptedStand:
         self._add("stand-alignment-stops", "rear center keel riser 2x4", "3020", (0.0, Y_TILES, 110.0), 0, rotation(Y, 90.0))
         self._add("stand-alignment-stops", "rear center keel smooth cap L", "2431", (-10.0, Y_LIP, 110.0), 71, rotation(Y, 90.0))
         self._add("stand-alignment-stops", "rear center keel smooth cap R", "2431", (10.0, Y_LIP, 110.0), 71, rotation(Y, 90.0))
-        self._add("stand-alignment-stops", "fwd catch riser 1x3", "3623", (0.0, Y_TILES, 380.0), 71, I)
-        self._add("stand-alignment-stops", "fwd catch smooth cap 1x3", "63864", (0.0, Y_LIP, 380.0), 4, I)
+        self._add("stand-alignment-stops", "fwd catch riser 1x3", "3623", (10.0, Y_TILES, 380.0), 71, I)
+        self._add("stand-alignment-stops", "fwd catch smooth cap 1x3", "63864", (10.0, Y_LIP, 380.0), 4, I)
 
     def flat(self) -> list[Placement]:
         return [p for plist in self.sections.values() for p in plist]
@@ -351,6 +359,7 @@ def validate_stand(kart, stand: AdaptedStand, out_dir: Path | None = None) -> di
             "vehicle_modifications_required": False,
         },
         "digital_stability_estimates": stability,
+        "stability_limitations": STABILITY_LIMITS,
         "physical_stability_and_motor_reaction_tested": False,
         "stand_cad_validation_passed": bool(
             pen_s["interference_tiers"]["total"] == 0
@@ -403,6 +412,7 @@ def reconcile_combined_inventory(
 
     # 1. Allocate Kart additional LEGO pieces from ordered XML (visible exact color first, then flexible color)
     kart_ord_used = Counter()
+    pivot_bushes = Counter()
     kart_shortfalls = []
     kart_add_vis = [r for r in kart_rows if r["source"] == "additional_lego" and r["visible_exact_color_required"]]
     kart_add_flex = [r for r in kart_rows if r["source"] == "additional_lego" and not r["visible_exact_color_required"]]
@@ -422,6 +432,8 @@ def reconcile_combined_inventory(
         if chosen is not None:
             ord_rem[chosen] -= 1
             kart_ord_used[chosen] += 1
+            if " rack pivot " in r["placement"]:
+                pivot_bushes[chosen] += 1
         else:
             kart_shortfalls.append({"consumer": "kart_flex", "placement": r["placement"], "bl_id": bid, "bl_color": None})
 
@@ -539,7 +551,40 @@ def reconcile_combined_inventory(
     stand_donor_total = sum(stand_donor_used_by_eid.values())
     stand_ord_total = sum(stand_ord_used.values())
 
+    # Alternative B replaces only the two inner joints. Use the actual lots
+    # allocated above, keeping all stand and outer-arm reservations intact.
+    pivot_axles = Counter(r["element_id"] for r in kart_rows
+                           if r["placement"].endswith(" rack pivot axle")
+                           and r["bricklink_id"] == "32062" and r["source"].startswith("donor_"))
+    pin_key = ("32002", 2)
+    if sum(pivot_axles.values()) != 2 or sum(pivot_bushes.values()) != 4 or any(
+        key[0] != "4265c" for key in pivot_bushes
+    ):
+        raise ValueError("Check rack pivot allocation before applying the 32002 alternative")
+
+    options = {}
+    for option in ("A", "B"):
+        ordered = kart_ord_used.copy()
+        donor = kart_donor_used_by_eid.copy()
+        if option == "B":
+            ordered.subtract(pivot_bushes)
+            donor.subtract(pivot_axles)
+            ordered[pin_key] += 2
+        available = all(0 <= ordered[k] <= ord_avail[k] - stand_ord_used[k] for k in ordered)
+        available &= all(0 <= donor[k] <= stock[k]["qty"] - stand_donor_used_by_eid[k] for k in donor)
+        options[option] = {
+            "kart_pieces": sum(donor.values()) + sum(ordered.values()) + kart_elec_count,
+            "kart_donor": sum(donor.values()), "kart_ordered": sum(ordered.values()),
+            "kart_electronics": kart_elec_count,
+            "remaining_donor": total_donor_avail - sum(donor.values()) - stand_donor_total,
+            "remaining_ordered": total_ordered_avail - sum(ordered.values()) - stand_ord_total,
+            "remaining_tan_32002": ord_avail[pin_key] - ordered[pin_key] - stand_ord_used[pin_key],
+            "remaining_4265c": sum(ord_avail[k] - ordered[k] - stand_ord_used[k] for k in ord_avail if k[0] == "4265c"),
+            "fits_with_stand": available and not (kart_dbl or kart_shortfalls or stand_shortfalls) and kart_elec_count == 4,
+        }
+
     report = {
+        "rack_pivot_options": options,
         "procurement_authority": {
             "donor_set": "1x LEGO 72037-1 (stock-inventory.csv)",
             "donor_pieces_available": total_donor_avail,
@@ -579,7 +624,8 @@ def reconcile_combined_inventory(
             "zero_unfulfilled_requirements": len(kart_shortfalls) == 0 and len(stand_shortfalls) == 0,
             "zero_double_allocations": len(kart_dbl) == 0 and donor_conservation_ok and ordered_conservation_ok,
             "reconciliation_passed": (
-                len(kart_dbl) == 0
+                all(v["fits_with_stand"] for v in options.values())
+                and len(kart_dbl) == 0
                 and donor_conservation_ok
                 and ordered_conservation_ok
                 and len(kart_shortfalls) == 0
@@ -619,6 +665,18 @@ def reconcile_combined_inventory(
             f"| Ordered additional parts (`docs/ordered-parts.xml`) | {total_ordered_avail} | {a['final_kart_ordered_pieces']} | {a['stand_ordered_pieces']} | {a['remaining_ordered_contingency_spares']} | **0** |",
             f"| RC Electronics (BuWizz 3.0 Pro, 2× BuWizz Motor, 88013) | 4 | {a['final_kart_rc_electronics']} | 0 | 0 | **0** |",
             f"| **Total** | **{total_donor_avail + total_ordered_avail + 4}** | **{a['final_kart_total_pieces']}** | **{a['stand_total_pieces']}** | **{a['remaining_donor_spares'] + a['remaining_ordered_contingency_spares']}** | **0** |",
+            "",
+            "## Choose one rack pivot configuration",
+            "",
+            "The main ledger and MPDs show A. B returns two donor 32062 axles and four ordered 4265c half bushes, then uses two spare tan 32002 pins (colour 2). Both keep the two outer arm pins. Reuse the temporary fixture in the kart.",
+            "",
+            "| Pivot | Kart | Kart donor | Kart order | Electronics | Donor left | Order left | Tan 32002 left | 4265c left | Fits with stand |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+            *(f"| {key} | {v['kart_pieces']} | {v['kart_donor']} | {v['kart_ordered']} | {v['kart_electronics']} | "
+              f"{v['remaining_donor']} | {v['remaining_ordered']} | {v['remaining_tan_32002']} | {v['remaining_4265c']} | "
+              f"{v['fits_with_stand']} |" for key, v in options.items()),
+            "",
+            "Select at the bench after testing seating, free rotation, pullout resistance and rack movement. Neither option has been physically validated.",
             "",
             "## Contingency Impact vs. Previous Baseline Kart",
             "",
@@ -732,72 +790,93 @@ def _stand_step_plan(stand: AdaptedStand) -> list[tuple[StandStep, list[Placemen
     specs = [
         (
             StandStep(
-                "Base corner feet & lower end ties",
-                iso,
-                "Lay out the four dark-grey 3 × 3 quarter-circle corner plates (30357) and two dark-grey 1 × 6 tie plates (3666) flat on the table, reusing the original 72037 display stand footprint.",
-                "All six foot plates sit dead-flat on the same table plane (96 × 112 mm footprint).",
-            ),
-            lambda p: p.name.startswith("plinth 30357 ") or p.name.startswith("plinth 3666 "),
-        ),
-        (
-            StandStep(
-                "Black end walls & dark-grey 1 × 10 Technic rails",
-                iso,
-                "Press the four black 1 × 4 bricks (3010) onto the front and rear foot ties and lock the two dark-grey 1 × 10 Technic bricks (2730) along the left and right sides.",
-                "Check that all nine side pinholes on each 1 × 10 Technic brick are unobstructed.",
-            ),
-            lambda p: p.name.startswith("plinth 3010 ") or p.name.startswith("plinth 2730 "),
-        ),
-        (
-            StandStep(
-                "Iconic 72037 rounded black corner slopes",
-                iso,
-                "Wrap all four rounded corners with the eight black 1 × 2 curved slope bricks (37352) from the original 72037 stand.",
-                "All eight slopes sit flush around the quarter-circle feet.",
-            ),
-            lambda p: p.name.startswith("plinth 37352 "),
-        ),
-        (
-            StandStep(
-                "Plinth corner plates, smooth rim tiles & 8 × 8 medallion",
-                iso,
-                "Cap the four corners with black 1 × 3 × 3 corner plates (77844), fill the sides with four black 1 × 3 tiles (63864) and ends with two black 1 × 4 tiles (2431), and position the black 8 × 8 round plate (74611) centered inside the plinth.",
-                "The 8 × 8 round plate will be locked cleanly from above by the two 4 × 6 bridge plates in Step 5.",
-            ),
-            lambda p: (
-                p.name.startswith("plinth 77844 ")
-                or p.name.startswith("plinth 63864 ")
-                or p.name.startswith("plinth 2431 ")
-                or p.name == "deck center medallion 8x8"
-            ),
-        ),
-        (
-            StandStep(
-                "Interlocking 4 × 6 bridge deck plates",
-                iso,
-                "Press the two light-grey 4 × 6 plates (3032) across the front and rear corners so each locks the 1 × 3 × 3 corner plates directly to the centered 8 × 8 round medallion.",
-                "Keep the 2-stud open window between the plates centered over the 8 × 8 medallion.",
-            ),
-            lambda p: p.name.startswith("deck mid bridge "),
-        ),
-        (
-            StandStep(
-                "Three-frame pinned Technic structural spine",
-                iso,
-                "Pin the black 6 × 8 frame (32532) between the two light-grey 4 × 6 frames (32531) using six black 2L friction pins (three at each seam), then press the rigid 16-stud spine straight down onto the two 4 × 6 bridge plates.",
-                "All three frames lock together end-to-end along the centerline.",
+                "Build the three-frame spine on the bench", iso,
+                "Fit three black 2L pins into each end of the black 6 × 8 frame. Push the two light-grey 4 × 6 frames onto the projecting pins.",
+                "Keep all studs up. The spine is still separate from the plinth.",
+                special="spine",
             ),
             lambda p: p.name.startswith("spine "),
         ),
         (
             StandStep(
-                "Four 3 × 3 Technic shear gussets locking spine to plinth",
-                iso_aft,
-                "Slip the four dark-grey 3 × 3 thin L-gussets (32056) inside the 1 × 10 base bricks (horizontal legs pointing inward). Pin each lower round hole into the 1 × 10 brick with a black 2L pin; lock the rear top holes with blue axle-pins (43093) + half-bush spacers, and lock the front top holes with black 3L axles (4519) + inner spacer and twin outer light-grey half bushes.",
-                "Mechanically locks the upper Technic spine to the base plinth in pure Technic shear (exact 5-plate / 40 LDU vertical spacing).",
-                spread=(0.0, 0.0, 0.0),
+                "Fit the bridge plates and centre disc underneath", low,
+                "Turn over the spine. Seat the two 4 × 6 plates underneath, then bridge them with the 8 × 8 disc. Keep both ends open.",
+                "The two bridge plates are two studs apart. Leave their outside corners accessible.",
+                spread=(0, 40, 0), special="deck",
             ),
-            lambda p: p.name.startswith("gusset "),
+            lambda p: p.name.startswith("deck "),
+        ),
+        (
+            StandStep(
+                "Fit the rear axle-pins and inside spacers", iso_aft,
+                "At the rear of the centre frame press the round ends of the blue 43093 pins inward. Slide a half bush over each outward cross end.",
+                "The blue collar stays against the outside frame face, inside the spacer.",
+                special="upper",
+            ),
+            lambda p: p.name.startswith(("gusset top pin rear", "gusset top spacer rear")),
+        ),
+        (
+            StandStep(
+                "Start four lower pins from the inner rail faces", low,
+                "On the bench insert two black 2780 pins from the inside of each loose 2730 side brick. Use the third hole from each end.",
+                "The collars rest against the inner faces. Keep the four inner tips exposed.",
+                special="lower",
+            ),
+            lambda p: p.name.startswith(("plinth 2730 ", "gusset bot pin")),
+        ),
+        (
+            StandStep(
+                "Tile the sides and seat the loose gussets", iso,
+                "Centre two 1 × 3 tiles on each side brick. Press the thin 32056 gussets onto the pins from inside. Use the lower round holes with the feet facing one another.",
+                "The upper keyed holes face across the stand. All four lower collars are between the gussets and bricks.",
+                special="sides",
+            ),
+            lambda p: p.name.startswith(("gusset front ", "gusset rear ", "plinth 63864 ")),
+        ),
+        (
+            StandStep(
+                "Bring both side units in to the spine", iso_aft,
+                "Slide the rear keyed holes onto the exposed blue axle ends. At the front, hold one half bush between each gusset and the frame. Feed a 3L axle through each stack from outside.",
+                "Seat the inner spacers before the upper axles. Check the sides are parallel and the lower pins have stayed seated.",
+                special="join",
+            ),
+            lambda p: p.name.startswith("gusset top axle front") or p.name.endswith(" mid"),
+        ),
+        (
+            StandStep(
+                "Retain the front gussets", iso,
+                "Slide two outer half bushes onto each exposed 3L axle end from outside. Support the opposite side of the frame.",
+                "Each front stack has one inner spacer and two outer half bushes.",
+                special="outer",
+            ),
+            lambda p: "gusset top bush front" in p.name and " out" in p.name,
+        ),
+        (
+            StandStep(
+                "Seat the four corner plates through the open ends", low,
+                "Work one side at a time. Slide both L plates in from the open ends, inner tips tilted about 20° down under the bridges and outer legs above the side studs. Roll level together.",
+                "Allow the side brick to ease out slightly on its lower pins as you roll. Press it back against the collars. Check both stud rows seat fully. Stop if tight.",
+                special="corners",
+            ),
+            lambda p: p.name.startswith("plinth 77844 "),
+        ),
+        (
+            StandStep(
+                "Add the rim tiles and end walls", low,
+                "Centre one 1 × 4 tile across the two bricks of each end wall. Offer each tiled pair from below, under the bridge plate. Press the wall up against both corner plates.",
+                "Check the walls are level before fitting the feet.",
+                special="rim",
+            ),
+            lambda p: p.name.startswith(("plinth 3010 ", "plinth 2431 ")),
+        ),
+        (
+            StandStep(
+                "Close the plinth with the rounded feet", low,
+                "Fit the eight curved bricks to the four quarter-circle plates. Press the corners and the two 1 × 6 ties up under the walls.",
+                "Set the plinth down on a flat table. All six foot plates must bear evenly.",
+                spread=(0, 40, 0),
+            ),
+            lambda p: p.name.startswith(("plinth 30357 ", "plinth 3666 ", "plinth 37352 ")),
         ),
         (
             StandStep(
@@ -826,7 +905,7 @@ def _stand_step_plan(stand: AdaptedStand) -> list[tuple[StandStep, list[Placemen
                 "Smooth low-friction Technic chassis saddle tiles",
                 iso,
                 "Tile both main chassis support rails (black 2 × 4, light-grey 2 × 3, and 1 × 2 tiles) and both outboard rear outrigger pads (light-grey 2 × 3 tiles) so the kart chassis rests on a smooth, level Y = +50 plane.",
-                "Leave the rear motor bay untiled so the BuWizz drive motors have +3.6 mm air clearance.",
+                "Leave the rear motor bay untiled so the BuWizz drive motors have 2.0 mm air clearance.",
             ),
             lambda p: p.name.startswith("saddle tile ") or p.name.startswith("rear outrigger pad tile "),
         ),
@@ -834,7 +913,7 @@ def _stand_step_plan(stand: AdaptedStand) -> list[tuple[StandStep, list[Placemen
             StandStep(
                 "Non-captive smooth center keel & forward anti-lunge stop",
                 iso,
-                "Press the black 2 × 4 riser + twin light-grey 1 × 4 smooth tiles along the rear center keel (nests cleanly in the 24 mm open tunnel between the rear motors) and the light-grey 1 × 3 riser + bright-red 1 × 3 smooth tile at the front (visual FRONT indicator).",
+                "Press the black 2 × 4 riser + twin light-grey 1 × 4 smooth tiles along the rear center keel (nests cleanly in the 24 mm open tunnel between the rear motors) and the light-grey 1 × 3 riser + bright-red 1 × 3 smooth tile at the front, half a stud right of centre (X = +10 LDU).",
                 "Drop the completed RC kart straight down onto the stand: all four tyres hang >22 mm clear of the table with zero snag on lift-off.",
             ),
             lambda p: p.name.startswith("rear center keel ") or p.name.startswith("fwd catch "),
@@ -850,6 +929,65 @@ def _stand_step_plan(stand: AdaptedStand) -> list[tuple[StandStep, list[Placemen
     if remaining:
         raise ValueError(f"Unassigned stand parts: {[p.name for p in remaining]}")
     return plan
+
+
+def _stand_step_views(painter, step, previous, added):
+    """Show the loose rails off the spine until the upper joints are made."""
+    def side_unit(p):
+        return p.name.startswith(("plinth 2730 ", "plinth 63864 ", "gusset bot ", "gusset rear ", "gusset front "))
+
+    loose = step.special in ("lower", "sides")
+    base = [p for p in previous if side_unit(p)] if loose else previous
+    moving = added
+    if step.special == "join":
+        moving = [p for p in previous if side_unit(p)]
+        base = [p for p in previous if not side_unit(p)]
+
+    def offset(p):
+        side = 1 if p.p[0] > 0 else -1
+        end = 1 if p.p[2] > STAND_Z_CENTER else -1
+        if step.special == "spine":
+            return (0 if "center" in p.name else 26 if "pin" in p.name else 55) * end * Z
+        if step.special == "deck":
+            return (76 if "medallion" in p.name else 36) * Y
+        if step.special == "upper":
+            return (58 if "spacer" in p.name else 32) * side * X
+        if step.special in ("lower", "sides"):
+            if "63864" in p.name:
+                return -32 * Y
+            return (0 if "plinth" in p.name else -36) * side * X
+        if step.special == "join":
+            return 52 * side * X
+        if step.special == "outer":
+            return (42 if p.name.endswith("out2") else 28) * side * X
+        if step.special == "rim":
+            return 36 * Y
+        return np.asarray(step.spread)
+
+    def approach(p):
+        if step.special == "corners":
+            side = 1 if p.p[0] > 0 else -1
+            end = 1 if p.p[2] > STAND_Z_CENTER else -1
+            pivot = np.array([69 * side, 104.5, p.p[2]])
+            r = rotation(Z, -20 * side)
+            return replace(p, p=pivot + r @ (p.p - pivot) + 52 * end * Z, r=r @ p.r)
+        return replace(p, p=p.p + offset(p))
+
+    moved = [approach(p) for p in moving]
+    arrows = [(q.p, p.p) for q, p in zip(moved, moving, strict=True) if not np.allclose(q.p, p.p)]
+    shown = [*base, *moved]
+    end = [*previous, *added] if not loose else [*base, *added]
+    caption = {
+        "join": "Slide both sides onto the rear anchors",
+        "corners": "Tilt the inner tip down, then roll level",
+        "lower": "Insert pins from inside each loose rail",
+    }.get(step.special, "Approach from the mating faces")
+    focus = [p for p in shown if p.name.startswith("plinth 77844") and p.p[0] > 0 and p.p[2] > STAND_Z_CENTER]
+    return [
+        (painter.picture(shown, moving, view=step.view, annotate=painter.markers(arrows=arrows),
+                         frame_parts=focus or None, pad_factor=2.1 if focus else 1.15), caption),
+        (painter.picture(end, added, view=step.view, annotate=painter.markers()), "Check the seated positions"),
+    ]
 
 
 def generate_stand_instructions_pdf(
@@ -926,7 +1064,7 @@ def generate_stand_instructions_pdf(
             f"Tyre clearance: {ki['front_tyre_table_clearance_mm']:.1f} mm front / {ki['rear_tyre_table_clearance_mm']:.1f} mm rear. "
             f"Digital tip margins: ≥{min(st_m['rear_tip_angle_deg'], st_m['front_tip_angle_deg'], st_m['lateral_tip_angle_deg']):.1f}° with Mario, "
             f"≥{min(st_nm['rear_tip_angle_deg'], st_nm['front_tip_angle_deg'], st_nm['lateral_tip_angle_deg']):.1f}° without Mario. "
-            "Intended for display, steering calibration & unloaded spin checks (not high-torque stall testing; physical stability unverified until build).",
+            "These angles use the table footprint only. Check saddle rocking separately.",
             warning=False,
         )
         y = guide.paragraph(
@@ -950,7 +1088,7 @@ def generate_stand_instructions_pdf(
             p,
             guide.margin,
             98,
-            "Sort these 93 pieces before starting. Every piece comes either from the leftover original 72037 display stand / chassis pool "
+            "Sort these 92 pieces before starting. Every piece comes either from the leftover original 72037 display stand / chassis pool "
             "or from the contingency spares already included in docs/ordered-parts.xml. Zero parts are shared with the completed RC kart.",
             guide.inner,
             9.0,
@@ -980,7 +1118,7 @@ def generate_stand_instructions_pdf(
                 guide.text(p, x0 + col_w - 18, yy, str(r["qty"]), 7.4, INK, True)
                 yy += 11.2
 
-        # Pages 3..13: Illustrated Build Steps
+        # Illustrated build steps
         built: list[Placement] = []
         for idx, (st, added) in enumerate(plan, 1):
             prev = list(built)
@@ -988,21 +1126,7 @@ def generate_stand_instructions_pdf(
             p = guide.page(f"Step {idx:02d} · {st.title}")
             guide.heading(p, "ADAPTED 72037 STAND", f"STEP {idx:02d} OF {len(plan):02d} · +{len(added)} PCS", st.title)
 
-            if any(abs(v) > 0.1 for v in st.spread):
-                delta = np.asarray(st.spread, dtype=float)
-                moved = [replace(x, p=x.p + delta) for x in added]
-                arrows = (
-                    [(q.p, x.p) for q, x in zip(moved, added, strict=True)]
-                    if len(added) <= 10
-                    else [(np.mean([x.p for x in added], axis=0) + delta, np.mean([x.p for x in added], axis=0))]
-                )
-                p_exp = painter.picture([*prev, *moved], added, view=st.view, annotate=painter.markers(arrows=arrows))
-                p_done = painter.picture(built, added, view=st.view, annotate=painter.markers())
-                views = [(p_exp, "Bring the new parts into place"), (p_done, "Check the seated positions")]
-            else:
-                p_l = painter.picture(built, added, view=(-0.98, -0.58, -1.02), annotate=painter.markers())
-                p_r = painter.picture(built, added, view=(0.98, -0.58, 1.02), annotate=painter.markers())
-                views = [(p_l, "Left-rear view · pin 32056 gussets to 2730 & 32532"), (p_r, "Right-front view · lock 3L axles with half bushes")]
+            views = _stand_step_views(painter, st, prev, added)
 
             cards = part_cards_for_step(st, added, painter)
             rows_n = (len(cards) + (2 if len(cards) <= 2 else 3) - 1) // (2 if len(cards) <= 2 else 3)
@@ -1038,8 +1162,7 @@ def generate_stand_instructions_pdf(
         guide.box(
             p,
             yy + 6,
-            "Physical stability note: Digital CG tip angles (≥27° with Mario, ≥34° without Mario) are calculated estimates, "
-            "not physical test results. Verify real-world table grip and reaction stability cautiously at low motor throttle.",
+            STABILITY_LIMITS,
             warning=True,
         )
         guide.write(out_pdf)

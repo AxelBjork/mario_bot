@@ -1,17 +1,17 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **2,063** (`6.48 s`)
+- **Placements checked**: **2,063** (`6.89 s`)
 - **LDCad shadow library**: `9b1131f` (`157/244` direct files + `25` manual connection specs)
 - **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `2063`, floating bricks: **`0`**, detached islands: **`0`**)
-- **Verified LEGO snap graph**: **47** component(s) (main: `1753`, touching without recognized snap: **`23`**)
-- **Single-connection custom parts**: **`15`**
+- **Verified LEGO snap graph**: **45** component(s) (main: `1755`, touching without recognized snap: **`21`**)
+- **Single-connection custom parts**: **`14`**
 
 ## Kinematic & Connection Breakdown
 
 | Kinematic Class | Edges |
 |---|---:|
 | `surface_contact_only` | 4,537 |
-| `rigid` | 2,878 |
+| `rigid` | 2,880 |
 | `keyed_torque` | 118 |
 | `freely_rotating_bearing` | 63 |
 | `rotational_joint` | 55 |
@@ -30,8 +30,8 @@
 | Insufficient axle engagement (< 2.0 mm) | **0** |
 | Unsupported rotating shafts (< 2 verified supports) | **0** |
 | Invalid stud orientations | **24** |
-| Coincident but mechanically unconnected parts | **23** |
-| Unsupported decorative clusters (detached in snap graph) | **24** |
+| Coincident but mechanically unconnected parts | **21** |
+| Unsupported decorative clusters (detached in snap graph) | **22** |
 | Structural beams with unintended pivot DOF (< 2 pin locks) | **0** |
 
 ## Connectivity Defect Classification (Categories A / B / C / D)
@@ -41,7 +41,7 @@
 | Category | Meaning | Count / Status |
 |---|---|---:|
 | **Category A** | Original intact 72037 assemblies verified via official instructions | `23` clusters |
-| **Category B** | Known imported DBIX reconstruction or LDCad shadow metadata limits | `47` items |
+| **Category B** | Known imported DBIX reconstruction or LDCad shadow metadata limits | `45` items |
 | **Category C** | Modified original-to-new bodywork mounting interfaces | `7/7` verified |
 | **Category D** | Newly constructed parts lacking a valid physical LEGO connection | **`0`** (`RESOLVED`) |
 
@@ -53,7 +53,7 @@
 | `front-hood` | **4** | cyl_pin_axle:2, stud_antistud:2 | 75/107 | 1/1 | **VERIFIED** |
 | `left-pod` | **6** | cyl_pin_axle:6 | 84/100 | 29/29 | **VERIFIED** |
 | `right-pod` | **6** | cyl_pin_axle:6 | 84/100 | 29/29 | **VERIFIED** |
-| `cockpit` | **13** | cyl_pin_axle:10, stud_antistud:3 | 23/43 | 61/61 | **VERIFIED** |
+| `cockpit` | **13** | cyl_pin_axle:10, stud_antistud:3 | 25/43 | 61/61 | **VERIFIED** |
 | `rear-engine` | **12** | cyl_pin_axle:12 | 102/106 | 33/33 | **VERIFIED** |
 | `exhaust-assemblies` | **2** | cyl_pin_axle:2 | 5/29 | 0/0 | **VERIFIED** |
 
@@ -61,7 +61,6 @@
 
 | Assembly | Defects |
 |---|---|
-| `cockpit` | coincident_but_unconnected=2 |
 | `front-bumper-shoulders` | coincident_but_unconnected=2 |
 | `front-hood` | coincident_but_unconnected=1 |
 | `left-pod` | coincident_but_unconnected=3 |
@@ -71,7 +70,7 @@
 | `rear-engine` | coincident_but_unconnected=4 |
 | `right-pod` | coincident_but_unconnected=3 |
 
-## Coincident Without Recognized LEGO Snap (`23` total; first 60 shown)
+## Coincident Without Recognized LEGO Snap (`21` total; first 60 shown)
 
 | Section | Part | LDraw | Physical Neighbors |
 |---|---|---|---:|
@@ -84,8 +83,6 @@
 | `right-pod` | Original step source 299 (#299) | `85984.dat` | 5 |
 | `right-pod` | Original step source 300 (#300) | `85984.dat` | 4 |
 | `right-pod` | Original step source 969 (#969) | `3069a.dat` | 11 |
-| `cockpit` | Original step source 1007 (#1007) | `7126.dat` | 1 |
-| `cockpit` | Original step source 1011 (#1011) | `7126.dat` | 1 |
 | `rear-engine` | Original step source 519 (#519) | `54200.dat` | 3 |
 | `rear-engine` | Original step source 521 (#521) | `37352.dat` | 1 |
 | `rear-engine` | Original step source 566 (#566) | `37352.dat` | 1 |

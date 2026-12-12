@@ -7,6 +7,7 @@ from PIL import Image
 
 from ldraw.cad.chassis_checks import REQUEST
 from ldraw.cad.geometry import I, X, Y, rotation
+from ldraw.cad.kart_steps import open_bumper
 from ldraw.cad.render import Renderer
 from ldraw.cad.stock import build_stock_reference
 
@@ -143,13 +144,13 @@ def validate_conversion_dependencies(kart) -> dict:
             "Release rear engine manifold clips (#913/#914/#915) and withdraw both exhaust barrels aft-outward intact.",
         ),
         (
-            "Stage 2b: Detach intact red front hood (withdraw upper column pin #1294 & underside brackets, lift -Y)",
+            "Stage 2b: Detach intact red front hood (release column pin, underside brackets and ball joints before lifting)",
             ["red-front-hood"],
             [(0, -35, 0), (0, -110, 0), (0, -220, 0)],
             "Bag 7, steps 253-305",
             {1294, 1387, 1393, 1394, 1405, 1525},
             "Retained intact shell (underside hinge spine adapted on bench)",
-            "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first, then lift the intact red hood vertically.",
+            "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first. Support the hood, unclip the two ball joints or follow the inclined bars, then lift away.",
         ),
         (
             "Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift)",
@@ -284,7 +285,7 @@ def validate_conversion_dependencies(kart) -> dict:
             seat_pivot,
         ),
         "front-hood": (
-            "vertical lift (-Y)",
+            "sampled lift after releasing both ball joints or clearing the inclined bars",
             [(0.0, -25.0, 0.0), (0.0, -70.0, 0.0), (0.0, -140.0, 0.0), (0.0, -220.0, 0.0)],
             None,
         ),
@@ -311,9 +312,9 @@ def validate_conversion_dependencies(kart) -> dict:
 
     # Real FCL M3 Stage 6 exterior installation checks in physical assembly order:
     #   6a/6b: pods slide inward onto side rails
-    #   6c: intact stock bumper + shoulders slide aft onto nose carrier rails BEFORE inserting the two 5L lock axles
+    #   6c: right-open bumper slides aft onto nose carrier rails BEFORE inserting the two 5L lock axles
     #   6d: upper nose cheek arches & shoulder wings drop vertically (-Y) onto seated bumper/nose
-    #   6e: removable red front hood drops vertically (-Y) onto nose/cowl
+    #   6e: approach only, engage both inclined hood bars by hand
     m3_install_checks = []
     base_chassis_secs = {"technic-chassis", "drive-left", "drive-right", "hub-and-electronics", "front-frame", "front-steering", "steering-wheel-linkage"}
     chassis_no_wheels = {
@@ -323,7 +324,7 @@ def validate_conversion_dependencies(kart) -> dict:
         if not any(k in p.name for k in ("tyre", "rim", "hubcap", "adapter", "thrust collar"))
     }
     chassis_no_lock_axles = {
-        n: v for n, v in chassis_no_wheels.items() if "front bumper lock axle" not in n
+        n: v for n, v in chassis_no_wheels.items() if "front bumper lock " not in n
     }
 
     fb_parts = kart.sections["front-bumper-shoulders"]
@@ -340,9 +341,9 @@ def validate_conversion_dependencies(kart) -> dict:
     install_plan = [
         ("Stage 6a: Slide left-pod inward (-X -> 0) onto side rail", "left-pod", [kart_objs[p.name] for p in kart.sections["left-pod"]], chassis_no_wheels, [(-120, 0, 0), (-40, 0, 0)]),
         ("Stage 6b: Slide right-pod inward (+X -> 0) onto side rail", "right-pod", [kart_objs[p.name] for p in kart.sections["right-pod"]], chassis_no_wheels, [(120, 0, 0), (40, 0, 0)]),
-        ("Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles)", "front-bumper-shoulders (lower)", [kart_objs[p.name] for p in fb_lower], chassis_no_lock_axles, [(0, 0, 120), (0, 0, 40)]),
+        ("Stage 6c: Slide lower bumper aft with right side open, before both 5L locks", "front-bumper-shoulders (lower)", [kart_objs[p.name] for p in fb_lower if open_bumper(p.name)], chassis_no_lock_axles, [(0, 0, 120), (0, 0, 40)]),
         ("Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0)", "front-bumper-shoulders (upper)", [kart_objs[p.name] for p in fb_upper], {**chassis_no_wheels, **{p.name: kart_objs[p.name] for p in fb_lower}}, [(0, -120, 0), (0, -40, 0)]),
-        ("Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl", "front-hood", [kart_objs[p.name] for p in kart.sections["front-hood"]], {**chassis_no_wheels, **{p.name: kart_objs[p.name] for p in fb_parts}}, [(0, -140, 0), (0, -40, 0)]),
+        ("Stage 6e: Hood approach only, align both angled joints before seating", "front-hood", [kart_objs[p.name] for p in kart.sections["front-hood"]], {**chassis_no_wheels, **{p.name: kart_objs[p.name] for p in fb_parts}}, [(0, -140, 0), (0, -40, 0)]),
     ]
     for label, sec_label, moving, fixed_env, deltas in install_plan:
         hits = _test_trajectory_fcl(moving, fixed_env, deltas)
@@ -361,9 +362,9 @@ def validate_conversion_dependencies(kart) -> dict:
         {"original_assembly": "mario-figure (body/head/cap)", "stock_pieces": 795, "classification": "Removed intact and reinstalled", "physical_handling": "Lifts up-and-aft off stock seat as 1 intact 795-pc assembly; reinstalls on unified M3 quick-lift seat pan in Stage 7."},
         {"original_assembly": "wheel-assemblies", "stock_pieces": len(stock_secs["wheel-assemblies"]), "classification": "Removed intact and reinstalled", "physical_handling": "All 4 wheels, tyres, and printed yellow hubcaps pull axially off stock axles intact and install onto M3 flush 4032a/32123b hubcap mounts."},
         {"original_assembly": "exhaust-assemblies", "stock_pieces": len(stock_secs["exhaust-assemblies"]), "classification": "Removed intact and reinstalled", "physical_handling": "Release stock manifold joints and withdraw twin exhausts intact; reinstall unsplit onto M3 rear engine block (adding symmetric right 32016 manifold mirror)."},
-        {"original_assembly": "red-front-hood", "stock_pieces": len(stock_secs["red-front-hood"]), "classification": "Removed intact, underside adapted on bench", "physical_handling": "Unpin stock hood hinges and detach intact shell; remove internal underside hinge spine bricks on bench to clear horizontal 88013; reinstall as single vertical-lift service module."},
-        {"original_assembly": "blue-lower-bumper", "stock_pieces": len(stock_secs["blue-lower-bumper"]), "classification": "Removed intact, adapted on bench (unsplit)", "physical_handling": "Unpin stock front frame pins and pull intact blue bumper forward; bolt stock #115/#365 Technic bricks directly onto M3 dual-axle nose carrier."},
-        {"original_assembly": "white-front-shoulders", "stock_pieces": len(stock_secs["white-front-shoulders"]), "classification": "Removed intact with bumper, augmented on bench", "physical_handling": "Retain intact unsplit stock white shoulder shell; add M3 hybrid raised white inboard shoulder cheeks & open-wheel frame fillets."},
+        {"original_assembly": "red-front-hood", "stock_pieces": len(stock_secs["red-front-hood"]), "classification": "Removed intact, underside adapted on bench", "physical_handling": "Release both ball joints before lifting the hood. Remove the underside spine on the bench. Align both inclined bars when refitting."},
+        {"original_assembly": "blue-lower-bumper", "stock_pieces": len(stock_secs["blue-lower-bumper"]), "classification": "Removed intact, temporarily open on right", "physical_handling": "Pull the unpinned shell forward. Open its right side on the bench, slide #115/#365 onto the carrier and insert both 5L axles before replacing the side."},
+        {"original_assembly": "white-front-shoulders", "stock_pieces": len(stock_secs["white-front-shoulders"]), "classification": "Removed intact with bumper, augmented on bench", "physical_handling": "Set the right shoulder aside. Slide the four trim pieces under the motor rail before closing the side, then refit the shoulder."},
         {"original_assembly": "left-side-pod", "stock_pieces": len(stock_secs["left-side-pod"]), "classification": "Removed intact, extended fore/aft on bench", "physical_handling": "Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose."},
         {"original_assembly": "right-side-pod", "stock_pieces": len(stock_secs["right-side-pod"]), "classification": "Removed intact, extended fore/aft on bench", "physical_handling": "Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose."},
         {"original_assembly": "engine-housing", "stock_pieces": len(stock_secs["engine-housing"]), "classification": "Removed intact and mounted onto M3 rear bridge", "physical_handling": "Release stock rear clips and retain full original front+rear engine block (including twin hinged intake caps); pin onto M3 rear transom crossbeam -120 with black motor shrouds and curved blue/white rear valance."},
@@ -401,12 +402,12 @@ def validate_conversion_dependencies(kart) -> dict:
         {"stage": 4, "name": "Build and bench-test M3 rolling chassis, dual 3:1 cages, and standalone Option C steering fixture",
          "prerequisite_clear": s6_ok, "verification_method": "Standalone SteeringFixture + Stage A/B/C zero-interference & 26/26 bearing audit",
          "summary": "Assemble stacked chassis rails, dual BuWizz 3:1 rear gearboxes, double-supported kingpin crossbox, positive-mesh 8T pinion + 3743 guided rack + 6M links, and short 45-deg decorative column."},
-        {"stage": 5, "name": "Install BuWizz 3.0 Pro, left-side power-button actuator, and anchored cable clips",
+        {"stage": 5, "name": "Install BuWizz 3.0 Pro, left-side power-button actuator, and motor leads",
          "prerequisite_clear": s6_ok, "verification_method": "Explicit FCL cable route, plug envelope, and service-zone clearance checks",
-         "summary": "Mount lowered BuWizz 3.0 Pro, install vertical-sliding left power-button thumb pad at (-120,-60,260), route PF/PU leads through anchored 6536 clips, and bench-test motor directions & +-92.2 deg steering calibration open."},
-        {"stage": 6, "name": "Bench-adapt and install intact exterior bodywork, rear shrouds, and cockpit structure",
-         "prerequisite_clear": s6_ok, "verification_method": "Real FCL 5-step installation trajectories onto M3 rolling chassis",
-         "summary": "Slide extended side pods onto outboard rails; slide intact lower bumper/shoulders onto nose carrier and lock with dual 5L axles; drop upper nose cheek arches & shoulders; mount full rear engine + unsplit exhausts, valance, cockpit floor/pedals/dashboard, and removable red hood."},
+         "summary": "Fit the complete docked hub from below. Route the left PF lead to PF 1, right to PF 0 and steering to PU 3. Leave slack at each boot. The closed 6536s do not clamp the cables. Pre-fit the plunger to the loose bar before capping the guides."},
+        {"stage": 6, "name": "Bench-adapt and install exterior bodywork, rear shrouds, and cockpit structure",
+         "prerequisite_clear": s6_ok, "verification_method": "Five sampled approaches only. Refer to the manual for closure and fastener insertion",
+         "summary": "Fit the pods, engine and cockpit as illustrated in the manual. Open the right side of the bumper, slide it onto the rails, insert both 5L locks, then restore the five groups in reverse order. Fit the upper cheeks and engage both hood joints."},
         {"stage": 7, "name": "Mount 4 flush-hubcap wheels and install unified Mario seat bucket",
          "prerequisite_clear": s7_ok, "verification_method": "Real FCL rigid-body 6-DOF service-module extraction/insertion checks",
          "summary": "Install 4 wheels onto flush 4032a/32123b hubcap mounts; tilt-and-drop unified Mario + seat pan onto chassis pedestals at y=-42.0. Power button operates with Mario seated; USB-C lifts seat bucket as 1 module."},
@@ -450,8 +451,8 @@ def export_draft_conversion_guide(kart, conversion: dict, out_dir: Path, *, rend
             ("conversion-stage-01-mario-wheels-off.png", stock_stage1, "Stage 1: Mario, Stand & 4 Wheels Removed Intact"),
             ("conversion-stage-02-stripped-core.png", stock_stage2, "Stage 2-3: Exterior Detached Intact -> Core to Dismantle"),
             ("conversion-stage-04-rolling-chassis.png", m3_stage4, "Stage 4: M3 Rolling Chassis, Dual 3:1 Cages & Steering"),
-            ("conversion-stage-05-electronics.png", m3_stage5, "Stage 5: BuWizz 3.0 Pro, Power Actuator & Cable Clips"),
-            ("conversion-stage-06-bodywork.png", m3_stage6, "Stage 6: Bench-Adapted Intact Bodywork & Cockpit Mounted"),
+            ("conversion-stage-05-electronics.png", m3_stage5, "Stage 5: BuWizz 3.0 Pro, Power Actuator & Lead Guides"),
+            ("conversion-stage-06-bodywork.png", m3_stage6, "Stage 6: Bench-Adapted Bodywork & Cockpit Mounted"),
             ("conversion-stage-07-complete.png", m3_stage7, "Stage 7: Flush-Hubcap Wheels & Unified Mario Seat Bucket"),
         ]
         opened = []

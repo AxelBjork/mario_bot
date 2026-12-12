@@ -1,6 +1,6 @@
 {
   "placements_checked": 2063,
-  "runtime_seconds": 6.48,
+  "runtime_seconds": 6.89,
   "shadow_library_installed": true,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
@@ -202,7 +202,7 @@
     "surface_contact_only": 4537,
     "gear_mesh": 36,
     "tyre_rim": 4,
-    "stud_antistud": 2427,
+    "stud_antistud": 2429,
     "sliding_actuator_contact": 8,
     "linear_slide_guide": 26,
     "clip_hinge": 10,
@@ -211,7 +211,7 @@
   "kinematic_class_counts": {
     "keyed_torque": 118,
     "surface_contact_only": 4537,
-    "rigid": 2878,
+    "rigid": 2880,
     "freely_rotating_bearing": 63,
     "rotational_joint": 55,
     "sliding_joint": 45,
@@ -227,15 +227,14 @@
     "detached_islands": []
   },
   "verified_snap_graph": {
-    "component_count": 47,
-    "main_component_size": 1753,
-    "touching_without_recognized_snap_count": 23,
+    "component_count": 45,
+    "main_component_size": 1755,
+    "touching_without_recognized_snap_count": 21,
     "touching_without_recognized_snap_by_section": {
       "front-bumper-shoulders": 2,
       "front-hood": 1,
       "left-pod": 3,
       "right-pod": 3,
-      "cockpit": 2,
       "rear-engine": 4,
       "mario-body": 4,
       "mario-head": 4
@@ -352,26 +351,6 @@
           "Original step source 331 (#331)",
           "Original step source 345 (#345)",
           "Original step source 936 (#936)"
-        ]
-      },
-      {
-        "id": "cockpit::Original step source 1007 (#1007)",
-        "name": "Original step source 1007 (#1007)",
-        "part": "7126.dat",
-        "section": "cockpit",
-        "physical_neighbors": 1,
-        "sample_neighbors": [
-          "seat deck bolster pad -1"
-        ]
-      },
-      {
-        "id": "cockpit::Original step source 1011 (#1011)",
-        "name": "Original step source 1011 (#1011)",
-        "part": "7126.dat",
-        "section": "cockpit",
-        "physical_neighbors": 1,
-        "sample_neighbors": [
-          "seat deck bolster pad 1"
         ]
       },
       {
@@ -523,7 +502,7 @@
   "connectivity_classification": {
     "policy": "Physical surface contact <= 0.25 mm is NEVER treated as verified mechanical attachment. Every snap-graph finding is classified into Categories A, B, C, or D.",
     "category_a_original_intact_count": 23,
-    "category_b_dbix_or_metadata_count": 47,
+    "category_b_dbix_or_metadata_count": 45,
     "category_c_interfaces_verified": "7/7",
     "category_d_new_part_defects_count": 0,
     "category_d_resolved": true,
@@ -984,30 +963,6 @@
           "Original step source 969 (#969)"
         ],
         "part": "3069a.dat",
-        "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
-      },
-      {
-        "finding_type": "disconnected_snap_component",
-        "size": 1,
-        "sections": {
-          "cockpit": 1
-        },
-        "sample_parts": [
-          "Original step source 1007 (#1007)"
-        ],
-        "part": "7126.dat",
-        "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
-      },
-      {
-        "finding_type": "disconnected_snap_component",
-        "size": 1,
-        "sections": {
-          "cockpit": 1
-        },
-        "sample_parts": [
-          "Original step source 1011 (#1011)"
-        ],
-        "part": "7126.dat",
         "reason": "Unmodified original 72037 single part lacking LDCad shadow clip/hinge/SNOT metadata or DBIX source offset."
       },
       {
@@ -1697,7 +1652,7 @@
         "kinematic_classes": {
           "rigid": 13
         },
-        "stock_parts_in_main_snap_graph": "23/43",
+        "stock_parts_in_main_snap_graph": "25/43",
         "new_parts_in_main_snap_graph": "61/61",
         "verified": true,
         "sample_verified_edges": [
@@ -1827,7 +1782,7 @@
     "insufficient_axle_engagement_count": 0,
     "unsupported_shafts_count": 0,
     "invalid_stud_orientations_count": 24,
-    "unsupported_decorative_clusters_count": 24,
+    "unsupported_decorative_clusters_count": 22,
     "unintended_degrees_of_freedom_count": 0,
     "incorrectly_oriented_pins": [],
     "axles_outside_intended_bores": [],
@@ -2335,24 +2290,6 @@
       {
         "size": 1,
         "sections": {
-          "cockpit": 1
-        },
-        "sample_parts": [
-          "Original step source 1007 (#1007)"
-        ]
-      },
-      {
-        "size": 1,
-        "sections": {
-          "cockpit": 1
-        },
-        "sample_parts": [
-          "Original step source 1011 (#1011)"
-        ]
-      },
-      {
-        "size": 1,
-        "sections": {
           "rear-engine": 1
         },
         "sample_parts": [
@@ -2390,9 +2327,6 @@
     "unintended_degrees_of_freedom": []
   },
   "defects_by_assembly": {
-    "cockpit": {
-      "coincident_but_unconnected": 2
-    },
     "front-bumper-shoulders": {
       "coincident_but_unconnected": 2
     },
@@ -2419,7 +2353,7 @@
       "coincident_but_unconnected": 3
     }
   },
-  "single_connection_custom_parts_count": 15,
+  "single_connection_custom_parts_count": 14,
   "single_connection_custom_parts": [
     {
       "id": "drive-left::drive-left tyre",
@@ -2504,13 +2438,6 @@
       "part": "3069b.dat",
       "section": "cockpit",
       "neighbor": "seat deck main pan"
-    },
-    {
-      "id": "cockpit::right coaming mid bow",
-      "name": "right coaming mid bow",
-      "part": "15068.dat",
-      "section": "cockpit",
-      "neighbor": "right coaming mid plate"
     },
     {
       "id": "rear-engine::left rear valance blue corner",
@@ -16554,7 +16481,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -190.0,
+        -180.0,
         -22.0,
         330.0
       ],
@@ -16574,7 +16501,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -230.0,
+        -220.0,
         -30.0,
         330.0
       ],
@@ -16594,7 +16521,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -190.0,
+        -180.0,
         -30.0,
         330.0
       ],
@@ -16614,7 +16541,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -200.0,
+        -190.0,
         -38.0,
         330.0
       ],
@@ -16634,7 +16561,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        -170.0,
+        -160.0,
         -38.0,
         330.0
       ],
@@ -17094,7 +17021,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        190.0,
+        180.0,
         -22.0,
         330.0
       ],
@@ -17114,7 +17041,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        190.0,
+        180.0,
         -30.0,
         330.0
       ],
@@ -17134,7 +17061,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        230.0,
+        220.0,
         -30.0,
         330.0
       ],
@@ -17154,7 +17081,7 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        200.0,
+        190.0,
         -38.0,
         330.0
       ],
@@ -17174,9 +17101,49 @@
       "connection_type": "stud_antistud",
       "kinematic_class": "rigid",
       "position_ldu": [
-        170.0,
+        160.0,
         -38.0,
         330.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "cockpit::Original step source 1007 (#1007)",
+      "id_b": "cockpit::seat deck bolster pad -1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        -110.0,
+        -74.0,
+        180.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "engagement_depth_mm": 1.6,
+      "radial_error_mm": 0.0,
+      "axis_angle_error_deg": 0.0,
+      "source": "stud_geometry"
+    },
+    {
+      "id_a": "cockpit::Original step source 1011 (#1011)",
+      "id_b": "cockpit::seat deck bolster pad 1",
+      "connection_type": "stud_antistud",
+      "kinematic_class": "rigid",
+      "position_ldu": [
+        110.0,
+        -74.0,
+        180.0
       ],
       "axis": [
         0.0,
@@ -17256,7 +17223,7 @@
       "position_ldu": [
         -70.0,
         -58.0,
-        180.0
+        170.0
       ],
       "axis": [
         0.0,
@@ -17376,7 +17343,7 @@
       "position_ldu": [
         70.0,
         -58.0,
-        180.0
+        170.0
       ],
       "axis": [
         0.0,
@@ -17456,7 +17423,7 @@
       "position_ldu": [
         -100.0,
         -66.0,
-        180.0
+        170.0
       ],
       "axis": [
         0.0,
@@ -17476,7 +17443,7 @@
       "position_ldu": [
         100.0,
         -66.0,
-        180.0
+        170.0
       ],
       "axis": [
         0.0,
@@ -18116,7 +18083,7 @@
       "position_ldu": [
         110.0,
         -42.0,
-        260.0
+        250.0
       ],
       "axis": [
         0.0,

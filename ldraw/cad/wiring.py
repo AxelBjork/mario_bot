@@ -53,28 +53,27 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
     pu_tip = (pu_plug.minimum + pu_plug.maximum) / 2.0
     pu_tip[1] = pu_plug.minimum[1] + 8.0
 
-    # Clean, short, strain-relieved cable corridors with >= 4 mm bend radius (10 LDU):
-    # - Left PF lead: drive-left motor exit -> tunnel left clip (-50,-30,180) -> BuWizz PF port 0 (10,-31,220)
-    # - Right PF lead: drive-right motor exit -> tunnel right clip (70,-30,200) -> BuWizz PF port 1 (10,-31,300)
-    # - Steering PU lead: forward 88013 rear/front exit -> right underside channel (x=+50, y=-10)
-    #   past crossbar & front clip (30,-30,400) -> BuWizz front-right PU port 3 (+30.8,-22,339)
+    # The keyed PF boots point outwards in opposite directions. Match the
+    # motors to the facing boots, leaving the excess cable in the side bays.
+    pf_ports = list(kart.lib.references(hub.part, lambda n: n == "s/t1001s01.dat"))
+    boot, _, _ = next(kart.lib.references("58124c01.dat", lambda n: n == "s/58124s03.dat"))
+    exits = [hub.p + hub.r @ (pos - 16 * Y + orient @ boot) for pos, orient, _ in pf_ports]
     raw_routes = {
         "left PF lead": [
             left_exit,
             (-42.0, -4.0, 158.0),
             (-52.0, -24.0, 174.0),
-            (-52.0, -34.0, 214.0),
-            (-24.0, -33.0, 220.0),
-            (10.0, -31.0, 220.0),
+            (-60.0, -36.0, 214.0),
+            (-60.0, -36.0, 288.0),
+            (-44.0, -31.0, 300.0),
+            exits[1],
         ],
         "right PF lead": [
             right_exit,
             (52.0, -4.0, 158.0),
-            (60.0, -22.0, 174.0),
-            (60.0, -34.0, 220.0),
-            (60.0, -34.0, 286.0),
-            (40.0, -32.0, 300.0),
-            (10.0, -31.0, 300.0),
+            (62.0, -22.0, 174.0),
+            (62.0, -31.0, 220.0),
+            exits[0],
         ],
         "steering PU lead": [
             pu_exit,
@@ -87,8 +86,9 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
             (22.0, 20.0, 476.0),
             (22.0, 20.0, 368.0),
             (66.0, 20.0, 368.0),
-            (66.0, -34.0, 355.0),
-            (31.0, -36.0, 344.0),
+            (66.0, -15.0, 339.0),
+            (66.0, -68.5, 339.0),
+            (30.8, -68.5, 339.0),
             pu_tip,
         ],
     }
@@ -177,6 +177,7 @@ def compute_wiring(kart, steer_angles=(-25.0, 0.0, 25.0)):
             route_crossings[rname] = sorted(r_hits)
         route_reports.append({
             "name": rname,
+            "plug": plugs[{"left PF lead": 1, "right PF lead": 0, "steering PU lead": 2}[rname]].name,
             "length_mm": round(length_mm, 1),
             "min_bend_radius_mm": bend_radius_mm,
             "waypoints_ldu": [[round(float(v), 1) for v in pt] for pt in smoothed[rname]],
@@ -330,7 +331,7 @@ def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
             "pass": sa["USB-C charging plug insertion and grip"]["pass"],
         },
         "steering_motor_service_access": {
-            "removal_requirement": "Single-module vertical lift of removable red front-hood (108 pcs, FCL unobstructed)",
+            "removal_requirement": "Support the hood, release both ball joints or align with the inclined bars, then lift away the hood.",
             "exposed_hardware": "LEGO 88013 centerline steering motor, 10928 8T pinion, 3743 linear rack, red hard-stop pins",
         },
         "wiring_summary": {
@@ -339,7 +340,7 @@ def export_electronics_access_spec(kart, wiring: dict, out_dir: Path) -> dict:
             "route_crossings_total": wiring["route_crossings_total"],
             "plug_crossings_total": wiring["plug_crossings_total"],
             "routes": [
-                {"name": r["name"], "length_mm": r["length_mm"], "crossings": len(r["crossings"])}
+                {"name": r["name"], "plug": r["plug"], "length_mm": r["length_mm"], "crossings": len(r["crossings"])}
                 for r in wiring["routes"]
             ],
         },

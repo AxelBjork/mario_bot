@@ -1,7 +1,7 @@
 # LEGO 72037 RC — Standalone Steering Fixture Commissioning Procedure
 
 > **Status**: `fixture_bench_passed = false` (awaiting physical build and bench measurements).
-> Build and validate this 213-piece standalone fixture **before** committing to full-vehicle disassembly or cosmetic parts procurement.
+> Build and validate this 213-piece standalone fixture using the released donor parts. Reuse its parts in the kart after testing.
 
 ## 1. Preserved Calculated Baseline (Do Not Increase Steering Travel)
 
@@ -20,7 +20,7 @@
 
 1. **Dry-run mechanical inspection (unpowered)**:
    - Unplug the 88013 motor cable and verify that the 7L pinion shaft (`44294`) rotates smoothly in both `6541` bearings with zero axial play.
-   - Check that the `3743` rack is seated **right-side up** on the `3738` carrier with `3069b` upper glide tiles riding cleanly under the `6541` bearings, and that the `32065` channel guides it smoothly with zero Z-drift.
+   - Check that the `3743` rack is seated **right-side up** on the `3738` carrier with `3069b` upper glide tiles riding cleanly under the `6541` bearings, and that the `32065` channel guides it smoothly. Test one pivot using the illustrated A/B comparison in the manual. Check both for full seating, free rotation, pullout resistance and free travel under the rails. Neither arrangement is physically validated.
    - Gently steer the wheels left and right until the keyed red `6536` shaft stop arm contacts both lower-rail `61332` hard-stop pins symmetrically (`±97.75°`). Confirm zero binding, zero tooth skip, and free tyre spin at full lock.
 2. **Neutral zeroing & polarity check**:
    - Center both front wheels dead-ahead using a straightedge along the wheel rims.

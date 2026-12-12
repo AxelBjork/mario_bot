@@ -25,7 +25,7 @@
   "cg_x_down_y_forward_z_mm": [
     0.29,
     -35.52,
-    88.54
+    88.53
   ],
   "cg_height_mm": 70.8,
   "cg_to_front_m": 0.1035,
@@ -33,19 +33,19 @@
   "rear_fraction": 0.4619,
   "left_fraction": 0.4985,
   "axle_loads_n_front_rear": [
-    7.213,
+    7.212,
     6.191
   ],
   "wheel_loads_n_fl_fr_rl_rr": [
-    3.596,
+    3.595,
     3.617,
     3.086,
     3.105
   ],
   "yaw_pitch_roll_kg_m2": [
-    0.016294,
+    0.016292,
     0.016491,
-    0.007516
+    0.007514
   ],
   "estimated_lateral_tip_threshold_g": 1.374,
   "uncertainty": [
@@ -64,7 +64,7 @@
       "cg_mm": [
         0.25,
         -38.48,
-        91.22
+        91.21
       ]
     }
   ],

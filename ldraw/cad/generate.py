@@ -198,7 +198,7 @@ def write_review(
         "",
         f"- **Scoped CAD Gates**: `scoped_cad_checks_passed = {str(val_report['scoped_cad_checks_passed']).lower()}` | **Physical Commissioning Status**: **`build_ready = {str(val_report['build_ready']).lower()}`** (standalone fixture bench test, physical conversion, steering calibration under load, cable strain relief, and floor driving remain open).",
         f"- **Source Git Revision**: `{git_rev}` (`ldraw/cad/` source-tree SHA-256: `{src_sha}` — computed once via `ldraw.cad.paths.source_tree_sha256()` and written identically to `review.md` and `artifact-manifest.json`).",
-        "- **Consistent Export**: Every editable MPD, `.ldr` subassembly, standalone steering fixture package, validation JSON, deep audit report, stock-reference audit, stage regression register, styling study, swept-envelope report, prototype procurement CSV/XML/ledger/delta, illustrated conversion & fixture PDFs, Rust dynamics run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.",
+        "- [Audit closure](../../audits/closure.md) records the targeted changes, independent checks and remaining bench tests. The manifest lists the available files and their checksums.",
         f"- **Exported CAD Placement Count**: **{dim['total_cad_placements']:,}** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).",
     ]
     if repro_check:
@@ -312,7 +312,7 @@ def write_review(
         "",
         f"- **Powered steering** — {ssc['powered_architecture']}.",
         f"- **Decorative Column (Section 6)**: {ssc['decorative_column_architecture']}",
-        f"- **Standalone Digital Audit**: `standalone_fixture_passed = {fix['standalone_fixture_passed']}` (`{fix['fixture_placements']}` placements, `{fix['tested_poses']}` poses, `0.000 mm` linkage closure error & rack Z-drift, **`{fix['pinion_to_rack_tooth_overlap_mm']:+.3f} mm`** positive radial tooth interlock, `{fix['rack_vs_pinion_mesh_clashes']}` tooth clashes, `{fix['neutral_interferences_all_tiers']}` neutral & `0` dynamic pose interferences, `{fix['neutral_phys_components']}` physical component).",
+        f"- **Standalone Digital Audit**: `standalone_fixture_passed = {fix['standalone_fixture_passed']}` (`{fix['fixture_placements']}` placements, `{fix['tested_poses']}` poses, `0.000 mm` nominal linkage closure error with rack Z-drift prescribed as zero, **`{fix['pinion_to_rack_tooth_overlap_mm']:+.3f} mm`** positive radial tooth interlock, `{fix['rack_vs_pinion_mesh_clashes']}` tooth clashes, `{fix['neutral_interferences_all_tiers']}` neutral & `0` dynamic pose interferences, `{fix['neutral_phys_components']}` physical component).",
         f"- **Shaft Coaxiality & 88013 Pinhole Seating**: **{coax['total_checks']} / {coax['total_checks']}** checks passed (`max_radial_error_mm = {coax['max_radial_error_mm']:.3f} mm`).",
     ]
     if fixture_pkg:
@@ -382,7 +382,7 @@ def write_review(
         f"| Explicit PF/PU wiring (`>= {wr['min_bend_radius_mm']:.1f} mm` bend) | Left PF `{wr['routes'][0]['length_mm']:.1f} mm`, Right PF `{wr['routes'][1]['length_mm']:.1f} mm`, Steering PU `{wr['routes'][2]['length_mm']:.1f} mm` -> **`{wr['route_crossings_total']}`** route & **`{wr['plug_crossings_total']}`** plug crossings | `{wr['route_crossings_total'] == 0 and wr['plug_crossings_total'] == 0}` |",
         f"| Power button access (Mario seated) | `0` as-assembled obstructions to external yellow `3713` pad at `(-120, -66, 260)` (`2.40 mm` hard stop) | `{wr['service_access']['Power button external fingertip actuator (Mario seated)']['pass']}` |",
         f"| USB-C charging access (1-module lift) | `0` obstructions after lifting unified `mario-and-seat-deck` module | `{wr['service_access']['USB-C charging plug insertion and grip']['pass']}` |",
-        f"| State-Zero fastener release, Stage 6 installs & service lifts | All 7 shell extractions `clear_after_fastener_release` (`0` post-release hits; Mario arm-tilt noted honestly), all 5 Stage 6 installs & all 3 service lifts `0` hits | `{conversion['all_service_lifts_unobstructed'] and conversion['all_m3_installs_fcl_clear']}` |",
+        f"| State-Zero fastener release, Stage 6 installs & service lifts | Clear at sampled waypoints only. Release the hood ball joints before lifting. Keep the right bumper side open through lock insertion. | `{conversion['all_service_lifts_unobstructed'] and conversion['all_m3_installs_fcl_clear']}` |",
         f"| Donor reconciliation & 88013 accounting | Zero double allocations, `{ds['mario_explicit_donor_pieces']}/795` Mario, 88013 accounted | `{ds['zero_double_allocations'] and ds['mario_all_reconciled'] and ds['includes_88013_steering_motor']}` |",
         "",
         "---",
@@ -395,7 +395,7 @@ def write_review(
         "> **Digital prototype gates are open.** Use the audit results above to resolve the outstanding checks.",
         "",
         f"- **Donor 72037 Reused**: **{ds['donor_72037_total_used']:,} / {ds['donor_72037_total_stock']:,}** pieces (`{ds['counts_by_source']['donor_72037']}` direct + `{ds['counts_by_source']['donor_72037_repurposed']}` repurposed; `{ds['donor_72037_unused_remaining']}` unused pieces in `unused-donor-parts.csv`; full placement-level ledger in `donor-allocation-ledger.csv`).",
-        "- **RC Electronics (`provisional-electronics.csv`)**: 1× LEGO 72037, 1× BuWizz 3.0 Pro (`t1116c01.dat`), 2× BuWizz Drive Motors (`t1190c01.dat`) *(already ordered)*; **1× LEGO 88013 Powered Up Technic Large Motor (`22169.dat`)** *(required to source)*.",
+        "- **RC Electronics (`provisional-electronics.csv`)**: 1× LEGO 72037, 1× BuWizz 3.0 Pro (`t1116c01.dat`), 2× BuWizz Drive Motors (`t1190c01.dat`) and 1× LEGO 88013 Powered Up Technic Large Motor (`22169.dat`).",
     ]
     if procurement:
         lines += [
@@ -410,7 +410,7 @@ def write_review(
     if pdf_res:
         manual += f" ({pdf_res['pages']} pages, {pdf_res['steps']} numbered build steps)"
     lines += [
-        f"- **Illustrated A4 manuals**. {manual} covers stock disassembly and the full build. The standalone steering fixture has its own guide at `steering-fixture/steering-fixture-assembly.pdf`.",
+        f"- **Illustrated A4 manuals**. {manual} covers stock disassembly and the full build. The kart and [fixture](steering-fixture/steering-fixture-assembly.pdf) guides end with the A/B rack pivot trial. See the [stand guide](stand/72037-kart-stand-assembly.pdf) and [combined inventory for both options](stand/combined-inventory-reconciliation.md).",
         "",
         "---",
         "",

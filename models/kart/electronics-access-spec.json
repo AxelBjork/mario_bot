@@ -273,7 +273,7 @@
     "pass": true
   },
   "steering_motor_service_access": {
-    "removal_requirement": "Single-module vertical lift of removable red front-hood (108 pcs, FCL unobstructed)",
+    "removal_requirement": "Support the hood, release both ball joints or align with the inclined bars, then lift away the hood.",
     "exposed_hardware": "LEGO 88013 centerline steering motor, 10928 8T pinion, 3743 linear rack, red hard-stop pins"
   },
   "wiring_summary": {
@@ -284,17 +284,20 @@
     "routes": [
       {
         "name": "left PF lead",
-        "length_mm": 59.9,
+        "plug": "PF motor plug 1",
+        "length_mm": 83.5,
         "crossings": 0
       },
       {
         "name": "right PF lead",
-        "length_mm": 87.6,
+        "plug": "PF motor plug 0",
+        "length_mm": 46.8,
         "crossings": 0
       },
       {
         "name": "steering PU lead",
-        "length_mm": 214.0,
+        "plug": "Powered Up plug shell and strain relief",
+        "length_mm": 226.5,
         "crossings": 0
       }
     ]

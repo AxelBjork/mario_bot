@@ -3,8 +3,8 @@
 ## 1. Status, Integrity & Consistent Revision Baseline
 
 - **Scoped CAD Gates**: `scoped_cad_checks_passed = true` | **Physical Commissioning Status**: **`build_ready = false`** (standalone fixture bench test, physical conversion, steering calibration under load, cable strain relief, and floor driving remain open).
-- **Source Git Revision**: `feature/prune_files@be62187 (be621878750b1063bac91ce881ce97d0a870d0b7)` (`ldraw/cad/` source-tree SHA-256: `02c39d9888618e9c62e20672647788b98654734947c6ba5211c0588539adab0b` — computed once via `ldraw.cad.paths.source_tree_sha256()` and written identically to `review.md` and `artifact-manifest.json`).
-- **Consistent Export**: Every editable MPD, `.ldr` subassembly, standalone steering fixture package, validation JSON, deep audit report, stock-reference audit, stage regression register, styling study, swept-envelope report, prototype procurement CSV/XML/ledger/delta, illustrated conversion & fixture PDFs, Rust dynamics run, render, and this review were generated together from one revision and checksummed in `artifact-manifest.json`.
+- **Source Git Revision**: `feature/prune_files@742fa87 (742fa872515e0b08512ece8d12022ca99864909d)` (`ldraw/cad/` source-tree SHA-256: `1a41f5cce31d7653c817e84dc894b36ad17fb992cba830e97e6899ecd31bcfd7` — computed once via `ldraw.cad.paths.source_tree_sha256()` and written identically to `review.md` and `artifact-manifest.json`).
+- [Audit closure](../../audits/closure.md) records the targeted changes, independent checks and remaining bench tests. The manifest lists the available files and their checksums.
 - **Exported CAD Placement Count**: **2,063** explicit placements across 17 editable subassemblies (zero double allocations; all **795 / 795** original Mario pieces explicitly reconciled).
 
 ### Permanent Full-Vehicle Validation Infrastructure & LDCad Shadow Provenance
@@ -21,13 +21,13 @@
 | Shaft bearing bore-axis & engagement | `26 / 26` passed | **PASS** | `mechanical-audit.json` |
 | Positive gear & rack tooth engagement | `3 / 3` passed (`8T:3743` overlap `+1.772 mm`) | **PASS** | `mechanical-audit.json` |
 | Full `N x N` BVH penetration + containment (`2,126,953` pairs) | Severe `>1.5 mm`: **`0`**, Moderate `0.4-1.5 mm`: **`0`**, Grazing `<=0.4 mm`: **`0`**, Containment: **`0`** | **PASS** | `penetration-audit.md` |
-| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`1,753 / 2,063`** (`47` comps); **Cat D new defects: `0`**; **Cat C body interfaces: `7/7`**; Phys comps: **`1`**, Floating: **`0`** | **PASS** | `connectivity-audit.md` |
+| Verified LEGO snap connectivity (Cat A / B / C / D) | Main snap comp: **`1,755 / 2,063`** (`45` comps); **Cat D new defects: `0`**; **Cat C body interfaces: `7/7`**; Phys comps: **`1`**, Floating: **`0`** | **PASS** | `connectivity-audit.md` |
 | Stock-reference DBIX defect audit | `1,411` stock contacts audited, **`0 / 116`** non-Mario overlaps require interface review | **PASS** | `stock-reference-audit.md` |
 
 ### Connectivity Classification (Categories A / B / C / D — Physical Contact != Verified LEGO Snap)
 
 - **Category A (Original intact assemblies verified by official 72037 instructions)**: `23` findings (mostly internal Mario figure sub-clusters retained untouched).
-- **Category B (Imported DBIX CAD reconstruction / snap-metadata limitations)**: `47` findings (explicitly documented, never counted as resolved snaps).
+- **Category B (Imported DBIX CAD reconstruction / snap-metadata limitations)**: `45` findings (explicitly documented, never counted as resolved snaps).
 - **Category C (Modified original body-to-chassis interfaces)**: **`7/7` VERIFIED** with real typed LEGO snap edges (bumper dual 5L axles, hood 22484/14418 towball hinge, left/right pod 32140 L-beam + 15573 jumper bridges, seat spine tie, rear engine transom bridge, twin exhaust manifolds).
 - **Category D (Newly constructed parts lacking valid physical connection)**: **`0`** (`category_d_resolved = True`; unattached M3 bumper wing tips removed and all M3.1 fairings/cowl/shrouds/valance positively stud-locked).
 
@@ -37,7 +37,7 @@
 | `front-hood` (Original stock 22484/14418/35480 towball hinge (removable service module)) | 4 | 75/107 | 1/1 | **YES** |
 | `left-pod` (15573 jumper stud bridges on pod side rail + 6541 rear cage bricks) | 6 | 84/100 | 29/29 | **YES** |
 | `right-pod` (15573 jumper stud bridges on pod side rail + 6541 rear cage bricks) | 6 | 84/100 | 29/29 | **YES** |
-| `cockpit` (89678 seat & footwell pedestals + interlocked dashboard-to-cowl walls) | 13 | 23/43 | 61/61 | **YES** |
+| `cockpit` (89678 seat & footwell pedestals + interlocked dashboard-to-cowl walls) | 13 | 25/43 | 61/61 | **YES** |
 | `rear-engine` (89678 engine center mount + rear transom valance & upper rail pins) | 12 | 102/106 | 33/33 | **YES** |
 | `exhaust-assemblies` (Stock cross-axle manifolds plugged into rear engine housing) | 2 | 5/29 | 0/0 | **YES** |
 
@@ -78,7 +78,7 @@
 
 - **Powered steering** — The horizontal 88013 uses four lower side pinholes. Its shaft carries a keyed 6536 stop arm that contacts stationary 61332 cradle pins before linkage toggle. Two 6541 bearings support the 10928 8T pinion, which drives the 3743 rack in a captured 32523 slider with two 32063 tie rods.
 - **Decorative Column (Section 6)**: A 32192 angle connector between 6541 dashboard blocks carries the 2741 wheel on a 4L axle. The wheel faces Mario and the column is mechanically independent of powered steering.
-- **Standalone Digital Audit**: `standalone_fixture_passed = True` (`213` placements, `33` poses, `0.000 mm` linkage closure error & rack Z-drift, **`+1.772 mm`** positive radial tooth interlock, `0` tooth clashes, `0` neutral & `0` dynamic pose interferences, `1` physical component).
+- **Standalone Digital Audit**: `standalone_fixture_passed = True` (`213` placements, `33` poses, `0.000 mm` nominal linkage closure error with rack Z-drift prescribed as zero, **`+1.772 mm`** positive radial tooth interlock, `0` tooth clashes, `0` neutral & `0` dynamic pose interferences, `1` physical component).
 - **Shaft Coaxiality & 88013 Pinhole Seating**: **16 / 16** checks passed (`max_radial_error_mm = 0.000 mm`).
 - **Standalone Fixture Deliverables (`steering-fixture/`)**: Editable `steering-fixture.mpd` (**213** pcs: `7` direct + `76` repurposed donor + **`129`** additional LEGO pieces across `28` lots + `1`× `88013`), `fixture-bom.csv`, `fixture-donor-allocation.csv`, `fixture-electronics.csv`, `fixture-bricklink-wanted.xml`, illustrated A4 manual `steering-fixture-assembly.pdf`, `fixture-commissioning.md`, and `fixture-commissioning-record.template.json` (`fixture_bench_passed = false`).
 
@@ -123,10 +123,10 @@
 | Steering 8T:3743 synchronized rack sweep | `0` clashes across `37` samples (`+1.772 mm` overlap) | `True` |
 | Wheel 360° spin sweep vs bodywork/hubcaps | `0` clashes across `[0°, 45°, 90°, 135°]` | `True` |
 | Electronics vs Mario / Bodywork | `0` vs Mario / `0` vs Bodywork | `True` |
-| Explicit PF/PU wiring (`>= 4.0 mm` bend) | Left PF `59.9 mm`, Right PF `87.6 mm`, Steering PU `214.0 mm` -> **`0`** route & **`0`** plug crossings | `True` |
+| Explicit PF/PU wiring (`>= 4.0 mm` bend) | Left PF `83.5 mm`, Right PF `46.8 mm`, Steering PU `226.5 mm` -> **`0`** route & **`0`** plug crossings | `True` |
 | Power button access (Mario seated) | `0` as-assembled obstructions to external yellow `3713` pad at `(-120, -66, 260)` (`2.40 mm` hard stop) | `True` |
 | USB-C charging access (1-module lift) | `0` obstructions after lifting unified `mario-and-seat-deck` module | `True` |
-| State-Zero fastener release, Stage 6 installs & service lifts | All 7 shell extractions `clear_after_fastener_release` (`0` post-release hits; Mario arm-tilt noted honestly), all 5 Stage 6 installs & all 3 service lifts `0` hits | `True` |
+| State-Zero fastener release, Stage 6 installs & service lifts | Clear at sampled waypoints only. Release the hood ball joints before lifting. Keep the right bumper side open through lock insertion. | `True` |
 | Donor reconciliation & 88013 accounting | Zero double allocations, `795/795` Mario, 88013 accounted | `True` |
 
 ---
@@ -137,10 +137,10 @@
 > **Digital prototype gates passed.** Assemble and test the standalone steering fixture first. The full-vehicle BOM is available for the prototype conversion.
 
 - **Donor 72037 Reused**: **1,600 / 1,972** pieces (`1470` direct + `130` repurposed; `372` unused pieces in `unused-donor-parts.csv`; full placement-level ledger in `donor-allocation-ledger.csv`).
-- **RC Electronics (`provisional-electronics.csv`)**: 1× LEGO 72037, 1× BuWizz 3.0 Pro (`t1116c01.dat`), 2× BuWizz Drive Motors (`t1190c01.dat`) *(already ordered)*; **1× LEGO 88013 Powered Up Technic Large Motor (`22169.dat`)** *(required to source)*.
+- **RC Electronics (`provisional-electronics.csv`)**: 1× LEGO 72037, 1× BuWizz 3.0 Pro (`t1116c01.dat`), 2× BuWizz Drive Motors (`t1190c01.dat`) and 1× LEGO 88013 Powered Up Technic Large Motor (`22169.dat`).
 - **Full Additional Genuine LEGO BOM (`459` total in `provisional-bom-all.csv`)**: **312** hidden mechanical pieces (`provisional-bom-mechanical.csv`, flexible color, `33` BL IDs) + **147** visible cosmetic pieces (`provisional-bom-cosmetic.csv`, exact color, `40` lots); **73** consolidated BrickLink lots in `bricklink-wanted-provisional.xml` (`provisional-optional-spares.csv` lists `54` recommended spares separately).
 - **M3-to-M3.1 Procurement Delta (`procurement-delta.csv`, `procurement-delta.json`)**: Total placements `+67`, donor reuse `+41`, additional LEGO net **`+26`** (`+44` mechanical, `-18` cosmetic; `+121` gross added / `-95` gross removed across `67` changed lots).
-- **Illustrated A4 manuals**. `72037-kart-assembly.pdf` (175 pages, 164 numbered build steps) covers stock disassembly and the full build. The standalone steering fixture has its own guide at `steering-fixture/steering-fixture-assembly.pdf`.
+- **Illustrated A4 manuals**. `72037-kart-assembly.pdf` (191 pages, 179 numbered build steps) covers stock disassembly and the full build. The kart and [fixture](steering-fixture/steering-fixture-assembly.pdf) guides end with the A/B rack pivot trial. See the [stand guide](stand/72037-kart-stand-assembly.pdf) and [combined inventory for both options](stand/combined-inventory-reconciliation.md).
 
 ---
 

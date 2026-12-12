@@ -264,7 +264,7 @@
 0 // Attach subassembly: STEERING RACK SUBASSEMBLY
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-steering-rack-subassembly.ldr
 0 STEP
-0 // Step 060 [Powered steering and column]: Fit both reversed front steering knuckles and 6L kingpins
+0 // Step 061 [Powered steering and column]: Fit both reversed front steering knuckles and 6L kingpins
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // left knuckle
 1 72 -180 20 480 0 0 -1 1 0 0 0 -1 0 42003.dat
@@ -279,7 +279,13 @@
 0 // right lower kingpin bush
 1 71 180 55 500 1 0 0 0 0 1 0 -1 0 32123b.dat
 0 STEP
-0 // Step 061 [Powered steering and column]: Stack the spacers and steering arms on the kingpins
+0 // Step 062 [Powered steering and column]: Seat the outer tie pins in the rod ends
+0 // left knuckle tie pin
+1 71 -160 -30 460 0 -1 0 1 0 0 0 0 1 32002.dat
+0 // right knuckle tie pin
+1 71 160 -30 460 0 -1 0 1 0 0 0 0 1 32002.dat
+0 STEP
+0 // Step 063 [Powered steering and column]: Stack the spacers and steering arms on the kingpins
 0 // left crank lower spacer -40
 1 71 -180 -20 500 1 0 0 0 0 1 0 -1 0 3713.dat
 0 // left upper kingpin bush
@@ -297,33 +303,7 @@
 0 // right keyed arm -55
 1 72 180 -35 460 -1 0 0 0 -1 0 0 0 1 32056.dat
 0 STEP
-0 // Step 062 [Powered steering and column]: Connect both 6M tie rods to the steering rack
-0 // left articulated tie rod 6M
-1 71 -110 -25 460 0 0 1 0 1 0 -1 0 0 32063.dat
-0 // right articulated tie rod 6M
-1 71 110 -25 460 0 0 1 0 1 0 -1 0 0 32063.dat
-0 // left rack pivot axle
-1 0 -60 -29.5 460 0 -1 0 1 0 0 0 0 1 32062.dat
-0 // left rack pivot top bush
-1 71 -60 -43 460 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // left rack pivot bot bush
-1 71 -60 -15 460 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // right rack pivot axle
-1 0 60 -29.5 460 0 -1 0 1 0 0 0 0 1 32062.dat
-0 // right rack pivot top bush
-1 71 60 -43 460 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // right rack pivot bot bush
-1 71 60 -15 460 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 STEP
-0 // Step 063 [Powered steering and column]: Pin the tie rods to the steering arms
-0 ROTSTEP 90 0 0 ABS
-0 // left knuckle tie pin
-1 71 -160 -30 460 0 -1 0 1 0 0 0 0 1 32002.dat
-0 // right knuckle tie pin
-1 71 160 -30 460 0 -1 0 1 0 0 0 0 1 32002.dat
-0 STEP
 0 // Step 064 [Powered steering and column]: Add four pins on top of the front rails
-0 ROTSTEP 36.2 41.8 0 ABS
 0 // cradle base rail pin -1/520
 1 71 -80 0 520 0 -1 0 1 0 0 0 0 1 42924.dat
 0 // cradle base rail pin -1/560
@@ -333,21 +313,8 @@
 0 // cradle base rail pin 1/560
 1 0 80 -10 560 0 -1 0 1 0 0 0 0 1 61332.dat
 0 STEP
-0 // Step 065 [Powered steering and column]: Attach four angle connectors for the motor legs
-0 // cradle base angle conn -1/520
-1 0 -80 -20 520 1 0 0 0 1 0 0 0 1 15100.dat
-0 // cradle base angle conn -1/560
-1 0 -80 -20 560 1 0 0 0 1 0 0 0 1 15100.dat
-0 // cradle base angle conn 1/520
-1 0 80 -20 520 -1 0 0 0 1 0 0 0 -1 15100.dat
-0 // cradle base angle conn 1/560
-1 0 80 -20 560 -1 0 0 0 1 0 0 0 -1 15100.dat
-0 STEP
-0 // Step 066 [Powered steering and column]: Press the two 1 × 4 Technic bricks onto the side pins
-0 // cradle leg bottom brick -1
-1 0 -60 -30 540 0 0 1 0 1 0 -1 0 0 3701.dat
-0 // cradle leg bottom brick 1
-1 0 60 -30 540 0 0 1 0 1 0 -1 0 0 3701.dat
+0 // Attach subassembly: CRADLE FEET
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-cradle-feet.ldr
 0 STEP
 0 // Step 067 [Powered steering and column]: Stack the first layer of 1 × 4 plates on the legs
 0 // cradle leg plate lower -1
@@ -361,79 +328,25 @@
 0 // cradle leg plate upper 1
 1 0 60 -46 540 0 0 1 0 1 0 -1 0 0 3710.dat
 0 STEP
-0 // Step 069 [Powered steering and column]: Add four 1 × 1 Technic bricks and inward pins
-0 // cradle leg top brick -1/510
-1 0 -60 -70 510 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // cradle leg top pin -1/510
-1 0 -50 -60 510 1 0 0 0 1 0 0 0 1 61332.dat
-0 // cradle leg top brick -1/570
-1 0 -60 -70 570 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // cradle leg top pin -1/570
-1 0 -50 -60 570 1 0 0 0 1 0 0 0 1 61332.dat
-0 // cradle leg top brick 1/510
-1 0 60 -70 510 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // cradle leg top pin 1/510
-1 0 50 -60 510 1 0 0 0 1 0 0 0 1 61332.dat
-0 // cradle leg top brick 1/570
-1 0 60 -70 570 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // cradle leg top pin 1/570
-1 0 50 -60 570 1 0 0 0 1 0 0 0 1 61332.dat
+0 // Attach subassembly: STEERING MOTOR CRADLE
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-steering-motor-cradle.ldr
 0 STEP
-0 // Step 070 [Powered steering and column]: Attach the two 7L upper steering motor rails
-0 // 88013 cradle spine -1
-1 0 -40 -60 530 0 1 0 -1 0 0 0 0 1 32524.dat
-0 // 88013 cradle spine 1
-1 0 40 -60 530 0 1 0 -1 0 0 0 0 1 32524.dat
-0 STEP
-0 // Step 071 [Powered steering and column]: Add four pins and hang the four 2L vertical straps
-0 // 88013 rail vertical strap -1/490
-1 72 -60 -50 490 0 1 0 0 0 1 1 0 0 43857.dat
-0 // 88013 strap top pin -1/490
-1 0 -50 -60 490 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 rail vertical strap -1/590
-1 72 -60 -50 590 0 1 0 0 0 1 1 0 0 43857.dat
-0 // 88013 strap top pin -1/590
-1 0 -50 -60 590 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 rail vertical strap 1/490
-1 72 60 -50 490 0 1 0 0 0 1 1 0 0 43857.dat
-0 // 88013 strap top pin 1/490
-1 0 50 -60 490 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 rail vertical strap 1/590
-1 72 60 -50 590 0 1 0 0 0 1 1 0 0 43857.dat
-0 // 88013 strap top pin 1/590
-1 0 50 -60 590 1 0 0 0 1 0 0 0 1 61332.dat
-0 STEP
-0 // Step 072 [Powered steering and column]: Pin the two 9L lower motor rails to the front straps
-0 ROTSTEP -31.8 42.3 0 ABS
-0 // 88013 motor lower rail -1
-1 0 -40 -40 570 0 1 0 -1 0 0 0 0 1 40490.dat
-0 // 88013 strap bot pin -1/590
-1 0 -50 -40 590 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 motor lower rail 1
-1 0 40 -40 570 0 1 0 -1 0 0 0 0 1 40490.dat
-0 // 88013 strap bot pin 1/590
-1 0 50 -40 590 1 0 0 0 1 0 0 0 1 61332.dat
-0 STEP
-0 // Step 073 [Powered steering and column]: Pin the side walls of the open-window gear bearing box
+0 // Step 076 [Powered steering and column]: Align the loose bearing bricks
 0 ROTSTEP 36.2 138.2 0 ABS
-0 // pinion bearing cheek -1/470
-1 0 -20 -70 470 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // pinion bearing cheek pin -1/470
-1 0 -30 -60 470 1 0 0 0 1 0 0 0 1 61332.dat
-0 // pinion bearing cheek -1/430
-1 0 -20 -70 430 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // pinion bearing cheek 1/470
-1 0 20 -70 470 0 0 1 0 1 0 -1 0 0 6541.dat
-0 // pinion bearing cheek pin 1/470
-1 0 30 -60 470 1 0 0 0 1 0 0 0 1 61332.dat
-0 // pinion bearing cheek 1/430
-1 0 20 -70 430 0 0 1 0 1 0 -1 0 0 6541.dat
-0 STEP
-0 // Step 074 [Powered steering and column]: Set the two center gear-bearing bricks and lower roof rails
 0 // pinion front bearing brick
 1 0 0 -70 470 1 0 0 0 1 0 0 0 1 6541.dat
 0 // pinion rear bearing brick
 1 0 0 -70 430 1 0 0 0 1 0 0 0 1 6541.dat
+0 // pinion bearing cheek -1/430
+1 0 -20 -70 430 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // pinion bearing cheek 1/430
+1 0 20 -70 430 0 0 1 0 1 0 -1 0 0 6541.dat
+0 STEP
+0 // Step 077 [Powered steering and column]: Set the 8T pinion before closing the roof
+0 // steering 8T reinforced pinion
+1 72 0 -60 450 1 0 0 0 1 0 0 0 1 10928.dat
+0 STEP
+0 // Step 078 [Powered steering and column]: Bridge the bearings around the pinion
 0 // pinion roof side rail -1
 1 0 -20 -78 440 0 0 1 0 1 0 -1 0 0 3710.dat
 0 // pinion roof side rail 1
@@ -443,7 +356,7 @@
 0 // pinion roof center pad front
 1 0 0 -78 470 1 0 0 0 1 0 0 0 1 3024.dat
 0 STEP
-0 // Step 075 [Powered steering and column]: Lock the top of the gear housing with three 1 × 3 ties
+0 // Step 079 [Powered steering and column]: Lock the top of the gear housing with three 1 × 3 ties
 0 // pinion roof column pad -1
 1 0 -20 -86 410 1 0 0 0 1 0 0 0 1 3024.dat
 0 // pinion roof column pad 1
@@ -455,7 +368,7 @@
 0 // pinion roof tie front
 1 0 0 -86 470 1 0 0 0 1 0 0 0 1 3623.dat
 0 STEP
-0 // Step 076 [Powered steering and column]: Hang the two right-angle rear roof anchors
+0 // Step 080 [Powered steering and column]: Hang the two right-angle rear roof anchors
 0 ROTSTEP -31.3 136.4 0 ABS
 0 // steering hard stop top conn -1
 1 0 -20 -60 410 -1 0 0 0 1 0 0 0 -1 15100.dat
@@ -466,43 +379,20 @@
 0 // steering hard stop top stud pin 1
 1 72 20 -70 410 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 077 [Powered steering and column]: Attach the two dark-grey 2 × 4 L-beam hard-stop brackets
+0 // Step 081 [Powered steering and column]: Fit the rear cheek axle-pins
 0 ROTSTEP 36.2 138.2 0 ABS
-0 // steering hard stop bracket -1
-1 72 -40 -60 430 0 1 0 1 0 0 0 0 -1 32140.dat
 0 // steering hard stop brk pin -1/430
 1 1 -30 -60 430 -1 0 0 0 1 0 0 0 -1 43093.dat
-0 // steering hard stop bracket 1
-1 72 40 -60 430 0 1 0 1 0 0 0 0 -1 32140.dat
 0 // steering hard stop brk pin 1/430
 1 1 30 -60 430 1 0 0 0 1 0 0 0 1 43093.dat
 0 STEP
-0 // Step 078 [Powered steering and column]: Insert the two steering hard-stop pins
-0 ROTSTEP -27.7 140 0 ABS
-0 // steering hard stop pin -1
-1 0 -30 -40 370 1 0 0 0 1 0 0 0 1 61332.dat
-0 // steering hard stop pin 1
-1 0 30 -40 370 1 0 0 0 1 0 0 0 1 61332.dat
+0 // Attach subassembly: STOP BRACKETS
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-stop-brackets.ldr
 0 STEP
-0 // Step 079 [Powered steering and column]: Mount the 88013 steering motor between the rails
-0 ROTSTEP -31.8 42.3 0 ABS
-0 // 88013 mount pin -1/490
-1 1 -40 -40 490 1 0 0 0 1 0 0 0 1 42924.dat
-0 // 88013 mount pin -1/630
-1 0 -30 -40 630 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 mount pin 1/490
-1 1 40 -40 490 -1 0 0 0 1 0 0 0 -1 42924.dat
-0 // 88013 mount pin 1/630
-1 0 30 -40 630 1 0 0 0 1 0 0 0 1 61332.dat
-0 // 88013 centerline steering motor
-1 72 0 -60 490 1 0 0 0 1 0 0 0 1 22169.dat
-0 STEP
-0 // Step 080 [Powered steering and column]: Slide the 7L axle through the steering gear, spacers, and stop arm
+0 // Step 084 [Powered steering and column]: Slide the 7L axle through the steering gear, spacers, and stop arm
 0 ROTSTEP 36.2 -41.8 0 ABS
 0 // steering primary shaft
 1 0 0 -60 429.5 0 0 1 0 1 0 -1 0 0 44294.dat
-0 // steering 8T reinforced pinion
-1 72 0 -60 450 1 0 0 0 1 0 0 0 1 10928.dat
 0 // steering shaft front spacer
 1 71 0 -60 410 1 0 0 0 1 0 0 0 1 3713.dat
 0 // steering shaft rear spacer
@@ -510,7 +400,7 @@
 0 // steering shaft hard stop arm
 1 4 0 -60 370 0 0 1 0 -1 0 1 0 0 6536.dat
 0 STEP
-0 // Step 081 [Powered steering and column]: Stack the lower steering-column support bricks
+0 // Step 085 [Powered steering and column]: Stack the lower steering-column support bricks
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // column riser lower brick -1
 1 0 -20 -110 410 1 0 0 0 1 0 0 0 1 3005.dat
@@ -519,7 +409,7 @@
 0 // column front anchor lower
 1 0 0 -110 450 1 0 0 0 1 0 0 0 1 3005.dat
 0 STEP
-0 // Step 082 [Powered steering and column]: Stack the upper Technic bricks for the column
+0 // Step 086 [Powered steering and column]: Stack the upper Technic bricks for the column
 0 // column riser side brick -1
 1 0 -20 -134 410 0 0 1 0 1 0 -1 0 0 6541.dat
 0 // column riser side brick 1
@@ -527,7 +417,7 @@
 0 // column front anchor brick
 1 0 0 -134 450 1 0 0 0 1 0 0 0 1 6541.dat
 0 STEP
-0 // Step 083 [Powered steering and column]: Lock in the angled steering-wheel mount
+0 // Step 087 [Powered steering and column]: Lock in the angled steering-wheel mount
 0 // column cross lock axle
 1 0 0 -124 410 1 0 0 0 1 0 0 0 1 4519.dat
 0 // column anti-rotation axle
@@ -535,7 +425,7 @@
 0 // column dashboard angle mount
 1 72 0 -124 410 -1 0 0 0 1 0 0 0 -1 32192.dat
 0 STEP
-0 // Step 084 [Powered steering and column]: Attach the original steering wheel
+0 // Step 088 [Powered steering and column]: Attach the original steering wheel
 0 // steering column short axle 4M
 1 0 0 -155.8198 378.1802 0 0 -1 -0.7071068 -0.7071068 0 -0.7071068 0.7071068 0 3705.dat
 0 // steering column dash collar
@@ -543,49 +433,17 @@
 0 // original 2741 steering wheel
 1 0 0 -177.7401 356.2599 1 0 0 0 0.7071068 -0.7071068 0 0.7071068 0.7071068 2741.dat
 0 STEP
-0 // Step 085 [Electronics, power button and wiring]: Insert four pins for the BuWizz hub bay
-0 ROTSTEP 36.2 41.8 0 ABS
-0 // hub rear rail pin -1
-1 0 -100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
-0 // controller rail anchor -1/360
-1 0 -100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
-0 // hub rear rail pin 1
-1 0 100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
-0 // controller rail anchor 1/360
-1 0 100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
-0 STEP
-0 // Step 086 [Electronics, power button and wiring]: Attach the hub bay forks and corner docks
-0 // hub rear fork -1
-1 72 -80 20 180 0 0 1 0 1 0 -1 0 0 32523.dat
-0 // hub right-angle dock -1/340
-1 72 -80 40 360 1 0 0 0 1 0 0 0 1 39793.dat
-0 // hub rear fork 1
-1 72 90 20 180 0 0 1 0 1 0 -1 0 0 43857.dat
-0 // hub right-angle dock 1/340
-1 72 100 40 360 1 0 0 0 1 0 0 0 1 39793.dat
-0 STEP
 0 // Attach subassembly: BUWIZZ HUB SUBASSEMBLY
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-buwizz-hub-subassembly.ldr
 0 STEP
-0 // Step 090 [Electronics, power button and wiring]: Lock the BuWizz hub with four black pins
-0 ROTSTEP -31.8 42.3 0 ABS
-0 // hub rear fork pin -1
-1 0 -60 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
-0 // hub dock lower pin -1/340
-1 0 -50 40 340 1 0 0 0 1 0 0 0 1 61332.dat
-0 // hub rear fork pin 1
-1 0 80 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
-0 // hub dock lower pin 1/340
-1 0 70 40 340 1 0 0 0 1 0 0 0 1 61332.dat
-0 STEP
-0 // Step 091 [Electronics, power button and wiring]: Mount the L-shaped power-button bracket
+0 // Step 095 [Electronics, power button and wiring]: Mount the L-shaped power-button bracket
 0 ROTSTEP 36.2 -41.8 0 ABS
 0 // power button guide mount
 1 72 -40 -20 260 0 0 -1 0 1 0 1 0 0 32140.dat
 0 // power button mount pin 260
 1 0 -100 -10 260 0 -1 0 1 0 0 0 0 1 61332.dat
 0 STEP
-0 // Step 092 [Electronics, power button and wiring]: Install the two 4L power-button guide shafts
+0 // Step 096 [Electronics, power button and wiring]: Install the two 4L power-button guide shafts
 0 ROTSTEP 14.1 -48.2 0 ABS
 0 // power button outer guide shaft
 1 0 -80 -30 260 0 -1 0 1 0 0 0 0 1 3705.dat
@@ -600,34 +458,7 @@
 0 // power button inner stop collar
 1 71 -40 -35 260 1 0 0 0 0 1 0 -1 0 32123b.dat
 0 STEP
-0 // Step 093 [Electronics, power button and wiring]: Slide on the 6L power-button bar and top caps
-0 ROTSTEP 36.2 -41.8 0 ABS
-0 // power button outer guide retainer
-1 71 -80 -64 260 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // power button inner guide retainer
-1 71 -40 -64 260 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // power button bridge bar
-1 72 -70 -51 260 0 0 1 0 1 0 -1 0 0 32063.dat
-0 STEP
-0 // Step 094 [Electronics, power button and wiring]: Fit the red plunger above the hub's power button
-0 ROTSTEP 10.6 -58.2 0 ABS
-0 // power button plunger axle
-1 4 -20 -46 260 0 -1 0 1 0 0 0 0 1 32062.dat
-0 // power button plunger cap
-1 4 -20 -61 260 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 // power button plunger drive collar
-1 4 -20 -41 260 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 STEP
-0 // Step 095 [Electronics, power button and wiring]: Add the yellow external power button cap
-0 ROTSTEP 36.2 -41.8 0 ABS
-0 // power button thumb axle
-1 0 -120 -56 260 0 -1 0 1 0 0 0 0 1 32062.dat
-0 // power button thumb pad
-1 14 -120 -66 260 1 0 0 0 0 1 0 -1 0 3713.dat
-0 // power button thumb lock collar
-1 71 -120 -41 260 1 0 0 0 0 1 0 -1 0 32123b.dat
-0 STEP
-0 // Step 096 [Electronics, power button and wiring]: Clip on the three black cable guides
+0 // Step 097 [Electronics, power button and wiring]: Fit the three black 6536 connectors
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // cable clip left PF pin
 1 0 -130 -40 60 1 0 0 0 1 0 0 0 1 61332.dat
@@ -642,7 +473,17 @@
 0 // cable clip front PU
 1 0 100 0 360 1 0 0 0 0 -1 0 1 0 6536.dat
 0 STEP
-0 // Step 098 [Cockpit floor and quick-lift seat]: Insert four stud pins for the seat pedestals
+0 // Attach subassembly: BUTTON BRIDGE
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-button-bridge.ldr
+0 STEP
+0 // Step 102 [Electronics, power button and wiring]: Cap both guide shafts last
+0 ROTSTEP 36.2 -41.8 0 ABS
+0 // power button outer guide retainer
+1 71 -80 -64 260 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // power button inner guide retainer
+1 71 -40 -64 260 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // Step 103 [Cockpit floor and quick-lift seat]: Insert four stud pins for the seat pedestals
 0 ROTSTEP 50.6 48.2 0 ABS
 0 // left seat pedestal pin 200
 1 72 -100 -10 200 0 1 0 -1 0 0 0 0 1 89678.dat
@@ -653,19 +494,19 @@
 0 // right seat pedestal pin 220
 1 72 100 -10 220 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 099 [Cockpit floor and quick-lift seat]: Press two 1 × 2 bricks onto the seat stud pins
+0 // Step 104 [Cockpit floor and quick-lift seat]: Press two 1 × 2 bricks onto the seat stud pins
 0 // left seat pedestal brick
 1 0 -100 -34 210 0 0 1 0 1 0 -1 0 0 3004.dat
 0 // right seat pedestal brick
 1 0 100 -34 210 0 0 1 0 1 0 -1 0 0 3004.dat
 0 STEP
-0 // Step 100 [Cockpit floor and quick-lift seat]: Top each seat pedestal with a 2 × 2 plate
+0 // Step 105 [Cockpit floor and quick-lift seat]: Top each seat pedestal with a 2 × 2 plate
 0 // left seat pedestal plate
 1 0 -90 -42 210 1 0 0 0 1 0 0 0 1 3022.dat
 0 // right seat pedestal plate
 1 0 90 -42 210 1 0 0 0 1 0 0 0 1 3022.dat
 0 STEP
-0 // Step 101 [Cockpit floor and quick-lift seat]: Add the four seat mounting jumper plates
+0 // Step 106 [Cockpit floor and quick-lift seat]: Add the four seat mounting jumper plates
 0 // left seat mount jumper 200
 1 0 -70 -50 200 1 0 0 0 1 0 0 0 1 15573.dat
 0 // left seat mount jumper 220
@@ -675,7 +516,7 @@
 0 // right seat mount jumper 220
 1 0 70 -50 220 1 0 0 0 1 0 0 0 1 15573.dat
 0 STEP
-0 // Step 102 [Cockpit floor and quick-lift seat]: Insert four stud pins for the footwell ledges
+0 // Step 107 [Cockpit floor and quick-lift seat]: Insert four stud pins for the footwell ledges
 0 // left fwd pedestal pin 300
 1 72 -100 -10 300 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // left fwd pedestal pin 340
@@ -685,7 +526,7 @@
 0 // right fwd pedestal pin 340
 1 72 100 -10 340 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 103 [Cockpit floor and quick-lift seat]: Press four 1 × 1 bricks onto the footwell pins
+0 // Step 108 [Cockpit floor and quick-lift seat]: Press four 1 × 1 bricks onto the footwell pins
 0 // left fwd pedestal brick 300
 1 0 -100 -34 300 1 0 0 0 1 0 0 0 1 3005.dat
 0 // left fwd pedestal brick 340
@@ -695,31 +536,31 @@
 0 // right fwd pedestal brick 340
 1 0 100 -34 340 1 0 0 0 1 0 0 0 1 3005.dat
 0 STEP
-0 // Step 104 [Cockpit floor and quick-lift seat]: Bridge each pair of bricks with a 1 × 4 ledge plate
+0 // Step 109 [Cockpit floor and quick-lift seat]: Bridge each pair of bricks with a 1 × 4 ledge plate
 0 // left footwell ledge plate
 1 72 -100 -42 330 0 0 1 0 1 0 -1 0 0 3710.dat
 0 // right footwell ledge plate
 1 72 100 -42 330 0 0 1 0 1 0 -1 0 0 3710.dat
 0 STEP
-0 // Step 105 [Cockpit floor and quick-lift seat]: Add the two footwell pedal plates
+0 // Step 110 [Cockpit floor and quick-lift seat]: Add the two footwell pedal plates
 0 // left pedal floor plate
 1 72 -80 -50 370 1 0 0 0 1 0 0 0 1 3021.dat
 0 // right pedal floor plate
 1 72 80 -50 370 1 0 0 0 1 0 0 0 1 3021.dat
 0 STEP
-0 // Step 106 [Cockpit floor and quick-lift seat]: Press the two grey pedal slopes onto the plates
+0 // Step 111 [Cockpit floor and quick-lift seat]: Press the two grey pedal slopes onto the plates
 0 // left pedal slope
 1 71 -60 -50 360 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 // right pedal slope
 1 71 60 -50 360 -1 0 0 0 1 0 0 0 -1 54200.dat
 0 STEP
-0 // Step 107 [Cockpit floor and quick-lift seat]: Add the two black cockpit side trim plates
+0 // Step 112 [Cockpit floor and quick-lift seat]: Add the two black cockpit side trim plates
 0 // left coaming tie plate
 1 0 -110 -50 320 0 0 1 0 1 0 -1 0 0 3021.dat
 0 // right coaming tie plate
 1 0 110 -50 320 0 0 1 0 1 0 -1 0 0 3021.dat
 0 STEP
-0 // Step 108 [Cockpit floor and quick-lift seat]: Finish the front cockpit side trim
+0 // Step 113 [Cockpit floor and quick-lift seat]: Finish the front cockpit side trim
 0 // left coaming fwd bow
 1 0 -110 -50 330 0 0 1 0 1 0 -1 0 0 15068.dat
 0 // left coaming aft tile
@@ -729,7 +570,7 @@
 0 // right coaming aft tile
 1 0 110 -58 300 1 0 0 0 1 0 0 0 1 3069b.dat
 0 STEP
-0 // Step 109 [Cockpit floor and quick-lift seat]: Build the right cockpit side wall
+0 // Step 114 [Cockpit floor and quick-lift seat]: Build the right cockpit side wall
 0 // right coaming mid pin 240
 1 72 100 -10 240 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // right coaming mid pin 260
@@ -737,13 +578,13 @@
 0 // right coaming mid brick
 1 0 100 -34 250 0 0 1 0 1 0 -1 0 0 3004.dat
 0 STEP
-0 // Step 110 [Cockpit floor and quick-lift seat]: Cap the right cockpit side wall
+0 // Step 115 [Cockpit floor and quick-lift seat]: Cap the right cockpit side wall
 0 // right coaming mid plate
 1 0 110 -42 260 0 0 1 0 1 0 -1 0 0 3021.dat
 0 // right coaming mid bow
-1 0 110 -42 260 0 0 -1 0 1 0 1 0 0 15068.dat
+1 0 110 -42 250 0 0 -1 0 1 0 1 0 0 15068.dat
 0 STEP
-0 // Step 116 [Side pods, rear engine and valance]: Insert four stud pins into the side-pod rails
+0 // Step 121 [Side pods, rear engine and valance]: Insert four stud pins into the side-pod rails
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // left pod rail stud pin 260
 1 72 -160 10 260 0 1 0 -1 0 0 0 0 1 89678.dat
@@ -754,7 +595,7 @@
 0 // right pod rail stud pin 280
 1 72 160 10 280 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 117 [Side pods, rear engine and valance]: Snap four jumper plates onto the pod rails
+0 // Step 122 [Side pods, rear engine and valance]: Snap four jumper plates onto the pod rails
 0 // left pod mount jumper aft
 1 0 -170 2 260 1 0 0 0 1 0 0 0 1 15573.dat
 0 // left pod mount jumper fwd
@@ -764,7 +605,7 @@
 0 // right pod mount jumper fwd
 1 0 150 2 280 1 0 0 0 1 0 0 0 1 15573.dat
 0 STEP
-0 // Step 118 [Side pods, rear engine and valance]: Mount both bench-adapted 72037 side pods
+0 // Step 123 [Side pods, rear engine and valance]: Mount both bench-adapted 72037 side pods
 0 // Original step source 220 (#220)
 1 1 -250 34 280.0001 -1 0 0 0 1 0 0 0 -1 36840.dat
 0 // Original step source 221 (#221)
@@ -1166,7 +1007,7 @@
 0 // Original step source 1013 (#1013)
 1 1 280 2 180.0001 0 -1 0 -1 0 0 0 0 -1 3069a.dat
 0 STEP
-0 // Step 119 [Side pods, rear engine and valance]: Pin the four rear pod mount bricks onto the motor cages
+0 // Step 124 [Side pods, rear engine and valance]: Pin the four rear pod mount bricks onto the motor cages
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // left pod rear pin 80
 1 0 -170 -40 80 1 0 0 0 1 0 0 0 1 61332.dat
@@ -1188,7 +1029,7 @@
 0 // Attach subassembly: REAR POD EXTENSIONS (LEFT & RIGHT)
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-rear-pod-extensions-left-right.ldr
 0 STEP
-0 // Step 125 [Side pods, rear engine and valance]: Insert four stud pins for the front pod noses
+0 // Step 130 [Side pods, rear engine and valance]: Insert four stud pins for the front pod noses
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // left pod fwd pin 320
 1 72 -160 10 320 0 1 0 -1 0 0 0 0 1 89678.dat
@@ -1199,7 +1040,7 @@
 0 // right pod fwd pin 340
 1 72 160 10 340 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 126 [Side pods, rear engine and valance]: Attach the blue front pod base plates and chins
+0 // Step 131 [Side pods, rear engine and valance]: Attach the blue front pod base plates and chins
 0 // left pod fwd blue base
 1 1 -190 2 330 1 0 0 0 1 0 0 0 1 3795.dat
 0 // left pod fwd blue chin
@@ -1209,7 +1050,7 @@
 0 // right pod fwd blue chin
 1 1 210 10 330 1 0 0 0 1 0 0 0 1 3001.dat
 0 STEP
-0 // Step 127 [Side pods, rear engine and valance]: Build the blue front pod corners
+0 // Step 132 [Side pods, rear engine and valance]: Build the blue front pod corners
 0 // left pod fwd blue riser
 1 1 -180 -22 330 1 0 0 0 1 0 0 0 1 3002.dat
 0 // left pod fwd blue bow outer
@@ -1219,33 +1060,33 @@
 0 // right pod fwd blue bow outer
 1 1 230 2 330 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 STEP
-0 // Step 128 [Side pods, rear engine and valance]: Add the lower white stripe on both pod fronts
+0 // Step 133 [Side pods, rear engine and valance]: Add the lower white stripe on both pod fronts
 0 // left pod fwd white belt
-1 15 -200 -30 330 1 0 0 0 1 0 0 0 1 3020.dat
+1 15 -190 -30 330 1 0 0 0 1 0 0 0 1 3020.dat
 0 // left pod fwd white bow outer
-1 15 -230 -30 330 -1 0 0 0 1 0 0 0 -1 11477.dat
+1 15 -220 -30 330 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 // right pod fwd white belt
-1 15 200 -30 330 1 0 0 0 1 0 0 0 1 3020.dat
+1 15 190 -30 330 1 0 0 0 1 0 0 0 1 3020.dat
 0 // right pod fwd white bow outer
-1 15 230 -30 330 -1 0 0 0 1 0 0 0 -1 11477.dat
+1 15 220 -30 330 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 STEP
-0 // Step 129 [Side pods, rear engine and valance]: Add the upper white plates on both pod fronts
+0 // Step 134 [Side pods, rear engine and valance]: Add the upper white plates on both pod fronts
 0 // left pod fwd white upper
-1 15 -190 -38 330 1 0 0 0 1 0 0 0 1 3021.dat
+1 15 -180 -38 330 1 0 0 0 1 0 0 0 1 3021.dat
 0 // right pod fwd white upper
-1 15 190 -38 330 1 0 0 0 1 0 0 0 1 3021.dat
+1 15 180 -38 330 1 0 0 0 1 0 0 0 1 3021.dat
 0 STEP
-0 // Step 130 [Side pods, rear engine and valance]: Cap both front pod noses in red
+0 // Step 135 [Side pods, rear engine and valance]: Cap both front pod noses in red
 0 // left pod fwd red cap outer
-1 4 -200 -38 330 -1 0 0 0 1 0 0 0 -1 15068.dat
+1 4 -190 -38 330 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // left pod fwd red cap inner
-1 4 -170 -38 330 -1 0 0 0 1 0 0 0 -1 11477.dat
+1 4 -160 -38 330 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 // right pod fwd red cap outer
-1 4 200 -38 330 -1 0 0 0 1 0 0 0 -1 15068.dat
+1 4 190 -38 330 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // right pod fwd red cap inner
-1 4 170 -38 330 -1 0 0 0 1 0 0 0 -1 11477.dat
+1 4 160 -38 330 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 STEP
-0 // Step 131 [Side pods, rear engine and valance]: Insert four stud pins into the upper engine rails
+0 // Step 136 [Side pods, rear engine and valance]: Insert four stud pins into the upper engine rails
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // left rear shroud pin 160
 1 72 -120 -70 -160 0 1 0 -1 0 0 0 0 1 89678.dat
@@ -1256,13 +1097,13 @@
 0 // right rear shroud pin 100
 1 72 120 -70 -100 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 132 [Side pods, rear engine and valance]: Press the black rear motor cover plates onto the pins
+0 // Step 137 [Side pods, rear engine and valance]: Press the black rear motor cover plates onto the pins
 0 // left rear shroud plate
 1 0 -130 -78 -130 0 0 1 0 1 0 -1 0 0 3020.dat
 0 // right rear shroud plate
 1 0 130 -78 -130 0 0 1 0 1 0 -1 0 0 3020.dat
 0 STEP
-0 // Step 133 [Side pods, rear engine and valance]: Add the forward plates, rear curves and brake lights
+0 // Step 138 [Side pods, rear engine and valance]: Add the forward plates, rear curves and brake lights
 0 // left rear shroud bow aft
 1 0 -130 -78 -130 0 0 1 0 1 0 -1 0 0 15068.dat
 0 // left rear shroud fwd plate
@@ -1276,13 +1117,13 @@
 0 // right rear brake accent
 1 4 130 -78 -160 0 0 -1 0 1 0 1 0 0 11477.dat
 0 STEP
-0 // Step 134 [Side pods, rear engine and valance]: Add the upper black motor cover curves
+0 // Step 139 [Side pods, rear engine and valance]: Add the upper black motor cover curves
 0 // left rear shroud bow fwd
 1 0 -130 -86 -90 0 0 1 0 1 0 -1 0 0 15068.dat
 0 // right rear shroud bow fwd
 1 0 130 -86 -90 0 0 -1 0 1 0 1 0 0 15068.dat
 0 STEP
-0 // Step 135 [Side pods, rear engine and valance]: Insert six stud pins along the rear bumper beam
+0 // Step 140 [Side pods, rear engine and valance]: Insert six stud pins along the rear bumper beam
 0 // rear valance pin -100
 1 72 -100 -50 -180 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // rear valance pin -60
@@ -1296,7 +1137,7 @@
 0 // rear valance pin 100
 1 72 100 -50 -180 0 1 0 -1 0 0 0 0 1 89678.dat
 0 STEP
-0 // Step 136 [Side pods, rear engine and valance]: Add the white and blue rear bumper base plates
+0 // Step 141 [Side pods, rear engine and valance]: Add the white and blue rear bumper base plates
 0 // rear valance white bar center
 1 15 0 -58 -180 1 0 0 0 1 0 0 0 1 3623.dat
 0 // left rear valance white mid
@@ -1308,7 +1149,7 @@
 0 // right rear valance blue wing
 1 1 90 -58 -180 1 0 0 0 1 0 0 0 1 3023.dat
 0 STEP
-0 // Step 137 [Side pods, rear engine and valance]: Finish the rear bumper with white and blue trim
+0 // Step 142 [Side pods, rear engine and valance]: Finish the rear bumper with white and blue trim
 0 // rear valance white tile center
 1 15 0 -66 -180 1 0 0 0 1 0 0 0 1 63864.dat
 0 // left rear valance white trim
@@ -1320,7 +1161,7 @@
 0 // right rear valance blue corner
 1 1 90 -58 -180 0 0 -1 0 1 0 1 0 0 11477.dat
 0 STEP
-0 // Step 138 [Side pods, rear engine and valance]: Fit the rear engine mounting plate
+0 // Step 143 [Side pods, rear engine and valance]: Fit the rear engine mounting plate
 0 // left engine mount pin 40
 1 72 -40 -50 -120 0 1 0 -1 0 0 0 0 1 89678.dat
 0 // right engine mount pin 40
@@ -1328,7 +1169,7 @@
 0 // engine center mount plate
 1 0 0 -58 -120 1 0 0 0 1 0 0 0 1 3795.dat
 0 STEP
-0 // Step 139 [Side pods, rear engine and valance]: Seat the intact 72037 rear engine block
+0 // Step 144 [Side pods, rear engine and valance]: Seat the intact 72037 rear engine block
 0 // Original step source 482 (#482)
 1 15 -40 -66 -129.9999 1 0 0 0 1 0 0 0 1 99780.dat
 0 // Original step source 483 (#483)
@@ -1542,7 +1383,7 @@
 0 // Original step source 931 (#931)
 1 71 -50 -154 -70 0 0 1 0 1 0 -1 0 0 3386.dat
 0 STEP
-0 // Step 140 [Side pods, rear engine and valance]: Attach the twin 72037 exhaust barrels
+0 // Step 145 [Side pods, rear engine and valance]: Attach the twin 72037 exhaust barrels
 0 // Original step source 872 (#872)
 1 0 -125.4505 -200.0845 -194.8633 -2.217964e-05 0.1305287 -0.9914445 -0.9238805 0.3794044 0.04997118 0.3826811 0.9159774 0.1205845 24593.dat
 0 // Original step source 873 (#873)
@@ -1602,7 +1443,7 @@
 0 // Original step source 879 (#879)
 1 0 30.45 -125.305 -14.2927 -6.347831e-06 0.4061613 -0.9138014 0.9238806 -0.3496918 -0.1554355 -0.3826808 -0.8442444 -0.3752423 32016.dat
 0 STEP
-0 // Step 142 [Front bumper, dashboard and hood]: Slide the adapted front bumper onto the carrier rails
+0 // Step 152 [Front bumper, dashboard and hood]: Slide the adapted front bumper onto the carrier rails
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // Original step source 115 (#115)
 1 71 -10 10 640.0001 0 0 -1 0 1 0 1 0 0 3894.dat
@@ -1610,18 +1451,6 @@
 1 0 10 2 610.0001 0 0 -1 0 1 0 1 0 0 49307.dat
 0 // Original step source 121 (#121)
 1 71 0 2 640.0001 1 0 0 0 1 0 0 0 1 3034.dat
-0 // Original step source 122 (#122)
-1 71 80 -6 650.0001 -1 0 0 0 1 0 0 0 -1 77845.dat
-0 // Original step source 123 (#123)
-1 1 80 -14 660.0001 0 0 -1 0 1 0 1 0 0 3068b.dat
-0 // Original step source 124 (#124)
-1 1 80 -6 680.0001 -1 0 0 0 1 0 0 0 -1 3020.dat
-0 // Original step source 125 (#125)
-1 31 70 -14 690.0001 -1 0 0 0 1 0 0 0 -1 20482.dat
-0 // Original step source 126 (#126)
-1 31 110 -14 690.0001 -1 0 0 0 1 0 0 0 -1 20482.dat
-0 // Original step source 127 (#127)
-1 71 50 -14 670.0001 0 0 -1 0 1 0 1 0 0 63864.dat
 0 // Original step source 129 (#129)
 1 71 -80 -6 650.0001 -1 0 0 0 1 0 0 0 -1 77845.dat
 0 // Original step source 131 (#131)
@@ -1710,8 +1539,6 @@
 1 4 100 22 692.0001 1 0 0 0 0 1 0 -1 0 87580.dat
 0 // Original step source 194 (#194)
 1 0 100 34 670.0001 -1 0 0 0 1 0 0 0 -1 99780.dat
-0 // Original step source 199 (#199)
-1 71 70 10 610.0001 0 0 -1 0 1 0 1 0 0 3622.dat
 0 // Original step source 350 (#350)
 1 71 -70 10 610.0001 0 0 -1 0 1 0 1 0 0 3622.dat
 0 // Original step source 358 (#358)
@@ -1730,50 +1557,6 @@
 1 71 10 2 680.0001 0 0 -1 0 1 0 1 0 0 14418.dat
 0 // Original step source 370 (#370)
 1 0 -10 2 610.0001 0 0 -1 0 1 0 1 0 0 49307.dat
-0 // Original step source 375 (#375)
-1 14 90 -14 690.0001 0 0 -1 0 1 0 1 0 0 98138.dat
-0 // Original step source 697 (#697)
-1 1 110 34 610.0001 0 0 -1 0 1 0 1 0 0 73825.dat
-0 // Original step source 698 (#698)
-1 1 132 12 610.0001 0 -1 0 1 0 0 0 0 1 3623.dat
-0 // Original step source 699 (#699)
-1 1 140 22 630.0001 0 -1 0 0 0 -1 1 0 0 3021.dat
-0 // Original step source 700 (#700)
-1 1 164 12 610.0001 0 -1 0 1 0 0 0 0 1 3622.dat
-0 // Original step source 701 (#701)
-1 1 172 12 610.0001 0 -1 0 1 0 0 0 0 1 3623.dat
-0 // Original step source 702 (#702)
-1 72 180 -8 610.0001 0 -1 0 -1 0 0 0 0 -1 3070b.dat
-0 // Original step source 703 (#703)
-1 0 164 22 650.0001 0 -1 0 -1 0 0 0 0 -1 3937.dat
-0 // Original step source 704 (#704)
-1 19 132 22 640.0001 0 -1 0 0 0 -1 1 0 0 3022.dat
-0 // Original step source 705 (#705)
-1 72 110 2 660.0001 0 0 -1 0 1 0 1 0 0 93274.dat
-0 // Original step source 706 (#706)
-1 72 132 12 680.0001 0 -1 0 1 0 0 0 0 1 3021.dat
-0 // Original step source 707 (#707)
-1 72 132 -8 690.0001 0 -1 0 -1 0 0 0 0 -1 54200.dat
-0 // Original step source 708 (#708)
-1 0 156 22 670.0001 0 -1 0 -1 0 0 0 0 -1 3937.dat
-0 // Original step source 709 (#709)
-1 1 132 22 690.0001 0 -1 0 -1 0 0 0 0 -1 85984.dat
-0 // Original step source 710 (#710)
-1 1 110 10 640.0001 0 0 -1 0 1 0 1 0 0 3010.dat
-0 // Original step source 711 (#711)
-1 71 110 34 650.0001 -1 0 0 0 1 0 0 0 -1 2420.dat
-0 // Original step source 712 (#712)
-1 1 110 2 620.0001 0 0 -1 0 1 0 1 0 0 3023.dat
-0 // Original step source 713 (#713)
-1 1 110 -6 610.0001 0 0 -1 0 1 0 1 0 0 36840.dat
-0 // Original step source 714 (#714)
-1 1 110 -14 610.0001 -1 0 0 0 1 0 0 0 -1 3070b.dat
-0 // Original step source 715 (#715)
-1 71 148 22 630.0001 0 -1 0 -1 0 0 0 0 -1 35480.dat
-0 // Original step source 716 (#716)
-1 71 156 22 630.0001 0 -1 0 -1 0 0 0 0 -1 35480.dat
-0 // Original step source 717 (#717)
-1 1 156 22 630.0001 0 -1 0 -1 0 0 0 0 -1 85984.dat
 0 // Original step source 718 (#718)
 1 1 -20 19.5 680.0001 -1 0 0 0 0 1 0 1 0 43093.dat
 0 // Original step source 719 (#719)
@@ -1844,20 +1627,10 @@
 1 0 90 2 650.0001 -1 0 0 0 1 0 0 0 -1 6141.dat
 0 // Original step source 1275 (#1275)
 1 1 -172 22 610.0001 0 1 0 0 0 -1 -1 0 0 11477.dat
-0 // Original step source 1281 (#1281)
-1 1 172 22 610.0001 0 -1 0 0 0 -1 1 0 0 11477.dat
 0 // Original step source 1320 (#1320)
 1 71 -130 -10.45 640.0001 0 0 1 0 -1 0 1 0 0 3068b.dat
-0 // Original step source 1330 (#1330)
-1 71 130 -10.45 640.0001 0 0 1 0 -1 0 1 0 0 3068b.dat
 0 // Original step source 1335 (#1335)
 1 1 -180 12 610.0001 0 1 0 0 0 -1 -1 0 0 3024.dat
-0 // Original step source 1395 (#1395)
-1 1 163.528 22 653.0351 0 -0.9528285 0.3035091 -1 0 0 0 -0.3035091 -0.9528285 6134.dat
-0 // Original step source 1396 (#1396)
-1 1 166.564 22 643.5071 -0.3035091 -0.9528285 0 0 0 -1 0.9528285 -0.3035091 0 15068.dat
-0 // Original step source 1397 (#1397)
-1 72 174.186 2 645.9351 0.3035091 -0.9528285 0 0 0 1 -0.9528285 -0.3035091 0 33909.dat
 0 // Original step source 1400 (#1400)
 1 1 -163.537 22 653.0061 0 0.9537458 -0.3006144 1 0 0 0 -0.3006144 -0.9537458 6134.dat
 0 // Original step source 1401 (#1401)
@@ -1870,16 +1643,6 @@
 1 1 -149.483 22 683.7061 -0.5111093 0.8595157 0 0 0 -1 -0.8595157 -0.5111093 0 15068.dat
 0 // Original step source 1518 (#1518)
 1 1 -154.595 22 675.1111 0 0.8595157 0.5111093 -1 0 0 0 -0.5111093 0.8595157 6134.dat
-0 // Original step source 1520 (#1520)
-1 1 140 -8 610.0001 0 -1 0 0 0 -1 1 0 0 3024.dat
-0 // Original step source 1522 (#1522)
-1 1 149.494 22 683.7031 -0.5104902 -0.8598836 0 0 0 -1 0.8598836 -0.5104902 0 15068.dat
-0 // Original step source 1523 (#1523)
-1 72 156.374 2 687.7871 0.5104902 -0.8598836 0 0 0 1 -0.8598836 -0.5104902 0 33909.dat
-0 // Original step source 1524 (#1524)
-1 1 154.599 22 675.1041 0 -0.8598836 -0.5104902 1 0 0 0 -0.5104902 0.8598836 6134.dat
-0 // Original step source 1859 (#1859)
-1 1 180 12 610.0001 0 -1 0 0 0 -1 1 0 0 3024.dat
 0 // Original step source 1864 (#1864)
 1 1 -140 -8 610.0001 0 1 0 0 0 -1 -1 0 0 3024.dat
 0 // Original step source 1913 (#1913)
@@ -1928,6 +1691,116 @@
 1 15 -170 -28.45 612.0001 -1 0 0 0 0 1 0 1 0 85984.dat
 0 // Original step source 1321 (#1321)
 1 15 -110 -28.45 650.0001 0 1 0 -1 0 0 0 0 1 3665.dat
+0 // Original step source 1398 (#1398)
+1 15 -70 -28.45 724.0001 1 0 0 0 0 1 0 -1 0 30136.dat
+0 // Original step source 1399 (#1399)
+1 15 -70 -28.45 700.0001 -1 0 0 0 0 -1 0 -1 0 86876.dat
+0 STEP
+0 // Step 153 [Front bumper, dashboard and hood]: Lock the front bumper with two 5L axles and spacers
+0 ROTSTEP -31.8 42.3 0 ABS
+0 // front bumper lock axle 600
+1 0 0 20 600 1 0 0 0 1 0 0 0 1 32073.dat
+0 // front bumper lock spacer -1/600
+1 71 -25 20 600 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // front bumper lock spacer 1/600
+1 71 25 20 600 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // front bumper lock axle 620
+1 0 0 20 620 1 0 0 0 1 0 0 0 1 32073.dat
+0 // front bumper lock spacer -1/620
+1 71 -25 20 620 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 // front bumper lock spacer 1/620
+1 71 25 20 620 0 0 1 0 1 0 -1 0 0 32123b.dat
+0 STEP
+0 // Step 154 [Front bumper, dashboard and hood]: Rebuild the inner right support
+0 ROTSTEP 36.2 41.8 0 ABS
+0 // Original step source 705 (#705)
+1 72 110 2 660.0001 0 0 -1 0 1 0 1 0 0 93274.dat
+0 // Original step source 710 (#710)
+1 1 110 10 640.0001 0 0 -1 0 1 0 1 0 0 3010.dat
+0 // Original step source 712 (#712)
+1 1 110 2 620.0001 0 0 -1 0 1 0 1 0 0 3023.dat
+0 // Original step source 713 (#713)
+1 1 110 -6 610.0001 0 0 -1 0 1 0 1 0 0 36840.dat
+0 // Original step source 714 (#714)
+1 1 110 -14 610.0001 -1 0 0 0 1 0 0 0 -1 3070b.dat
+0 STEP
+0 // Step 155 [Front bumper, dashboard and hood]: Refit the right underside
+0 ROTSTEP -31.8 42.3 0 ABS
+0 // Original step source 199 (#199)
+1 71 70 10 610.0001 0 0 -1 0 1 0 1 0 0 3622.dat
+0 // Original step source 697 (#697)
+1 1 110 34 610.0001 0 0 -1 0 1 0 1 0 0 73825.dat
+0 // Original step source 711 (#711)
+1 71 110 34 650.0001 -1 0 0 0 1 0 0 0 -1 2420.dat
+0 STEP
+0 // Step 156 [Front bumper, dashboard and hood]: Slide the trim under the motor rail
+0 ROTSTEP 36.2 41.8 0 ABS
+0 // Original step source 122 (#122)
+1 71 80 -6 650.0001 -1 0 0 0 1 0 0 0 -1 77845.dat
+0 // Original step source 123 (#123)
+1 1 80 -14 660.0001 0 0 -1 0 1 0 1 0 0 3068b.dat
+0 // Original step source 124 (#124)
+1 1 80 -6 680.0001 -1 0 0 0 1 0 0 0 -1 3020.dat
+0 // Original step source 127 (#127)
+1 71 50 -14 670.0001 0 0 -1 0 1 0 1 0 0 63864.dat
+0 STEP
+0 // Step 157 [Front bumper, dashboard and hood]: Close the right outer panel
+0 // Original step source 698 (#698)
+1 1 132 12 610.0001 0 -1 0 1 0 0 0 0 1 3623.dat
+0 // Original step source 699 (#699)
+1 1 140 22 630.0001 0 -1 0 0 0 -1 1 0 0 3021.dat
+0 // Original step source 700 (#700)
+1 1 164 12 610.0001 0 -1 0 1 0 0 0 0 1 3622.dat
+0 // Original step source 701 (#701)
+1 1 172 12 610.0001 0 -1 0 1 0 0 0 0 1 3623.dat
+0 // Original step source 702 (#702)
+1 72 180 -8 610.0001 0 -1 0 -1 0 0 0 0 -1 3070b.dat
+0 // Original step source 703 (#703)
+1 0 164 22 650.0001 0 -1 0 -1 0 0 0 0 -1 3937.dat
+0 // Original step source 704 (#704)
+1 19 132 22 640.0001 0 -1 0 0 0 -1 1 0 0 3022.dat
+0 // Original step source 706 (#706)
+1 72 132 12 680.0001 0 -1 0 1 0 0 0 0 1 3021.dat
+0 // Original step source 707 (#707)
+1 72 132 -8 690.0001 0 -1 0 -1 0 0 0 0 -1 54200.dat
+0 // Original step source 708 (#708)
+1 0 156 22 670.0001 0 -1 0 -1 0 0 0 0 -1 3937.dat
+0 // Original step source 709 (#709)
+1 1 132 22 690.0001 0 -1 0 -1 0 0 0 0 -1 85984.dat
+0 // Original step source 715 (#715)
+1 71 148 22 630.0001 0 -1 0 -1 0 0 0 0 -1 35480.dat
+0 // Original step source 716 (#716)
+1 71 156 22 630.0001 0 -1 0 -1 0 0 0 0 -1 35480.dat
+0 // Original step source 717 (#717)
+1 1 156 22 630.0001 0 -1 0 -1 0 0 0 0 -1 85984.dat
+0 // Original step source 1281 (#1281)
+1 1 172 22 610.0001 0 -1 0 0 0 -1 1 0 0 11477.dat
+0 // Original step source 1395 (#1395)
+1 1 163.528 22 653.0351 0 -0.9528285 0.3035091 -1 0 0 0 -0.3035091 -0.9528285 6134.dat
+0 // Original step source 1396 (#1396)
+1 1 166.564 22 643.5071 -0.3035091 -0.9528285 0 0 0 -1 0.9528285 -0.3035091 0 15068.dat
+0 // Original step source 1397 (#1397)
+1 72 174.186 2 645.9351 0.3035091 -0.9528285 0 0 0 1 -0.9528285 -0.3035091 0 33909.dat
+0 // Original step source 1520 (#1520)
+1 1 140 -8 610.0001 0 -1 0 0 0 -1 1 0 0 3024.dat
+0 // Original step source 1522 (#1522)
+1 1 149.494 22 683.7031 -0.5104902 -0.8598836 0 0 0 -1 0.8598836 -0.5104902 0 15068.dat
+0 // Original step source 1523 (#1523)
+1 72 156.374 2 687.7871 0.5104902 -0.8598836 0 0 0 1 -0.8598836 -0.5104902 0 33909.dat
+0 // Original step source 1524 (#1524)
+1 1 154.599 22 675.1041 0 -0.8598836 -0.5104902 1 0 0 0 -0.5104902 0.8598836 6134.dat
+0 // Original step source 1859 (#1859)
+1 1 180 12 610.0001 0 -1 0 0 0 -1 1 0 0 3024.dat
+0 STEP
+0 // Step 158 [Front bumper, dashboard and hood]: Restore the right shoulder
+0 // Original step source 125 (#125)
+1 31 70 -14 690.0001 -1 0 0 0 1 0 0 0 -1 20482.dat
+0 // Original step source 126 (#126)
+1 31 110 -14 690.0001 -1 0 0 0 1 0 0 0 -1 20482.dat
+0 // Original step source 375 (#375)
+1 14 90 -14 690.0001 0 0 -1 0 1 0 1 0 0 98138.dat
+0 // Original step source 1330 (#1330)
+1 71 130 -10.45 640.0001 0 0 1 0 -1 0 1 0 0 3068b.dat
 0 // Original step source 1322 (#1322)
 1 15 110 -28.45 700.0001 0 0 -1 1 0 0 0 -1 0 3573.dat
 0 // Original step source 1323 (#1323)
@@ -1956,40 +1829,20 @@
 1 15 70 -28.45 724.0001 1 0 0 0 0 1 0 -1 0 30136.dat
 0 // Original step source 1392 (#1392)
 1 15 70 -28.45 700.0001 -1 0 0 0 0 -1 0 -1 0 86876.dat
-0 // Original step source 1398 (#1398)
-1 15 -70 -28.45 724.0001 1 0 0 0 0 1 0 -1 0 30136.dat
-0 // Original step source 1399 (#1399)
-1 15 -70 -28.45 700.0001 -1 0 0 0 0 -1 0 -1 0 86876.dat
 0 STEP
-0 // Step 143 [Front bumper, dashboard and hood]: Lock the front bumper with two 5L axles and spacers
-0 ROTSTEP -31.8 42.3 0 ABS
-0 // front bumper lock axle 600
-1 0 0 20 600 1 0 0 0 1 0 0 0 1 32073.dat
-0 // front bumper lock spacer -1/600
-1 71 -25 20 600 0 0 1 0 1 0 -1 0 0 32123b.dat
-0 // front bumper lock spacer 1/600
-1 71 25 20 600 0 0 1 0 1 0 -1 0 0 32123b.dat
-0 // front bumper lock axle 620
-1 0 0 20 620 1 0 0 0 1 0 0 0 1 32073.dat
-0 // front bumper lock spacer -1/620
-1 71 -25 20 620 0 0 1 0 1 0 -1 0 0 32123b.dat
-0 // front bumper lock spacer 1/620
-1 71 25 20 620 0 0 1 0 1 0 -1 0 0 32123b.dat
-0 STEP
-0 // Step 144 [Front bumper, dashboard and hood]: Add the red 2 × 8 nose cheek base plates
-0 ROTSTEP 36.2 41.8 0 ABS
+0 // Step 159 [Front bumper, dashboard and hood]: Add the red 2 × 8 nose cheek base plates
 0 // left nose cheek base
 1 4 -70 -78 500 0 0 1 0 1 0 -1 0 0 3034.dat
 0 // right nose cheek base
 1 4 70 -78 500 0 0 1 0 1 0 -1 0 0 3034.dat
 0 STEP
-0 // Step 145 [Front bumper, dashboard and hood]: Stack the red 1 × 8 nose walls
+0 // Step 160 [Front bumper, dashboard and hood]: Stack the red 1 × 8 nose walls
 0 // left nose cheek wall
 1 4 -60 -102 500 0 0 1 0 1 0 -1 0 0 3008.dat
 0 // right nose cheek wall
 1 4 60 -102 500 0 0 1 0 1 0 -1 0 0 3008.dat
 0 STEP
-0 // Step 146 [Front bumper, dashboard and hood]: Add the four red double-curved nose trim pieces
+0 // Step 161 [Front bumper, dashboard and hood]: Add the four red double-curved nose trim pieces
 0 // left nose cheek bow aft
 1 4 -80 -78 460 1 0 0 0 1 0 0 0 1 93273.dat
 0 // left nose cheek bow fwd
@@ -1999,13 +1852,13 @@
 0 // right nose cheek bow fwd
 1 4 80 -78 540 1 0 0 0 1 0 0 0 1 93273.dat
 0 STEP
-0 // Step 147 [Front bumper, dashboard and hood]: Press on the two white 4 × 6 shoulder plates
+0 // Step 162 [Front bumper, dashboard and hood]: Press on the two white 4 × 6 shoulder plates
 0 // left raised shoulder deck
 1 15 -90 -110 480 0 0 1 0 1 0 -1 0 0 3032.dat
 0 // right raised shoulder deck
 1 15 90 -110 480 0 0 1 0 1 0 -1 0 0 3032.dat
 0 STEP
-0 // Step 148 [Front bumper, dashboard and hood]: Add the white curved shoulder trim
+0 // Step 163 [Front bumper, dashboard and hood]: Add the white curved shoulder trim
 0 // left raised shoulder bow aft
 1 15 -110 -110 440 0 0 1 0 1 0 -1 0 0 15068.dat
 0 // left raised shoulder bow mid
@@ -2023,13 +1876,13 @@
 0 // right shoulder nose taper
 1 15 60 -102 560 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 STEP
-0 // Step 149 [Front bumper, dashboard and hood]: Add the red upper cowl walls
+0 // Step 164 [Front bumper, dashboard and hood]: Add the red upper cowl walls
 0 // left upper cowl wall
 1 4 -60 -134 460 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // right upper cowl wall
 1 4 60 -134 460 0 0 1 0 1 0 -1 0 0 3010.dat
 0 STEP
-0 // Step 150 [Front bumper, dashboard and hood]: Add the red shoulder side and front fillets
+0 // Step 165 [Front bumper, dashboard and hood]: Add the red shoulder side and front fillets
 0 // left shoulder inner red fillet
 1 4 -80 -110 460 1 0 0 0 1 0 0 0 1 93273.dat
 0 // left shoulder fwd red fillet
@@ -2043,7 +1896,7 @@
 0 // right shoulder fwd inner red slope
 1 4 60 -110 520 -1 0 0 0 1 0 0 0 -1 11477.dat
 0 STEP
-0 // Step 151 [Front bumper, dashboard and hood]: Press on the center and side dashboard base plates
+0 // Step 166 [Front bumper, dashboard and hood]: Press on the center and side dashboard base plates
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // cockpit dash center plate
 1 0 0 -142 440 1 0 0 0 1 0 0 0 1 3021.dat
@@ -2052,7 +1905,7 @@
 0 // right dash wing plate
 1 0 70 -142 440 1 0 0 0 1 0 0 0 1 3020.dat
 0 STEP
-0 // Step 152 [Front bumper, dashboard and hood]: Lock the dashboard with its upper brow plates
+0 // Step 167 [Front bumper, dashboard and hood]: Lock the dashboard with its upper brow plates
 0 // cockpit dash center riser
 1 0 0 -150 440 1 0 0 0 1 0 0 0 1 3021.dat
 0 // left dash brow lock
@@ -2060,7 +1913,7 @@
 0 // right dash brow lock
 1 0 60 -150 440 1 0 0 0 1 0 0 0 1 3021.dat
 0 STEP
-0 // Step 153 [Front bumper, dashboard and hood]: Add the curved black dashboard trim
+0 // Step 168 [Front bumper, dashboard and hood]: Add the curved black dashboard trim
 0 // cockpit dash center binnacle
 1 0 0 -150 440 1 0 0 0 1 0 0 0 1 11477.dat
 0 // left dash brow bow
@@ -2072,7 +1925,7 @@
 0 // right dash outer slope
 1 0 100 -142 440 1 0 0 0 1 0 0 0 1 11477.dat
 0 STEP
-0 // Step 154 [Front bumper, dashboard and hood]: Add the two dashboard gauges and hoods
+0 // Step 169 [Front bumper, dashboard and hood]: Add the two dashboard gauges and hoods
 0 // left dash gauge tile
 1 71 -40 -158 430 1 0 0 0 1 0 0 0 1 3070b.dat
 0 // left dash gauge hood
@@ -2085,7 +1938,7 @@
 0 // Attach subassembly: RED COWL BRIDGE SUBASSEMBLY
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 sub-red-cowl-bridge-subassembly.ldr
 0 STEP
-0 // Step 160 [Front bumper, dashboard and hood]: Drop the removable red front hood onto the nose
+0 // Step 175 [Front bumper, dashboard and hood]: Engage the removable hood at both ball joints
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // Original step source 10 (#10)
 1 4 -56.2029 -96.722 694.5141 -2.133535e-05 0.9903335 0.138707 0.8753782 0.06707483 -0.4787629 -0.4834387 0.1214109 -0.8669178 10247.dat
@@ -2302,7 +2155,7 @@
 0 // Original step source 1974 (#1974)
 1 1 42.0441 -97.561 651.6301 -1.244022e-05 0.9915428 -0.1297802 0.8754034 -0.06272408 -0.4793064 -0.4833931 -0.113616 -0.8679991 43093.dat
 0 STEP
-0 // Step 161 [Flush-hubcap wheels]: Slide on both wide rear wheels
+0 // Step 176 [Flush-hubcap wheels]: Slide on both wide rear wheels
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // drive-left rim
 1 0 -263 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 15038.dat
@@ -2313,7 +2166,7 @@
 0 // drive-right tyre
 1 256 260 0 -80 0 0 1 0.1305262 0.9914449 0 -0.9914449 0.1305262 0 44771.dat
 0 STEP
-0 // Step 162 [Flush-hubcap wheels]: Lock the rear wheels and press on the yellow hubcaps
+0 // Step 177 [Flush-hubcap wheels]: Lock the rear wheels and press on the yellow hubcaps
 0 // drive-left wheel cap thrust collar
 1 71 -285 0 -80 0 0 -1 -0.1305262 0.9914449 0 0.9914449 0.1305262 0 32123b.dat
 0 // drive-left rear hubcap adapter
@@ -2327,7 +2180,7 @@
 0 // drive-right stock rear hubcap (plain CAD geometry)
 1 14 306 0 -80 0 -1 0 0.9914449 0 -0.1305262 0.1305262 0 0.9914449 e6523149_print.dat
 0 STEP
-0 // Step 163 [Flush-hubcap wheels]: Fit both front wheels and 5.5L stopped axles
+0 // Step 178 [Flush-hubcap wheels]: Fit both front wheels and 5.5L stopped axles
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // left spindle
 1 72 -215 20 480 1 0 0 0 1 0 0 0 1 32209.dat
@@ -2350,7 +2203,7 @@
 0 // right original tyre
 1 256 230 20 480 0 0 1 0 1 0 -1 0 0 41897.dat
 0 STEP
-0 // Step 164 [Flush-hubcap wheels]: Lock the front wheels and press on the yellow hubcaps
+0 // Step 179 [Flush-hubcap wheels]: Lock the front wheels and press on the yellow hubcaps
 0 // left outer thrust collar
 1 71 -257 20 480 0 0 -1 0 1 0 1 0 0 32123b.dat
 0 // left hubcap adapter
@@ -2385,8 +2238,14 @@
 0 // drive-right motor
 1 71 80 0 0 0 0 1 0 -1 0 1 0 0 t1190c01.dat
 0 STEP
-0 // Step 002: Insert four blue 3L pins into the bottom of each motor
+0 // Step 002: Align the 9L inner bottom rails
 0 ROTSTEP -31.3 136.4 0 ABS
+0 // drive-left motor rail 40
+1 72 -140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right motor rail 40
+1 72 140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 STEP
+0 // Step 003: Pin the inner bottom rails to the motors
 0 // drive-left motor pin 40/0
 1 1 -140 40 0 1 0 0 0 1 0 0 0 1 42924.dat
 0 // drive-left motor pin 40/1
@@ -2404,20 +2263,20 @@
 0 // drive-right motor pin 40/3
 1 1 140 40 120 -1 0 0 0 1 0 0 0 -1 42924.dat
 0 STEP
-0 // Step 003: Press the 9L inner bottom rails onto the pins
-0 // drive-left motor rail 40
-1 72 -140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
-0 // drive-right motor rail 40
-1 72 140 40 60 0 1 0 -1 0 0 0 0 1 40490.dat
-0 STEP
 0 // Step 004: Snap the 15L outer bottom rails onto the pins
 0 // drive-left gearbox cage rail 40
 1 72 -160 40 80 0 1 0 -1 0 0 0 0 1 32278.dat
 0 // drive-right gearbox cage rail 40
 1 72 160 40 80 0 1 0 -1 0 0 0 0 1 32278.dat
 0 STEP
-0 // Step 005: Insert four blue 3L pins into the top of each motor
+0 // Step 005: Align the 9L inner top rails
 0 ROTSTEP 36.2 138.2 0 ABS
+0 // drive-left motor rail -40
+1 72 -140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // drive-right motor rail -40
+1 72 140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
+0 STEP
+0 // Step 006: Pin the inner top rails to the motors
 0 // drive-left motor pin -40/0
 1 1 -140 -40 0 1 0 0 0 1 0 0 0 1 42924.dat
 0 // drive-left motor pin -40/1
@@ -2434,12 +2293,6 @@
 1 1 140 -40 100 -1 0 0 0 1 0 0 0 -1 42924.dat
 0 // drive-right motor pin -40/3
 1 1 140 -40 120 -1 0 0 0 1 0 0 0 -1 42924.dat
-0 STEP
-0 // Step 006: Press the 9L inner top rails onto the pins
-0 // drive-left motor rail -40
-1 72 -140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
-0 // drive-right motor rail -40
-1 72 140 -40 60 0 1 0 -1 0 0 0 0 1 40490.dat
 0 STEP
 0 // Step 007: Snap the 11L outer top rails onto the pins
 0 // drive-left gearbox cage rail -40
@@ -2750,13 +2603,148 @@
 1 71 -20 -46 470 1 0 0 0 1 0 0 0 1 3069b.dat
 0 // rack upper glide tile 1
 1 71 20 -46 470 1 0 0 0 1 0 0 0 1 3069b.dat
+0 STEP
+0 // Step 059: Fit both rods on the loose rack
+0 // left articulated tie rod 6M
+1 71 -110 -25 460 0 0 1 0 1 0 -1 0 0 32063.dat
+0 // right articulated tie rod 6M
+1 71 110 -25 460 0 0 1 0 1 0 -1 0 0 32063.dat
+0 // left rack pivot axle
+1 0 -60 -29.5 460 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // left rack pivot top bush
+1 71 -60 -43 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // left rack pivot bot bush
+1 71 -60 -15 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right rack pivot axle
+1 0 60 -29.5 460 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // right rack pivot top bush
+1 71 60 -43 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // right rack pivot bot bush
+1 71 60 -15 460 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 NOFILE
+
+0 FILE sub-cradle-feet.ldr
+0 CRADLE FEET
+0 Name: sub-cradle-feet.ldr
+0 BFC CERTIFY CCW
+0 // Step 065: Fit the angles to the loose motor legs
+0 ROTSTEP -31.8 42.3 0 ABS
+0 // cradle leg bottom brick -1
+1 0 -60 -30 540 0 0 1 0 1 0 -1 0 0 3701.dat
+0 // cradle base angle conn -1/520
+1 0 -80 -20 520 1 0 0 0 1 0 0 0 1 15100.dat
+0 // cradle base angle conn -1/560
+1 0 -80 -20 560 1 0 0 0 1 0 0 0 1 15100.dat
+0 // cradle leg bottom brick 1
+1 0 60 -30 540 0 0 1 0 1 0 -1 0 0 3701.dat
+0 // cradle base angle conn 1/520
+1 0 80 -20 520 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 // cradle base angle conn 1/560
+1 0 80 -20 560 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 NOFILE
+
+0 FILE sub-steering-motor-cradle.ldr
+0 STEERING MOTOR CRADLE
+0 Name: sub-steering-motor-cradle.ldr
+0 BFC CERTIFY CCW
+0 // Step 069: Start the two forward motor pins
+0 ROTSTEP -31.8 42.3 0 ABS
+0 // 88013 mount pin -1/630
+1 0 -30 -40 630 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 mount pin 1/630
+1 0 30 -40 630 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 centerline steering motor
+1 72 0 -60 490 1 0 0 0 1 0 0 0 1 22169.dat
+0 STEP
+0 // Step 070: Fit the lower 9L rails
+0 // 88013 motor lower rail -1
+1 0 -40 -40 570 0 1 0 -1 0 0 0 0 1 40490.dat
+0 // 88013 motor lower rail 1
+1 0 40 -40 570 0 1 0 -1 0 0 0 0 1 40490.dat
+0 STEP
+0 // Step 071: Seat the blue 3L pins and front strap pins
+0 // 88013 mount pin -1/490
+1 1 -40 -40 490 1 0 0 0 1 0 0 0 1 42924.dat
+0 // 88013 strap bot pin -1/590
+1 0 -50 -40 590 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 mount pin 1/490
+1 1 40 -40 490 -1 0 0 0 1 0 0 0 -1 42924.dat
+0 // 88013 strap bot pin 1/590
+1 0 50 -40 590 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // Step 072: Pin the loose upper rails from both faces
+0 ROTSTEP 36.2 138.2 0 ABS
+0 // 88013 cradle spine -1
+1 0 -40 -60 530 0 1 0 -1 0 0 0 0 1 32524.dat
+0 // 88013 strap top pin -1/490
+1 0 -50 -60 490 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 strap top pin -1/590
+1 0 -50 -60 590 1 0 0 0 1 0 0 0 1 61332.dat
+0 // pinion bearing cheek pin -1/470
+1 0 -30 -60 470 1 0 0 0 1 0 0 0 1 61332.dat
+0 // cradle leg top pin -1/510
+1 0 -50 -60 510 1 0 0 0 1 0 0 0 1 61332.dat
+0 // cradle leg top pin -1/570
+1 0 -50 -60 570 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 cradle spine 1
+1 0 40 -60 530 0 1 0 -1 0 0 0 0 1 32524.dat
+0 // 88013 strap top pin 1/490
+1 0 50 -60 490 1 0 0 0 1 0 0 0 1 61332.dat
+0 // 88013 strap top pin 1/590
+1 0 50 -60 590 1 0 0 0 1 0 0 0 1 61332.dat
+0 // pinion bearing cheek pin 1/470
+1 0 30 -60 470 1 0 0 0 1 0 0 0 1 61332.dat
+0 // cradle leg top pin 1/510
+1 0 50 -60 510 1 0 0 0 1 0 0 0 1 61332.dat
+0 // cradle leg top pin 1/570
+1 0 50 -60 570 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // Step 073: Seat the cheek bricks and top leg bricks
+0 // pinion bearing cheek -1/470
+1 0 -20 -70 470 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // cradle leg top brick -1/510
+1 0 -60 -70 510 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // cradle leg top brick -1/570
+1 0 -60 -70 570 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // pinion bearing cheek 1/470
+1 0 20 -70 470 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // cradle leg top brick 1/510
+1 0 60 -70 510 0 0 1 0 1 0 -1 0 0 6541.dat
+0 // cradle leg top brick 1/570
+1 0 60 -70 570 0 0 1 0 1 0 -1 0 0 6541.dat
+0 STEP
+0 // Step 074: Join the upper and lower rails with straps
+0 // 88013 rail vertical strap -1/490
+1 72 -60 -50 490 0 1 0 0 0 1 1 0 0 43857.dat
+0 // 88013 rail vertical strap -1/590
+1 72 -60 -50 590 0 1 0 0 0 1 1 0 0 43857.dat
+0 // 88013 rail vertical strap 1/490
+1 72 60 -50 490 0 1 0 0 0 1 1 0 0 43857.dat
+0 // 88013 rail vertical strap 1/590
+1 72 60 -50 590 0 1 0 0 0 1 1 0 0 43857.dat
+0 NOFILE
+
+0 FILE sub-stop-brackets.ldr
+0 STOP BRACKETS
+0 Name: sub-stop-brackets.ldr
+0 BFC CERTIFY CCW
+0 // Step 082: Start the stop pins on the inside faces
+0 ROTSTEP -31.3 136.4 0 ABS
+0 // steering hard stop bracket -1
+1 72 -40 -60 430 0 1 0 1 0 0 0 0 -1 32140.dat
+0 // steering hard stop pin -1
+1 0 -30 -40 370 1 0 0 0 1 0 0 0 1 61332.dat
+0 // steering hard stop bracket 1
+1 72 40 -60 430 0 1 0 1 0 0 0 0 -1 32140.dat
+0 // steering hard stop pin 1
+1 0 30 -40 370 1 0 0 0 1 0 0 0 1 61332.dat
 0 NOFILE
 
 0 FILE sub-buwizz-hub-subassembly.ldr
 0 BUWIZZ HUB SUBASSEMBLY
 0 Name: sub-buwizz-hub-subassembly.ldr
 0 BFC CERTIFY CCW
-0 // Step 087: Pin the four 2L mounting ears onto the BuWizz hub
+0 // Step 089: Pin the four 2L mounting ears onto the BuWizz hub
 0 ROTSTEP -31.3 136.4 0 ABS
 0 // BuWizz hub
 1 0 10 -22 260 1 0 0 0 1 0 0 0 1 t1116c01.dat
@@ -2777,25 +2765,81 @@
 0 // hub pin 1/340
 1 0 50 20 340 1 0 0 0 1 0 0 0 1 61332.dat
 0 STEP
-0 // Step 088: Add two rear angle connectors to the hub ears
+0 // Step 090: Add two rear angle connectors to the hub ears
 0 // hub rear integrated pin -1
 1 72 -60 40 180 1 0 0 0 1 0 0 0 1 15100.dat
 0 // hub rear integrated pin 1
 1 72 80 40 180 -1 0 0 0 1 0 0 0 -1 15100.dat
+0 STEP
+0 // Step 091: Start the upper and side pins on the ears
+0 // hub rear fork pin -1
+1 0 -60 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub dock lower pin -1/340
+1 0 -50 40 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 // hub rear fork pin 1
+1 0 80 30 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub dock lower pin 1/340
+1 0 70 40 340 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // Step 092: Fit the rear forks and front docks
+0 ROTSTEP 36.2 138.2 0 ABS
+0 // hub rear fork -1
+1 72 -80 20 180 0 0 1 0 1 0 -1 0 0 32523.dat
+0 // hub right-angle dock -1/340
+1 72 -80 40 360 1 0 0 0 1 0 0 0 1 39793.dat
+0 // hub rear fork 1
+1 72 90 20 180 0 0 1 0 1 0 -1 0 0 43857.dat
+0 // hub right-angle dock 1/340
+1 72 100 40 360 1 0 0 0 1 0 0 0 1 39793.dat
+0 STEP
+0 // Step 093: Start all four upward chassis pins
+0 ROTSTEP 36.2 41.8 0 ABS
+0 // hub rear rail pin -1
+1 0 -100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // controller rail anchor -1/360
+1 0 -100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // hub rear rail pin 1
+1 0 100 10 180 0 -1 0 1 0 0 0 0 1 61332.dat
+0 // controller rail anchor 1/360
+1 0 100 30 360 0 -1 0 1 0 0 0 0 1 61332.dat
+0 NOFILE
+
+0 FILE sub-button-bridge.ldr
+0 BUTTON BRIDGE
+0 Name: sub-button-bridge.ldr
+0 BFC CERTIFY CCW
+0 // Step 099: Build the plunger on the loose bar
+0 ROTSTEP 36.2 -41.8 0 ABS
+0 // power button bridge bar
+1 72 -70 -51 260 0 0 1 0 1 0 -1 0 0 32063.dat
+0 // power button plunger axle
+1 4 -20 -46 260 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // power button plunger cap
+1 4 -20 -61 260 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 // power button plunger drive collar
+1 4 -20 -41 260 1 0 0 0 0 1 0 -1 0 32123b.dat
+0 STEP
+0 // Step 100: Add the yellow thumb pad
+0 // power button thumb axle
+1 0 -120 -56 260 0 -1 0 1 0 0 0 0 1 32062.dat
+0 // power button thumb pad
+1 14 -120 -66 260 1 0 0 0 0 1 0 -1 0 3713.dat
+0 // power button thumb lock collar
+1 71 -120 -41 260 1 0 0 0 0 1 0 -1 0 32123b.dat
 0 NOFILE
 
 0 FILE sub-quick-lift-seat-bucket.ldr
 0 QUICK-LIFT SEAT BUCKET
 0 Name: sub-quick-lift-seat-bucket.ldr
 0 BFC CERTIFY CCW
-0 // Step 111: Start the removable seat pan on the bench
+0 // Step 116: Start the removable seat pan on the bench
 0 ROTSTEP -31.3 136.4 0 ABS
 0 // seat deck main pan
 1 0 0 -58 190 1 0 0 0 1 0 0 0 1 3036.dat
 0 // seat deck spine tie
 1 0 0 -50 130 0 0 1 0 1 0 -1 0 0 3020.dat
 0 STEP
-0 // Step 112: Add the seat spine riser, tiles and side bridges
+0 // Step 117: Add the seat spine riser, tiles and side bridges
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // seat deck spine riser
 1 0 0 -58 110 1 0 0 0 1 0 0 0 1 3022.dat
@@ -2804,17 +2848,17 @@
 0 // seat deck front tile R
 1 0 40 -66 240 1 0 0 0 1 0 0 0 1 3069b.dat
 0 // seat deck bolster bridge -1
-1 0 -90 -66 180 1 0 0 0 1 0 0 0 1 3021.dat
+1 0 -90 -66 170 1 0 0 0 1 0 0 0 1 3021.dat
 0 // seat deck bolster bridge 1
-1 0 90 -66 180 1 0 0 0 1 0 0 0 1 3021.dat
+1 0 90 -66 170 1 0 0 0 1 0 0 0 1 3021.dat
 0 STEP
-0 // Step 113: Stack the two side bolster pads
+0 // Step 118: Stack the two side bolster pads
 0 // seat deck bolster pad -1
-1 0 -100 -74 180 1 0 0 0 1 0 0 0 1 3022.dat
+1 0 -100 -74 170 1 0 0 0 1 0 0 0 1 3022.dat
 0 // seat deck bolster pad 1
-1 0 100 -74 180 1 0 0 0 1 0 0 0 1 3022.dat
+1 0 100 -74 170 1 0 0 0 1 0 0 0 1 3022.dat
 0 STEP
-0 // Step 114: Clip the retained 72037 backrest onto the seat pan
+0 // Step 119: Clip the retained 72037 backrest onto the seat pan
 0 // Original step source 1007 (#1007)
 1 15 -110 -98 180.0001 0 0 -1 0 1 0 1 0 0 7126.dat
 0 // Original step source 1011 (#1011)
@@ -2907,7 +2951,7 @@
 0 REAR POD EXTENSIONS (LEFT & RIGHT)
 0 Name: sub-rear-pod-extensions-left-right.ldr
 0 BFC CERTIFY CCW
-0 // Step 120: Build the blue base of both rear pod extensions
+0 // Step 125: Build the blue base of both rear pod extensions
 0 ROTSTEP 36.2 138.2 0 ABS
 0 // left pod rear blue skirt
 1 1 -230 -26 110 0 0 1 0 1 0 -1 0 0 3001.dat
@@ -2918,7 +2962,7 @@
 0 // right pod rear blue lower plate
 1 1 230 -2 110 0 0 1 0 1 0 -1 0 0 3020.dat
 0 STEP
-0 // Step 121: Add the white belt and curved side trim
+0 // Step 126: Add the white belt and curved side trim
 0 // left pod rear white belt
 1 15 -220 -50 110 0 0 1 0 1 0 -1 0 0 3010.dat
 0 // left pod rear white side bow 90
@@ -2932,13 +2976,13 @@
 0 // right pod rear white side bow 130
 1 15 250 -26 130 0 0 -1 0 1 0 1 0 0 15068.dat
 0 STEP
-0 // Step 122: Add the red 4 × 4 top plates to the rear extensions
+0 // Step 127: Add the red 4 × 4 top plates to the rear extensions
 0 // left pod rear red deck
 1 4 -210 -58 110 1 0 0 0 1 0 0 0 1 3031.dat
 0 // right pod rear red deck
 1 4 210 -58 110 1 0 0 0 1 0 0 0 1 3031.dat
 0 STEP
-0 // Step 123: Cap both rear extensions with red curved slopes
+0 // Step 128: Cap both rear extensions with red curved slopes
 0 // left pod rear red bow outer 90
 1 4 -230 -58 90 0 0 1 0 1 0 -1 0 0 15068.dat
 0 // left pod rear red bow inner 90
@@ -2961,7 +3005,7 @@
 0 RED COWL BRIDGE SUBASSEMBLY
 0 Name: sub-red-cowl-bridge-subassembly.ldr
 0 BFC CERTIFY CCW
-0 // Step 155: Build the red nose bridge base on the bench
+0 // Step 170: Build the red nose bridge base on the bench
 0 ROTSTEP 36.2 41.8 0 ABS
 0 // left cowl bridge side plate
 1 4 -50 -142 480 1 0 0 0 1 0 0 0 1 3022.dat
@@ -2976,7 +3020,7 @@
 0 // cowl bridge center tie
 1 4 0 -150 480 0 0 1 0 1 0 -1 0 0 3023.dat
 0 STEP
-0 // Step 156: Top the red nose bridge with curved slopes
+0 // Step 171: Top the red nose bridge with curved slopes
 0 // left cowl bridge bow inner
 1 4 -30 -150 480 -1 0 0 0 1 0 0 0 -1 15068.dat
 0 // left cowl bridge bow outer
@@ -2993,7 +3037,7 @@
 0 RED FRONT HOOD PREP
 0 Name: sub-red-front-hood-prep.ldr
 0 BFC CERTIFY CCW
-0 // Step 159: Attach the compact 2 × 2 hinge tie plate under the hood
+0 // Step 174: Attach the compact 2 × 2 hinge tie plate under the hood
 0 ROTSTEP -31.3 136.4 0 ABS
 0 // front hood hinge tie plate
 1 0 0 -37.9878 701.0819 0 0 -1 0.4833998 0.8753997 0 0.8753997 -0.4833998 0 3022.dat

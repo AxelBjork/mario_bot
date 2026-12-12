@@ -13,7 +13,7 @@
 ## Gate 2 — State-Zero Disassembly & Full-Vehicle Mechanical Build (`72037-kart-assembly.pdf`)
 
 - [ ] Follow Chapter 0 (Stages D1–D7) to release stock fasteners FIRST and lift intact Mario, exhausts, hood, side pods, bumper/shoulders, rear engine, and seat backrest.
-- [ ] Complete the numbered build steps, including attaching the four BuWizz dock brackets on the bench before lowering the hub into the bay. Verify all 7 body-to-chassis interfaces (hood towball hinge, bumper dual 5L lock axles, left/right pod L-beam + 15573 jumper mounts, 4-point jumper seat pan + donor #101/#102/#1066 backrest clips, rear engine transom bridge, symmetric twin exhaust manifolds).
+- [ ] Complete the numbered build steps, including preassembling the BuWizz with all forks and docks and lifting it from below. Fit the plunger before capping the guides. Fit the bumper locks with the right side open and release both hood ball joints before removal. Verify all 7 body-to-chassis interfaces (hood towball hinge, bumper dual 5L lock axles, left/right pod L-beam + 15573 jumper mounts, 4-point jumper seat pan + donor #101/#102/#1066 backrest clips, rear engine transom bridge, symmetric twin exhaust manifolds).
 - [ ] Measure physical dimensions against CAD targets: wheelbase `224.0 mm`, front track `184.0 mm`, rear track `208.0 mm`, ground clearance `>= 10.4 mm`.
 - [ ] Weigh the completed vehicle with Mario seated and record actual mass (CAD unmeasured estimate is in `mass-properties.json`).
 
@@ -21,7 +21,7 @@
 
 - [ ] With Mario seated, press the left-side yellow `3713` thumb pad: verify crisp tactile BuWizz click (~1.0–1.2 mm), clean self-return to `0.20 mm` rest gap, positive downward plunger drive via clamped dual collars, firm hard stop at `2.40 mm` on the dual stop collars, zero yaw twist on the 2-post `32140` guide, and positive upward stop on the top `32123b` retainers when inverted.
 - [ ] Lift the unified `mario-and-seat-deck` as one module and insert a physical USB-C charging cable cleanly without fouling surrounding bodywork.
-- [ ] Verify real PF/PU cable bend stiffness, plug seating, and strain relief at all three `6536` clips with zero steering linkage rub.
+- [ ] Check the actual plug boots, available slack and cable restraint before replacing the seat. The closed `6536` holes do not clamp the cables. Keep the leads clear of the moving button bar and steering at both locks.
 - [ ] Lift the rear wheels off the bench and test independent left/right BuWizz drive motors at low PWM (`20% -> 50% -> 100%`) for smooth 3:1 mesh without rattle or bearing binding.
 
 ## Gate 4 — Raised-Wheel Powered Steering Calibration (Never Exceed ±25° Commanded)

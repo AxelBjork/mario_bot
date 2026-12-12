@@ -15,9 +15,9 @@
 | `mario-figure (body/head/cap)` | 795 | Removed intact and reinstalled | Lifts up-and-aft off stock seat as 1 intact 795-pc assembly; reinstalls on unified M3 quick-lift seat pan in Stage 7. |
 | `wheel-assemblies` | 12 | Removed intact and reinstalled | All 4 wheels, tyres, and printed yellow hubcaps pull axially off stock axles intact and install onto M3 flush 4032a/32123b hubcap mounts. |
 | `exhaust-assemblies` | 29 | Removed intact and reinstalled | Release stock manifold joints and withdraw twin exhausts intact; reinstall unsplit onto M3 rear engine block (adding symmetric right 32016 manifold mirror). |
-| `red-front-hood` | 126 | Removed intact, underside adapted on bench | Unpin stock hood hinges and detach intact shell; remove internal underside hinge spine bricks on bench to clear horizontal 88013; reinstall as single vertical-lift service module. |
-| `blue-lower-bumper` | 178 | Removed intact, adapted on bench (unsplit) | Unpin stock front frame pins and pull intact blue bumper forward; bolt stock #115/#365 Technic bricks directly onto M3 dual-axle nose carrier. |
-| `white-front-shoulders` | 29 | Removed intact with bumper, augmented on bench | Retain intact unsplit stock white shoulder shell; add M3 hybrid raised white inboard shoulder cheeks & open-wheel frame fillets. |
+| `red-front-hood` | 126 | Removed intact, underside adapted on bench | Release both ball joints before lifting the hood. Remove the underside spine on the bench. Align both inclined bars when refitting. |
+| `blue-lower-bumper` | 178 | Removed intact, temporarily open on right | Pull the unpinned shell forward. Open its right side on the bench, slide #115/#365 onto the carrier and insert both 5L axles before replacing the side. |
+| `white-front-shoulders` | 29 | Removed intact with bumper, augmented on bench | Set the right shoulder aside. Slide the four trim pieces under the motor rail before closing the side, then refit the shoulder. |
 | `left-side-pod` | 110 | Removed intact, extended fore/aft on bench | Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose. |
 | `right-side-pod` | 110 | Removed intact, extended fore/aft on bench | Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose. |
 | `engine-housing` | 106 | Removed intact and mounted onto M3 rear bridge | Release stock rear clips and retain full original front+rear engine block (including twin hinged intake caps); pin onto M3 rear transom crossbeam -120 with black motor shrouds and curved blue/white rear valance. |
@@ -47,13 +47,13 @@
 - **Verification**: Standalone SteeringFixture + Stage A/B/C zero-interference & 26/26 bearing audit
 - **Procedure**: Assemble stacked chassis rails, dual BuWizz 3:1 rear gearboxes, double-supported kingpin crossbox, positive-mesh 8T pinion + 3743 guided rack + 6M links, and short 45-deg decorative column.
 
-### Stage 5: Install BuWizz 3.0 Pro, left-side power-button actuator, and anchored cable clips (`FCL-VERIFIED`)
+### Stage 5: Install BuWizz 3.0 Pro, left-side power-button actuator, and motor leads (`FCL-VERIFIED`)
 - **Verification**: Explicit FCL cable route, plug envelope, and service-zone clearance checks
-- **Procedure**: Mount lowered BuWizz 3.0 Pro, install vertical-sliding left power-button thumb pad at (-120,-60,260), route PF/PU leads through anchored 6536 clips, and bench-test motor directions & +-92.2 deg steering calibration open.
+- **Procedure**: Fit the complete docked hub from below. Route the left PF lead to PF 1, right to PF 0 and steering to PU 3. Leave slack at each boot. The closed 6536s do not clamp the cables. Pre-fit the plunger to the loose bar before capping the guides.
 
-### Stage 6: Bench-adapt and install intact exterior bodywork, rear shrouds, and cockpit structure (`FCL-VERIFIED`)
-- **Verification**: Real FCL 5-step installation trajectories onto M3 rolling chassis
-- **Procedure**: Slide extended side pods onto outboard rails; slide intact lower bumper/shoulders onto nose carrier and lock with dual 5L axles; drop upper nose cheek arches & shoulders; mount full rear engine + unsplit exhausts, valance, cockpit floor/pedals/dashboard, and removable red hood.
+### Stage 6: Bench-adapt and install exterior bodywork, rear shrouds, and cockpit structure (`FCL-VERIFIED`)
+- **Verification**: Five sampled approaches only. Refer to the manual for closure and fastener insertion
+- **Procedure**: Fit the pods, engine and cockpit as illustrated in the manual. Open the right side of the bumper, slide it onto the rails, insert both 5L locks, then restore the five groups in reverse order. Fit the upper cheeks and engage both hood joints.
 
 ### Stage 7: Mount 4 flush-hubcap wheels and install unified Mario seat bucket (`FCL-VERIFIED`)
 - **Verification**: Real FCL rigid-body 6-DOF service-module extraction/insertion checks
@@ -70,7 +70,7 @@ count against those stock fasteners is reported honestly as `release_stock_faste
 | Stage 1b: Drop display stand downward (+Y) | Bag 1, display stand base | 65 | 0 | none | 0 | `direct_clear` |
 | Stage 1c: Pull 4 stock wheels axially off stock axles (+-X) | Bag 9, steps 359-374 | 12 | 0 | none | 0 | `direct_clear` |
 | Stage 2a: Detach twin exhaust assemblies (unclip manifold sockets & pull aft-out) | Bag 5, steps 159-179 | 29 | 6 | 3 part(s) | 0 | `clear_after_fastener_release` |
-| Stage 2b: Detach intact red front hood (withdraw upper column pin #1294 & underside brackets, lift -Y) | Bag 7, steps 253-305 | 126 | 14 | 6 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2b: Detach intact red front hood (release column pin, underside brackets and ball joints before lifting) | Bag 7, steps 253-305 | 126 | 14 | 6 part(s) | 0 | `clear_after_fastener_release` |
 | Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift) | Bag 7, steps 246-252 | 9 | 1 | 5 part(s) | 0 | `clear_after_fastener_release` |
 | Stage 2d: Pull left side pod outward (-X) after releasing chassis pins | Bag 6, steps 180-212 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
 | Stage 2e: Pull right side pod outward (+X) after releasing chassis pins | Bag 6, steps 213-245 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
@@ -84,9 +84,9 @@ count against those stock fasteners is reported honestly as `release_stock_faste
 | --- | ---: | --- | ---: | --- |
 | Stage 6a: Slide left-pod inward (-X -> 0) onto side rail | 129 | `[[-120, 0, 0], [-40, 0, 0]]` | 0 | CLEAR |
 | Stage 6b: Slide right-pod inward (+X -> 0) onto side rail | 129 | `[[120, 0, 0], [40, 0, 0]]` | 0 | CLEAR |
-| Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles) | 178 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
+| Stage 6c: Slide lower bumper aft with right side open, before both 5L locks | 125 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
 | Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0) | 37 | `[[0, -120, 0], [0, -40, 0]]` | 0 | CLEAR |
-| Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl | 108 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
+| Stage 6e: Hood approach only, align both angled joints before seating | 108 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
 | Service lift: `mario-and-seat-deck` | 847 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
-| Service lift: `front-hood` | 108 | vertical lift (-Y) | 0 | CLEAR |
+| Service lift: `front-hood` | 108 | sampled lift after releasing both ball joints or clearing the inclined bars | 0 | CLEAR |
 | Service lift: `rear-engine-hatch` | 28 | vertical lift (-Y) | 0 | CLEAR |

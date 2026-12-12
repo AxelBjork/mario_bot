@@ -116,7 +116,7 @@
       "notes": "Release rear engine manifold clips (#913/#914/#915) and withdraw both exhaust barrels aft-outward intact."
     },
     {
-      "operation": "Stage 2b: Detach intact red front hood (withdraw upper column pin #1294 & underside brackets, lift -Y)",
+      "operation": "Stage 2b: Detach intact red front hood (release column pin, underside brackets and ball joints before lifting)",
       "sections": [
         "red-front-hood"
       ],
@@ -139,7 +139,7 @@
       "unobstructed_intact_removal": false,
       "clear_after_fastener_release": true,
       "handling_classification": "clear_after_fastener_release",
-      "notes": "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first, then lift the intact red hood vertically."
+      "notes": "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first. Support the hood, unclip the two ball joints or follow the inclined bars, then lift away."
     },
     {
       "operation": "Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift)",
@@ -318,9 +318,9 @@
       "unobstructed_install": true
     },
     {
-      "operation": "Stage 6c: Slide intact lower bumper/shoulders aft (+Z -> 0) onto nose carrier (prior to 5L lock axles)",
+      "operation": "Stage 6c: Slide lower bumper aft with right side open, before both 5L locks",
       "section": "front-bumper-shoulders (lower)",
-      "piece_count": 178,
+      "piece_count": 125,
       "waypoints_ldu": [
         [
           0,
@@ -358,7 +358,7 @@
       "unobstructed_install": true
     },
     {
-      "operation": "Stage 6e: Drop removable red front-hood vertically (-Y -> 0) onto nose/cowl",
+      "operation": "Stage 6e: Hood approach only, align both angled joints before seating",
       "section": "front-hood",
       "piece_count": 108,
       "waypoints_ldu": [
@@ -445,7 +445,7 @@
     {
       "module": "front-hood",
       "piece_count": 108,
-      "path": "vertical lift (-Y)",
+      "path": "sampled lift after releasing both ball joints or clearing the inclined bars",
       "tested_waypoints_ldu": [
         [
           0.0,
@@ -519,19 +519,19 @@
       "original_assembly": "red-front-hood",
       "stock_pieces": 126,
       "classification": "Removed intact, underside adapted on bench",
-      "physical_handling": "Unpin stock hood hinges and detach intact shell; remove internal underside hinge spine bricks on bench to clear horizontal 88013; reinstall as single vertical-lift service module."
+      "physical_handling": "Release both ball joints before lifting the hood. Remove the underside spine on the bench. Align both inclined bars when refitting."
     },
     {
       "original_assembly": "blue-lower-bumper",
       "stock_pieces": 178,
-      "classification": "Removed intact, adapted on bench (unsplit)",
-      "physical_handling": "Unpin stock front frame pins and pull intact blue bumper forward; bolt stock #115/#365 Technic bricks directly onto M3 dual-axle nose carrier."
+      "classification": "Removed intact, temporarily open on right",
+      "physical_handling": "Pull the unpinned shell forward. Open its right side on the bench, slide #115/#365 onto the carrier and insert both 5L axles before replacing the side."
     },
     {
       "original_assembly": "white-front-shoulders",
       "stock_pieces": 29,
       "classification": "Removed intact with bumper, augmented on bench",
-      "physical_handling": "Retain intact unsplit stock white shoulder shell; add M3 hybrid raised white inboard shoulder cheeks & open-wheel frame fillets."
+      "physical_handling": "Set the right shoulder aside. Slide the four trim pieces under the motor rail before closing the side, then refit the shoulder."
     },
     {
       "original_assembly": "left-side-pod",
@@ -625,17 +625,17 @@
     },
     {
       "stage": 5,
-      "name": "Install BuWizz 3.0 Pro, left-side power-button actuator, and anchored cable clips",
+      "name": "Install BuWizz 3.0 Pro, left-side power-button actuator, and motor leads",
       "prerequisite_clear": true,
       "verification_method": "Explicit FCL cable route, plug envelope, and service-zone clearance checks",
-      "summary": "Mount lowered BuWizz 3.0 Pro, install vertical-sliding left power-button thumb pad at (-120,-60,260), route PF/PU leads through anchored 6536 clips, and bench-test motor directions & +-92.2 deg steering calibration open."
+      "summary": "Fit the complete docked hub from below. Route the left PF lead to PF 1, right to PF 0 and steering to PU 3. Leave slack at each boot. The closed 6536s do not clamp the cables. Pre-fit the plunger to the loose bar before capping the guides."
     },
     {
       "stage": 6,
-      "name": "Bench-adapt and install intact exterior bodywork, rear shrouds, and cockpit structure",
+      "name": "Bench-adapt and install exterior bodywork, rear shrouds, and cockpit structure",
       "prerequisite_clear": true,
-      "verification_method": "Real FCL 5-step installation trajectories onto M3 rolling chassis",
-      "summary": "Slide extended side pods onto outboard rails; slide intact lower bumper/shoulders onto nose carrier and lock with dual 5L axles; drop upper nose cheek arches & shoulders; mount full rear engine + unsplit exhausts, valance, cockpit floor/pedals/dashboard, and removable red hood."
+      "verification_method": "Five sampled approaches only. Refer to the manual for closure and fastener insertion",
+      "summary": "Fit the pods, engine and cockpit as illustrated in the manual. Open the right side of the bumper, slide it onto the rails, insert both 5L locks, then restore the five groups in reverse order. Fit the upper cheeks and engage both hood joints."
     },
     {
       "stage": 7,

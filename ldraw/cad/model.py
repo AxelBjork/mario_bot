@@ -269,7 +269,7 @@ class Kart:
                     continue
                 self.sections["front-bumper-shoulders"].append(replace(p, p=p.p + sh))
 
-        # 2. Intact stock red-front-hood preserving exact stock bumper-to-hood registration & M emblem (single vertical-lift module!)
+        # 2. Intact stock red-front-hood preserving exact stock bumper-to-hood registration & M emblem (release both ball joints before lifting)
         p1406 = None
         for p in self.stock_sections["red-front-hood"]:
             if _source_id(p.name) in CONFLICTING_HOOD_INNER_IDS:
@@ -391,11 +391,11 @@ class Kart:
                 self.put(sec_out, f"{lbl} pod fwd blue riser", "3002", (side * 180.0, -22.0, 330.0), 1, I)
                 self.put(sec_out, f"{lbl} pod fwd blue bow outer", "15068", (side * 230.0, 2.0, 330.0), 1, rotation(Y, 180))
                 # Raised white mid-belt & full-height sculpted red upper nose fairing seamlessly meeting stock pod!
-                self.put(sec_out, f"{lbl} pod fwd white belt", "3020", (side * 200.0, -30.0, 330.0), 15, I)
-                self.put(sec_out, f"{lbl} pod fwd white upper", "3021", (side * 190.0, -38.0, 330.0), 15, I)
-                self.put(sec_out, f"{lbl} pod fwd white bow outer", "11477", (side * 230.0, -30.0, 330.0), 15, rotation(Y, 180))
-                self.put(sec_out, f"{lbl} pod fwd red cap outer", "15068", (side * 200.0, -38.0, 330.0), 4, rotation(Y, 180))
-                self.put(sec_out, f"{lbl} pod fwd red cap inner", "11477", (side * 170.0, -38.0, 330.0), 4, rotation(Y, 180))
+                self.put(sec_out, f"{lbl} pod fwd white belt", "3020", (side * 190.0, -30.0, 330.0), 15, I)
+                self.put(sec_out, f"{lbl} pod fwd white upper", "3021", (side * 180.0, -38.0, 330.0), 15, I)
+                self.put(sec_out, f"{lbl} pod fwd white bow outer", "11477", (side * 220.0, -30.0, 330.0), 15, rotation(Y, 180))
+                self.put(sec_out, f"{lbl} pod fwd red cap outer", "15068", (side * 190.0, -38.0, 330.0), 4, rotation(Y, 180))
+                self.put(sec_out, f"{lbl} pod fwd red cap inner", "11477", (side * 160.0, -38.0, 330.0), 4, rotation(Y, 180))
             else:
                 # Alternative A: compact clean rounded pod nose cap (z=310..350)
                 self.put(sec_out, f"{lbl} pod fwd pin 320", "89678", (side * 160.0, 10.0, 320.0), 72, PIN_STUD_UP)
@@ -427,8 +427,8 @@ class Kart:
         self.put("cockpit", "seat deck front tile R", "3069b", (40.0, -66.0, 240.0), 0, I)
         # Tie main pan (|x|=60..80, y=-58) strictly outside Mario #405 (|x|<=60) out under stock white bolsters #1007/#1011!
         for side in (-1, 1):
-            self.put("cockpit", f"seat deck bolster bridge {side}", "3021", (side * 90.0, -66.0, 180.0), 0, I)
-            self.put("cockpit", f"seat deck bolster pad {side}", "3022", (side * 100.0, -74.0, 180.0), 0, I)
+            self.put("cockpit", f"seat deck bolster bridge {side}", "3021", (side * 90.0, -66.0, 170.0), 0, I)
+            self.put("cockpit", f"seat deck bolster pad {side}", "3022", (side * 100.0, -74.0, 170.0), 0, I)
 
         # B. Fixed Chassis Seat Pedestals (dual-pinned + exact 15573 half-stud jumpers), Footwell Floor, Racing Pedals, & Coaming Walls
         for side in (-1, 1):
@@ -465,7 +465,7 @@ class Kart:
                     self.put("cockpit", f"right coaming mid pin {int(z_rc)}", "89678", (100.0, -10.0, z_rc), 72, PIN_STUD_UP)
                 self.put("cockpit", "right coaming mid brick", "3004", (100.0, -34.0, 250.0), 0, rotation(Y, 90))
                 self.put("cockpit", "right coaming mid plate", "3021", (110.0, -42.0, 260.0), 0, rotation(Y, 90))
-                self.put("cockpit", "right coaming mid bow", "15068", (110.0, -42.0, 260.0), 0, rotation(Y, -90))
+                self.put("cockpit", "right coaming mid bow", "15068", (110.0, -42.0, 250.0), 0, rotation(Y, -90))
 
         # C. Integrated Black Dashboard Binnacle & Instrument Bezel (z=420..460, y=-166..-134, 100% forward of Mario's boots!)
         #    Rests solidly onto red upper cowl walls (|x|=60, top y=-134) & frames the 45-deg decorative column cleanly!

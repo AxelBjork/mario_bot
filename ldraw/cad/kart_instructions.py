@@ -12,11 +12,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import pymupdf as pdf
 
-from ldraw.cad.geometry import I, Placement, X, Y, Z
+from ldraw.cad.geometry import I, Placement, X, Y, Z, rotation
 from ldraw.cad.inventory import PALETTE, catalog
 from ldraw.cad.kart_procurement import export_provisional_procurement
 from ldraw.cad.kart_steps import (
     AFT,
+    BUMPER_LAYERS,
+    FB,
+    bumper_layer,
     FRONT_UP,
     ISO,
     LOW,
@@ -198,6 +201,7 @@ COLOR_NAMES = {
     4: "Red",
     14: "Yellow",
     15: "White",
+    19: "Tan",
     71: "Light Gray",
     72: "Dark Gray",
     256: "Black Rubber",
@@ -675,7 +679,7 @@ def _focused(step, placements, side):
     if step.special == "rear-wheel":
         keys = ("rim", "tyre", "outer bearing T", "wheel axle", "wheel outer collar", "wheel cap thrust collar", "stock rear hubcap", "rear hubcap adapter")
         return [p for p in placements if any(f"drive-{side} {k}" in p.name for k in keys)]
-    return [p for p in placements if _side_of(p) == side]
+    return [p for p in placements if _side_of(p) == side or p.part in ("22169.dat", "t1116c01.dat")]
 
 
 def _stock_id(name: str) -> int | None:
@@ -753,31 +757,61 @@ def detail_images(
             _, _, _, _, _, _, stock_secs = build_stock_reference()
         return _donor_bench_prep_images(kart, stock_secs, painter, special, dual_size)
 
+    if special.startswith("open-bumper-"):
+        index = int(special.rsplit("-", 1)[1])
+        donor = [(FB, p) for p in kart.sections[FB] if "(#" in p.name]
+        layers = [select(donor, bumper_layer(ids)) for ids in BUMPER_LAYERS]
+        removed = {p.name for layer in layers[:index] for p in layer}
+        before = [p for _, p in donor if p.name not in removed]
+        lift = {p.name for p in layers[index]}
+        after = [p for p in before if p.name not in lift]
+        return [
+            (painter.picture(before, None, warn=lift, view=operation.view, size=dual_size),
+             f"Set aside the {len(lift)} red-orange pieces for refitting"),
+            (painter.picture(after, None, view=operation.view, size=dual_size),
+             f"Keep these {len(after)} pieces together"),
+        ]
+
     if special == "wiring":
         paths = [(route["waypoints_ldu"], color) for route, color in zip(wiring["routes"], LEAD_COLORS, strict=True)]
+        hub = next(p for p in rolling if p.name == "BuWizz hub")
+        ports = kart.lib.references(hub.part, lambda n: n == "s/t1001s01.dat", hub.p, hub.r)
+        plugs = [Placement(f"PF {i}", "58124c01.dat", 71, pos - 16 * Y, r)
+                 for i, (pos, r, _) in enumerate(ports)]
+        pu = list(kart.lib.references(hub.part, lambda n: n == "t1117.dat", hub.p, hub.r))
+        pos, r, _ = pu[wiring["pu_port_index"]]
+        _, plug_r, _ = next(kart.lib.references("22169c01.dat", lambda n: n == "23816a.dat"))
+        orientation = r @ rotation(X, -90) @ plug_r
+        depth = (kart.lib.mesh("23816a.dat")[0] @ orientation.T)[:, :, 1].max()
+        plugs.append(Placement("PU 3", "23816a.dat", 71, pos - depth * Y, orientation))
+        points = [(route[-1], label, color) for (route, color), label in zip(paths, ("PF 1", "PF 0", "PU 3"), strict=True)]
+        lengths = "  ·  ".join(f"{r['name']} {r['length_mm']:.1f} mm" for r in wiring["routes"])
         return [
-            (
-                painter.picture(
-                    rolling,
-                    None,
-                    view=TOP,
-                    up=FRONT_UP,
-                    size=dual_size,
-                    annotate=painter.markers(paths=paths),
-                ),
-                "Top view · orange & purple rear drive leads · teal steering lead to PU Port 3",
-            ),
-            (
-                painter.picture(
-                    rolling,
-                    None,
-                    view=(-1.0, -0.45, 1.0),
-                    size=dual_size,
-                    annotate=painter.markers(paths=paths),
-                ),
-                "Front-left 3/4 view · leave gentle loops clear of the steering rack and gears",
-            ),
+            (painter.picture([*rolling, *plugs], None, view=TOP, up=FRONT_UP, size=dual_size,
+                             annotate=painter.markers(paths=paths)), lengths),
+            (painter.picture([*rolling, *plugs], None, view=(-0.48, -1.6, 0.62), size=dual_size,
+                             frame_parts=[hub, *plugs], pad_factor=1.6,
+                             annotate=painter.markers(points, paths=paths)),
+             "Boot exits · leave slack for the plug latches and the moving bar"),
         ]
+
+    if special in ("cradle-pins", "hub-pins"):
+        views = []
+        for side, sign in (("Left", -1), ("Right", 1)):
+            added = [p for p in new if sign * p.p[0] > 0]
+            base = [p for p in previous if sign * p.p[0] > 0 or p.name == "BuWizz hub"]
+            def offset(p):
+                if "cradle spine" in p.name:
+                    return 0 * X
+                if "rear fork" in p.name:
+                    return -36 * Y
+                return sign * (-32 if "cheek" in p.name else 36) * X
+            moved = [replace(p, p=p.p + offset(p)) for p in added]
+            arrows = [(q.p, p.p) for q, p in zip(moved, added, strict=True) if np.any(offset(p))]
+            view = (sign * abs(operation.view[0]), *operation.view[1:])
+            views.append((painter.picture([*base, *moved], added, view=view, size=dual_size, bg=bg,
+                                          annotate=painter.markers(arrows=arrows)), f"{side} side · mating faces"))
+        return views
 
     # Decide full rendered scene vs focused subassembly scene!
     # Main-kart steps render the FULL accumulated kart (rolling) so nothing ever floats detached,
@@ -833,6 +867,7 @@ def detail_images(
                 s_moving = [p for p in moving if _side_of(p) == side]
                 s_base = [p for p in previous if _side_of(p) == side and p.name not in moving_names]
                 s_full_base = [p for p in base_full if p.name not in moving_names]
+                delta = np.asarray(operation.spread) * [sign, 1, 1]
                 lifted = [replace(p, p=p.p + delta) for p in s_moving]
                 ctr = np.mean([p.p for p in s_moving], axis=0)
                 view = (sign * abs(operation.view[0]), *operation.view[1:])
@@ -847,7 +882,7 @@ def detail_images(
                         pad_factor=1.34,
                         annotate=painter.markers(arrows=[(ctr + delta, ctr)]),
                     ),
-                    f"{side.capitalize()} side · press straight down onto the two black bricks",
+                    f"{side.capitalize()} side · press inward onto both anchors" if delta[0] else f"{side.capitalize()} side · press straight down onto the two black bricks",
                 ))
             return out
 
@@ -866,7 +901,7 @@ def detail_images(
                     pad_factor=1.32 if fp_exp else 1.14,
                     annotate=painter.markers(arrows=[(center + delta, center)]),
                 ),
-                "Lower assembly into place",
+                "Raise from below" if delta[1] > 0 else "Slide back from the front" if delta[2] else "Lower assembly into place",
             ),
             (
                 painter.picture(
@@ -913,13 +948,7 @@ def detail_images(
         arrows = []
         for p in new:
             if p.name == "steering primary shaft":
-                q = replace(p, p=p.p + np.array([0.0, 0.0, -72.0]))
-            elif p.name == "steering shaft hard stop arm":
-                q = replace(p, p=p.p + np.array([0.0, -28.0, 0.0]))
-            elif p.name in ("steering shaft front spacer", "steering shaft rear spacer"):
-                q = replace(p, p=p.p + np.array([0.0, -24.0, 0.0]))
-            elif p.name == "steering 8T reinforced pinion":
-                q = replace(p, p=p.p + np.array([0.0, -22.0, 0.0]))
+                q = replace(p, p=p.p - 152 * Z)
             else:
                 q = p
             moved.append(q)
@@ -960,7 +989,7 @@ def detail_images(
                     p,
                     p=p.p
                     + sign
-                    * (56.0 if "mount pin" in p.name or p.name.startswith("hub pin") else 32.0)
+                    * (32.0 if "mount pin" in p.name or p.name.startswith("hub pin") else 66.0)
                     * X,
                 )
                 for p in side_parts
@@ -1025,12 +1054,12 @@ def detail_images(
     if special == "front-tie-rods":
         def _tie_off(p):
             if "bot bush" in p.name:
-                return 34.0
+                return 48.0
             if "top bush" in p.name:
                 return -58.0
             if "pivot axle" in p.name:
                 return -38.0
-            return -22.0
+            return 22.0
 
         moved = [replace(p, p=p.p + np.array([0.0, _tie_off(p), 0.0])) for p in new]
         arrows = [(q.p, p.p) for q, p in zip(moved, new, strict=True) if "axle" in p.name or "bot bush" in p.name]
@@ -1054,32 +1083,6 @@ def detail_images(
             (p_exp, "Fit each 6M tie rod with a 2L axle & half bush above and below"),
             (p_top, "Top view · verify left and right tie rods are symmetric"),
         ]
-
-    if special == "stop-pins":
-        moved = []
-        arrows = []
-        for p in new:
-            sx = -1.0 if p.p[0] < 0 else 1.0
-            q = replace(p, p=p.p + np.array([sx * 36.0, 0.0, 0.0]))
-            moved.append(q)
-            arrows.append((q.p, p.p))
-        p_exp = painter.picture(
-            [*previous, *moved],
-            new,
-            view=operation.view,
-            size=dual_size,
-            annotate=painter.markers(arrows=arrows),
-            audit_ids=audit_ids,
-        )
-        p_done = painter.picture(
-            [*previous, *new],
-            new,
-            view=operation.view,
-            size=dual_size,
-            annotate=painter.markers(),
-            audit_ids=audit_ids,
-        )
-        return [(p_exp, "Push both black pins inward through the rear holes"), (p_done, "Pins protrude inward as steering stops")]
 
     if special == "steering-wheel":
         axis = np.array([0.0, -0.70710678, -0.70710678])
@@ -1200,7 +1203,9 @@ def detail_images(
         def _ins_off(part):
             nm = part.name
             if nm.endswith("drive collar"):
-                return 7.5  # Stays cleanly in the open gap above the BuWizz hub top!
+                return 32.0
+            if nm == "power button bridge bar":
+                return 0.0
             if "bot retainer" in nm or "bot lock" in nm or nm.endswith("lock collar"):
                 return 32.0
             if "top retainer" in nm or nm.endswith("plunger cap") or nm.endswith("thumb pad"):
@@ -1210,7 +1215,7 @@ def detail_images(
             return -36.0
 
         moved = [replace(p, p=p.p + _ins_off(p) * Y) for p in new]
-        arrows = [(start.p, end.p) for start, end in zip(moved, new, strict=True)]
+        arrows = [(start.p, end.p) for start, end in zip(moved, new, strict=True) if not np.allclose(start.p, end.p)]
         base_scene = previous if operation.context_only else scene_prev
         fp_exp = [*previous, *moved, *new] if (not operation.context_only and operation.zoom_focus) else None
         fp_end = [*previous, *new] if (not operation.context_only and operation.zoom_focus) else None
@@ -1248,16 +1253,32 @@ def detail_images(
             ),
         ]
 
+    if special == "bumper-trim":
+        high = [replace(p, p=p.p - 12 * Y) for p in new]
+        outside = [replace(p, p=p.p + 20 * X) for p in high]
+        centre = np.mean([p.p for p in high], axis=0)
+        return [
+            (painter.picture([*scene_prev, *outside], new, view=operation.view, size=dual_size,
+                             frame_parts=[*previous, *outside], pad_factor=1.3,
+                             annotate=painter.markers(arrows=[(centre + 20 * X, centre)])),
+             "Hold clear of the studs · slide in from the right"),
+            (painter.picture([*scene_prev, *high], new, view=(0.45, -0.3, 1), size=dual_size,
+                             frame_parts=[*previous, *high], pad_factor=1.3,
+                             annotate=painter.markers(arrows=[(centre, centre + 12 * Y)])),
+             "Once beneath the rail, press the trim down"),
+        ]
+
     if special == "bumper-lock":
         moved = []
         arrows = []
         for p in new:
             if "axle" in p.name:
-                q = replace(p, p=p.p + np.array([62.0, 0.0, 0.0]))
+                q = replace(p, p=p.p + 110 * X)
             else:
-                q = replace(p, p=p.p + np.array([0.0, 26.0, 0.0]))
+                q = p
             moved.append(q)
-            arrows.append((q.p, p.p))
+            if q is not p:
+                arrows.append((q.p, p.p))
         fp_exp = [*previous, *moved, *new]
         fp_end = [*previous, *new]
         return [
@@ -1497,6 +1518,8 @@ def part_cards_for_step(step, new: list[Placement], painter: InstructionRenderer
 
     grouped = {}
     for p in custom_parts:
+        if p.part == "32002.dat":
+            p = replace(p, color=19)  # Actual purchased tan pins
         key = (p.part, p.color)
         if key not in grouped:
             grouped[key] = [p, 0]
@@ -1533,6 +1556,8 @@ def lego_part_entries_for_step(step, new: list[Placement], painter: InstructionR
 
     grouped = {}
     for p in custom_parts:
+        if p.part == "32002.dat":
+            p = replace(p, color=19)  # Actual purchased tan pins
         key = (p.part, p.color)
         if key not in grouped:
             grouped[key] = [p, 0]
@@ -2028,7 +2053,7 @@ def _write_state_zero_disassembly_chapter(book: LegoBooklet, painter: Instructio
             {1294, 1387, 1393, 1394, 1405, 1525, 827},
             (-0.95, -0.75, 1.0),
             (0.0, -58.0, 0.0),
-            "First release the red-orange upper column pin and underside hood clips, then lift the complete red front hood with its M badge straight up. Release the lower coupler, pull out the old column, and save the black steering wheel.",
+            "Release the upper column pin and underside clips. Support the hood, unclip both ball joints or ease the sockets along the angled bars, then lift. Free the lower coupler and save the steering wheel.",
             "Keep the red front hood intact (we adapt its underside in Chapter 9) and save the black steering wheel.",
         ),
         (
@@ -2051,7 +2076,7 @@ def _write_state_zero_disassembly_chapter(book: LegoBooklet, painter: Instructio
             (0.95, -0.74, 1.05),
             (0.0, 0.0, 62.0),
             "Release the three red-orange central front-frame pins/bricks, then pull the entire blue lower bumper and white front shoulders straight forward as one piece.",
-            "Keep the outer curved blue bumper & white shoulders intact — Chapter 9 shows the exact internal parts to pop out on the bench.",
+            "Save the shell. Chapter 9 opens the right side temporarily so both axle locks can slide in.",
         ),
         (
             "D7",
@@ -2176,7 +2201,7 @@ def _write_opening(book: LegoBooklet, painter: InstructionRenderer, kart, plan, 
         note_rect.y0 + 34,
         "This digital prototype guide is generated from the verified CAD model; physical assembly and floor driving remain to be commissioned on real hardware. "
         "We recommend building and testing the standalone steering fixture first (steering-fixture/steering-fixture-assembly.pdf). "
-        f"You will need LEGO 72037, {add_tot} extra LEGO pieces ({add_mech} mechanical + {add_cos} bodywork), 1× BuWizz 3.0 Pro, 2× BuWizz motors, and 1× LEGO 88013 motor.",
+        f"Reuse the fixture parts. The kart as shown uses LEGO 72037, {add_tot} ordered pieces, one hub and three motors. Test rack pivots A/B on the last page before closing the guides.",
         note_rect.width - 24,
         size=8.6,
         leading=12.2,
@@ -2204,6 +2229,7 @@ def _write_opening(book: LegoBooklet, painter: InstructionRenderer, kart, plan, 
         first_step = last_step + 1
     toc_rows.append(("Final · Seat Mario & test checks", "Service access & bench checks", step_page_offset + len(plan) + 1))
 
+    toc_rows.append(("Rack pivot comparison", "Loose-parts fit test", step_page_offset + len(plan) + 3))
     row_h = (540 - 116) / len(toc_rows)
     for idx, (sec_title, sub_lbl, target_page) in enumerate(toc_rows):
         yy = 122 + idx * row_h
@@ -2333,6 +2359,41 @@ def _write_opening(book: LegoBooklet, painter: InstructionRenderer, kart, plan, 
     _write_state_zero_disassembly_chapter(book, painter, stock_secs)
 
 
+def rack_pivot_comparison(book, painter, steering):
+    """Illustrate loose parts only. The exported model always retains stack A."""
+    by_name = {p.name: p for p in steering}
+    plate = by_name["guided rack carrier plate 2x8"]
+    rod = by_name["right articulated tie rod 6M"]
+    axle, top, bottom = (by_name["right rack pivot " + key] for key in ("axle", "top bush", "bot bush"))
+    pin = replace(by_name["right knuckle tie pin"], name="Trial 32002", color=19,
+                  p=top.p + 3 * Y, r=rotation(Z, -90))
+    page = book.page("Rack pivot comparison and loose-parts fit test")
+    left = book.margin
+    book.text(page, left, 48, "Rack pivot fit test   /   one joint shown", 18, INK, True)
+    book.text(page, left, 69, "Test loose parts before closing the rack. Neither arrangement has been physically validated.", 9.5, AMBER, True)
+    width = (book.inner - 16) / 2
+    for i, (title, items, caption) in enumerate((
+        ("A   /   2L axle and smooth half bushes", [(top, -60), (axle, -38), (rod, 18), (bottom, 40)],
+         "Use two 32062 axles and four smooth half bushes in total. Seat the upper flange between the studs. Reject a high bush or a bowed plate."),
+        ("B   /   Tan 32002 pin", [(pin, -34), (rod, 18)],
+         "Use the two spare 32002 pins instead of both axles and all four bushes. Long end down through plate and rod, collar on the plate. Check pullout."),
+    )):
+        x = left + i * (width + 16)
+        book.text(page, x, 101, title, 10.4, INK, True)
+        parts = [replace(p, p=p.p + dy * Y) for p, dy in items]
+        picture = painter.picture([plate, *parts], None, view=(0.25, -0.46, 1.0), size=(920, 580),
+                                  frame_parts=parts, pad_factor=1.32, bg=BG_SUB)
+        page.insert_image(pdf.Rect(x, 112, x + width, 326), stream=picture)
+        book.paragraph(page, x, 343, caption, width, 9.6, 13.5)
+    y = 425
+    for text in (
+        "1. Keep two tan pins for the outer arms in either case. At one empty carrier hole, offer the rod underneath. Seat the trial fastener fully by hand without forcing it.",
+        "2. Swing the rod freely and tug gently along the pivot axis. Reject drag, lifting, loose retention or distortion. Try the other arrangement if needed.",
+        "3. Repeat on both sides. Under the 7L rails, slide the rack freely about 6.8 mm each way from centre. With the shaft fitted, reach both stops by hand without catching. If neither passes, stop before powering the motor.",
+    ):
+        y = book.paragraph(page, left, y, text, book.inner, 10, 14) + 8
+
+
 def _write_closing(book: LegoBooklet, painter: InstructionRenderer, kart):
     dual_size = (900, 740)
 
@@ -2373,7 +2434,7 @@ def _write_closing(book: LegoBooklet, painter: InstructionRenderer, kart):
         p2,
         [
             (painter.picture(no_mario, None, view=TOP, up=FRONT_UP, size=dual_size), "Ready to drive · press the yellow cap on the left to power on"),
-            (painter.picture(serviced, None, view=TOP, up=FRONT_UP, size=dual_size), "Service mode · lift Mario + seat for USB-C charging, lift red hood for steering motor"),
+            (painter.picture(serviced, None, view=TOP, up=FRONT_UP, size=dual_size), "Service mode · lift Mario + seat for USB-C charging, release hood joints for motor access"),
         ],
         top=44.0,
         height=376.0,
@@ -2381,7 +2442,7 @@ def _write_closing(book: LegoBooklet, painter: InstructionRenderer, kart):
     y2 = y_after2 + 16.0
     col_w = (book.inner - 24.0) / 3.0
     checks = (
-        ("1. Quick-access check", "Press the yellow power button with Mario seated. Lift Mario & his seat as one unit to plug in USB-C. Lift the red hood straight off to inspect the steering motor."),
+        ("1. Quick-access check", "Press the yellow power button with Mario seated. Lift Mario & his seat as one unit to plug in USB-C. Release both hood ball joints before lifting the hood for motor access."),
         ("2. Wheels-off-ground test", "Prop the kart up so all four tyres hang free. Power on the BuWizz, confirm both rear motors drive forward together, and verify steering sweeps smoothly within stops."),
         ("3. Gentle floor trial", "Start at low power on a clean flat floor. Follow commissioning-checklist.md to check steering centering, wheel clearance under load, and cable strain relief."),
     )
@@ -2650,6 +2711,7 @@ def build_assembly_pdf(
             prev_sub = is_sub
 
         _write_closing(book, painter, kart)
+        rack_pivot_comparison(book, painter, kart.sections["front-steering"])
         total_pages = len(book.document)
         pdf_path = out_dir / PDF_NAME
         book.write(pdf_path)

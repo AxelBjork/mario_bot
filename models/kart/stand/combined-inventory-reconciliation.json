@@ -1,4 +1,28 @@
 {
+  "rack_pivot_options": {
+    "A": {
+      "kart_pieces": 2063,
+      "kart_donor": 1600,
+      "kart_ordered": 459,
+      "kart_electronics": 4,
+      "remaining_donor": 310,
+      "remaining_ordered": 81,
+      "remaining_tan_32002": 2,
+      "remaining_4265c": 3,
+      "fits_with_stand": true
+    },
+    "B": {
+      "kart_pieces": 2059,
+      "kart_donor": 1598,
+      "kart_ordered": 457,
+      "kart_electronics": 4,
+      "remaining_donor": 312,
+      "remaining_ordered": 83,
+      "remaining_tan_32002": 0,
+      "remaining_4265c": 7,
+      "fits_with_stand": true
+    }
+  },
   "procurement_authority": {
     "donor_set": "1x LEGO 72037-1 (stock-inventory.csv)",
     "donor_pieces_available": 1972,
