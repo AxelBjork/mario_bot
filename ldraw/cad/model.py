@@ -80,9 +80,9 @@ class Kart:
         _, _, _, _, _, _, self.stock_sections = build_stock_reference()
         self.chassis = Chassis(self.lib)
         self.rear_z = self.chassis.rear_z                # -80 LDU
-        self.front_pivot_z = self.chassis.front_pivot_z  # 460 LDU
+        self.front_pivot_z = self.chassis.front_pivot_z  # 500 LDU (+8.0 mm positive trail ahead of Z=480 wheel center)
         self.front_wheel_z = self.chassis.front_wheel_z  # 480 LDU
-        self.front_shift = self.chassis.front_shift      # (0, 20, 460)
+        self.front_shift = self.chassis.front_shift      # (0, 20, 500)
         self.sections = defaultdict(list)
         self.movable_service_parts = set()
         self.service_modules = {}
@@ -336,23 +336,9 @@ class Kart:
             self.put("front-bumper-shoulders", "cowl bridge center tie", "3023", (0.0, -150.0, 480.0), 4, rotation(Y, 90))
             self.put("front-bumper-shoulders", "cowl bridge center bow", "11477", (0.0, -150.0, 480.0), 4, rotation(Y, 180))
 
-        if use_framed_edges:
-            # Deliberate recessed dark-grey mechanical suspension accents dual-locked at BOTH X=+-60 & X=+-80 (P1-4 fix:
-            # zero single-pin cantilever! Replaces front crossbox lock pin +-1 with a 5L 32073 through-axle + top/bot
-            # 32123b collars tying crossbar 0, front longitudinal rail, crossbar -40, AND susp frame accent beam together!)
-            col_v = axes(X, -Z, Y)
-            self.sections["front-frame"] = [
-                p for p in self.sections["front-frame"] if not p.name.startswith("front crossbox lock pin ")
-            ]
-            for side in (-1, 1):
-                lbl = "left" if side < 0 else "right"
-                self.pin("front-frame", f"{lbl} susp frame accent pin", (side * 60.0, -30.0, 460.0), AXLE_DOWN, "61332")
-                self.put("front-frame", f"{lbl} susp frame accent beam", "32523", (side * 80.0, -40.0, 460.0), 72, BEAM_X)
-                self.put("front-frame", f"front crossbox lock axle {side}", "32073", (side * 80.0, -10.0, 460.0), 0, AXLE_DOWN)
-                self.put("front-frame", f"front crossbox lock top collar {side}", "32123b", (side * 80.0, -55.0, 460.0), 71, col_v)
-                self.put("front-frame", f"front crossbox lock bot collar {side}", "32123b", (side * 80.0, 35.0, 460.0), 71, col_v)
-                self.put("front-frame", f"{lbl} susp frame accent collar axle", "32062", (side * 100.0, -50.0, 460.0), 0, AXLE_DOWN)
-                self.put("front-frame", f"{lbl} susp frame accent collar", "3713", (side * 100.0, -60.0, 460.0), 72, col_v)
+        # Note: With the adopted +8.0 mm positive-trail front crossbox at Z = 500, the closed 4-layer
+        # crossbox (crossbox upper caps + 5L vertical lock axles & collars at X=±80) is built directly
+        # in front_wheel_ends() inside steering.py, eliminating the former Z = 460 decorative accent beams.
 
     def _build_side_pods(self):
         """Mount intact original left & right side pods onto Stage A pod side rails with 100% legal LEGO connections."""

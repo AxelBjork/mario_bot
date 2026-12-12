@@ -6,7 +6,7 @@
   "test_date_utc": null,
   "buwizz_firmware_version": null,
   "calculated_baseline": {
-    "fixture_piece_count": 196,
+    "fixture_piece_count": 213,
     "pinion_to_rack_overlap_mm": 1.772,
     "equivalent_operating_deg": 25.0,
     "motor_operating_deg": 92.22,

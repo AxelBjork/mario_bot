@@ -1,5 +1,9 @@
 {
-  "fixture_placements": 196,
+  "fixture_placements": 213,
+  "kingpin_z_ldu": 500.0,
+  "wheel_z_ldu": 480.0,
+  "mechanical_trail_mm": 8.0,
+  "scrub_radius_mm": 20.0,
   "tested_poses": 33,
   "max_linkage_closure_error_mm": 0.0,
   "rack_z_drift_mm": 0.0,

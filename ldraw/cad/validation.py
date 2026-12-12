@@ -67,14 +67,14 @@ def _shaft_coaxiality_and_engagement(kart):
         v = pt - line_p
         return float(np.linalg.norm(v - np.dot(v, line_dir) * line_dir))
 
-    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 -> 44294 shaft -> 10928 8T pinion -> collars, stop arm & 6541 bearings
+    # 1. Primary steering axis (x=0, y=-60, along Z): 88013 -> 44294 shaft -> 10928 8T pinion -> spacers, stop arm & 6541 bearings
     for name, local_offset in (
         ("88013 centerline steering motor", np.zeros(3)),
         ("steering primary shaft", np.zeros(3)),
         ("steering 8T reinforced pinion", np.zeros(3)),
         ("steering shaft front spacer", np.zeros(3)),
+        ("steering shaft rear spacer", np.zeros(3)),
         ("steering shaft hard stop arm", np.zeros(3)),
-        ("steering shaft rear collar", np.zeros(3)),
         ("pinion front bearing brick", np.array([0.0, 10.0, 0.0])),
         ("pinion rear bearing brick", np.array([0.0, 10.0, 0.0])),
     ):

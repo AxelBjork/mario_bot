@@ -1,21 +1,21 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **2,058** (`11.15 s`)
+- **Placements checked**: **2,063** (`6.48 s`)
 - **LDCad shadow library**: `9b1131f` (`157/244` direct files + `25` manual connection specs)
-- **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `2058`, floating bricks: **`0`**, detached islands: **`0`**)
-- **Verified LEGO snap graph**: **47** component(s) (main: `1748`, touching without recognized snap: **`23`**)
-- **Single-connection custom parts**: **`19`**
+- **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `2063`, floating bricks: **`0`**, detached islands: **`0`**)
+- **Verified LEGO snap graph**: **47** component(s) (main: `1753`, touching without recognized snap: **`23`**)
+- **Single-connection custom parts**: **`15`**
 
 ## Kinematic & Connection Breakdown
 
 | Kinematic Class | Edges |
 |---|---:|
-| `surface_contact_only` | 4,502 |
-| `rigid` | 2,867 |
-| `keyed_torque` | 120 |
-| `freely_rotating_bearing` | 65 |
+| `surface_contact_only` | 4,537 |
+| `rigid` | 2,878 |
+| `keyed_torque` | 118 |
+| `freely_rotating_bearing` | 63 |
 | `rotational_joint` | 55 |
-| `sliding_joint` | 42 |
+| `sliding_joint` | 45 |
 | `removable_service_module` | 22 |
 
 ## Mechanical Connectivity Defects

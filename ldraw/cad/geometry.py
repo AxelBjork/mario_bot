@@ -57,11 +57,15 @@ class Library:
         self.root = Path(root)
         config = (self.root / "LDConfig.ldr").read_text(encoding="utf-8-sig")
         self.colors = {}
+        self.edge_colors = {}
         for line in config.splitlines():
             match = re.search(r"!COLOUR (.*?) CODE\s+(\d+)\s+VALUE #(\w{6})", line)
             if match:
                 name, code, rgb = match.groups()
                 self.colors[int(code)] = (name.replace("_", " "), bytes.fromhex(rgb))
+                edge_match = re.search(r"EDGE #(\w{6})", line)
+                if edge_match:
+                    self.edge_colors[int(code)] = bytes.fromhex(edge_match.group(1))
 
     @lru_cache(maxsize=None)
     def path(self, part):
@@ -117,6 +121,32 @@ class Library:
         if not faces:
             return np.empty((0, 3, 3)), np.empty(0, dtype=int)
         return np.concatenate(faces), np.concatenate(colors)
+
+    @lru_cache(maxsize=None)
+    def edges(self, part):
+        """Recursively flatten LDraw type-2 edge segments and color codes (24 = parent edge, <= -1000 = -(ref_color + 1000))."""
+        lines = self.path(part).read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        segs, cols = [], []
+        for line in lines:
+            fields = line.split()
+            if not fields:
+                continue
+            if fields[0] == "1":
+                values = np.array(fields[2:14], dtype=float)
+                child = " ".join(fields[14:]).lower().replace("\\", "/")
+                ref_color = int(fields[1], 0)
+                cs, cc = self.edges(child)
+                if len(cs):
+                    segs.append(cs @ values[3:].reshape(3, 3).T + values[:3])
+                    if ref_color != 16:
+                        cc = np.where(cc == 24, -(ref_color + 1000), np.where(cc == 16, ref_color, cc))
+                    cols.append(cc)
+            elif fields[0] == "2" and len(fields) >= 8:
+                segs.append(np.array(fields[2:8], dtype=float).reshape(1, 2, 3))
+                cols.append(np.array([int(fields[1], 0)], dtype=int))
+        if not segs:
+            return np.empty((0, 2, 3)), np.empty(0, dtype=int)
+        return np.concatenate(segs), np.concatenate(cols)
 
     @lru_cache(maxsize=None)
     def bounds(self, part):

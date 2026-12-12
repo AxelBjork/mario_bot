@@ -1,0 +1,321 @@
+{
+  "decision": "ADOPT_POSITIVE_TRAIL",
+  "summary": "Adopt the +8.0 mm positive-trail front steering configuration (kingpins moved +2 studs forward to Z = 500 LDU, 42003 knuckles reversed 180 deg so neutral wheel centers remain at Z = 480 LDU, guided linear rack & 8T pinion shifted +2 studs forward to Z = 460/450 LDU, hard-stop pins relocated to donor 32140 L-brackets at Z = 370 LDU). Concentric zero-trail was ruled out because zero concentric Technic steering hubs (92909/11950/6571/23801) exist in either donor LEGO 72037 or docs/ordered-parts.xml.",
+  "baseline": {
+    "label": "Baseline (-8.0 mm negative trail)",
+    "kingpin_z_ldu": 460.0,
+    "wheel_z_ldu": 480.0,
+    "mechanical_trail_mm": -8.0,
+    "scrub_radius_mm": 20.0,
+    "nominal_caster_deg": 0.0,
+    "static_rake_deg": 0.41,
+    "wheelbase_mm": 224.0,
+    "front_track_mm": 184.0,
+    "operating_equivalent_deg": 25.0,
+    "operating_inner_outer_deg": [
+      29.88,
+      21.42
+    ],
+    "ackermann_error_at_25deg": -0.19,
+    "hard_stop_equivalent_deg": 26.83,
+    "hard_stop_motor_deg": 97.4,
+    "operating_motor_deg": 92.22,
+    "calibration_reserve_eq_deg": 1.83,
+    "turning_radius_rear_axle_mm": 480.4,
+    "transmission_angle_neutral_deg": [
+      63.43,
+      63.43
+    ],
+    "transmission_angle_op_min_max_deg": [
+      24.76,
+      87.46
+    ],
+    "transmission_angle_stop_min_max_deg": [
+      20.66,
+      88.66
+    ],
+    "mech_adv_neutral": 4.0,
+    "mech_adv_op": 2.946,
+    "mech_adv_stop": 2.698,
+    "toggle_limit_ldu": 19.084,
+    "toggle_margin_at_stop_ldu": 2.084,
+    "fixture_parts": 196,
+    "kart_parts": 2058,
+    "additional_lego_pcs": 468,
+    "donor_used_pcs": 1586,
+    "swept_operating": {
+      "total_collisions": 0,
+      "min_clearance_mm": 10.16,
+      "closest_pair": {
+        "section": "left-pod",
+        "body_part": "left pod fwd blue chin",
+        "wheel_part": "left original tyre",
+        "motor_deg": -92.22,
+        "wheel_spin_deg": 0.0,
+        "clearance_mm": 10.16
+      },
+      "meets_zero_collision": true,
+      "meets_recommended_margin": true,
+      "per_section": {
+        "front-bumper-shoulders": {
+          "min_clearance_mm": 15.22,
+          "closest_body_part": "Original step source 1281 (#1281)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "front-hood": {
+          "min_clearance_mm": 54.56,
+          "closest_body_part": "Original step source 58 (#58)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "left-pod": {
+          "min_clearance_mm": 10.16,
+          "closest_body_part": "left pod fwd blue chin",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 22.5
+        },
+        "right-pod": {
+          "min_clearance_mm": 10.16,
+          "closest_body_part": "right pod fwd blue chin",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 22.5
+        },
+        "cockpit": {
+          "min_clearance_mm": 29.89,
+          "closest_body_part": "right pedal floor plate",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        }
+      }
+    },
+    "swept_calibration": {
+      "total_collisions": 0,
+      "min_clearance_mm": 9.23,
+      "closest_pair": {
+        "section": "left-pod",
+        "body_part": "left pod fwd blue chin",
+        "wheel_part": "left original tyre",
+        "motor_deg": -97.4,
+        "wheel_spin_deg": 0.0,
+        "clearance_mm": 9.23
+      },
+      "meets_zero_collision": true,
+      "meets_recommended_margin": true,
+      "per_section": {
+        "front-bumper-shoulders": {
+          "min_clearance_mm": 14.75,
+          "closest_body_part": "Original step source 1275 (#1275)",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": 97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "front-hood": {
+          "min_clearance_mm": 54.27,
+          "closest_body_part": "Original step source 58 (#58)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "left-pod": {
+          "min_clearance_mm": 9.23,
+          "closest_body_part": "left pod fwd blue chin",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "right-pod": {
+          "min_clearance_mm": 9.23,
+          "closest_body_part": "right pod fwd blue chin",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "cockpit": {
+          "min_clearance_mm": 29.16,
+          "closest_body_part": "left pedal floor plate",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        }
+      }
+    }
+  },
+  "adopted_positive_trail": {
+    "label": "Adopted (+8.0 mm positive trail)",
+    "kingpin_z_ldu": 500.0,
+    "wheel_z_ldu": 480.0,
+    "mechanical_trail_mm": 8.0,
+    "scrub_radius_mm": 20.0,
+    "nominal_caster_deg": 0.0,
+    "static_rake_deg": 0.41,
+    "wheelbase_mm": 224.0,
+    "front_track_mm": 184.0,
+    "operating_equivalent_deg": 25.0,
+    "operating_inner_outer_deg": [
+      29.88,
+      21.42
+    ],
+    "ackermann_error_at_25deg": -0.19,
+    "hard_stop_equivalent_deg": 26.83,
+    "hard_stop_motor_deg": 97.4,
+    "operating_motor_deg": 92.22,
+    "calibration_reserve_eq_deg": 1.83,
+    "turning_radius_rear_axle_mm": 480.4,
+    "transmission_angle_neutral_deg": [
+      63.43,
+      63.43
+    ],
+    "transmission_angle_op_min_max_deg": [
+      24.76,
+      87.46
+    ],
+    "transmission_angle_stop_min_max_deg": [
+      20.66,
+      88.66
+    ],
+    "mech_adv_neutral": 4.0,
+    "mech_adv_op": 2.946,
+    "mech_adv_stop": 2.698,
+    "toggle_limit_ldu": 19.084,
+    "toggle_margin_at_stop_ldu": 2.084,
+    "fixture_parts": 213,
+    "kart_parts": 2063,
+    "additional_lego_pcs": 459,
+    "donor_used_pcs": 1600,
+    "swept_operating": {
+      "total_collisions": 0,
+      "min_clearance_mm": 12.29,
+      "closest_pair": {
+        "section": "left-pod",
+        "body_part": "left pod fwd blue chin",
+        "wheel_part": "left original tyre",
+        "motor_deg": -92.22,
+        "wheel_spin_deg": 0.0,
+        "clearance_mm": 12.29
+      },
+      "meets_zero_collision": true,
+      "meets_recommended_margin": true,
+      "per_section": {
+        "front-bumper-shoulders": {
+          "min_clearance_mm": 16.32,
+          "closest_body_part": "Original step source 1281 (#1281)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "front-hood": {
+          "min_clearance_mm": 57.27,
+          "closest_body_part": "Original step source 58 (#58)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        },
+        "left-pod": {
+          "min_clearance_mm": 12.29,
+          "closest_body_part": "left pod fwd blue chin",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "right-pod": {
+          "min_clearance_mm": 12.29,
+          "closest_body_part": "right pod fwd blue chin",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "cockpit": {
+          "min_clearance_mm": 24.42,
+          "closest_body_part": "left pedal floor plate",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -92.22,
+          "collisions": 0,
+          "wheel_spin_deg": 0.0
+        }
+      }
+    },
+    "swept_calibration": {
+      "total_collisions": 0,
+      "min_clearance_mm": 11.79,
+      "closest_pair": {
+        "section": "left-pod",
+        "body_part": "left pod fwd blue chin",
+        "wheel_part": "left original tyre",
+        "motor_deg": -97.4,
+        "wheel_spin_deg": 0.0,
+        "clearance_mm": 11.79
+      },
+      "meets_zero_collision": true,
+      "meets_recommended_margin": true,
+      "per_section": {
+        "front-bumper-shoulders": {
+          "min_clearance_mm": 15.98,
+          "closest_body_part": "Original step source 1275 (#1275)",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": 97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "front-hood": {
+          "min_clearance_mm": 57.04,
+          "closest_body_part": "Original step source 58 (#58)",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": -97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "left-pod": {
+          "min_clearance_mm": 11.79,
+          "closest_body_part": "left pod fwd blue chin",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "right-pod": {
+          "min_clearance_mm": 11.79,
+          "closest_body_part": "right pod fwd blue chin",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        },
+        "cockpit": {
+          "min_clearance_mm": 23.59,
+          "closest_body_part": "right pedal floor plate",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 97.4,
+          "collisions": 0,
+          "wheel_spin_deg": 45.0
+        }
+      }
+    }
+  },
+  "concentric_zero_trail_rejected_reason": "No concentric Technic steering hub/yoke exists in 1x LEGO 72037 or the ordered 570-piece inventory (docs/ordered-parts.xml); achieving zero trail without new parts would require a fragile custom brick-built yoke with higher backlash and wider scrub radius.",
+  "physical_verification_status": {
+    "hardware_handling_improvement_measured": false,
+    "physical_backlash_measured": false,
+    "physical_steering_bench_passed": false,
+    "build_ready": false
+  }
+}

@@ -112,9 +112,9 @@
     {
       "stage_id": "m3_1_prototype_release",
       "label": "M3.1 Prototype Release (Complete Verified Vehicle)",
-      "placements": 2058,
-      "pairs_evaluated": 2116653,
-      "raw_intersections": 1972,
+      "placements": 2063,
+      "pairs_evaluated": 2126953,
+      "raw_intersections": 1968,
       "containment_pairs": 0,
       "severe_gt_1_5mm": 0,
       "moderate_0_4_to_1_5mm": 0,
@@ -132,8 +132,8 @@
     }
   ],
   "m3_final_contact_accounting": {
-    "total_raw_geometric_intersections": 1972,
-    "confirmed_intentional_mating_contacts": 561,
+    "total_raw_geometric_intersections": 1968,
+    "confirmed_intentional_mating_contacts": 557,
     "stock_relative_contacts_audited_separately": 1411,
     "stock_reference_audit_dispositions": {
       "source_reconstruction_defect": 568,

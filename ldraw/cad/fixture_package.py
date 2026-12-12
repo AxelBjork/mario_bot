@@ -96,12 +96,12 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
     specs = [
         (
             FixtureStep(
-                "Standalone fixture base & front crossbox",
+                "Standalone fixture base & front crossbox (+8 mm trail, Z=500)",
                 "base_crossbox",
                 (0.95, -0.78, 1.05),
                 "Pin the two 11L fixture base cross-ties (z=400 & z=440) to the 9L front longitudinal rails, "
-                "3L front chassis spacers, and 15L lower/upper kingpin crossbars using 3L friction pins.",
-                "Verify the base lies completely flat on the workbench with all 15L crossbar holes aligned squarely.",
+                "3L front chassis spacers, and 15L crossbar + 9L lower tie bar (z=500) using 3L/2L friction pins.",
+                "Verify the base lies completely flat on the workbench with all Z=500 crossbox holes aligned squarely.",
                 spread=(0.0, -32.0, 0.0),
             ),
             lambda p: (
@@ -109,22 +109,24 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 or p.name.startswith("crossbar ")
                 or p.name.startswith("front longitudinal rail")
                 or p.name.startswith("front chassis spacer")
-                or p.name.startswith("front crossbox lock pin")
             ),
         ),
         (
             FixtureStep(
-                "Double-shear kingpin end bearings",
+                "Closed 4-layer kingpin end bearings & 5L lock axles",
                 "end_bearings",
                 (0.98, -0.65, 1.0),
-                "Sandwich the left and right 5L end-bearing liftarms above and below the 15L crossbars using "
-                "3L through-pins at x=±100/±140 and 2L vertical lock pins at x=±120.",
-                "Sight vertically down both outer kingpin holes (x=±180): the upper and lower bores must be strictly coaxial.",
+                "Sandwich the left and right 5L end-bearing liftarms and 3L upper crossbox caps around the 15L crossbar "
+                "using 3L through-pins at x=±100/±140 and 2L lock pins at x=±120, then clamp the full 4-layer stack to the "
+                "9L front rails at x=±80 with vertical 5L axles (32073) and top/bottom half bushes.",
+                "Sight vertically down both outer kingpin holes (x=±180, z=500): the upper and lower bores must be strictly coaxial.",
                 spread=(0.0, -28.0, 0.0),
             ),
             lambda p: (
                 "end bearing" in p.name
+                or "crossbox upper cap" in p.name
                 or p.name.startswith("crossbox ")
+                or p.name.startswith("front crossbox lock ")
             ),
         ),
         (
@@ -132,8 +134,8 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 "Front nose dropper & bumper carrier frame",
                 "nose_carrier",
                 (0.95, -0.70, 1.05),
-                "Build the forward nose dropper beams, 9L lower crossbeams, right-angle 15100 connectors, "
-                "7L bumper carrier rails, and dual 5L lock axles with half-bush spacers.",
+                "Build the forward 3L nose dropper beams (z=520..560), 9L lower crossbeams (z=540/560), right-angle 15100 "
+                "connectors, 5L bumper carrier rails, and dual 5L lock axles with half-bush spacers.",
                 "Confirm the front nose box is rigid and square; this carrier later bolts directly into the stock 72037 bumper.",
                 spread=(0.0, 0.0, 36.0),
             ),
@@ -144,13 +146,13 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
         ),
         (
             FixtureStep(
-                "Guided linear rack bed & capture rails",
+                "Guided linear rack bed & capture rails (Z=460)",
                 "rack_channel",
                 (-0.85, -0.92, 0.85),
-                "Pin the 3L rack-bed support struts and central 7L slide bed at z=420, then mount the rear and front "
-                "7L thin capture rails (32065) over full-bush spacers. Lock the rear rail with 4L axles (3705) + top/bottom "
-                "half bushes, and lock the front rail with flush-seated 4L axles-with-stop (87083, stop head flush inside "
-                "32065 counterbore) + bottom half bushes so the front tie-rod swing plane stays 100% clear.",
+                "Pin the 3L rack-bed support struts and central 7L slide bed at z=460, place the black 7L front lower tie "
+                "(z=480), then mount the rear (z=440) and front (z=480) 7L thin capture rails (32065) over full-bush spacers. "
+                "Lock the rear rail with 4L axles (3705) + top/bottom half bushes, and lock the front rail with flush-seated "
+                "4L axles-with-stop (87083, stop head flush inside 32065 counterbore) + bottom half bushes.",
                 "Check the channel width: a 3L liftarm must slide left-to-right between the two thin rails with zero Z play and zero protrusion above the front rail.",
                 spread=(0.0, -34.0, 0.0),
             ),
@@ -162,14 +164,13 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
         ),
         (
             FixtureStep(
-                "88013 cradle legs, spines, lower rails & hard-stop pins",
+                "88013 cradle legs, 7L spines & 9L lower motor rails",
                 "cradle_spines",
                 (0.96, -0.72, 0.98),
                 "Build the left and right cradle leg stacks (15100 angle connectors, 1×4 Technic bricks, paired 1×4 plates, "
-                "and top 1×1 Technic bricks) and pin the twin 11L upper cradle spines at y=-60. Suspend the twin 9L lower "
-                "motor rails (40490 at y=-40) using four vertical 2L couplers (43857) and press the two stationary 2L "
-                "hard-stop pins into the rear holes (z=470) of the lower rails.",
-                "Verify both 11L upper spines and 9L lower rails are level, parallel, and spaced 80 LDU (4 studs) center-to-center to cradle the 88013 motor.",
+                "and top 1×1 Technic bricks) and pin the twin 7L upper cradle spines (32524 at y=-60, z=470..590). Suspend "
+                "the twin 9L lower motor rails (40490 at y=-40, z=490..650) using four vertical 2L couplers (43857).",
+                "Verify both 7L upper spines and 9L lower rails are level, parallel, and spaced 80 LDU (4 studs) center-to-center to cradle the 88013 motor cleanly ahead of the z=450 rack.",
                 spread=(0.0, -32.0, 0.0),
             ),
             lambda p: (
@@ -178,29 +179,30 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
                 or p.name.startswith("88013 motor lower rail")
                 or p.name.startswith("88013 rail vertical strap")
                 or p.name.startswith("88013 strap ")
-                or p.name.startswith("steering hard stop pin")
             ),
         ),
         (
             FixtureStep(
-                "Double-bearing pinion housing & grounded roof bridge",
+                "Open-window pinion housing & 32140 hard-stop brackets",
                 "pinion_housing",
                 (-0.88, -0.78, 0.78),
-                "Assemble the front and rear 1×1 Technic bearing bricks (6541 at z=430 & z=390), flanking cheek bricks, "
-                "first-layer roof tie plates (1×3 & 2×3 directly on the 6541 bricks), and second-layer interlocking 1×3 "
-                "side plates + 1×1 column base plate locking both spines into one rigid pinion bridge.",
-                "Sight through both 6541 bearing holes along Z: a 7L axle must spin freely with zero bind and zero gaps under the roof plates.",
+                "Assemble the front and rear 1×1 Technic bearing bricks (6541 at z=470 & z=430) with flanking cheek bricks, "
+                "open-window 2-layer roof plates (1×4 side rails + center pads at y=-78, three 1×3 transverse ties + column "
+                "pads at y=-86 leaving +2.4 mm clearance above the z=450 pinion), and dual rear 2×4 L-beam hard-stop brackets "
+                "(32140) anchored via blue axle-pins (z=430) & 15100+89678 roof anchors (z=410) carrying the stationary 2L "
+                "hard-stop pins at z=370.",
+                "Sight through both 6541 bearing holes along Z: a 7L axle must spin freely with zero bind and clear the open roof window cleanly.",
                 spread=(0.0, -30.0, 0.0),
             ),
-            lambda p: p.name.startswith("pinion ") or p.name == "column front anchor base plate",
+            lambda p: p.name.startswith("pinion ") or p.name.startswith("steering hard stop "),
         ),
         (
             FixtureStep(
                 "Pre-assemble guided 3743 linear gear rack",
                 "rack_carrier",
                 (0.85, -0.95, 0.85),
-                "Seat the 1×4 linear gear rack (3743) RIGHT-SIDE UP on the rear stud row of the 2×8 Technic carrier "
-                "plate (3738) with two 1×2 smooth glide tiles (3069b) on the front stud row, attach the 3L slider beam "
+                "Seat the 1×4 linear gear rack (3743) RIGHT-SIDE UP on the rear stud row (z=450) of the 2×8 Technic carrier "
+                "plate (3738) with two 1×2 smooth glide tiles (3069b) on the front stud row (z=470), attach the 3L slider beam "
                 "underneath with three 4274 stud-pins, and fit the captive 2L pivot axles (32062) + top/bottom half bushes at x=±60.",
                 "Drop the rack carrier into the guide channel and slide it by hand—confirm crisp travel with 0 mm Z-drift and smooth glide beneath the pinion bearings.",
                 spread=(0.0, -36.0, 0.0),
@@ -214,15 +216,15 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
         ),
         (
             FixtureStep(
-                "Mount 88013 motor, 8T pinion & keyed hard-stop arm",
+                "Mount 88013 motor, 8T pinion & Z=370 keyed hard-stop arm",
                 "motor_pinion",
                 (-0.92, -0.45, 0.62),
                 "Center the rack at neutral (0 mm), seat the 88013 Large Motor horizontally between the 9L lower rails "
                 "and lock all four REAL lower side holes (y=-40, z=490 via 3L 42924 pins through the vertical straps & "
-                "z=630 via 2L pins). Slide the 7L shaft (44294) from the rear through both 6541 bearings, the 8T pinion "
-                "(10928), full-bush front spacer (3713), keyed red 6536 hard-stop arm (hanging vertically down between "
-                "the two stationary stop pins at z=470), and into the 88013 hub, locking the rear tail with a half bush.",
-                "CRITICAL: Verify +1.772 mm positive radial tooth interlock and confirm the red 6536 shaft arm hits the two lower-rail stop pins symmetrically at ±97.75° motor (±26.96° eq) well before linkage toggle!",
+                "z=630 via 2L pins). Slide the 7L shaft (44294) from the rear through the keyed red 6536 hard-stop arm "
+                "(pointing straight UP at 12 o'clock above the stationary z=370 stop pins), twin full-bush spacers (3713 at z=390/410), "
+                "rear 6541 bearing (z=430), 8T pinion (10928 at z=450), front 6541 bearing (z=470), and into the 88013 hub.",
+                "CRITICAL: Verify +1.772 mm positive radial tooth interlock and confirm the red 6536 shaft arm hits the two 32140 bracket stop pins symmetrically at ±97.75° motor (±26.96° eq) well before linkage toggle!",
                 special="pinion-mesh",
             ),
             lambda p: (
@@ -235,13 +237,14 @@ def _fixture_step_plan(fixture: SteeringFixture) -> list[tuple[FixtureStep, list
         ),
         (
             FixtureStep(
-                "Double-supported kingpins & Ackermann arms",
+                "Reversed 42003 knuckles (+8.0 mm positive trail) & Ackermann arms",
                 "kingpins",
                 (0.95, -0.68, 0.92),
-                "Position the left and right 42003 knuckles between the upper/lower end bearings, drop each 6L kingpin "
+                "Position the left and right 42003 knuckles REVERSED between the upper/lower end bearings (kingpin at z=500, "
+                "wheel spindle trailing 1 stud behind at z=480 for +8.0 mm positive mechanical trail), drop each 6L kingpin "
                 "(3706) down through the upper half-bush, stacked twin 3×3 keyed elbows (32056), full-bush spacer, "
                 "bearings, knuckle, and lower half-bush, then insert the exact-length 3/4 frictionless tie pins (32002).",
-                "Both knuckles must rotate smoothly with zero vertical slop; both steering arms point inward-rearward symmetrically.",
+                "Both knuckles must rotate smoothly with zero vertical slop; wheel spindles trail 8.0 mm behind the kingpins and steering arms point inward-rearward symmetrically.",
                 special="front-kingpin",
             ),
             lambda p: (
@@ -626,7 +629,7 @@ def _render_fixture_step_images(painter: InstructionRenderer, step: FixtureStep,
                 q = replace(p, p=p.p + np.array([0.0, 0.0, 48.0]))
             elif p.name == "steering primary shaft":
                 q = replace(p, p=p.p + np.array([0.0, 0.0, -65.0]))
-            elif p.name == "steering shaft rear collar":
+            elif p.name == "steering shaft hard stop arm":
                 q = replace(p, p=p.p + np.array([0.0, 0.0, -75.0]))
             else:
                 q = p
@@ -636,7 +639,7 @@ def _render_fixture_step_images(painter: InstructionRenderer, step: FixtureStep,
         p_exp = painter.picture([*prev, *moved], new, view=(-0.92, -0.42, 0.55), annotate=painter.markers(arrows=arrows))
         sec_parts = [
             p for p in installed
-            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg", "motor lower rail", "vertical strap", "strap ", "mount pin", "hard stop pin")))
+            if not (p.p[0] < -15.0 and any(k in p.name for k in ("spine", "cheek", "cradle leg", "motor lower rail", "vertical strap", "strap ", "mount pin", "hard stop")))
         ]
         p_sec = painter.picture(sec_parts, new, view=(-0.94, -0.22, 0.35), annotate=painter.markers())
         return [

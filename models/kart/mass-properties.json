@@ -1,14 +1,14 @@
 {
   "method": "Explicit part-by-part LEGO/hardware mass priors and 26% ABS envelope fill, box inertias, and parallel-axis terms (identical methodology to Styling reference baseline).",
   "measured": false,
-  "explicit_parts": 2058,
-  "estimated_mass_kg": 1.3653,
+  "explicit_parts": 2063,
+  "estimated_mass_kg": 1.3663,
   "assembly_mass_kg": {
     "drive-left": 0.1679,
     "drive-right": 0.1679,
     "technic-chassis": 0.0291,
     "hub-and-electronics": 0.1016,
-    "front-frame": 0.0451,
+    "front-frame": 0.0461,
     "front-steering": 0.1297,
     "steering-wheel-linkage": 0.0078,
     "front-bumper-shoulders": 0.0915,
@@ -24,47 +24,47 @@
   },
   "cg_x_down_y_forward_z_mm": [
     0.29,
-    -35.56,
-    88.25
+    -35.52,
+    88.54
   ],
-  "cg_height_mm": 70.84,
-  "cg_to_front_m": 0.1038,
-  "cg_to_rear_m": 0.1202,
-  "rear_fraction": 0.4632,
+  "cg_height_mm": 70.8,
+  "cg_to_front_m": 0.1035,
+  "cg_to_rear_m": 0.1205,
+  "rear_fraction": 0.4619,
   "left_fraction": 0.4985,
   "axle_loads_n_front_rear": [
-    7.19,
-    6.204
+    7.213,
+    6.191
   ],
   "wheel_loads_n_fl_fr_rl_rr": [
-    3.584,
-    3.606,
-    3.093,
-    3.111
+    3.596,
+    3.617,
+    3.086,
+    3.105
   ],
   "yaw_pitch_roll_kg_m2": [
-    0.016228,
-    0.016418,
-    0.007515
+    0.016294,
+    0.016491,
+    0.007516
   ],
-  "estimated_lateral_tip_threshold_g": 1.373,
+  "estimated_lateral_tip_threshold_g": 1.374,
   "uncertainty": [
     {
       "assumptions": "all low",
-      "mass_kg": 0.8696,
+      "mass_kg": 0.8702,
       "cg_mm": [
         0.37,
-        -30.89,
-        84.47
+        -30.86,
+        84.72
       ]
     },
     {
       "assumptions": "all high",
-      "mass_kg": 2.0089,
+      "mass_kg": 2.0105,
       "cg_mm": [
         0.25,
-        -38.52,
-        90.9
+        -38.48,
+        91.22
       ]
     }
   ],
@@ -120,16 +120,20 @@
         -0.124
       ],
       [
-        0.22999,
-        -0.11902
+        0.22682,
+        -0.11739
       ],
       [
-        0.23063,
-        -0.1187
+        0.23839,
+        -0.11676
       ],
       [
-        0.25155,
-        -0.1058
+        0.23957,
+        -0.1163
+      ],
+      [
+        0.24286,
+        -0.11501
       ],
       [
         0.31563,
@@ -168,16 +172,20 @@
         0.06122
       ],
       [
-        0.25155,
-        0.1058
+        0.24286,
+        0.11501
       ],
       [
-        0.23063,
-        0.1187
+        0.23957,
+        0.1163
       ],
       [
-        0.22999,
-        0.11902
+        0.23839,
+        0.11676
+      ],
+      [
+        0.22682,
+        0.11739
       ],
       [
         0.00687,

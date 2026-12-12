@@ -2,23 +2,23 @@
   "baseline_milestone": "M3",
   "current_milestone": "M3.1",
   "m3_total_placements": 1996,
-  "m3_1_total_placements": 2058,
-  "delta_total_placements": 62,
+  "m3_1_total_placements": 2063,
+  "delta_total_placements": 67,
   "m3_donor_total_used": 1559,
-  "m3_1_donor_total_used": 1586,
-  "delta_donor_total_used": 27,
+  "m3_1_donor_total_used": 1600,
+  "delta_donor_total_used": 41,
   "m3_additional_total_pieces": 433,
-  "m3_1_additional_total_pieces": 468,
-  "delta_additional_total_pieces": 35,
+  "m3_1_additional_total_pieces": 459,
+  "delta_additional_total_pieces": 26,
   "m3_additional_mechanical_pieces": 268,
-  "m3_1_additional_mechanical_pieces": 321,
-  "delta_additional_mechanical_pieces": 53,
+  "m3_1_additional_mechanical_pieces": 312,
+  "delta_additional_mechanical_pieces": 44,
   "m3_additional_cosmetic_pieces": 165,
   "m3_1_additional_cosmetic_pieces": 147,
   "delta_additional_cosmetic_pieces": -18,
-  "added_pieces_gross": 116,
-  "removed_pieces_gross": 81,
-  "changed_lot_count": 64,
+  "added_pieces_gross": 121,
+  "removed_pieces_gross": 95,
+  "changed_lot_count": 67,
   "lots": [
     {
       "change": "REMOVED",
@@ -479,8 +479,8 @@
       "color_name": "Flexible",
       "bricklink_color_id": "",
       "m3_qty": 0,
-      "m3_1_qty": 26,
-      "delta_qty": 26
+      "m3_1_qty": 28,
+      "delta_qty": 28
     },
     {
       "change": "INCREASED",
@@ -490,8 +490,19 @@
       "color_name": "Flexible",
       "bricklink_color_id": "",
       "m3_qty": 26,
-      "m3_1_qty": 45,
-      "delta_qty": 19
+      "m3_1_qty": 44,
+      "delta_qty": 18
+    },
+    {
+      "change": "DECREASED",
+      "category": "additional_mechanical",
+      "bricklink_id": "2780",
+      "ldraw_part": "61332.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 75,
+      "m3_1_qty": 69,
+      "delta_qty": -6
     },
     {
       "change": "REMOVED",
@@ -503,6 +514,28 @@
       "m3_qty": 5,
       "m3_1_qty": 0,
       "delta_qty": -5
+    },
+    {
+      "change": "INCREASED",
+      "category": "additional_mechanical",
+      "bricklink_id": "6558",
+      "ldraw_part": "42924.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 27,
+      "m3_1_qty": 32,
+      "delta_qty": 5
+    },
+    {
+      "change": "REMOVED",
+      "category": "additional_mechanical",
+      "bricklink_id": "32056",
+      "ldraw_part": "32056.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 4,
+      "m3_1_qty": 0,
+      "delta_qty": -4
     },
     {
       "change": "ADDED",
@@ -551,13 +584,35 @@
     {
       "change": "INCREASED",
       "category": "additional_mechanical",
-      "bricklink_id": "2780",
-      "ldraw_part": "61332.dat",
+      "bricklink_id": "40490",
+      "ldraw_part": "40490.dat",
       "color_name": "Flexible",
       "bricklink_color_id": "",
-      "m3_qty": 75,
-      "m3_1_qty": 77,
+      "m3_qty": 9,
+      "m3_1_qty": 12,
+      "delta_qty": 3
+    },
+    {
+      "change": "INCREASED",
+      "category": "additional_mechanical",
+      "bricklink_id": "15100",
+      "ldraw_part": "15100.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 14,
+      "m3_1_qty": 16,
       "delta_qty": 2
+    },
+    {
+      "change": "REMOVED",
+      "category": "additional_mechanical",
+      "bricklink_id": "3005",
+      "ldraw_part": "3005.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 2,
+      "m3_1_qty": 0,
+      "delta_qty": -2
     },
     {
       "change": "DECREASED",
@@ -569,17 +624,6 @@
       "m3_qty": 4,
       "m3_1_qty": 2,
       "delta_qty": -2
-    },
-    {
-      "change": "INCREASED",
-      "category": "additional_mechanical",
-      "bricklink_id": "32062",
-      "ldraw_part": "32062.dat",
-      "color_name": "Flexible",
-      "bricklink_color_id": "",
-      "m3_qty": 1,
-      "m3_1_qty": 3,
-      "delta_qty": 2
     },
     {
       "change": "INCREASED",
@@ -617,6 +661,17 @@
     {
       "change": "DECREASED",
       "category": "additional_mechanical",
+      "bricklink_id": "32525",
+      "ldraw_part": "32525.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 4,
+      "m3_1_qty": 2,
+      "delta_qty": -2
+    },
+    {
+      "change": "DECREASED",
+      "category": "additional_mechanical",
       "bricklink_id": "3706",
       "ldraw_part": "3706.dat",
       "color_name": "Flexible",
@@ -648,14 +703,14 @@
       "delta_qty": -2
     },
     {
-      "change": "INCREASED",
+      "change": "ADDED",
       "category": "additional_mechanical",
-      "bricklink_id": "40490",
-      "ldraw_part": "40490.dat",
+      "bricklink_id": "6541",
+      "ldraw_part": "6541.dat",
       "color_name": "Flexible",
       "bricklink_color_id": "",
-      "m3_qty": 9,
-      "m3_1_qty": 11,
+      "m3_qty": 0,
+      "m3_1_qty": 2,
       "delta_qty": 2
     },
     {
@@ -672,57 +727,35 @@
     {
       "change": "DECREASED",
       "category": "additional_mechanical",
+      "bricklink_id": "32278",
+      "ldraw_part": "32278.dat",
+      "color_name": "Flexible",
+      "bricklink_color_id": "",
+      "m3_qty": 4,
+      "m3_1_qty": 3,
+      "delta_qty": -1
+    },
+    {
+      "change": "INCREASED",
+      "category": "additional_mechanical",
       "bricklink_id": "32523",
       "ldraw_part": "32523.dat",
       "color_name": "Flexible",
       "bricklink_color_id": "",
       "m3_qty": 17,
-      "m3_1_qty": 16,
-      "delta_qty": -1
-    },
-    {
-      "change": "DECREASED",
-      "category": "additional_mechanical",
-      "bricklink_id": "32524",
-      "ldraw_part": "32524.dat",
-      "color_name": "Flexible",
-      "bricklink_color_id": "",
-      "m3_qty": 6,
-      "m3_1_qty": 5,
-      "delta_qty": -1
-    },
-    {
-      "change": "INCREASED",
-      "category": "additional_mechanical",
-      "bricklink_id": "3713",
-      "ldraw_part": "3713.dat",
-      "color_name": "Flexible",
-      "bricklink_color_id": "",
-      "m3_qty": 11,
-      "m3_1_qty": 12,
+      "m3_1_qty": 18,
       "delta_qty": 1
     },
     {
-      "change": "INCREASED",
+      "change": "DECREASED",
       "category": "additional_mechanical",
       "bricklink_id": "6536",
       "ldraw_part": "6536.dat",
       "color_name": "Flexible",
       "bricklink_color_id": "",
       "m3_qty": 3,
-      "m3_1_qty": 4,
-      "delta_qty": 1
-    },
-    {
-      "change": "INCREASED",
-      "category": "additional_mechanical",
-      "bricklink_id": "6558",
-      "ldraw_part": "42924.dat",
-      "color_name": "Flexible",
-      "bricklink_color_id": "",
-      "m3_qty": 27,
-      "m3_1_qty": 28,
-      "delta_qty": 1
+      "m3_1_qty": 2,
+      "delta_qty": -1
     }
   ]
 }

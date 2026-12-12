@@ -1,13 +1,13 @@
 # LEGO 72037 RC — Standalone Steering Fixture Commissioning Procedure
 
 > **Status**: `fixture_bench_passed = false` (awaiting physical build and bench measurements).
-> Build and validate this 196-piece standalone fixture **before** committing to full-vehicle disassembly or cosmetic parts procurement.
+> Build and validate this 213-piece standalone fixture **before** committing to full-vehicle disassembly or cosmetic parts procurement.
 
 ## 1. Preserved Calculated Baseline (Do Not Increase Steering Travel)
 
 | Parameter | Calculated Target | Acceptance Band |
 |---|---:|---|
-| Fixture part count | **196 pcs** (7 direct donor + 65 repurposed donor + 123 additional LEGO + 1× 88013) | Exact match |
+| Fixture part count | **213 pcs** (7 direct donor + 76 repurposed donor + 129 additional LEGO + 1× 88013) | Exact match |
 | Pinion-to-rack tooth overlap (8T `10928` : 1×4 `3743`) | **+1.772 mm** (14.0 LDU brick pitch) | Positive mesh, zero tooth skip |
 | Nominal equivalent steering operating range | **±25.00°** | ±24.0° to ±25.5° |
 | 88013 motor operating endpoints | **±92.22°** | Within ±3.0° after zeroing |

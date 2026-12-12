@@ -18,8 +18,8 @@ class Chassis:
         self.sections = defaultdict(list)
         self.rear_z = donor.rear_z
         self.spur_teeth = donor.spur_teeth
-        self.front_pivot_z = self.rear_z + WHEELBASE_MM/.4 - 20
-        self.front_wheel_z = self.front_pivot_z + 20
+        self.front_pivot_z = self.rear_z + WHEELBASE_MM/.4 + 20
+        self.front_wheel_z = self.front_pivot_z - 20
         self.front_shift = donor.front_y*Y + self.front_pivot_z*Z
         self.drive_output, self.motor_outputs = donor.drive_output, donor.motor_outputs
         for name in ("drive-left", "drive-right", "technic-chassis"):

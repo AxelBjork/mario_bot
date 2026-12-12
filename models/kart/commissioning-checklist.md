@@ -6,8 +6,8 @@
 
 ## Gate 1 — Standalone Steering Fixture Prerequisite (`steering-fixture/`)
 
-- [ ] Construct and bench-test the standalone 196-piece steering fixture using `steering-fixture/steering-fixture-assembly.pdf` and `steering-fixture/fixture-commissioning.md`.
-- [ ] Confirm `+1.772 mm` 8T:3743 engagement holds stall torque at `±97.75°` shaft-keyed hard stops (`6536` arm vs `61332` lower-rail pins) without tooth skip or linkage toggle.
+- [ ] Construct and bench-test the standalone 213-piece steering fixture using `steering-fixture/steering-fixture-assembly.pdf` and `steering-fixture/fixture-commissioning.md`.
+- [ ] Confirm `+1.772 mm` 8T:3743 engagement holds stall torque at `±97.75°` shaft-keyed hard stops (`6536` arm vs `61332` pins on `32140` L-brackets at `Z=370`) without tooth skip or linkage toggle.
 - [ ] Record backlash and centering repeatability in `steering-fixture/fixture-commissioning-record.template.json`.
 
 ## Gate 2 — State-Zero Disassembly & Full-Vehicle Mechanical Build (`72037-kart-assembly.pdf`)
@@ -28,7 +28,7 @@
 
 - [ ] Begin calibration conservatively at **±15° equivalent** before stepping outward to **±25.0° equivalent** (`±92.22°` motor).
 - [ ] Confirm the keyed `6536` stop arm reaches the stationary `61332` cradle pins near `±97.75°` motor. Check gently before powering the steering.
-- [ ] Spin both front wheels 360° at full left and full right lock and confirm clear visual tyre clearance to the M3.1 red/white nose fairings and side-pod leading edges (CAD minimum calibration margin: `9.23 mm`).
+- [ ] Spin both front wheels 360° at full left and full right lock and confirm clear visual tyre clearance to the M3.1 red/white nose fairings and side-pod leading edges (CAD minimum calibration margin: `11.79 mm`).
 
 ## Gate 5 — Low-Speed Floor Commissioning & Acceptance Sign-Off
 

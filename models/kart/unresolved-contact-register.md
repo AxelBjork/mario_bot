@@ -13,14 +13,14 @@ Grazing contacts `<= 0.4 mm` are **never** auto-accepted.
 | Stage C Standalone Powered Steering Fixture (Option C + 45-deg Column) | 148 | 10,878 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 10/10 | 1/1 |
 | Stage A+B+C Integrated Rolling Chassis | 343 | 58,653 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 | M3 Integrated Vehicle (Prior to M3.1 Prototype Release Corrections) | 1,996 | 1,991,010 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
-| M3.1 Prototype Release (Complete Verified Vehicle) | 2,058 | 2,116,653 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
+| M3.1 Prototype Release (Complete Verified Vehicle) | 2,063 | 2,126,953 | **0** | **0** | **0** | 0 | **0** | 1 | 0 | 26/26 | 3/3 |
 
 ## 2. Complete Accounting of Every Raw Geometric Contact in M3 Final
 
 | Contact Class | Pair Count | Audit Basis |
 | --- | ---: | --- |
-| Raw geometric core intersections (`N x N` BVH + containment) | **1,972** | Read-only FCL straddle + ray-parity containment |
-| Confirmed intentional LEGO mating contacts | **561** | Verified coaxial pins/axles/studs/balls/wheels/gears (`penetration.py`) |
+| Raw geometric core intersections (`N x N` BVH + containment) | **1,968** | Read-only FCL straddle + ray-parity containment |
+| Confirmed intentional LEGO mating contacts | **557** | Verified coaxial pins/axles/studs/balls/wheels/gears (`penetration.py`) |
 | Stock-relative contacts audited independently (`stock-reference-audit.md`) | **1,411** | `intentional_mating_geometry`=193, `library_mesh_artifact`=650, `source_reconstruction_defect`=568 |
 | Confirmed physical interferences (all tiers incl. `<= 0.4 mm`) | **0** | **`unresolved_contacts_remaining = 0`** |
 

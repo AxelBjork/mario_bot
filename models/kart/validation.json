@@ -40,10 +40,14 @@
       235.9,
       404.4
     ],
-    "total_cad_placements": 2058
+    "total_cad_placements": 2063
   },
   "standalone_steering_fixture": {
-    "fixture_placements": 196,
+    "fixture_placements": 213,
+    "kingpin_z_ldu": 500.0,
+    "wheel_z_ldu": 480.0,
+    "mechanical_trail_mm": 8.0,
+    "scrub_radius_mm": 20.0,
     "tested_poses": 33,
     "max_linkage_closure_error_mm": 0.0,
     "rack_z_drift_mm": 0.0,
@@ -119,13 +123,13 @@
       },
       {
         "axis": "steering_primary_Z",
-        "part": "steering shaft hard stop arm",
+        "part": "steering shaft rear spacer",
         "radial_error_mm": 0.0,
         "pass": true
       },
       {
         "axis": "steering_primary_Z",
-        "part": "steering shaft rear collar",
+        "part": "steering shaft hard stop arm",
         "radial_error_mm": 0.0,
         "pass": true
       },
@@ -194,7 +198,7 @@
   "ground_clearance": {
     "minimum_mm": 10.448,
     "limiting_part": "drive-left stock rear hubcap (plain CAD geometry)",
-    "body_and_chassis_minimum_mm": 11.753,
+    "body_and_chassis_minimum_mm": 11.864,
     "body_and_chassis_limiting_part": "rack guide rear bot retainer -1",
     "meets_10mm_nominal_clearance": true,
     "meets_10_45mm_clearance": true
@@ -205,16 +209,16 @@
     "calibration_reserve_crossing_count": 0,
     "operating_crossings": [],
     "calibration_crossings": [],
-    "operating_min_distance_mm": 10.16,
-    "calibration_min_distance_mm": 9.23,
+    "operating_min_distance_mm": 12.29,
+    "calibration_min_distance_mm": 11.79,
     "recommended_margin_mm": 2.5,
     "meets_recommended_margin": true,
     "per_section_calibration_mm": {
-      "front-bumper-shoulders": 14.75,
-      "front-hood": 54.27,
-      "left-pod": 9.23,
-      "right-pod": 9.23,
-      "cockpit": 29.16
+      "front-bumper-shoulders": 15.98,
+      "front-hood": 57.04,
+      "left-pod": 11.79,
+      "right-pod": 11.79,
+      "cockpit": 23.59
     }
   },
   "wheel_hubcap_clearance": {
@@ -525,7 +529,7 @@
       },
       {
         "name": "steering PU lead",
-        "length_mm": 205.2,
+        "length_mm": 214.0,
         "min_bend_radius_mm": 4.0,
         "waypoints_ldu": [
           [
@@ -536,247 +540,247 @@
           [
             0.0,
             -60.0,
-            638.5
+            638.0
           ],
           [
-            0.7,
+            0.8,
+            -60.0,
+            641.8
+          ],
+          [
+            2.9,
             -59.9,
-            642.2
+            645.1
           ],
           [
-            2.7,
+            6.2,
+            -59.8,
+            647.2
+          ],
+          [
+            10.0,
             -59.7,
-            645.4
+            648.0
           ],
           [
-            5.8,
-            -59.4,
-            647.6
+            48.3,
+            -58.3,
+            648.0
           ],
           [
-            9.4,
-            -59.0,
-            648.5
+            52.1,
+            -57.5,
+            647.9
           ],
           [
-            27.1,
-            -57.0,
-            649.5
+            55.2,
+            -55.3,
+            647.7
           ],
           [
-            30.5,
-            -55.9,
-            649.6
+            57.3,
+            -52.1,
+            647.4
           ],
           [
-            33.4,
-            -53.7,
-            649.6
-          ],
-          [
-            35.3,
-            -50.6,
-            649.4
-          ],
-          [
-            36.0,
-            -47.0,
-            649.0
-          ],
-          [
-            36.0,
-            -28.9,
+            58.0,
+            -48.4,
             647.0
           ],
           [
-            36.0,
-            -25.4,
-            645.9
+            58.0,
+            -29.0,
+            644.9
           ],
           [
-            36.0,
-            -22.5,
-            643.7
+            57.8,
+            -25.5,
+            644.0
           ],
           [
-            36.0,
+            57.0,
+            -22.6,
+            641.8
+          ],
+          [
+            56.0,
             -20.7,
-            640.6
+            638.9
           ],
           [
-            36.0,
+            54.7,
             -20.0,
-            637.0
+            635.6
           ],
           [
-            36.0,
+            36.5,
             -20.0,
-            495.7
+            589.4
+          ],
+          [
+            36.3,
+            -20.0,
+            588.7
+          ],
+          [
+            36.1,
+            -19.9,
+            588.0
+          ],
+          [
+            35.9,
+            -19.8,
+            587.3
           ],
           [
             35.8,
             -19.7,
-            493.1
+            586.5
           ],
           [
-            35.3,
-            -18.9,
-            490.7
-          ],
-          [
-            34.5,
-            -17.6,
-            488.7
-          ],
-          [
-            33.5,
-            -15.8,
-            487.1
-          ],
-          [
-            26.4,
-            -4.0,
-            478.8
-          ],
-          [
-            25.4,
-            -2.3,
-            477.3
-          ],
-          [
-            24.6,
-            -1.1,
-            475.3
+            24.1,
+            -4.1,
+            514.6
           ],
           [
             24.0,
-            -0.3,
-            473.0
+            -4.1,
+            514.3
           ],
           [
-            23.7,
-            0.0,
-            470.6
+            24.0,
+            -4.0,
+            514.0
           ],
           [
-            22.3,
-            0.0,
-            448.5
+            24.0,
+            -3.9,
+            513.7
+          ],
+          [
+            24.0,
+            -3.8,
+            513.4
           ],
           [
             22.2,
-            0.2,
-            446.4
+            3.0,
+            491.1
           ],
           [
             22.1,
-            0.9,
-            444.4
+            3.6,
+            489.7
+          ],
+          [
+            22.1,
+            4.4,
+            488.3
           ],
           [
             22.0,
-            2.0,
-            442.6
+            5.4,
+            487.1
           ],
           [
             22.0,
-            3.4,
-            441.0
-          ],
-          [
-            22.0,
-            12.6,
-            433.0
-          ],
-          [
-            22.0,
-            14.0,
-            431.4
-          ],
-          [
-            22.0,
-            15.1,
-            429.6
-          ],
-          [
-            22.0,
-            15.8,
-            427.6
+            6.6,
+            486.0
           ],
           [
             22.0,
             16.0,
-            425.5
+            479.0
           ],
           [
             22.0,
-            16.0,
+            17.7,
+            477.4
+          ],
+          [
+            22.0,
+            18.9,
+            475.5
+          ],
+          [
+            22.0,
+            19.7,
+            473.3
+          ],
+          [
+            22.0,
+            20.0,
+            471.0
+          ],
+          [
+            22.0,
+            20.0,
             378.0
           ],
           [
             22.8,
-            16.0,
+            20.0,
             374.2
           ],
           [
             24.9,
-            16.0,
+            20.0,
             370.9
           ],
           [
             28.2,
-            16.0,
+            20.0,
             368.8
           ],
           [
             32.0,
-            16.0,
+            20.0,
             368.0
           ],
           [
             56.0,
-            16.0,
+            20.0,
             368.0
           ],
           [
             59.8,
-            15.3,
+            19.3,
             367.8
           ],
           [
             63.1,
-            13.2,
+            17.2,
             367.3
           ],
           [
             65.2,
-            10.0,
-            366.4
+            14.0,
+            366.6
           ],
           [
             66.0,
-            6.3,
-            365.5
+            10.3,
+            365.7
           ],
           [
             66.0,
-            -25.5,
-            357.2
+            -25.4,
+            357.1
           ],
           [
             65.4,
-            -28.9,
-            356.2
+            -28.8,
+            356.1
           ],
           [
             63.6,
             -31.7,
-            354.9
+            354.8
           ],
           [
             60.9,
             -33.7,
-            353.6
+            353.5
           ],
           [
             57.6,
@@ -939,14 +943,14 @@
     "physical_bends_length_and_strain_relief_tested": false
   },
   "donor_reconciliation_summary": {
-    "total_placements": 2058,
-    "unique_placement_names": 2058,
+    "total_placements": 2063,
+    "unique_placement_names": 2063,
     "section_counts": {
       "drive-left": 50,
       "drive-right": 50,
       "technic-chassis": 62,
       "hub-and-electronics": 46,
-      "front-frame": 136,
+      "front-frame": 141,
       "front-steering": 54,
       "steering-wheel-linkage": 12,
       "front-bumper-shoulders": 215,
@@ -966,21 +970,21 @@
     "mario_all_reconciled": true,
     "counts_by_source": {
       "donor_72037": 1470,
-      "additional_lego": 468,
-      "donor_72037_repurposed": 116,
+      "additional_lego": 459,
+      "donor_72037_repurposed": 130,
       "rc_electronics": 4
     },
-    "donor_72037_total_used": 1586,
+    "donor_72037_total_used": 1600,
     "donor_72037_total_stock": 1972,
-    "donor_72037_unused_remaining": 386,
+    "donor_72037_unused_remaining": 372,
     "rc_electronics_items": {
       "t1190c01.dat": 2,
       "22169.dat": 1,
       "t1116c01.dat": 1
     },
     "includes_88013_steering_motor": true,
-    "additional_lego_pieces_total": 468,
-    "additional_lego_unique_lots": 154,
+    "additional_lego_pieces_total": 459,
+    "additional_lego_unique_lots": 149,
     "additional_lego_by_section": {
       "cockpit": 51,
       "front-bumper-shoulders": 30,
@@ -991,9 +995,9 @@
       "steering-wheel-linkage": 10,
       "drive-left": 15,
       "drive-right": 31,
-      "front-frame": 105,
-      "front-steering": 38,
-      "hub-and-electronics": 45,
+      "front-frame": 104,
+      "front-steering": 32,
+      "hub-and-electronics": 43,
       "technic-chassis": 60
     }
   },

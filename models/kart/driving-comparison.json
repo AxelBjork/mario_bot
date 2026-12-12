@@ -5,12 +5,12 @@
   "model": "Unchanged Rust kart-sim bicycle plant; identical BuWizz motor/current, shared surface, latency, and control assumptions across all variants.",
   "styled_reference_vs_kart_vehicle_params": {
     "styled_reference_mass_kg": 1.0204063747650534,
-    "kart_mass_kg": 1.3653,
-    "mass_delta_kg": 0.3449,
+    "kart_mass_kg": 1.3663,
+    "mass_delta_kg": 0.3459,
     "styled_reference_cg_height_mm": 80.06,
-    "kart_cg_height_mm": 70.84,
-    "kart_rear_load_fraction": 0.4632,
-    "kart_lateral_tip_threshold_g": 1.373
+    "kart_cg_height_mm": 70.8,
+    "kart_rear_load_fraction": 0.4619,
+    "kart_lateral_tip_threshold_g": 1.374
   },
   "runs": [
     {
@@ -497,46 +497,46 @@
         },
         {
           "name": "acceleration_and_reversal",
-          "peak_current_a_per_motor": 0.5952410469732388,
+          "peak_current_a_per_motor": 0.5953620190189742,
           "peak_lateral_g": 0.0,
           "peak_rear_omega_difference_rad_s": 0.0,
-          "peak_speed_mps": 0.25060340397307584,
+          "peak_speed_mps": 0.2505795146242164,
           "reversal_to_negative_0_02_mps_s": 0.16000000000000014,
           "steering_rmse_deg_relative_to_clipped_command": 0.0
         },
         {
           "name": "constant_radius",
-          "peak_current_a_per_motor": 0.6419327426079511,
-          "peak_lateral_g": 0.02098661891580653,
-          "peak_rear_omega_difference_rad_s": 3.953005468359052,
-          "peak_speed_mps": 0.3187244920285122,
+          "peak_current_a_per_motor": 0.6421067096432355,
+          "peak_lateral_g": 0.020985430829495708,
+          "peak_rear_omega_difference_rad_s": 3.952893573771039,
+          "peak_speed_mps": 0.3187017113446453,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 5.1315800359748405
         },
         {
           "name": "slalom",
-          "peak_current_a_per_motor": 0.625775812439995,
-          "peak_lateral_g": 0.01268505392099143,
-          "peak_rear_omega_difference_rad_s": 2.5739113161940423,
-          "peak_speed_mps": 0.29593575083674045,
+          "peak_current_a_per_motor": 0.6258955628366857,
+          "peak_lateral_g": 0.012684280378817686,
+          "peak_rear_omega_difference_rad_s": 2.5738328356719498,
+          "peak_speed_mps": 0.29591641205939134,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 6.2553890960097105
         },
         {
           "name": "hairpin",
-          "peak_current_a_per_motor": 0.6235655993007813,
-          "peak_lateral_g": 0.018084641192357635,
-          "peak_rear_omega_difference_rad_s": 3.66953576734619,
-          "peak_speed_mps": 0.29593575083674045,
+          "peak_current_a_per_motor": 0.6236868692057991,
+          "peak_lateral_g": 0.018083538304825474,
+          "peak_rear_omega_difference_rad_s": 3.669423872758175,
+          "peak_speed_mps": 0.29591641205939123,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 7.399224936515947
         },
         {
           "name": "figure_eight",
-          "peak_current_a_per_motor": 0.6419327426079511,
-          "peak_lateral_g": 0.0200379397283026,
-          "peak_rear_omega_difference_rad_s": 3.774313796729327,
-          "peak_speed_mps": 0.3187244920285122,
+          "peak_current_a_per_motor": 0.6421067096432355,
+          "peak_lateral_g": 0.020036805348249108,
+          "peak_rear_omega_difference_rad_s": 3.774206960224623,
+          "peak_speed_mps": 0.3187017113446453,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 9.362106167702178
         }
@@ -626,15 +626,15 @@
           ]
         },
         "vehicle": {
-          "cg_height_m": 0.07084,
-          "cg_to_front_m": 0.1038,
-          "cg_to_rear_m": 0.1202,
+          "cg_height_m": 0.0708,
+          "cg_to_front_m": 0.1035,
+          "cg_to_rear_m": 0.1205,
           "friction_coefficient": 1.0,
           "front_track_m": 0.184,
           "front_wheel_radius_m": 0.028000059999999997,
           "gravity": 9.81,
           "ground_clearance_m": 0.01045,
-          "mass_kg": 1.3653,
+          "mass_kg": 1.3663,
           "rear_track_m": 0.208,
           "rear_wheel_radius_m": 0.0344472,
           "rolling_resistance": 0.025,
@@ -645,15 +645,15 @@
         "elapsed_s": 15.48,
         "metrics": {
           "command_count": 774,
-          "completed_laps": 1.0002681982788701,
-          "cross_track_max_m": 0.022838110259690736,
-          "cross_track_rmse_m": 0.011971647994684118,
-          "distance_m": 5.489840324908031,
+          "completed_laps": 1.0002662379763196,
+          "cross_track_max_m": 0.022837756074643,
+          "cross_track_rmse_m": 0.011971500733450328,
+          "distance_m": 5.489828715178608,
           "recoveries_completed": 0,
           "requested_laps": 1
         },
-        "peak_current_a_per_motor": 0.6735906089024646,
-        "peak_lateral_g": 0.022769241630580923,
+        "peak_current_a_per_motor": 0.6738650870000099,
+        "peak_lateral_g": 0.022768844157646937,
         "plant_near_full_lock_fraction": 0.39405684754521964,
         "status": "completed"
       }
@@ -671,46 +671,46 @@
         },
         {
           "name": "acceleration_and_reversal",
-          "peak_current_a_per_motor": 0.5952410469732388,
+          "peak_current_a_per_motor": 0.5953620190189742,
           "peak_lateral_g": 0.0,
           "peak_rear_omega_difference_rad_s": 0.0,
-          "peak_speed_mps": 0.25060340397307584,
+          "peak_speed_mps": 0.2505795146242164,
           "reversal_to_negative_0_02_mps_s": 0.16000000000000014,
           "steering_rmse_deg_relative_to_clipped_command": 0.0
         },
         {
           "name": "constant_radius",
-          "peak_current_a_per_motor": 0.6557474476618035,
-          "peak_lateral_g": 0.020986618915806516,
-          "peak_rear_omega_difference_rad_s": 3.9530054683590494,
-          "peak_speed_mps": 0.31872449202851216,
+          "peak_current_a_per_motor": 0.6559383350488512,
+          "peak_lateral_g": 0.0209854308294957,
+          "peak_rear_omega_difference_rad_s": 3.952893573771039,
+          "peak_speed_mps": 0.3187017113446453,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 5.1315800359748405
         },
         {
           "name": "slalom",
-          "peak_current_a_per_motor": 0.6306752006189832,
-          "peak_lateral_g": 0.012685053920991425,
-          "peak_rear_omega_difference_rad_s": 2.5739113161940415,
-          "peak_speed_mps": 0.2959357508367404,
+          "peak_current_a_per_motor": 0.6307979900323282,
+          "peak_lateral_g": 0.012684280378817683,
+          "peak_rear_omega_difference_rad_s": 2.5738328356719498,
+          "peak_speed_mps": 0.2959164120593913,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 6.2553890960097105
         },
         {
           "name": "hairpin",
-          "peak_current_a_per_motor": 0.6235655993007813,
-          "peak_lateral_g": 0.01808464119235763,
-          "peak_rear_omega_difference_rad_s": 3.669535767346189,
-          "peak_speed_mps": 0.29593575083674045,
+          "peak_current_a_per_motor": 0.6236868692057991,
+          "peak_lateral_g": 0.018083538304825467,
+          "peak_rear_omega_difference_rad_s": 3.6694238727581743,
+          "peak_speed_mps": 0.29591641205939123,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 7.399224936515947
         },
         {
           "name": "figure_eight",
-          "peak_current_a_per_motor": 0.6557474476618035,
-          "peak_lateral_g": 0.020037939728302593,
-          "peak_rear_omega_difference_rad_s": 3.774313796729327,
-          "peak_speed_mps": 0.31872449202851216,
+          "peak_current_a_per_motor": 0.6559383350488512,
+          "peak_lateral_g": 0.020036805348249108,
+          "peak_rear_omega_difference_rad_s": 3.774206960224623,
+          "peak_speed_mps": 0.3187017113446453,
           "reversal_to_negative_0_02_mps_s": null,
           "steering_rmse_deg_relative_to_clipped_command": 9.362106167702178
         }
@@ -800,15 +800,15 @@
           ]
         },
         "vehicle": {
-          "cg_height_m": 0.07084,
-          "cg_to_front_m": 0.1038,
-          "cg_to_rear_m": 0.1202,
+          "cg_height_m": 0.0708,
+          "cg_to_front_m": 0.1035,
+          "cg_to_rear_m": 0.1205,
           "friction_coefficient": 1.0,
           "front_track_m": 0.184,
           "front_wheel_radius_m": 0.028000059999999997,
           "gravity": 9.81,
           "ground_clearance_m": 0.01045,
-          "mass_kg": 1.3653,
+          "mass_kg": 1.3663,
           "rear_track_m": 0.208,
           "rear_wheel_radius_m": 0.0344472,
           "rolling_resistance": 0.025,
@@ -819,15 +819,15 @@
         "elapsed_s": 15.48,
         "metrics": {
           "command_count": 774,
-          "completed_laps": 1.0002681982788704,
-          "cross_track_max_m": 0.022838110259690403,
-          "cross_track_rmse_m": 0.011971647994684045,
-          "distance_m": 5.489840324908031,
+          "completed_laps": 1.0002662379763199,
+          "cross_track_max_m": 0.022837756074643,
+          "cross_track_rmse_m": 0.011971500733450317,
+          "distance_m": 5.489828715178609,
           "recoveries_completed": 0,
           "requested_laps": 1
         },
-        "peak_current_a_per_motor": 0.6735906089024646,
-        "peak_lateral_g": 0.022769241630580955,
+        "peak_current_a_per_motor": 0.6738650870000099,
+        "peak_lateral_g": 0.02276884415764694,
         "plant_near_full_lock_fraction": 0.39405684754521964,
         "status": "completed"
       }

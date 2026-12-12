@@ -1,13 +1,13 @@
 {
   "model": "Standalone Steering Fixture (Neutral 0 deg)",
   "read_only": true,
-  "placements_checked": 196,
-  "total_pairs_evaluated": 19110,
-  "broad_phase_aabb_pairs": 228,
-  "narrow_phase_core_straddle_pairs": 179,
+  "placements_checked": 213,
+  "total_pairs_evaluated": 22578,
+  "broad_phase_aabb_pairs": 244,
+  "narrow_phase_core_straddle_pairs": 188,
   "narrow_phase_containment_pairs": 0,
-  "raw_geometric_intersections": 179,
-  "runtime_seconds": 2.95,
+  "raw_geometric_intersections": 188,
+  "runtime_seconds": 1.43,
   "shadow_library": {
     "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
     "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
@@ -19,11 +19,11 @@
     "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
     "ldraw_library_path": "build/ldraw/library/ldraw",
     "coverage": {
-      "unique_parts_in_model": 45,
-      "parts_with_direct_shadow_file": 36,
+      "unique_parts_in_model": 47,
+      "parts_with_direct_shadow_file": 38,
       "parts_missing_direct_shadow_file": 9,
-      "parts_with_verified_manual_metadata": 10,
-      "direct_shadow_coverage_pct": 80.0,
+      "parts_with_verified_manual_metadata": 11,
+      "direct_shadow_coverage_pct": 80.9,
       "missing_direct_shadow_parts": [
         "10928.dat",
         "22169.dat",
@@ -98,8 +98,8 @@
     }
   },
   "contact_taxonomy": {
-    "raw_geometric_intersections": 179,
-    "confirmed_intentional_mating_contacts": 179,
+    "raw_geometric_intersections": 188,
+    "confirmed_intentional_mating_contacts": 188,
     "stock_relative_contacts_awaiting_verification": 0,
     "confirmed_physical_interferences": 0,
     "unresolved_contacts": 0
@@ -112,7 +112,7 @@
     "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
   ],
   "counts_by_category": {
-    "legal_mate_coaxial_pin_axle": 177,
+    "legal_mate_coaxial_pin_axle": 186,
     "legal_mate_tyre_rim": 2
   },
   "interference_tiers": {

@@ -1,20 +1,20 @@
 # LEGO 72037 Integrated Kart — Typed Snap-Connectivity & Mobility Audit
 
-- **Placements checked**: **196** (`2.62 s`)
-- **LDCad shadow library**: `9b1131f` (`36/45` direct files + `10` manual connection specs)
-- **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `196`, floating bricks: **`0`**, detached islands: **`0`**)
-- **Verified LEGO snap graph**: **1** component(s) (main: `196`, touching without recognized snap: **`0`**)
+- **Placements checked**: **213** (`1.33 s`)
+- **LDCad shadow library**: `9b1131f` (`38/47` direct files + `11` manual connection specs)
+- **Physical contact graph (`<= 0.25 mm`)**: **1** connected component(s) (main: `213`, floating bricks: **`0`**, detached islands: **`0`**)
+- **Verified LEGO snap graph**: **1** component(s) (main: `213`, touching without recognized snap: **`0`**)
 - **Single-connection custom parts**: **`6`**
 
 ## Kinematic & Connection Breakdown
 
 | Kinematic Class | Edges |
 |---|---:|
-| `rigid` | 157 |
-| `surface_contact_only` | 134 |
-| `keyed_torque` | 45 |
-| `sliding_joint` | 34 |
-| `freely_rotating_bearing` | 26 |
+| `surface_contact_only` | 171 |
+| `rigid` | 166 |
+| `keyed_torque` | 49 |
+| `sliding_joint` | 37 |
+| `freely_rotating_bearing` | 34 |
 | `rotational_joint` | 9 |
 
 ## Mechanical Connectivity Defects

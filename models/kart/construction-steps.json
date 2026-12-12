@@ -1,18 +1,21 @@
 {
   "manual": "72037-kart-assembly.pdf",
+  "stepped_mpd": "72037-kart-instructions.mpd",
   "milestone": "V5 M3.1 Prototype Release",
-  "total_pages": 128,
+  "format": "A4 landscape LEGO-style",
+  "total_pages": 175,
   "disassembly_pages": 7,
-  "total_steps": 117,
+  "total_steps": 164,
   "stock_mario_steps": "419-700",
   "stock_mario_placements": 795,
-  "non_mario_placements_covered": 1263,
+  "non_mario_placements_covered": 1268,
   "steps": [
     {
       "step": 1,
       "pdf_page": 10,
       "chapter": "Rear drive cages",
-      "title": "Find the slow motor sockets",
+      "title": "Identify the slower motor sockets",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -24,18 +27,15 @@
       "step": 2,
       "pdf_page": 11,
       "chapter": "Rear drive cages",
-      "title": "Pin the bottom rails to the motors",
-      "custom_pieces": 12,
+      "title": "Insert four blue 3L pins into the bottom of each motor",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
-        "drive-left motor rail 40",
-        "drive-left gearbox cage rail 40",
         "drive-left motor pin 40/0",
         "drive-left motor pin 40/1",
         "drive-left motor pin 40/2",
         "drive-left motor pin 40/3",
-        "drive-right motor rail 40",
-        "drive-right gearbox cage rail 40",
         "drive-right motor pin 40/0",
         "drive-right motor pin 40/1",
         "drive-right motor pin 40/2",
@@ -46,18 +46,41 @@
       "step": 3,
       "pdf_page": 12,
       "chapter": "Rear drive cages",
-      "title": "Pin the top rails to the motors",
-      "custom_pieces": 12,
+      "title": "Press the 9L inner bottom rails onto the pins",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "drive-left motor rail -40",
-        "drive-left gearbox cage rail -40",
+        "drive-left motor rail 40",
+        "drive-right motor rail 40"
+      ]
+    },
+    {
+      "step": 4,
+      "pdf_page": 13,
+      "chapter": "Rear drive cages",
+      "title": "Snap the 15L outer bottom rails onto the pins",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left gearbox cage rail 40",
+        "drive-right gearbox cage rail 40"
+      ]
+    },
+    {
+      "step": 5,
+      "pdf_page": 14,
+      "chapter": "Rear drive cages",
+      "title": "Insert four blue 3L pins into the top of each motor",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 8,
+      "donor_shell_pieces": 0,
+      "placements": [
         "drive-left motor pin -40/0",
         "drive-left motor pin -40/1",
         "drive-left motor pin -40/2",
         "drive-left motor pin -40/3",
-        "drive-right motor rail -40",
-        "drive-right gearbox cage rail -40",
         "drive-right motor pin -40/0",
         "drive-right motor pin -40/1",
         "drive-right motor pin -40/2",
@@ -65,64 +88,101 @@
       ]
     },
     {
-      "step": 4,
-      "pdf_page": 13,
-      "chapter": "Rear drive cages",
-      "title": "Add the 5L mounting tabs",
-      "custom_pieces": 8,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "drive-left motor cage exit rail",
-        "drive-left cage exit pin 160",
-        "drive-left cage exit pin 180",
-        "drive-left cage exit pin 220",
-        "drive-right motor cage exit rail",
-        "drive-right cage exit pin 160",
-        "drive-right cage exit pin 180",
-        "drive-right cage exit pin 220"
-      ]
-    },
-    {
-      "step": 5,
-      "pdf_page": 14,
-      "chapter": "Rear drive cages",
-      "title": "Brace the front of each motor frame",
-      "custom_pieces": 12,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "drive-left box vertical web 40",
-        "drive-left web pin -40/40",
-        "drive-left web pin 40/40",
-        "drive-left box vertical web 60",
-        "drive-left web pin -40/60",
-        "drive-left web pin 40/60",
-        "drive-right box vertical web 40",
-        "drive-right web pin -40/40",
-        "drive-right web pin 40/40",
-        "drive-right box vertical web 60",
-        "drive-right web pin -40/60",
-        "drive-right web pin 40/60"
-      ]
-    },
-    {
       "step": 6,
       "pdf_page": 15,
       "chapter": "Rear drive cages",
-      "title": "Set the inner 13L rails in place",
-      "custom_pieces": 4,
+      "title": "Press the 9L inner top rails onto the pins",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "drive-left bearing rail 160",
-        "drive-left rear gearbox cross tie spacer",
-        "drive-right bearing rail 160",
-        "drive-right rear gearbox cross tie spacer"
+        "drive-left motor rail -40",
+        "drive-right motor rail -40"
       ]
     },
     {
       "step": 7,
       "pdf_page": 16,
       "chapter": "Rear drive cages",
-      "title": "Pin on the upper 3L beams",
+      "title": "Snap the 11L outer top rails onto the pins",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left gearbox cage rail -40",
+        "drive-right gearbox cage rail -40"
+      ]
+    },
+    {
+      "step": 8,
+      "pdf_page": 17,
+      "chapter": "Rear drive cages",
+      "title": "Add three black pins inside the front of each 15L rail",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left cage exit pin 160",
+        "drive-left cage exit pin 180",
+        "drive-left cage exit pin 220",
+        "drive-right cage exit pin 160",
+        "drive-right cage exit pin 180",
+        "drive-right cage exit pin 220"
+      ]
+    },
+    {
+      "step": 9,
+      "pdf_page": 18,
+      "chapter": "Rear drive cages",
+      "title": "Attach the 5L front mounting tabs",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left motor cage exit rail",
+        "drive-right motor cage exit rail"
+      ]
+    },
+    {
+      "step": 10,
+      "pdf_page": 19,
+      "chapter": "Rear drive cages",
+      "title": "Insert the four upright-frame pins on each side",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 8,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left web pin -40/40",
+        "drive-left web pin 40/40",
+        "drive-left web pin -40/60",
+        "drive-left web pin 40/60",
+        "drive-right web pin -40/40",
+        "drive-right web pin 40/40",
+        "drive-right web pin -40/60",
+        "drive-right web pin 40/60"
+      ]
+    },
+    {
+      "step": 11,
+      "pdf_page": 20,
+      "chapter": "Rear drive cages",
+      "title": "Attach the two upright 5L frame braces",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left box vertical web 40",
+        "drive-left box vertical web 60",
+        "drive-right box vertical web 40",
+        "drive-right box vertical web 60"
+      ]
+    },
+    {
+      "step": 12,
+      "pdf_page": 21,
+      "chapter": "Rear drive cages",
+      "title": "Pin on the upper 3L rear spacer beam",
+      "subassembly": "LEFT & RIGHT DRIVE UNITS",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -133,10 +193,45 @@
       ]
     },
     {
-      "step": 8,
-      "pdf_page": 17,
+      "step": 13,
+      "pdf_page": 22,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Place the two half bushes",
+      "title": "Pin the inner 13L bearing rail onto the uprights",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left bearing rail 160",
+        "drive-left gearbox front cross tie 40",
+        "drive-left gearbox front cross tie 60",
+        "drive-right bearing rail 160",
+        "drive-right gearbox front cross tie 40",
+        "drive-right gearbox front cross tie 60"
+      ]
+    },
+    {
+      "step": 14,
+      "pdf_page": 23,
+      "chapter": "Rear 3:1 gearboxes",
+      "title": "Pin the 3L rear spacer onto the back of the 13L rail",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left rear gearbox cross tie spacer",
+        "drive-left gearbox rear cross tie -160",
+        "drive-left gearbox rear cross tie -140",
+        "drive-right rear gearbox cross tie spacer",
+        "drive-right gearbox rear cross tie -160",
+        "drive-right gearbox rear cross tie -140"
+      ]
+    },
+    {
+      "step": 15,
+      "pdf_page": 24,
+      "chapter": "Rear 3:1 gearboxes",
+      "title": "Place the two inner half bushes",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -147,10 +242,11 @@
       ]
     },
     {
-      "step": 9,
-      "pdf_page": 18,
+      "step": 16,
+      "pdf_page": 25,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Set the two gears in place",
+      "title": "Hold the small 8T and large 24T gears in mesh",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -161,10 +257,11 @@
       ]
     },
     {
-      "step": 10,
-      "pdf_page": 19,
+      "step": 17,
+      "pdf_page": 26,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Slide in both axles",
+      "title": "Slide in the 6L input axle and 8L wheel axle",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -175,10 +272,11 @@
       ]
     },
     {
-      "step": 11,
-      "pdf_page": 20,
+      "step": 18,
+      "pdf_page": 27,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Slide on the outer 13L rails",
+      "title": "Close each gearbox with the outer 13L rail",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -187,37 +285,18 @@
       ]
     },
     {
-      "step": 12,
-      "pdf_page": 21,
+      "step": 19,
+      "pdf_page": 28,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Pin both ends of each gearbox",
+      "title": "Insert the T-brace pins and 2L vertical spacer",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
-        "drive-left gearbox rear cross tie -160",
-        "drive-left gearbox rear cross tie -140",
-        "drive-left gearbox front cross tie 40",
-        "drive-left gearbox front cross tie 60",
-        "drive-right gearbox rear cross tie -160",
-        "drive-right gearbox rear cross tie -140",
-        "drive-right gearbox front cross tie 40",
-        "drive-right gearbox front cross tie 60"
-      ]
-    },
-    {
-      "step": 13,
-      "pdf_page": 22,
-      "chapter": "Rear 3:1 gearboxes",
-      "title": "Add the outer T braces",
-      "custom_pieces": 10,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "drive-left outer bearing T",
         "drive-left outer bearing vertical spacer",
         "drive-left outer bearing round pin",
         "drive-left outer bearing brace pin",
         "drive-left outer bearing brace lower pin",
-        "drive-right outer bearing T",
         "drive-right outer bearing vertical spacer",
         "drive-right outer bearing round pin",
         "drive-right outer bearing brace pin",
@@ -225,10 +304,24 @@
       ]
     },
     {
-      "step": 14,
-      "pdf_page": 23,
+      "step": 20,
+      "pdf_page": 29,
       "chapter": "Rear 3:1 gearboxes",
-      "title": "Add the outside half bushes",
+      "title": "Press on the outer T-braces",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "drive-left outer bearing T",
+        "drive-right outer bearing T"
+      ]
+    },
+    {
+      "step": 21,
+      "pdf_page": 30,
+      "chapter": "Rear 3:1 gearboxes",
+      "title": "Lock both axles with outer half bushes",
+      "subassembly": "LEFT & RIGHT GEARBOXES",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -239,17 +332,16 @@
       ]
     },
     {
-      "step": 15,
-      "pdf_page": 24,
+      "step": 22,
+      "pdf_page": 31,
       "chapter": "Main chassis and rear bridge",
-      "title": "Stack and pin the main rails",
-      "custom_pieces": 8,
+      "title": "Place the splice pins in the two 13L main rails",
+      "subassembly": "CHASSIS RAILS",
+      "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
         "longitudinal rail -1",
-        "upper side rail -1",
         "longitudinal rail 1",
-        "upper side rail 1",
         "mid rail splice pin -1/280",
         "mid rail splice pin -1/320",
         "mid rail splice pin 1/280",
@@ -257,26 +349,52 @@
       ]
     },
     {
-      "step": 16,
-      "pdf_page": 25,
+      "step": 23,
+      "pdf_page": 32,
       "chapter": "Main chassis and rear bridge",
-      "title": "Pin on the rear corner blocks",
-      "custom_pieces": 6,
+      "title": "Press the two 9L upper rails onto the pins",
+      "subassembly": "CHASSIS RAILS",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "90-degree rear chassis joint -1",
+        "upper side rail -1",
+        "upper side rail 1"
+      ]
+    },
+    {
+      "step": 24,
+      "pdf_page": 33,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Insert the rear corner-block pins",
+      "subassembly": "CHASSIS RAILS",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
         "lower chassis joint pin -1/220",
-        "90-degree rear chassis joint 1",
         "lower chassis joint pin 1/220",
         "rear chassis tie -1/240",
         "rear chassis tie 1/240"
       ]
     },
     {
-      "step": 17,
-      "pdf_page": 26,
+      "step": 25,
+      "pdf_page": 34,
       "chapter": "Main chassis and rear bridge",
-      "title": "Join the rear drive units",
+      "title": "Attach the two 3 × 3 rear corner blocks",
+      "subassembly": "CHASSIS RAILS",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "90-degree rear chassis joint -1",
+        "90-degree rear chassis joint 1"
+      ]
+    },
+    {
+      "step": 26,
+      "pdf_page": 35,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Join both rear drive units to the main rails",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -287,48 +405,73 @@
       ]
     },
     {
-      "step": 18,
-      "pdf_page": 27,
+      "step": 27,
+      "pdf_page": 36,
       "chapter": "Main chassis and rear bridge",
-      "title": "Add the forward crossbeams",
-      "custom_pieces": 6,
+      "title": "Add the forward crossbeam pins underneath",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "forward cross tie pin -1/400",
         "forward cross tie pin -1/440",
         "forward cross tie pin 1/400",
-        "forward cross tie pin 1/440",
+        "forward cross tie pin 1/440"
+      ]
+    },
+    {
+      "step": 28,
+      "pdf_page": 37,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Snap on the two 11L forward crossbeams",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "pinned middle cross tie 400",
         "pinned middle cross tie 440"
       ]
     },
     {
-      "step": 19,
-      "pdf_page": 28,
+      "step": 29,
+      "pdf_page": 38,
       "chapter": "Main chassis and rear bridge",
-      "title": "Pin on the side supports",
-      "custom_pieces": 12,
+      "title": "Fit the L-shaped side-pod outriggers",
+      "subassembly": "",
+      "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
         "pod outrigger -1/260",
         "pod outrigger inner pin -1/260",
         "pod outrigger outer pin -1/240",
+        "pod outrigger 1/260",
+        "pod outrigger inner pin 1/260",
+        "pod outrigger outer pin 1/240"
+      ]
+    },
+    {
+      "step": 30,
+      "pdf_page": 39,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Fit the straight 5L side-pod outriggers",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
         "pod outrigger -1/300",
         "pod outrigger inner pin -1/300",
         "pod outrigger outer pin -1/300",
-        "pod outrigger 1/260",
-        "pod outrigger inner pin 1/260",
-        "pod outrigger outer pin 1/240",
         "pod outrigger 1/300",
         "pod outrigger inner pin 1/300",
         "pod outrigger outer pin 1/300"
       ]
     },
     {
-      "step": 20,
-      "pdf_page": 29,
+      "step": 31,
+      "pdf_page": 40,
       "chapter": "Main chassis and rear bridge",
-      "title": "Add the pod rails",
+      "title": "Press on both 7L side-pod rails",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -337,28 +480,41 @@
       ]
     },
     {
-      "step": 21,
-      "pdf_page": 30,
+      "step": 32,
+      "pdf_page": 41,
       "chapter": "Main chassis and rear bridge",
-      "title": "Pin up the rear posts",
-      "custom_pieces": 8,
+      "title": "Add four pins inside the inner rear gearbox rails",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "rear bridge riser -1/-180",
         "rear bridge riser pin -1/-180",
-        "rear bridge riser -1/-120",
         "rear bridge riser pin -1/-120",
-        "rear bridge riser 1/-180",
         "rear bridge riser pin 1/-180",
-        "rear bridge riser 1/-120",
         "rear bridge riser pin 1/-120"
       ]
     },
     {
-      "step": 22,
-      "pdf_page": 31,
+      "step": 33,
+      "pdf_page": 42,
       "chapter": "Main chassis and rear bridge",
-      "title": "Add the connectors to the rear posts",
+      "title": "Attach the four upright 3L rear bridge posts",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "rear bridge riser -1/-180",
+        "rear bridge riser -1/-120",
+        "rear bridge riser 1/-180",
+        "rear bridge riser 1/-120"
+      ]
+    },
+    {
+      "step": 34,
+      "pdf_page": 43,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Fit the four right-angle connectors atop the posts",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -369,169 +525,220 @@
       ]
     },
     {
-      "step": 23,
-      "pdf_page": 32,
+      "step": 35,
+      "pdf_page": 44,
       "chapter": "Main chassis and rear bridge",
-      "title": "Lay the rear crossbeams in place",
-      "custom_pieces": 2,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "rear transom crossbeam -180",
-        "rear transom crossbeam -120"
-      ]
-    },
-    {
-      "step": 24,
-      "pdf_page": 33,
-      "chapter": "Main chassis and rear bridge",
-      "title": "Pin the upper engine rails",
+      "title": "Pin the two 13L rear crossbeams across the posts",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
-        "rear engine upper rail -1",
+        "rear transom crossbeam -180",
+        "rear transom crossbeam -120",
         "rear bridge stack pin -1/-180",
         "rear bridge stack pin -1/-120",
-        "rear engine upper rail 1",
         "rear bridge stack pin 1/-180",
         "rear bridge stack pin 1/-120"
       ]
     },
     {
-      "step": 25,
-      "pdf_page": 34,
+      "step": 36,
+      "pdf_page": 45,
+      "chapter": "Main chassis and rear bridge",
+      "title": "Snap on the two 5L upper engine rails",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "rear engine upper rail -1",
+        "rear engine upper rail 1"
+      ]
+    },
+    {
+      "step": 37,
+      "pdf_page": 46,
       "chapter": "Front frame and rack channel",
-      "title": "Lay out the lower front beam",
-      "custom_pieces": 3,
+      "title": "Build the lower front crossbeam and tie bar",
+      "subassembly": "FRONT CROSSBOX SUBASSEMBLY",
+      "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
         "crossbar 0",
+        "crossbar lower tie",
+        "crossbar lower tie pin -40",
+        "crossbar lower tie pin 40",
         "left end bearing 20",
         "right end bearing 20"
       ]
     },
     {
-      "step": 26,
-      "pdf_page": 35,
+      "step": 38,
+      "pdf_page": 47,
       "chapter": "Front frame and rack channel",
-      "title": "Stack the upper end beams",
+      "title": "Push four 3L pins and two 2L lock pins into the lower stack",
+      "subassembly": "FRONT CROSSBOX SUBASSEMBLY",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
-        "left end bearing -20",
         "crossbox through-pin -1/100",
         "crossbox through-pin -1/140",
-        "right end bearing -20",
+        "crossbox lower lock pin -1",
         "crossbox through-pin 1/100",
-        "crossbox through-pin 1/140"
+        "crossbox through-pin 1/140",
+        "crossbox lower lock pin 1"
       ]
     },
     {
-      "step": 27,
-      "pdf_page": 36,
+      "step": 39,
+      "pdf_page": 48,
       "chapter": "Front frame and rack channel",
-      "title": "Pin the upper front beam",
-      "custom_pieces": 3,
+      "title": "Stack the two upper 5L end bearings",
+      "subassembly": "FRONT CROSSBOX SUBASSEMBLY",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "crossbar -40",
+        "left end bearing -20",
+        "right end bearing -20"
+      ]
+    },
+    {
+      "step": 40,
+      "pdf_page": 49,
+      "chapter": "Front frame and rack channel",
+      "title": "Add the two dark-grey 3L upper crossbox caps",
+      "subassembly": "FRONT CROSSBOX SUBASSEMBLY",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left crossbox upper cap",
         "crossbox upper lock pin -1",
+        "right crossbox upper cap",
         "crossbox upper lock pin 1"
       ]
     },
     {
-      "step": 28,
-      "pdf_page": 37,
+      "step": 41,
+      "pdf_page": 50,
       "chapter": "Front frame and rack channel",
-      "title": "Set the front rails on the chassis",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "front longitudinal rail -1",
-        "front chassis spacer rail -1",
-        "front longitudinal rail 1",
-        "front chassis spacer rail 1"
-      ]
-    },
-    {
-      "step": 29,
-      "pdf_page": 38,
-      "chapter": "Front frame and rack channel",
-      "title": "Lower the front beam assembly onto the rails",
-      "custom_pieces": 0,
-      "donor_shell_pieces": 0,
-      "placements": []
-    },
-    {
-      "step": 30,
-      "pdf_page": 39,
-      "chapter": "Front frame and rack channel",
-      "title": "Pin the front rails to the chassis",
-      "custom_pieces": 4,
+      "title": "Pin the two 3L front spacers onto the chassis",
+      "subassembly": "",
+      "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
         "chassis front stack pin -1/400",
         "chassis front stack pin -1/440",
         "chassis front stack pin 1/400",
-        "chassis front stack pin 1/440"
+        "chassis front stack pin 1/440",
+        "front chassis spacer rail -1",
+        "front chassis spacer rail 1"
       ]
     },
     {
-      "step": 31,
-      "pdf_page": 40,
+      "step": 42,
+      "pdf_page": 51,
       "chapter": "Front frame and rack channel",
-      "title": "Pin on the nose supports",
-      "custom_pieces": 8,
+      "title": "Press the two 9L front rails onto the pins",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "front nose dropper -1",
-        "front nose dropper top pin -1/480",
-        "front nose dropper top pin -1/500",
-        "front nose dropper top pin -1/540",
-        "front nose dropper 1",
-        "front nose dropper top pin 1/480",
-        "front nose dropper top pin 1/500",
-        "front nose dropper top pin 1/540"
+        "front longitudinal rail -1",
+        "front longitudinal rail 1"
       ]
     },
     {
-      "step": 32,
-      "pdf_page": 41,
+      "step": 43,
+      "pdf_page": 52,
       "chapter": "Front frame and rack channel",
-      "title": "Pin on the lower nose beams",
+      "title": "Slide the front crossbox onto the front rails",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 44,
+      "pdf_page": 53,
+      "chapter": "Front frame and rack channel",
+      "title": "Lock the front crossbox to the rails with two 5L axles",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
-        "front nose dropper bot pin -1/520",
+        "front crossbox lock axle -1",
+        "front crossbox lock top collar -1",
+        "front crossbox lock bot collar -1",
+        "front crossbox lock axle 1",
+        "front crossbox lock top collar 1",
+        "front crossbox lock bot collar 1"
+      ]
+    },
+    {
+      "step": 45,
+      "pdf_page": 54,
+      "chapter": "Front frame and rack channel",
+      "title": "Attach the two 3L nose droppers under the front rails",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "front nose dropper -1",
+        "front nose dropper pin -1/540",
+        "front nose dropper 1",
+        "front nose dropper pin 1/540"
+      ]
+    },
+    {
+      "step": 46,
+      "pdf_page": 55,
+      "chapter": "Front frame and rack channel",
+      "title": "Add two pins under the nose droppers",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "front nose dropper bot pin -1/560",
-        "front nose dropper bot pin 1/520",
-        "front nose dropper bot pin 1/560",
-        "front nose lower crossbeam 520",
+        "front nose dropper bot pin 1/560"
+      ]
+    },
+    {
+      "step": 47,
+      "pdf_page": 56,
+      "chapter": "Front frame and rack channel",
+      "title": "Attach the two 9L lower nose crossbeams",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "front nose lower crossbeam 540",
         "front nose lower crossbeam 560"
       ]
     },
     {
-      "step": 33,
-      "pdf_page": 42,
+      "step": 48,
+      "pdf_page": 57,
       "chapter": "Front frame and rack channel",
-      "title": "Pin on the four angle connectors",
+      "title": "Pin on the four bumper angle connectors",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
-        "front nose angle conn -1/520",
-        "front nose angle pin -1/520",
+        "front nose angle conn -1/540",
+        "front nose angle pin -1/540",
         "front nose angle conn -1/560",
         "front nose angle pin -1/560",
-        "front nose angle conn 1/520",
-        "front nose angle pin 1/520",
+        "front nose angle conn 1/540",
+        "front nose angle pin 1/540",
         "front nose angle conn 1/560",
         "front nose angle pin 1/560"
       ]
     },
     {
-      "step": 34,
-      "pdf_page": 43,
+      "step": 49,
+      "pdf_page": 58,
       "chapter": "Front frame and rack channel",
-      "title": "Fit the bumper rails",
+      "title": "Slide on the two 5L front bumper carrier rails",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -540,10 +747,11 @@
       ]
     },
     {
-      "step": 35,
-      "pdf_page": 44,
+      "step": 50,
+      "pdf_page": 59,
       "chapter": "Front frame and rack channel",
-      "title": "Build the rack bed",
+      "title": "Build the steering rack slide bed on the bench",
+      "subassembly": "RACK BED SUBASSEMBLY",
       "custom_pieces": 5,
       "donor_shell_pieces": 0,
       "placements": [
@@ -555,10 +763,21 @@
       ]
     },
     {
-      "step": 36,
-      "pdf_page": 45,
+      "step": 51,
+      "pdf_page": 60,
       "chapter": "Front frame and rack channel",
-      "title": "Set the rear rack guide on its spacers",
+      "title": "Set the rack slide bed onto the chassis",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 52,
+      "pdf_page": 61,
+      "chapter": "Front frame and rack channel",
+      "title": "Place the rear rack guide rail on two full bushes",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -568,10 +787,11 @@
       ]
     },
     {
-      "step": 37,
-      "pdf_page": 46,
+      "step": 53,
+      "pdf_page": 62,
       "chapter": "Front frame and rack channel",
-      "title": "Lock the rear guide with plain axles",
+      "title": "Lock the rear rack guide with plain 4L axles",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -584,23 +804,26 @@
       ]
     },
     {
-      "step": 38,
-      "pdf_page": 47,
+      "step": 54,
+      "pdf_page": 63,
       "chapter": "Front frame and rack channel",
-      "title": "Set the front rack guide on its spacers",
-      "custom_pieces": 3,
+      "title": "Place the front rack guide rail and lower 7L tie bar",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "rack guide rail front",
+        "rack guide front lower tie",
         "rack guide front spacer -1",
         "rack guide front spacer 1"
       ]
     },
     {
-      "step": 39,
-      "pdf_page": 48,
+      "step": 55,
+      "pdf_page": 64,
       "chapter": "Front frame and rack channel",
-      "title": "Lock the front guide with stopped axles",
+      "title": "Lock the front rack guide with stopped 4L axles",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -611,14 +834,14 @@
       ]
     },
     {
-      "step": 40,
-      "pdf_page": 49,
+      "step": 56,
+      "pdf_page": 65,
       "chapter": "Powered steering and column",
-      "title": "Build the bottom of the rack",
-      "custom_pieces": 5,
+      "title": "Insert three stud pins into the 3L rack slider",
+      "subassembly": "STEERING RACK SUBASSEMBLY",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "guided rack carrier plate 2x8",
         "guided rack slider beam 3M",
         "rack slider lock pin -20",
         "rack slider lock pin 0",
@@ -626,10 +849,23 @@
       ]
     },
     {
-      "step": 41,
-      "pdf_page": 50,
+      "step": 57,
+      "pdf_page": 66,
       "chapter": "Powered steering and column",
-      "title": "Add the rack gear and smooth tiles",
+      "title": "Press the 2 × 8 Technic plate onto the slider",
+      "subassembly": "STEERING RACK SUBASSEMBLY",
+      "custom_pieces": 1,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "guided rack carrier plate 2x8"
+      ]
+    },
+    {
+      "step": 58,
+      "pdf_page": 67,
+      "chapter": "Powered steering and column",
+      "title": "Attach the 1 × 4 gear rack and two smooth tiles",
+      "subassembly": "STEERING RACK SUBASSEMBLY",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -639,19 +875,21 @@
       ]
     },
     {
-      "step": 42,
-      "pdf_page": 51,
+      "step": 59,
+      "pdf_page": 68,
       "chapter": "Powered steering and column",
-      "title": "Drop the rack into its guides",
+      "title": "Drop the steering rack into its channel",
+      "subassembly": "",
       "custom_pieces": 0,
       "donor_shell_pieces": 0,
       "placements": []
     },
     {
-      "step": 43,
-      "pdf_page": 52,
+      "step": 60,
+      "pdf_page": 69,
       "chapter": "Powered steering and column",
-      "title": "Fit the front steering pivots",
+      "title": "Fit both reversed front steering knuckles and 6L kingpins",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -664,10 +902,11 @@
       ]
     },
     {
-      "step": 44,
-      "pdf_page": 53,
+      "step": 61,
+      "pdf_page": 70,
       "chapter": "Powered steering and column",
-      "title": "Stack the steering arms",
+      "title": "Stack the spacers and steering arms on the kingpins",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -682,10 +921,11 @@
       ]
     },
     {
-      "step": 45,
-      "pdf_page": 54,
+      "step": 62,
+      "pdf_page": 71,
       "chapter": "Powered steering and column",
-      "title": "Fit the steering links to the rack",
+      "title": "Connect both 6M tie rods to the steering rack",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -700,10 +940,11 @@
       ]
     },
     {
-      "step": 46,
-      "pdf_page": 55,
+      "step": 63,
+      "pdf_page": 72,
       "chapter": "Powered steering and column",
-      "title": "Pin the links to the steering arms",
+      "title": "Pin the tie rods to the steering arms",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -712,53 +953,87 @@
       ]
     },
     {
-      "step": 47,
-      "pdf_page": 56,
+      "step": 64,
+      "pdf_page": 73,
       "chapter": "Powered steering and column",
-      "title": "Pin on the motor mount brackets",
-      "custom_pieces": 8,
+      "title": "Add four pins on top of the front rails",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "cradle base angle conn -1/520",
         "cradle base rail pin -1/520",
-        "cradle base angle conn -1/560",
         "cradle base rail pin -1/560",
-        "cradle base angle conn 1/520",
         "cradle base rail pin 1/520",
-        "cradle base angle conn 1/560",
         "cradle base rail pin 1/560"
       ]
     },
     {
-      "step": 48,
-      "pdf_page": 57,
+      "step": 65,
+      "pdf_page": 74,
       "chapter": "Powered steering and column",
-      "title": "Build the two lower motor mount legs",
-      "custom_pieces": 6,
+      "title": "Attach four angle connectors for the motor legs",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "cradle leg plate upper -1",
-        "cradle leg plate lower -1",
+        "cradle base angle conn -1/520",
+        "cradle base angle conn -1/560",
+        "cradle base angle conn 1/520",
+        "cradle base angle conn 1/560"
+      ]
+    },
+    {
+      "step": 66,
+      "pdf_page": 75,
+      "chapter": "Powered steering and column",
+      "title": "Press the two 1 × 4 Technic bricks onto the side pins",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "cradle leg bottom brick -1",
-        "cradle leg plate upper 1",
-        "cradle leg plate lower 1",
         "cradle leg bottom brick 1"
       ]
     },
     {
-      "step": 49,
-      "pdf_page": 58,
+      "step": 67,
+      "pdf_page": 76,
       "chapter": "Powered steering and column",
-      "title": "Pin the upper motor rails in place",
-      "custom_pieces": 10,
+      "title": "Stack the first layer of 1 × 4 plates on the legs",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
-        "88013 cradle spine -1",
+        "cradle leg plate lower -1",
+        "cradle leg plate lower 1"
+      ]
+    },
+    {
+      "step": 68,
+      "pdf_page": 77,
+      "chapter": "Powered steering and column",
+      "title": "Stack the second layer of 1 × 4 plates on the legs",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "cradle leg plate upper -1",
+        "cradle leg plate upper 1"
+      ]
+    },
+    {
+      "step": 69,
+      "pdf_page": 78,
+      "chapter": "Powered steering and column",
+      "title": "Add four 1 × 1 Technic bricks and inward pins",
+      "subassembly": "",
+      "custom_pieces": 8,
+      "donor_shell_pieces": 0,
+      "placements": [
         "cradle leg top brick -1/510",
         "cradle leg top pin -1/510",
         "cradle leg top brick -1/570",
         "cradle leg top pin -1/570",
-        "88013 cradle spine 1",
         "cradle leg top brick 1/510",
         "cradle leg top pin 1/510",
         "cradle leg top brick 1/570",
@@ -766,10 +1041,24 @@
       ]
     },
     {
-      "step": 50,
-      "pdf_page": 59,
+      "step": 70,
+      "pdf_page": 79,
       "chapter": "Powered steering and column",
-      "title": "Hang the short straps from the rails",
+      "title": "Attach the two 7L upper steering motor rails",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "88013 cradle spine -1",
+        "88013 cradle spine 1"
+      ]
+    },
+    {
+      "step": 71,
+      "pdf_page": 80,
+      "chapter": "Powered steering and column",
+      "title": "Add four pins and hang the four 2L vertical straps",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -784,10 +1073,11 @@
       ]
     },
     {
-      "step": 51,
-      "pdf_page": 60,
+      "step": 72,
+      "pdf_page": 81,
       "chapter": "Powered steering and column",
-      "title": "Fit the lower motor rails",
+      "title": "Pin the two 9L lower motor rails to the front straps",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -798,10 +1088,91 @@
       ]
     },
     {
-      "step": 52,
-      "pdf_page": 61,
+      "step": 73,
+      "pdf_page": 82,
       "chapter": "Powered steering and column",
-      "title": "Add the two steering stop pins",
+      "title": "Pin the side walls of the open-window gear bearing box",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "pinion bearing cheek -1/470",
+        "pinion bearing cheek pin -1/470",
+        "pinion bearing cheek -1/430",
+        "pinion bearing cheek 1/470",
+        "pinion bearing cheek pin 1/470",
+        "pinion bearing cheek 1/430"
+      ]
+    },
+    {
+      "step": 74,
+      "pdf_page": 83,
+      "chapter": "Powered steering and column",
+      "title": "Set the two center gear-bearing bricks and lower roof rails",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "pinion front bearing brick",
+        "pinion rear bearing brick",
+        "pinion roof side rail -1",
+        "pinion roof side rail 1",
+        "pinion roof center pad rear",
+        "pinion roof center pad front"
+      ]
+    },
+    {
+      "step": 75,
+      "pdf_page": 84,
+      "chapter": "Powered steering and column",
+      "title": "Lock the top of the gear housing with three 1 × 3 ties",
+      "subassembly": "",
+      "custom_pieces": 5,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "pinion roof column pad -1",
+        "pinion roof column pad 1",
+        "pinion roof tie rear",
+        "pinion roof tie mid",
+        "pinion roof tie front"
+      ]
+    },
+    {
+      "step": 76,
+      "pdf_page": 85,
+      "chapter": "Powered steering and column",
+      "title": "Hang the two right-angle rear roof anchors",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "steering hard stop top conn -1",
+        "steering hard stop top stud pin -1",
+        "steering hard stop top conn 1",
+        "steering hard stop top stud pin 1"
+      ]
+    },
+    {
+      "step": 77,
+      "pdf_page": 86,
+      "chapter": "Powered steering and column",
+      "title": "Attach the two dark-grey 2 × 4 L-beam hard-stop brackets",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "steering hard stop bracket -1",
+        "steering hard stop brk pin -1/430",
+        "steering hard stop bracket 1",
+        "steering hard stop brk pin 1/430"
+      ]
+    },
+    {
+      "step": 78,
+      "pdf_page": 87,
+      "chapter": "Powered steering and column",
+      "title": "Insert the two steering hard-stop pins",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -810,53 +1181,11 @@
       ]
     },
     {
-      "step": 53,
-      "pdf_page": 62,
+      "step": 79,
+      "pdf_page": 88,
       "chapter": "Powered steering and column",
-      "title": "Set the two gear bearings in place",
-      "custom_pieces": 8,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "pinion front bearing brick",
-        "pinion rear bearing brick",
-        "pinion bearing cheek -1/430",
-        "pinion bearing cheek pin -1/430",
-        "pinion bearing cheek -1/390",
-        "pinion bearing cheek 1/430",
-        "pinion bearing cheek pin 1/430",
-        "pinion bearing cheek 1/390"
-      ]
-    },
-    {
-      "step": 54,
-      "pdf_page": 63,
-      "chapter": "Powered steering and column",
-      "title": "Tie the bearings together with plates",
-      "custom_pieces": 2,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "pinion roof rear tie plate",
-        "pinion roof front tie plate"
-      ]
-    },
-    {
-      "step": 55,
-      "pdf_page": 64,
-      "chapter": "Powered steering and column",
-      "title": "Finish the top of the gear housing",
-      "custom_pieces": 3,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "pinion roof side plate -1",
-        "pinion roof side plate 1",
-        "column front anchor base plate"
-      ]
-    },
-    {
-      "step": 56,
-      "pdf_page": 65,
-      "chapter": "Powered steering and column",
-      "title": "Pin the steering motor between the rails",
+      "title": "Mount the 88013 steering motor between the rails",
+      "subassembly": "",
       "custom_pieces": 5,
       "donor_shell_pieces": 0,
       "placements": [
@@ -868,95 +1197,55 @@
       ]
     },
     {
-      "step": 57,
-      "pdf_page": 66,
+      "step": 80,
+      "pdf_page": 89,
       "chapter": "Powered steering and column",
-      "title": "Slide the axle through the steering gear",
-      "custom_pieces": 4,
+      "title": "Slide the 7L axle through the steering gear, spacers, and stop arm",
+      "subassembly": "",
+      "custom_pieces": 5,
       "donor_shell_pieces": 0,
       "placements": [
         "steering primary shaft",
         "steering 8T reinforced pinion",
         "steering shaft front spacer",
+        "steering shaft rear spacer",
         "steering shaft hard stop arm"
       ]
     },
     {
-      "step": 58,
-      "pdf_page": 67,
+      "step": 81,
+      "pdf_page": 90,
       "chapter": "Powered steering and column",
-      "title": "Cap the steering axle",
-      "custom_pieces": 1,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "steering shaft rear collar"
-      ]
-    },
-    {
-      "step": 59,
-      "pdf_page": 68,
-      "chapter": "Powered steering and column",
-      "title": "Pin the short trim beams",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left susp frame accent pin",
-        "left susp frame accent beam",
-        "right susp frame accent pin",
-        "right susp frame accent beam"
-      ]
-    },
-    {
-      "step": 60,
-      "pdf_page": 69,
-      "chapter": "Powered steering and column",
-      "title": "Lock the front beam stack",
-      "custom_pieces": 6,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "front crossbox lock axle -1",
-        "front crossbox lock top collar -1",
-        "front crossbox lock bot collar -1",
-        "front crossbox lock axle 1",
-        "front crossbox lock top collar 1",
-        "front crossbox lock bot collar 1"
-      ]
-    },
-    {
-      "step": 61,
-      "pdf_page": 70,
-      "chapter": "Powered steering and column",
-      "title": "Cap the ends of the trim beams",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left susp frame accent collar axle",
-        "left susp frame accent collar",
-        "right susp frame accent collar axle",
-        "right susp frame accent collar"
-      ]
-    },
-    {
-      "step": 62,
-      "pdf_page": 71,
-      "chapter": "Powered steering and column",
-      "title": "Build the steering wheel supports",
-      "custom_pieces": 6,
+      "title": "Stack the lower steering-column support bricks",
+      "subassembly": "",
+      "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
         "column riser lower brick -1",
-        "column riser side brick -1",
         "column riser lower brick 1",
+        "column front anchor lower"
+      ]
+    },
+    {
+      "step": 82,
+      "pdf_page": 91,
+      "chapter": "Powered steering and column",
+      "title": "Stack the upper Technic bricks for the column",
+      "subassembly": "",
+      "custom_pieces": 3,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "column riser side brick -1",
         "column riser side brick 1",
-        "column front anchor lower",
         "column front anchor brick"
       ]
     },
     {
-      "step": 63,
-      "pdf_page": 72,
+      "step": 83,
+      "pdf_page": 92,
       "chapter": "Powered steering and column",
-      "title": "Lock in the angled wheel mount",
+      "title": "Lock in the angled steering-wheel mount",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -966,10 +1255,11 @@
       ]
     },
     {
-      "step": 64,
-      "pdf_page": 73,
+      "step": 84,
+      "pdf_page": 93,
       "chapter": "Powered steering and column",
-      "title": "Fit the steering wheel",
+      "title": "Attach the original steering wheel",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -979,58 +1269,84 @@
       ]
     },
     {
-      "step": 65,
-      "pdf_page": 74,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Fit the hub bay brackets",
-      "custom_pieces": 8,
+      "step": 85,
+      "pdf_page": 94,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Insert four pins for the BuWizz hub bay",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "hub rear fork -1",
         "hub rear rail pin -1",
-        "hub right-angle dock -1/340",
         "controller rail anchor -1/360",
-        "hub rear fork 1",
         "hub rear rail pin 1",
-        "hub right-angle dock 1/340",
         "controller rail anchor 1/360"
       ]
     },
     {
-      "step": 66,
-      "pdf_page": 75,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Attach the brackets to the hub on the bench",
-      "custom_pieces": 11,
+      "step": 86,
+      "pdf_page": 95,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Attach the hub bay forks and corner docks",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "hub rear fork -1",
+        "hub right-angle dock -1/340",
+        "hub rear fork 1",
+        "hub right-angle dock 1/340"
+      ]
+    },
+    {
+      "step": 87,
+      "pdf_page": 96,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Pin the four 2L mounting ears onto the BuWizz hub",
+      "subassembly": "BUWIZZ HUB SUBASSEMBLY",
+      "custom_pieces": 9,
       "donor_shell_pieces": 0,
       "placements": [
         "BuWizz hub",
         "hub vertical dock -1/180",
         "hub pin -1/180",
-        "hub rear integrated pin -1",
         "hub vertical dock -1/340",
         "hub pin -1/340",
         "hub vertical dock 1/180",
         "hub pin 1/180",
-        "hub rear integrated pin 1",
         "hub vertical dock 1/340",
         "hub pin 1/340"
       ]
     },
     {
-      "step": 67,
-      "pdf_page": 76,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Lower the hub into the chassis",
+      "step": 88,
+      "pdf_page": 97,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Add two rear angle connectors to the hub ears",
+      "subassembly": "BUWIZZ HUB SUBASSEMBLY",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "hub rear integrated pin -1",
+        "hub rear integrated pin 1"
+      ]
+    },
+    {
+      "step": 89,
+      "pdf_page": 98,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Lower the BuWizz hub into the chassis bay",
+      "subassembly": "",
       "custom_pieces": 0,
       "donor_shell_pieces": 0,
       "placements": []
     },
     {
-      "step": 68,
-      "pdf_page": 77,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Pin the hub to the chassis",
+      "step": 90,
+      "pdf_page": 99,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Lock the BuWizz hub with four black pins",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1041,10 +1357,11 @@
       ]
     },
     {
-      "step": 69,
-      "pdf_page": 78,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Fit the button mount",
+      "step": 91,
+      "pdf_page": 100,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Mount the L-shaped power-button bracket",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1053,10 +1370,11 @@
       ]
     },
     {
-      "step": 70,
-      "pdf_page": 79,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Build the two button guides",
+      "step": 92,
+      "pdf_page": 101,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Install the two 4L power-button guide shafts",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1069,10 +1387,11 @@
       ]
     },
     {
-      "step": 71,
-      "pdf_page": 80,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Slide on the button bar",
+      "step": 93,
+      "pdf_page": 102,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Slide on the 6L power-button bar and top caps",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1082,10 +1401,11 @@
       ]
     },
     {
-      "step": 72,
-      "pdf_page": 81,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Fit the red button plunger",
+      "step": 94,
+      "pdf_page": 103,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Fit the red plunger above the hub's power button",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1095,10 +1415,11 @@
       ]
     },
     {
-      "step": 73,
-      "pdf_page": 82,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Add the yellow button cap",
+      "step": 95,
+      "pdf_page": 104,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Add the yellow external power button cap",
+      "subassembly": "",
       "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1108,10 +1429,11 @@
       ]
     },
     {
-      "step": 74,
-      "pdf_page": 83,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Fit the three cable clips",
+      "step": 96,
+      "pdf_page": 105,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Clip on the three black cable guides",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1124,37 +1446,62 @@
       ]
     },
     {
-      "step": 75,
-      "pdf_page": 84,
-      "chapter": "Electronics, actuator and wiring",
-      "title": "Route the three motor cables",
+      "step": 97,
+      "pdf_page": 106,
+      "chapter": "Electronics, power button and wiring",
+      "title": "Route and plug in all three motor cables",
+      "subassembly": "",
       "custom_pieces": 0,
       "donor_shell_pieces": 0,
       "placements": []
     },
     {
-      "step": 76,
-      "pdf_page": 85,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Pin down the seat supports",
-      "custom_pieces": 8,
+      "step": 98,
+      "pdf_page": 107,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Insert four stud pins for the seat pedestals",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "left seat pedestal pin 200",
         "left seat pedestal pin 220",
-        "left seat pedestal brick",
-        "left seat pedestal plate",
         "right seat pedestal pin 200",
-        "right seat pedestal pin 220",
-        "right seat pedestal brick",
+        "right seat pedestal pin 220"
+      ]
+    },
+    {
+      "step": 99,
+      "pdf_page": 108,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Press two 1 × 2 bricks onto the seat stud pins",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left seat pedestal brick",
+        "right seat pedestal brick"
+      ]
+    },
+    {
+      "step": 100,
+      "pdf_page": 109,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Top each seat pedestal with a 2 × 2 plate",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left seat pedestal plate",
         "right seat pedestal plate"
       ]
     },
     {
-      "step": 77,
-      "pdf_page": 86,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Add the four seat mounting plates",
+      "step": 101,
+      "pdf_page": 110,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Add the four seat mounting jumper plates",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1165,159 +1512,177 @@
       ]
     },
     {
-      "step": 78,
-      "pdf_page": 87,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Build the footwell ledges",
-      "custom_pieces": 10,
+      "step": 102,
+      "pdf_page": 111,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Insert four stud pins for the footwell ledges",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "left fwd pedestal pin 300",
-        "left fwd pedestal brick 300",
         "left fwd pedestal pin 340",
-        "left fwd pedestal brick 340",
-        "left footwell ledge plate",
         "right fwd pedestal pin 300",
+        "right fwd pedestal pin 340"
+      ]
+    },
+    {
+      "step": 103,
+      "pdf_page": 112,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Press four 1 × 1 bricks onto the footwell pins",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left fwd pedestal brick 300",
+        "left fwd pedestal brick 340",
         "right fwd pedestal brick 300",
-        "right fwd pedestal pin 340",
-        "right fwd pedestal brick 340",
+        "right fwd pedestal brick 340"
+      ]
+    },
+    {
+      "step": 104,
+      "pdf_page": 113,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Bridge each pair of bricks with a 1 × 4 ledge plate",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left footwell ledge plate",
         "right footwell ledge plate"
       ]
     },
     {
-      "step": 79,
-      "pdf_page": 88,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Build the two pedals",
-      "custom_pieces": 4,
+      "step": 105,
+      "pdf_page": 114,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Add the two footwell pedal plates",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
         "left pedal floor plate",
+        "right pedal floor plate"
+      ]
+    },
+    {
+      "step": 106,
+      "pdf_page": 115,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Press the two grey pedal slopes onto the plates",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "left pedal slope",
-        "right pedal floor plate",
         "right pedal slope"
       ]
     },
     {
-      "step": 80,
-      "pdf_page": 89,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Add the front cockpit trim",
-      "custom_pieces": 6,
+      "step": 107,
+      "pdf_page": 116,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Add the two black cockpit side trim plates",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
         "left coaming tie plate",
+        "right coaming tie plate"
+      ]
+    },
+    {
+      "step": 108,
+      "pdf_page": 117,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Finish the front cockpit side trim",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
         "left coaming fwd bow",
         "left coaming aft tile",
-        "right coaming tie plate",
         "right coaming fwd bow",
         "right coaming aft tile"
       ]
     },
     {
-      "step": 81,
-      "pdf_page": 90,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Finish the right cockpit side",
-      "custom_pieces": 5,
+      "step": 109,
+      "pdf_page": 118,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Build the right cockpit side wall",
+      "subassembly": "",
+      "custom_pieces": 3,
       "donor_shell_pieces": 0,
       "placements": [
         "right coaming mid pin 240",
         "right coaming mid pin 260",
-        "right coaming mid brick",
+        "right coaming mid brick"
+      ]
+    },
+    {
+      "step": 110,
+      "pdf_page": 119,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Cap the right cockpit side wall",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "right coaming mid plate",
         "right coaming mid bow"
       ]
     },
     {
-      "step": 82,
-      "pdf_page": 91,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Build the middle of the dashboard",
-      "custom_pieces": 3,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "cockpit dash center plate",
-        "cockpit dash center riser",
-        "cockpit dash center binnacle"
-      ]
-    },
-    {
-      "step": 83,
-      "pdf_page": 92,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Attach the dashboard wings",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left dash wing plate",
-        "left dash brow lock",
-        "right dash wing plate",
-        "right dash brow lock"
-      ]
-    },
-    {
-      "step": 84,
-      "pdf_page": 93,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Add the curved dashboard trim",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left dash brow bow",
-        "left dash outer slope",
-        "right dash brow bow",
-        "right dash outer slope"
-      ]
-    },
-    {
-      "step": 85,
-      "pdf_page": 94,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Add the two dashboard gauges",
-      "custom_pieces": 4,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left dash gauge tile",
-        "left dash gauge hood",
-        "right dash gauge tile",
-        "right dash gauge hood"
-      ]
-    },
-    {
-      "step": 86,
-      "pdf_page": 95,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Build the underside of the seat",
-      "custom_pieces": 3,
+      "step": 111,
+      "pdf_page": 120,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Start the removable seat pan on the bench",
+      "subassembly": "QUICK-LIFT SEAT BUCKET",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
         "seat deck main pan",
-        "seat deck spine tie",
-        "seat deck spine riser"
+        "seat deck spine tie"
       ]
     },
     {
-      "step": 87,
-      "pdf_page": 96,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Finish the top of the seat",
-      "custom_pieces": 6,
+      "step": 112,
+      "pdf_page": 121,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Add the seat spine riser, tiles and side bridges",
+      "subassembly": "QUICK-LIFT SEAT BUCKET",
+      "custom_pieces": 5,
       "donor_shell_pieces": 0,
       "placements": [
+        "seat deck spine riser",
         "seat deck front tile L",
         "seat deck front tile R",
         "seat deck bolster bridge -1",
+        "seat deck bolster bridge 1"
+      ]
+    },
+    {
+      "step": 113,
+      "pdf_page": 122,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Stack the two side bolster pads",
+      "subassembly": "QUICK-LIFT SEAT BUCKET",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "seat deck bolster pad -1",
-        "seat deck bolster bridge 1",
         "seat deck bolster pad 1"
       ]
     },
     {
-      "step": 88,
-      "pdf_page": 97,
-      "chapter": "Cockpit, dashboard and seat pan",
-      "title": "Clip the stock 72037 seat backrest positively onto the pan",
+      "step": 114,
+      "pdf_page": 123,
+      "chapter": "Cockpit floor and quick-lift seat",
+      "title": "Clip the retained 72037 backrest onto the seat pan",
+      "subassembly": "QUICK-LIFT SEAT BUCKET",
       "custom_pieces": 0,
       "donor_shell_pieces": 43,
       "placements": [
@@ -1367,11 +1732,52 @@
       ]
     },
     {
-      "step": 89,
-      "pdf_page": 98,
+      "step": 115,
+      "pdf_page": 124,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Mount both bench-adapted original 72037 side pods",
-      "custom_pieces": 8,
+      "title": "Prepare both original 72037 side pods on the bench",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 116,
+      "pdf_page": 125,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Insert four stud pins into the side-pod rails",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left pod rail stud pin 260",
+        "left pod rail stud pin 280",
+        "right pod rail stud pin 260",
+        "right pod rail stud pin 280"
+      ]
+    },
+    {
+      "step": 117,
+      "pdf_page": 126,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Snap four jumper plates onto the pod rails",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left pod mount jumper aft",
+        "left pod mount jumper fwd",
+        "right pod mount jumper aft",
+        "right pod mount jumper fwd"
+      ]
+    },
+    {
+      "step": 118,
+      "pdf_page": 127,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Mount both bench-adapted 72037 side pods",
+      "subassembly": "",
+      "custom_pieces": 0,
       "donor_shell_pieces": 200,
       "placements": [
         "Original step source 220 (#220)",
@@ -1474,10 +1880,6 @@
         "Original step source 1015 (#1015)",
         "Original step source 1017 (#1017)",
         "Original step source 1018 (#1018)",
-        "left pod rail stud pin 260",
-        "left pod rail stud pin 280",
-        "left pod mount jumper aft",
-        "left pod mount jumper fwd",
         "Original step source 88 (#88)",
         "Original step source 89 (#89)",
         "Original step source 91 (#91)",
@@ -1577,18 +1979,15 @@
         "Original step source 1005 (#1005)",
         "Original step source 1009 (#1009)",
         "Original step source 1010 (#1010)",
-        "Original step source 1013 (#1013)",
-        "right pod rail stud pin 260",
-        "right pod rail stud pin 280",
-        "right pod mount jumper aft",
-        "right pod mount jumper fwd"
+        "Original step source 1013 (#1013)"
       ]
     },
     {
-      "step": 90,
-      "pdf_page": 99,
+      "step": 119,
+      "pdf_page": 128,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Pin on the rear pod mounts",
+      "title": "Pin the four rear pod mount bricks onto the motor cages",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1603,40 +2002,43 @@
       ]
     },
     {
-      "step": 91,
-      "pdf_page": 100,
+      "step": 120,
+      "pdf_page": 129,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Build the blue pod skirts",
-      "custom_pieces": 6,
+      "title": "Build the blue base of both rear pod extensions",
+      "subassembly": "REAR POD EXTENSIONS (LEFT & RIGHT)",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
-        "left pod rear white belt",
         "left pod rear blue skirt",
         "left pod rear blue lower plate",
-        "right pod rear white belt",
         "right pod rear blue skirt",
         "right pod rear blue lower plate"
       ]
     },
     {
-      "step": 92,
-      "pdf_page": 101,
+      "step": 121,
+      "pdf_page": 130,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Add the white pod curves",
-      "custom_pieces": 4,
+      "title": "Add the white belt and curved side trim",
+      "subassembly": "REAR POD EXTENSIONS (LEFT & RIGHT)",
+      "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
+        "left pod rear white belt",
         "left pod rear white side bow 90",
         "left pod rear white side bow 130",
+        "right pod rear white belt",
         "right pod rear white side bow 90",
         "right pod rear white side bow 130"
       ]
     },
     {
-      "step": 93,
-      "pdf_page": 102,
+      "step": 122,
+      "pdf_page": 131,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Bridge the rear pods with red plates",
+      "title": "Add the red 4 × 4 top plates to the rear extensions",
+      "subassembly": "REAR POD EXTENSIONS (LEFT & RIGHT)",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1645,10 +2047,11 @@
       ]
     },
     {
-      "step": 94,
-      "pdf_page": 103,
+      "step": 123,
+      "pdf_page": 132,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Finish the red rear pod tops",
+      "title": "Cap both rear extensions with red curved slopes",
+      "subassembly": "REAR POD EXTENSIONS (LEFT & RIGHT)",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1663,28 +2066,51 @@
       ]
     },
     {
-      "step": 95,
-      "pdf_page": 104,
+      "step": 124,
+      "pdf_page": 133,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Fit the blue pod bases",
-      "custom_pieces": 8,
+      "title": "Snap both rear pod extensions onto the kart",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 125,
+      "pdf_page": 134,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Insert four stud pins for the front pod noses",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "left pod fwd pin 320",
         "left pod fwd pin 340",
+        "right pod fwd pin 320",
+        "right pod fwd pin 340"
+      ]
+    },
+    {
+      "step": 126,
+      "pdf_page": 135,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Attach the blue front pod base plates and chins",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
         "left pod fwd blue base",
         "left pod fwd blue chin",
-        "right pod fwd pin 320",
-        "right pod fwd pin 340",
         "right pod fwd blue base",
         "right pod fwd blue chin"
       ]
     },
     {
-      "step": 96,
-      "pdf_page": 105,
+      "step": 127,
+      "pdf_page": 136,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Build the blue front corners",
+      "title": "Build the blue front pod corners",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1695,26 +2121,39 @@
       ]
     },
     {
-      "step": 97,
-      "pdf_page": 106,
+      "step": 128,
+      "pdf_page": 137,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Add the white stripe",
-      "custom_pieces": 6,
+      "title": "Add the lower white stripe on both pod fronts",
+      "subassembly": "",
+      "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
         "left pod fwd white belt",
-        "left pod fwd white upper",
         "left pod fwd white bow outer",
         "right pod fwd white belt",
-        "right pod fwd white upper",
         "right pod fwd white bow outer"
       ]
     },
     {
-      "step": 98,
-      "pdf_page": 107,
+      "step": 129,
+      "pdf_page": 138,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Cap both pod fronts in red",
+      "title": "Add the upper white plates on both pod fronts",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left pod fwd white upper",
+        "right pod fwd white upper"
+      ]
+    },
+    {
+      "step": 130,
+      "pdf_page": 139,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Cap both front pod noses in red",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -1725,11 +2164,133 @@
       ]
     },
     {
-      "step": 99,
-      "pdf_page": 108,
+      "step": 131,
+      "pdf_page": 140,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Mount the intact original 72037 rear engine block",
+      "title": "Insert four stud pins into the upper engine rails",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left rear shroud pin 160",
+        "left rear shroud pin 100",
+        "right rear shroud pin 160",
+        "right rear shroud pin 100"
+      ]
+    },
+    {
+      "step": 132,
+      "pdf_page": 141,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Press the black rear motor cover plates onto the pins",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left rear shroud plate",
+        "right rear shroud plate"
+      ]
+    },
+    {
+      "step": 133,
+      "pdf_page": 142,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Add the forward plates, rear curves and brake lights",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left rear shroud bow aft",
+        "left rear shroud fwd plate",
+        "left rear brake accent",
+        "right rear shroud bow aft",
+        "right rear shroud fwd plate",
+        "right rear brake accent"
+      ]
+    },
+    {
+      "step": 134,
+      "pdf_page": 143,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Add the upper black motor cover curves",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left rear shroud bow fwd",
+        "right rear shroud bow fwd"
+      ]
+    },
+    {
+      "step": 135,
+      "pdf_page": 144,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Insert six stud pins along the rear bumper beam",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "rear valance pin -100",
+        "rear valance pin -60",
+        "rear valance pin -20",
+        "rear valance pin 20",
+        "rear valance pin 60",
+        "rear valance pin 100"
+      ]
+    },
+    {
+      "step": 136,
+      "pdf_page": 145,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Add the white and blue rear bumper base plates",
+      "subassembly": "",
+      "custom_pieces": 5,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "rear valance white bar center",
+        "left rear valance white mid",
+        "left rear valance blue wing",
+        "right rear valance white mid",
+        "right rear valance blue wing"
+      ]
+    },
+    {
+      "step": 137,
+      "pdf_page": 146,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Finish the rear bumper with white and blue trim",
+      "subassembly": "",
+      "custom_pieces": 5,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "rear valance white tile center",
+        "left rear valance white trim",
+        "left rear valance blue corner",
+        "right rear valance white trim",
+        "right rear valance blue corner"
+      ]
+    },
+    {
+      "step": 138,
+      "pdf_page": 147,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Fit the rear engine mounting plate",
+      "subassembly": "",
       "custom_pieces": 3,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left engine mount pin 40",
+        "right engine mount pin 40",
+        "engine center mount plate"
+      ]
+    },
+    {
+      "step": 139,
+      "pdf_page": 148,
+      "chapter": "Side pods, rear engine and valance",
+      "title": "Seat the intact 72037 rear engine block",
+      "subassembly": "",
+      "custom_pieces": 0,
       "donor_shell_pieces": 106,
       "placements": [
         "Original step source 482 (#482)",
@@ -1837,17 +2398,15 @@
         "Original step source 928 (#928)",
         "Original step source 929 (#929)",
         "Original step source 930 (#930)",
-        "Original step source 931 (#931)",
-        "left engine mount pin 40",
-        "right engine mount pin 40",
-        "engine center mount plate"
+        "Original step source 931 (#931)"
       ]
     },
     {
-      "step": 100,
-      "pdf_page": 109,
+      "step": 140,
+      "pdf_page": 149,
       "chapter": "Side pods, rear engine and valance",
-      "title": "Install the symmetric twin exhausts",
+      "title": "Attach the twin 72037 exhaust barrels",
+      "subassembly": "",
       "custom_pieces": 0,
       "donor_shell_pieces": 29,
       "placements": [
@@ -1883,89 +2442,24 @@
       ]
     },
     {
-      "step": 101,
-      "pdf_page": 110,
-      "chapter": "Side pods, rear engine and valance",
-      "title": "Fit the rear cover plates",
-      "custom_pieces": 6,
+      "step": 141,
+      "pdf_page": 150,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Prepare the 72037 front bumper & shoulders on the bench",
+      "subassembly": "",
+      "custom_pieces": 0,
       "donor_shell_pieces": 0,
-      "placements": [
-        "left rear shroud pin 160",
-        "left rear shroud pin 100",
-        "left rear shroud plate",
-        "right rear shroud pin 160",
-        "right rear shroud pin 100",
-        "right rear shroud plate"
-      ]
+      "placements": []
     },
     {
-      "step": 102,
-      "pdf_page": 111,
-      "chapter": "Side pods, rear engine and valance",
-      "title": "Finish the rear covers",
-      "custom_pieces": 8,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "left rear shroud bow aft",
-        "left rear shroud fwd plate",
-        "left rear shroud bow fwd",
-        "left rear brake accent",
-        "right rear shroud bow aft",
-        "right rear shroud fwd plate",
-        "right rear shroud bow fwd",
-        "right rear brake accent"
-      ]
-    },
-    {
-      "step": 103,
-      "pdf_page": 112,
-      "chapter": "Side pods, rear engine and valance",
-      "title": "Pin the rear bumper base",
-      "custom_pieces": 11,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "rear valance pin -100",
-        "rear valance pin -60",
-        "rear valance pin -20",
-        "rear valance pin 20",
-        "rear valance pin 60",
-        "rear valance pin 100",
-        "rear valance white bar center",
-        "left rear valance white mid",
-        "left rear valance blue wing",
-        "right rear valance white mid",
-        "right rear valance blue wing"
-      ]
-    },
-    {
-      "step": 104,
-      "pdf_page": 113,
-      "chapter": "Side pods, rear engine and valance",
-      "title": "Finish the rear bumper trim",
-      "custom_pieces": 5,
-      "donor_shell_pieces": 0,
-      "placements": [
-        "rear valance white tile center",
-        "left rear valance white trim",
-        "left rear valance blue corner",
-        "right rear valance white trim",
-        "right rear valance blue corner"
-      ]
-    },
-    {
-      "step": 105,
-      "pdf_page": 114,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Slide on the intact stock bumper and lock with 5L axles",
-      "custom_pieces": 6,
+      "step": 142,
+      "pdf_page": 151,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Slide the adapted front bumper onto the carrier rails",
+      "subassembly": "",
+      "custom_pieces": 0,
       "donor_shell_pieces": 178,
       "placements": [
-        "front bumper lock axle 600",
-        "front bumper lock spacer -1/600",
-        "front bumper lock spacer 1/600",
-        "front bumper lock axle 620",
-        "front bumper lock spacer -1/620",
-        "front bumper lock spacer 1/620",
         "Original step source 115 (#115)",
         "Original step source 116 (#116)",
         "Original step source 121 (#121)",
@@ -2147,24 +2641,54 @@
       ]
     },
     {
-      "step": 106,
-      "pdf_page": 115,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Build the red nose walls",
-      "custom_pieces": 4,
+      "step": 143,
+      "pdf_page": 152,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Lock the front bumper with two 5L axles and spacers",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "front bumper lock axle 600",
+        "front bumper lock spacer -1/600",
+        "front bumper lock spacer 1/600",
+        "front bumper lock axle 620",
+        "front bumper lock spacer -1/620",
+        "front bumper lock spacer 1/620"
+      ]
+    },
+    {
+      "step": 144,
+      "pdf_page": 153,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the red 2 × 8 nose cheek base plates",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
         "left nose cheek base",
+        "right nose cheek base"
+      ]
+    },
+    {
+      "step": 145,
+      "pdf_page": 154,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Stack the red 1 × 8 nose walls",
+      "subassembly": "",
+      "custom_pieces": 2,
+      "donor_shell_pieces": 0,
+      "placements": [
         "left nose cheek wall",
-        "right nose cheek base",
         "right nose cheek wall"
       ]
     },
     {
-      "step": 107,
-      "pdf_page": 116,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Add the red nose curves",
+      "step": 146,
+      "pdf_page": 155,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the four red double-curved nose trim pieces",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2175,10 +2699,11 @@
       ]
     },
     {
-      "step": 108,
-      "pdf_page": 117,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Add the white shoulder plates",
+      "step": 147,
+      "pdf_page": 156,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Press on the two white 4 × 6 shoulder plates",
+      "subassembly": "",
       "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2187,10 +2712,11 @@
       ]
     },
     {
-      "step": 109,
-      "pdf_page": 118,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Finish the white shoulder curves",
+      "step": 148,
+      "pdf_page": 157,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the white curved shoulder trim",
+      "subassembly": "",
       "custom_pieces": 8,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2205,28 +2731,100 @@
       ]
     },
     {
-      "step": 110,
-      "pdf_page": 119,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Join the shoulders to the dashboard",
-      "custom_pieces": 8,
+      "step": 149,
+      "pdf_page": 158,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the red upper cowl walls",
+      "subassembly": "",
+      "custom_pieces": 2,
       "donor_shell_pieces": 0,
       "placements": [
         "left upper cowl wall",
+        "right upper cowl wall"
+      ]
+    },
+    {
+      "step": 150,
+      "pdf_page": 159,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the red shoulder side and front fillets",
+      "subassembly": "",
+      "custom_pieces": 6,
+      "donor_shell_pieces": 0,
+      "placements": [
         "left shoulder inner red fillet",
         "left shoulder fwd red fillet",
         "left shoulder fwd inner red slope",
-        "right upper cowl wall",
         "right shoulder inner red fillet",
         "right shoulder fwd red fillet",
         "right shoulder fwd inner red slope"
       ]
     },
     {
-      "step": 111,
-      "pdf_page": 120,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Build the bridge across the nose",
+      "step": 151,
+      "pdf_page": 160,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Press on the center and side dashboard base plates",
+      "subassembly": "",
+      "custom_pieces": 3,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "cockpit dash center plate",
+        "left dash wing plate",
+        "right dash wing plate"
+      ]
+    },
+    {
+      "step": 152,
+      "pdf_page": 161,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Lock the dashboard with its upper brow plates",
+      "subassembly": "",
+      "custom_pieces": 3,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "cockpit dash center riser",
+        "left dash brow lock",
+        "right dash brow lock"
+      ]
+    },
+    {
+      "step": 153,
+      "pdf_page": 162,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the curved black dashboard trim",
+      "subassembly": "",
+      "custom_pieces": 5,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "cockpit dash center binnacle",
+        "left dash brow bow",
+        "left dash outer slope",
+        "right dash brow bow",
+        "right dash outer slope"
+      ]
+    },
+    {
+      "step": 154,
+      "pdf_page": 163,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Add the two dashboard gauges and hoods",
+      "subassembly": "",
+      "custom_pieces": 4,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "left dash gauge tile",
+        "left dash gauge hood",
+        "right dash gauge tile",
+        "right dash gauge hood"
+      ]
+    },
+    {
+      "step": 155,
+      "pdf_page": 164,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Build the red nose bridge base on the bench",
+      "subassembly": "RED COWL BRIDGE SUBASSEMBLY",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2239,10 +2837,11 @@
       ]
     },
     {
-      "step": 112,
-      "pdf_page": 121,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Finish the red bridge with curves",
+      "step": 156,
+      "pdf_page": 165,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Top the red nose bridge with curved slopes",
+      "subassembly": "RED COWL BRIDGE SUBASSEMBLY",
       "custom_pieces": 5,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2254,11 +2853,44 @@
       ]
     },
     {
-      "step": 113,
-      "pdf_page": 122,
-      "chapter": "Front bumper, fairings and hood",
-      "title": "Bench-adapt and drop on the removable red front hood",
+      "step": 157,
+      "pdf_page": 166,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Press the red nose bridge onto the cowl",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 158,
+      "pdf_page": 167,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Prepare the original 72037 red front hood on the bench",
+      "subassembly": "",
+      "custom_pieces": 0,
+      "donor_shell_pieces": 0,
+      "placements": []
+    },
+    {
+      "step": 159,
+      "pdf_page": 168,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Attach the compact 2 × 2 hinge tie plate under the hood",
+      "subassembly": "RED FRONT HOOD PREP",
       "custom_pieces": 1,
+      "donor_shell_pieces": 0,
+      "placements": [
+        "front hood hinge tie plate"
+      ]
+    },
+    {
+      "step": 160,
+      "pdf_page": 169,
+      "chapter": "Front bumper, dashboard and hood",
+      "title": "Drop the removable red front hood onto the nose",
+      "subassembly": "",
+      "custom_pieces": 0,
       "donor_shell_pieces": 107,
       "placements": [
         "Original step source 10 (#10)",
@@ -2367,15 +2999,15 @@
         "Original step source 1468 (#1468)",
         "Original step source 1469 (#1469)",
         "Original step source 1470 (#1470)",
-        "Original step source 1974 (#1974)",
-        "front hood hinge tie plate"
+        "Original step source 1974 (#1974)"
       ]
     },
     {
-      "step": 114,
-      "pdf_page": 123,
+      "step": 161,
+      "pdf_page": 170,
       "chapter": "Flush-hubcap wheels",
-      "title": "Slide on the rear wheels",
+      "title": "Slide on both wide rear wheels",
+      "subassembly": "",
       "custom_pieces": 4,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2386,10 +3018,11 @@
       ]
     },
     {
-      "step": 115,
-      "pdf_page": 124,
+      "step": 162,
+      "pdf_page": 171,
       "chapter": "Flush-hubcap wheels",
-      "title": "Lock the rear wheels and add the caps",
+      "title": "Lock the rear wheels and press on the yellow hubcaps",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2402,10 +3035,11 @@
       ]
     },
     {
-      "step": 116,
-      "pdf_page": 125,
+      "step": 163,
+      "pdf_page": 172,
       "chapter": "Flush-hubcap wheels",
-      "title": "Fit the front wheels and axles",
+      "title": "Fit both front wheels and 5.5L stopped axles",
+      "subassembly": "",
       "custom_pieces": 10,
       "donor_shell_pieces": 0,
       "placements": [
@@ -2422,10 +3056,11 @@
       ]
     },
     {
-      "step": 117,
-      "pdf_page": 126,
+      "step": 164,
+      "pdf_page": 173,
       "chapter": "Flush-hubcap wheels",
-      "title": "Lock the front wheels and add the caps",
+      "title": "Lock the front wheels and press on the yellow hubcaps",
+      "subassembly": "",
       "custom_pieces": 6,
       "donor_shell_pieces": 0,
       "placements": [

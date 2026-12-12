@@ -20,93 +20,83 @@
     "operating": {
       "left": {
         "bbox_min_ldu": [
-          -297.55,
+          -293.51,
           -50.0,
-          375.4
+          380.72
         ],
         "bbox_max_ldu": [
-          -150.79,
+          -148.21,
           90.0,
-          573.99
+          576.75
         ],
         "bbox_min_mm": [
-          -119.02,
+          -117.4,
           -20.0,
-          150.16
+          152.29
         ],
         "bbox_max_mm": [
-          -60.32,
+          -59.28,
           36.0,
-          229.59
+          230.7
         ],
         "z_slices_ldu": [
-          {
-            "z_range_ldu": [
-              370,
-              380
-            ],
-            "x_min_ldu": -235.4,
-            "x_max_ldu": -219.2,
-            "y_min_ldu": -5.1,
-            "y_max_ldu": 45.1
-          },
           {
             "z_range_ldu": [
               380,
               390
             ],
-            "x_min_ldu": -246.8,
-            "x_max_ldu": -202.3,
-            "y_min_ldu": -24.0,
-            "y_max_ldu": 64.0
+            "x_min_ldu": -232.3,
+            "x_max_ldu": -192.8,
+            "y_min_ldu": -16.5,
+            "y_max_ldu": 56.5
           },
           {
             "z_range_ldu": [
               390,
               400
             ],
-            "x_min_ldu": -261.7,
-            "x_max_ldu": -184.1,
-            "y_min_ldu": -34.5,
-            "y_max_ldu": 74.5
+            "x_min_ldu": -248.5,
+            "x_max_ldu": -174.6,
+            "y_min_ldu": -30.7,
+            "y_max_ldu": 70.7
           },
           {
             "z_range_ldu": [
               400,
               410
             ],
-            "x_min_ldu": -270.8,
-            "x_max_ldu": -169.1,
-            "y_min_ldu": -41.4,
-            "y_max_ldu": 81.4
+            "x_min_ldu": -260.9,
+            "x_max_ldu": -157.4,
+            "y_min_ldu": -39.6,
+            "y_max_ldu": 79.6
           },
           {
             "z_range_ldu": [
               410,
               420
             ],
-            "x_min_ldu": -283.5,
-            "x_max_ldu": -169.3,
-            "y_min_ldu": -47.0,
-            "y_max_ldu": 87.0
+            "x_min_ldu": -271.2,
+            "x_max_ldu": -149.2,
+            "y_min_ldu": -45.3,
+            "y_max_ldu": 85.3
           },
           {
             "z_range_ldu": [
               420,
               430
             ],
-            "x_min_ldu": -288.3,
-            "x_max_ldu": -174.6,
-            "y_min_ldu": -49.5,
-            "y_max_ldu": 89.5
+            "x_min_ldu": -279.9,
+            "x_max_ldu": -151.6,
+            "y_min_ldu": -48.0,
+            "y_max_ldu": 88.0
           },
           {
             "z_range_ldu": [
               430,
               440
             ],
-            "x_min_ldu": -290.5,
-            "x_max_ldu": -180.1,
+            "x_min_ldu": -286.0,
+            "x_max_ldu": -157.3,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -115,8 +105,8 @@
               440,
               450
             ],
-            "x_min_ldu": -292.6,
-            "x_max_ldu": -186.2,
+            "x_min_ldu": -291.1,
+            "x_max_ldu": -163.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -125,8 +115,8 @@
               450,
               460
             ],
-            "x_min_ldu": -294.4,
-            "x_max_ldu": -192.1,
+            "x_min_ldu": -290.2,
+            "x_max_ldu": -169.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -135,8 +125,8 @@
               460,
               470
             ],
-            "x_min_ldu": -294.9,
-            "x_max_ldu": -154.7,
+            "x_min_ldu": -290.3,
+            "x_max_ldu": -162.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -145,8 +135,8 @@
               470,
               480
             ],
-            "x_min_ldu": -294.3,
-            "x_max_ldu": -150.8,
+            "x_min_ldu": -293.1,
+            "x_max_ldu": -151.9,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -155,8 +145,8 @@
               480,
               490
             ],
-            "x_min_ldu": -295.1,
-            "x_max_ldu": -151.5,
+            "x_min_ldu": -293.5,
+            "x_max_ldu": -148.2,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -165,8 +155,8 @@
               490,
               500
             ],
-            "x_min_ldu": -297.6,
-            "x_max_ldu": -162.5,
+            "x_min_ldu": -293.3,
+            "x_max_ldu": -151.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -175,8 +165,8 @@
               500,
               510
             ],
-            "x_min_ldu": -294.5,
-            "x_max_ldu": -176.6,
+            "x_min_ldu": -293.0,
+            "x_max_ldu": -157.2,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -185,8 +175,8 @@
               510,
               520
             ],
-            "x_min_ldu": -291.4,
-            "x_max_ldu": -172.7,
+            "x_min_ldu": -292.4,
+            "x_max_ldu": -188.9,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -195,152 +185,142 @@
               520,
               530
             ],
-            "x_min_ldu": -285.0,
-            "x_max_ldu": -169.3,
-            "y_min_ldu": -48.0,
-            "y_max_ldu": 88.0
+            "x_min_ldu": -290.3,
+            "x_max_ldu": -184.5,
+            "y_min_ldu": -49.0,
+            "y_max_ldu": 89.0
           },
           {
             "z_range_ldu": [
               530,
               540
             ],
-            "x_min_ldu": -278.4,
-            "x_max_ldu": -164.7,
-            "y_min_ldu": -45.3,
-            "y_max_ldu": 85.3
+            "x_min_ldu": -281.0,
+            "x_max_ldu": -180.5,
+            "y_min_ldu": -47.0,
+            "y_max_ldu": 87.0
           },
           {
             "z_range_ldu": [
               540,
               550
             ],
-            "x_min_ldu": -271.6,
-            "x_max_ldu": -162.0,
-            "y_min_ldu": -40.5,
-            "y_max_ldu": 80.5
+            "x_min_ldu": -276.0,
+            "x_max_ldu": -177.3,
+            "y_min_ldu": -41.4,
+            "y_max_ldu": 81.4
           },
           {
             "z_range_ldu": [
               550,
               560
             ],
-            "x_min_ldu": -261.0,
-            "x_max_ldu": -166.2,
-            "y_min_ldu": -30.7,
-            "y_max_ldu": 70.7
+            "x_min_ldu": -268.1,
+            "x_max_ldu": -176.6,
+            "y_min_ldu": -34.5,
+            "y_max_ldu": 74.5
           },
           {
             "z_range_ldu": [
               560,
               570
             ],
-            "x_min_ldu": -249.9,
-            "x_max_ldu": -189.5,
-            "y_min_ldu": -21.1,
-            "y_max_ldu": 61.1
+            "x_min_ldu": -256.1,
+            "x_max_ldu": -201.3,
+            "y_min_ldu": -24.0,
+            "y_max_ldu": 64.0
           },
           {
             "z_range_ldu": [
               570,
               580
             ],
-            "x_min_ldu": -232.6,
-            "x_max_ldu": -216.0,
-            "y_min_ldu": 0.1,
-            "y_max_ldu": 39.9
+            "x_min_ldu": -246.4,
+            "x_max_ldu": -223.6,
+            "y_min_ldu": -8.4,
+            "y_max_ldu": 48.4
           }
         ]
       },
       "right": {
         "bbox_min_ldu": [
-          150.79,
+          148.21,
           -50.0,
-          375.4
+          380.72
         ],
         "bbox_max_ldu": [
-          297.55,
+          293.51,
           90.0,
-          573.99
+          576.75
         ],
         "bbox_min_mm": [
-          60.32,
+          59.28,
           -20.0,
-          150.16
+          152.29
         ],
         "bbox_max_mm": [
-          119.02,
+          117.4,
           36.0,
-          229.59
+          230.7
         ],
         "z_slices_ldu": [
-          {
-            "z_range_ldu": [
-              370,
-              380
-            ],
-            "x_min_ldu": 219.2,
-            "x_max_ldu": 235.4,
-            "y_min_ldu": -5.1,
-            "y_max_ldu": 45.1
-          },
           {
             "z_range_ldu": [
               380,
               390
             ],
-            "x_min_ldu": 202.3,
-            "x_max_ldu": 246.8,
-            "y_min_ldu": -24.0,
-            "y_max_ldu": 64.0
+            "x_min_ldu": 192.8,
+            "x_max_ldu": 232.3,
+            "y_min_ldu": -16.5,
+            "y_max_ldu": 56.5
           },
           {
             "z_range_ldu": [
               390,
               400
             ],
-            "x_min_ldu": 184.1,
-            "x_max_ldu": 261.7,
-            "y_min_ldu": -34.5,
-            "y_max_ldu": 74.5
+            "x_min_ldu": 174.6,
+            "x_max_ldu": 248.5,
+            "y_min_ldu": -30.7,
+            "y_max_ldu": 70.7
           },
           {
             "z_range_ldu": [
               400,
               410
             ],
-            "x_min_ldu": 169.1,
-            "x_max_ldu": 270.8,
-            "y_min_ldu": -41.4,
-            "y_max_ldu": 81.4
+            "x_min_ldu": 157.4,
+            "x_max_ldu": 260.9,
+            "y_min_ldu": -39.6,
+            "y_max_ldu": 79.6
           },
           {
             "z_range_ldu": [
               410,
               420
             ],
-            "x_min_ldu": 169.3,
-            "x_max_ldu": 283.5,
-            "y_min_ldu": -47.0,
-            "y_max_ldu": 87.0
+            "x_min_ldu": 149.2,
+            "x_max_ldu": 271.2,
+            "y_min_ldu": -45.3,
+            "y_max_ldu": 85.3
           },
           {
             "z_range_ldu": [
               420,
               430
             ],
-            "x_min_ldu": 174.6,
-            "x_max_ldu": 288.3,
-            "y_min_ldu": -49.5,
-            "y_max_ldu": 89.5
+            "x_min_ldu": 151.6,
+            "x_max_ldu": 279.9,
+            "y_min_ldu": -48.0,
+            "y_max_ldu": 88.0
           },
           {
             "z_range_ldu": [
               430,
               440
             ],
-            "x_min_ldu": 180.1,
-            "x_max_ldu": 290.5,
+            "x_min_ldu": 157.3,
+            "x_max_ldu": 286.0,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -349,8 +329,8 @@
               440,
               450
             ],
-            "x_min_ldu": 186.2,
-            "x_max_ldu": 292.6,
+            "x_min_ldu": 163.3,
+            "x_max_ldu": 291.1,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -359,8 +339,8 @@
               450,
               460
             ],
-            "x_min_ldu": 192.1,
-            "x_max_ldu": 294.4,
+            "x_min_ldu": 169.3,
+            "x_max_ldu": 290.2,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -369,8 +349,8 @@
               460,
               470
             ],
-            "x_min_ldu": 154.6,
-            "x_max_ldu": 294.9,
+            "x_min_ldu": 162.3,
+            "x_max_ldu": 290.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -379,8 +359,8 @@
               470,
               480
             ],
-            "x_min_ldu": 150.8,
-            "x_max_ldu": 294.3,
+            "x_min_ldu": 151.9,
+            "x_max_ldu": 293.1,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -389,8 +369,8 @@
               480,
               490
             ],
-            "x_min_ldu": 151.5,
-            "x_max_ldu": 295.1,
+            "x_min_ldu": 148.2,
+            "x_max_ldu": 293.5,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -399,8 +379,8 @@
               490,
               500
             ],
-            "x_min_ldu": 162.5,
-            "x_max_ldu": 297.6,
+            "x_min_ldu": 151.2,
+            "x_max_ldu": 293.3,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -409,8 +389,8 @@
               500,
               510
             ],
-            "x_min_ldu": 176.6,
-            "x_max_ldu": 294.5,
+            "x_min_ldu": 157.2,
+            "x_max_ldu": 293.0,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -419,8 +399,8 @@
               510,
               520
             ],
-            "x_min_ldu": 172.7,
-            "x_max_ldu": 291.4,
+            "x_min_ldu": 188.9,
+            "x_max_ldu": 292.4,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -429,60 +409,60 @@
               520,
               530
             ],
-            "x_min_ldu": 169.3,
-            "x_max_ldu": 285.0,
-            "y_min_ldu": -48.0,
-            "y_max_ldu": 88.0
+            "x_min_ldu": 184.5,
+            "x_max_ldu": 290.3,
+            "y_min_ldu": -49.0,
+            "y_max_ldu": 89.0
           },
           {
             "z_range_ldu": [
               530,
               540
             ],
-            "x_min_ldu": 164.7,
-            "x_max_ldu": 278.4,
-            "y_min_ldu": -45.3,
-            "y_max_ldu": 85.3
+            "x_min_ldu": 180.5,
+            "x_max_ldu": 281.0,
+            "y_min_ldu": -47.0,
+            "y_max_ldu": 87.0
           },
           {
             "z_range_ldu": [
               540,
               550
             ],
-            "x_min_ldu": 162.0,
-            "x_max_ldu": 271.6,
-            "y_min_ldu": -40.5,
-            "y_max_ldu": 80.5
+            "x_min_ldu": 177.3,
+            "x_max_ldu": 276.0,
+            "y_min_ldu": -41.4,
+            "y_max_ldu": 81.4
           },
           {
             "z_range_ldu": [
               550,
               560
             ],
-            "x_min_ldu": 166.2,
-            "x_max_ldu": 261.0,
-            "y_min_ldu": -30.7,
-            "y_max_ldu": 70.7
+            "x_min_ldu": 176.6,
+            "x_max_ldu": 268.1,
+            "y_min_ldu": -34.5,
+            "y_max_ldu": 74.5
           },
           {
             "z_range_ldu": [
               560,
               570
             ],
-            "x_min_ldu": 189.5,
-            "x_max_ldu": 249.9,
-            "y_min_ldu": -21.1,
-            "y_max_ldu": 61.1
+            "x_min_ldu": 201.3,
+            "x_max_ldu": 256.1,
+            "y_min_ldu": -24.0,
+            "y_max_ldu": 64.0
           },
           {
             "z_range_ldu": [
               570,
               580
             ],
-            "x_min_ldu": 216.0,
-            "x_max_ldu": 232.6,
-            "y_min_ldu": 0.1,
-            "y_max_ldu": 39.9
+            "x_min_ldu": 223.6,
+            "x_max_ldu": 246.4,
+            "y_min_ldu": -8.4,
+            "y_max_ldu": 48.4
           }
         ]
       }
@@ -490,24 +470,24 @@
     "calibration": {
       "left": {
         "bbox_min_ldu": [
-          -299.2,
+          -293.78,
           -50.0,
-          373.08
+          379.47
         ],
         "bbox_max_ldu": [
-          -150.4,
+          -144.81,
           90.0,
-          574.86
+          577.93
         ],
         "bbox_min_mm": [
-          -119.68,
+          -117.51,
           -20.0,
-          149.23
+          151.79
         ],
         "bbox_max_mm": [
-          -60.16,
+          -57.92,
           36.0,
-          229.94
+          231.17
         ],
         "z_slices_ldu": [
           {
@@ -515,78 +495,78 @@
               370,
               380
             ],
-            "x_min_ldu": -234.5,
-            "x_max_ldu": -215.0,
-            "y_min_ldu": -8.4,
-            "y_max_ldu": 48.4
+            "x_min_ldu": -203.0,
+            "x_max_ldu": -201.0,
+            "y_min_ldu": 12.7,
+            "y_max_ldu": 27.3
           },
           {
             "z_range_ldu": [
               380,
               390
             ],
-            "x_min_ldu": -247.9,
-            "x_max_ldu": -198.7,
-            "y_min_ldu": -28.1,
-            "y_max_ldu": 68.1
+            "x_min_ldu": -232.1,
+            "x_max_ldu": -187.1,
+            "y_min_ldu": -16.5,
+            "y_max_ldu": 56.5
           },
           {
             "z_range_ldu": [
               390,
               400
             ],
-            "x_min_ldu": -262.0,
-            "x_max_ldu": -181.0,
-            "y_min_ldu": -36.6,
-            "y_max_ldu": 76.6
+            "x_min_ldu": -250.4,
+            "x_max_ldu": -169.4,
+            "y_min_ldu": -30.7,
+            "y_max_ldu": 70.7
           },
           {
             "z_range_ldu": [
               400,
               410
             ],
-            "x_min_ldu": -272.9,
-            "x_max_ldu": -167.2,
-            "y_min_ldu": -43.9,
-            "y_max_ldu": 83.9
+            "x_min_ldu": -261.3,
+            "x_max_ldu": -157.0,
+            "y_min_ldu": -40.5,
+            "y_max_ldu": 80.5
           },
           {
             "z_range_ldu": [
               410,
               420
             ],
-            "x_min_ldu": -284.8,
-            "x_max_ldu": -166.5,
-            "y_min_ldu": -48.0,
-            "y_max_ldu": 88.0
+            "x_min_ldu": -271.8,
+            "x_max_ldu": -144.8,
+            "y_min_ldu": -45.3,
+            "y_max_ldu": 85.3
           },
           {
             "z_range_ldu": [
               420,
               430
             ],
-            "x_min_ldu": -288.3,
-            "x_max_ldu": -172.6,
-            "y_min_ldu": -49.5,
-            "y_max_ldu": 89.5
+            "x_min_ldu": -280.6,
+            "x_max_ldu": -146.5,
+            "y_min_ldu": -49.0,
+            "y_max_ldu": 89.0
           },
           {
             "z_range_ldu": [
               430,
               440
             ],
-            "x_min_ldu": -290.8,
-            "x_max_ldu": -178.5,
-            "y_min_ldu": -50.0,
-            "y_max_ldu": 90.0
+            "x_min_ldu": -286.9,
+            "x_max_ldu": -152.9,
+            "y_min_ldu": -49.9,
+            "y_max_ldu": 89.9
           },
           {
             "z_range_ldu": [
               440,
               450
             ],
-            "x_min_ldu": -293.6,
-            "x_max_ldu": -185.1,
+            "x_min_ldu": -291.2,
+            "x_max_ldu": -159.7,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -595,8 +575,8 @@
               450,
               460
             ],
-            "x_min_ldu": -294.9,
-            "x_max_ldu": -192.0,
+            "x_min_ldu": -292.2,
+            "x_max_ldu": -166.8,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -605,8 +585,8 @@
               460,
               470
             ],
-            "x_min_ldu": -294.9,
-            "x_max_ldu": -154.4,
+            "x_min_ldu": -290.4,
+            "x_max_ldu": -162.1,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -615,8 +595,8 @@
               470,
               480
             ],
-            "x_min_ldu": -294.1,
-            "x_max_ldu": -150.4,
+            "x_min_ldu": -293.1,
+            "x_max_ldu": -151.8,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -625,8 +605,8 @@
               480,
               490
             ],
-            "x_min_ldu": -299.2,
-            "x_max_ldu": -151.0,
+            "x_min_ldu": -293.8,
+            "x_max_ldu": -147.5,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -635,8 +615,8 @@
               490,
               500
             ],
-            "x_min_ldu": -298.5,
-            "x_max_ldu": -162.2,
+            "x_min_ldu": -293.5,
+            "x_max_ldu": -149.9,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -645,8 +625,8 @@
               500,
               510
             ],
-            "x_min_ldu": -293.9,
-            "x_max_ldu": -175.6,
+            "x_min_ldu": -293.0,
+            "x_max_ldu": -156.9,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -655,8 +635,8 @@
               510,
               520
             ],
-            "x_min_ldu": -291.2,
-            "x_max_ldu": -171.5,
+            "x_min_ldu": -292.5,
+            "x_max_ldu": -188.6,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -665,28 +645,28 @@
               520,
               530
             ],
-            "x_min_ldu": -285.6,
-            "x_max_ldu": -167.9,
-            "y_min_ldu": -49.0,
-            "y_max_ldu": 89.0
+            "x_min_ldu": -290.8,
+            "x_max_ldu": -183.9,
+            "y_min_ldu": -49.5,
+            "y_max_ldu": 89.5
           },
           {
             "z_range_ldu": [
               530,
               540
             ],
-            "x_min_ldu": -279.7,
-            "x_max_ldu": -163.1,
-            "y_min_ldu": -45.3,
-            "y_max_ldu": 85.3
+            "x_min_ldu": -282.2,
+            "x_max_ldu": -179.7,
+            "y_min_ldu": -47.0,
+            "y_max_ldu": 87.0
           },
           {
             "z_range_ldu": [
               540,
               550
             ],
-            "x_min_ldu": -272.4,
-            "x_max_ldu": -160.2,
+            "x_min_ldu": -276.0,
+            "x_max_ldu": -176.3,
             "y_min_ldu": -41.4,
             "y_max_ldu": 81.4
           },
@@ -695,53 +675,53 @@
               550,
               560
             ],
-            "x_min_ldu": -261.4,
-            "x_max_ldu": -164.0,
-            "y_min_ldu": -34.3,
-            "y_max_ldu": 74.3
+            "x_min_ldu": -268.4,
+            "x_max_ldu": -175.5,
+            "y_min_ldu": -36.6,
+            "y_max_ldu": 76.6
           },
           {
             "z_range_ldu": [
               560,
               570
             ],
-            "x_min_ldu": -250.0,
-            "x_max_ldu": -187.5,
-            "y_min_ldu": -24.0,
-            "y_max_ldu": 64.0
+            "x_min_ldu": -255.5,
+            "x_max_ldu": -200.0,
+            "y_min_ldu": -28.1,
+            "y_max_ldu": 68.1
           },
           {
             "z_range_ldu": [
               570,
               580
             ],
-            "x_min_ldu": -232.9,
-            "x_max_ldu": -213.7,
-            "y_min_ldu": -5.1,
-            "y_max_ldu": 45.1
+            "x_min_ldu": -246.9,
+            "x_max_ldu": -222.2,
+            "y_min_ldu": -13.4,
+            "y_max_ldu": 53.4
           }
         ]
       },
       "right": {
         "bbox_min_ldu": [
-          150.4,
+          144.81,
           -50.0,
-          373.08
+          379.47
         ],
         "bbox_max_ldu": [
-          299.2,
+          293.78,
           90.0,
-          574.86
+          577.93
         ],
         "bbox_min_mm": [
-          60.16,
+          57.92,
           -20.0,
-          149.23
+          151.79
         ],
         "bbox_max_mm": [
-          119.68,
+          117.51,
           36.0,
-          229.94
+          231.17
         ],
         "z_slices_ldu": [
           {
@@ -749,78 +729,78 @@
               370,
               380
             ],
-            "x_min_ldu": 215.0,
-            "x_max_ldu": 234.5,
-            "y_min_ldu": -8.4,
-            "y_max_ldu": 48.4
+            "x_min_ldu": 201.0,
+            "x_max_ldu": 203.0,
+            "y_min_ldu": 12.7,
+            "y_max_ldu": 27.3
           },
           {
             "z_range_ldu": [
               380,
               390
             ],
-            "x_min_ldu": 198.7,
-            "x_max_ldu": 247.9,
-            "y_min_ldu": -28.1,
-            "y_max_ldu": 68.1
+            "x_min_ldu": 187.1,
+            "x_max_ldu": 232.1,
+            "y_min_ldu": -16.5,
+            "y_max_ldu": 56.5
           },
           {
             "z_range_ldu": [
               390,
               400
             ],
-            "x_min_ldu": 181.0,
-            "x_max_ldu": 262.0,
-            "y_min_ldu": -36.6,
-            "y_max_ldu": 76.6
+            "x_min_ldu": 169.4,
+            "x_max_ldu": 250.4,
+            "y_min_ldu": -30.7,
+            "y_max_ldu": 70.7
           },
           {
             "z_range_ldu": [
               400,
               410
             ],
-            "x_min_ldu": 167.2,
-            "x_max_ldu": 272.9,
-            "y_min_ldu": -43.9,
-            "y_max_ldu": 83.9
+            "x_min_ldu": 157.0,
+            "x_max_ldu": 261.3,
+            "y_min_ldu": -40.5,
+            "y_max_ldu": 80.5
           },
           {
             "z_range_ldu": [
               410,
               420
             ],
-            "x_min_ldu": 166.5,
-            "x_max_ldu": 284.8,
-            "y_min_ldu": -48.0,
-            "y_max_ldu": 88.0
+            "x_min_ldu": 144.8,
+            "x_max_ldu": 271.8,
+            "y_min_ldu": -45.3,
+            "y_max_ldu": 85.3
           },
           {
             "z_range_ldu": [
               420,
               430
             ],
-            "x_min_ldu": 172.6,
-            "x_max_ldu": 288.3,
-            "y_min_ldu": -49.5,
-            "y_max_ldu": 89.5
+            "x_min_ldu": 146.5,
+            "x_max_ldu": 280.6,
+            "y_min_ldu": -49.0,
+            "y_max_ldu": 89.0
           },
           {
             "z_range_ldu": [
               430,
               440
             ],
-            "x_min_ldu": 178.5,
-            "x_max_ldu": 290.8,
-            "y_min_ldu": -50.0,
-            "y_max_ldu": 90.0
+            "x_min_ldu": 152.9,
+            "x_max_ldu": 286.9,
+            "y_min_ldu": -49.9,
+            "y_max_ldu": 89.9
           },
           {
             "z_range_ldu": [
               440,
               450
             ],
-            "x_min_ldu": 185.1,
-            "x_max_ldu": 293.6,
+            "x_min_ldu": 159.7,
+            "x_max_ldu": 291.2,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -829,8 +809,8 @@
               450,
               460
             ],
-            "x_min_ldu": 192.0,
-            "x_max_ldu": 294.9,
+            "x_min_ldu": 166.8,
+            "x_max_ldu": 292.2,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -839,8 +819,8 @@
               460,
               470
             ],
-            "x_min_ldu": 154.4,
-            "x_max_ldu": 294.9,
+            "x_min_ldu": 162.1,
+            "x_max_ldu": 290.4,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -849,8 +829,8 @@
               470,
               480
             ],
-            "x_min_ldu": 150.4,
-            "x_max_ldu": 294.1,
+            "x_min_ldu": 151.8,
+            "x_max_ldu": 293.1,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -859,8 +839,8 @@
               480,
               490
             ],
-            "x_min_ldu": 151.0,
-            "x_max_ldu": 299.2,
+            "x_min_ldu": 147.5,
+            "x_max_ldu": 293.8,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -869,8 +849,8 @@
               490,
               500
             ],
-            "x_min_ldu": 162.2,
-            "x_max_ldu": 298.5,
+            "x_min_ldu": 149.9,
+            "x_max_ldu": 293.5,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -879,8 +859,8 @@
               500,
               510
             ],
-            "x_min_ldu": 175.6,
-            "x_max_ldu": 293.9,
+            "x_min_ldu": 156.9,
+            "x_max_ldu": 293.0,
             "y_min_ldu": -50.0,
             "y_max_ldu": 90.0
           },
@@ -889,8 +869,8 @@
               510,
               520
             ],
-            "x_min_ldu": 171.5,
-            "x_max_ldu": 291.2,
+            "x_min_ldu": 188.6,
+            "x_max_ldu": 292.5,
             "y_min_ldu": -49.9,
             "y_max_ldu": 89.9
           },
@@ -899,28 +879,28 @@
               520,
               530
             ],
-            "x_min_ldu": 167.9,
-            "x_max_ldu": 285.6,
-            "y_min_ldu": -49.0,
-            "y_max_ldu": 89.0
+            "x_min_ldu": 183.9,
+            "x_max_ldu": 290.8,
+            "y_min_ldu": -49.5,
+            "y_max_ldu": 89.5
           },
           {
             "z_range_ldu": [
               530,
               540
             ],
-            "x_min_ldu": 163.1,
-            "x_max_ldu": 279.7,
-            "y_min_ldu": -45.3,
-            "y_max_ldu": 85.3
+            "x_min_ldu": 179.7,
+            "x_max_ldu": 282.2,
+            "y_min_ldu": -47.0,
+            "y_max_ldu": 87.0
           },
           {
             "z_range_ldu": [
               540,
               550
             ],
-            "x_min_ldu": 160.2,
-            "x_max_ldu": 272.4,
+            "x_min_ldu": 176.3,
+            "x_max_ldu": 276.0,
             "y_min_ldu": -41.4,
             "y_max_ldu": 81.4
           },
@@ -929,30 +909,30 @@
               550,
               560
             ],
-            "x_min_ldu": 164.0,
-            "x_max_ldu": 261.4,
-            "y_min_ldu": -34.3,
-            "y_max_ldu": 74.3
+            "x_min_ldu": 175.5,
+            "x_max_ldu": 268.4,
+            "y_min_ldu": -36.6,
+            "y_max_ldu": 76.6
           },
           {
             "z_range_ldu": [
               560,
               570
             ],
-            "x_min_ldu": 187.5,
-            "x_max_ldu": 250.0,
-            "y_min_ldu": -24.0,
-            "y_max_ldu": 64.0
+            "x_min_ldu": 200.0,
+            "x_max_ldu": 255.5,
+            "y_min_ldu": -28.1,
+            "y_max_ldu": 68.1
           },
           {
             "z_range_ldu": [
               570,
               580
             ],
-            "x_min_ldu": 213.7,
-            "x_max_ldu": 232.9,
-            "y_min_ldu": -5.1,
-            "y_max_ldu": 45.1
+            "x_min_ldu": 222.2,
+            "x_max_ldu": 246.9,
+            "y_min_ldu": -13.4,
+            "y_max_ldu": 53.4
           }
         ]
       }
@@ -960,9 +940,9 @@
     "free_space_with_margin": {
       "clearance_margin_mm": 2.5,
       "clearance_margin_ldu": 6.25,
-      "ahead_of_wheels_z_min_ldu": 581.11,
-      "behind_wheels_z_max_ldu": 366.83,
-      "inboard_of_wheels_abs_x_max_ldu": 144.15,
+      "ahead_of_wheels_z_min_ldu": 584.18,
+      "behind_wheels_z_max_ldu": 373.22,
+      "inboard_of_wheels_abs_x_max_ldu": 138.56,
       "above_wheels_y_max_ldu": -56.25,
       "note": "CAD swept envelope is a minimum geometric exclusion region including tyre width, rim, hubcap, kingpin scrub motion, and wheel spin; 2.5 mm margin provides nominal tolerance/play allowance but does not substitute for physical load/deflection commissioning."
     }
@@ -971,20 +951,20 @@
     "recommended_margin_mm": 2.5,
     "operating": {
       "total_collisions": 0,
-      "min_clearance_mm": 10.16,
+      "min_clearance_mm": 12.29,
       "closest_pair": {
         "section": "left-pod",
         "body_part": "left pod fwd blue chin",
         "wheel_part": "left original tyre",
         "motor_deg": -92.22,
         "wheel_spin_deg": 0.0,
-        "clearance_mm": 10.16
+        "clearance_mm": 12.29
       },
       "meets_zero_collision": true,
       "meets_recommended_margin": true,
       "per_section": {
         "front-bumper-shoulders": {
-          "min_clearance_mm": 15.22,
+          "min_clearance_mm": 16.32,
           "closest_body_part": "Original step source 1281 (#1281)",
           "closest_wheel_part": "right original tyre",
           "motor_deg": -92.22,
@@ -992,55 +972,55 @@
           "wheel_spin_deg": 0.0
         },
         "front-hood": {
-          "min_clearance_mm": 54.56,
+          "min_clearance_mm": 57.27,
           "closest_body_part": "Original step source 58 (#58)",
           "closest_wheel_part": "right original tyre",
           "motor_deg": -92.22,
           "collisions": 0,
-          "wheel_spin_deg": 45.0
+          "wheel_spin_deg": 0.0
         },
         "left-pod": {
-          "min_clearance_mm": 10.16,
+          "min_clearance_mm": 12.29,
           "closest_body_part": "left pod fwd blue chin",
           "closest_wheel_part": "left original tyre",
           "motor_deg": -92.22,
           "collisions": 0,
-          "wheel_spin_deg": 22.5
+          "wheel_spin_deg": 45.0
         },
         "right-pod": {
-          "min_clearance_mm": 10.16,
+          "min_clearance_mm": 12.29,
           "closest_body_part": "right pod fwd blue chin",
           "closest_wheel_part": "right original tyre",
           "motor_deg": 92.22,
           "collisions": 0,
-          "wheel_spin_deg": 22.5
+          "wheel_spin_deg": 45.0
         },
         "cockpit": {
-          "min_clearance_mm": 29.89,
-          "closest_body_part": "right pedal floor plate",
-          "closest_wheel_part": "right original tyre",
-          "motor_deg": 92.22,
+          "min_clearance_mm": 24.42,
+          "closest_body_part": "left pedal floor plate",
+          "closest_wheel_part": "left original tyre",
+          "motor_deg": -92.22,
           "collisions": 0,
-          "wheel_spin_deg": 45.0
+          "wheel_spin_deg": 0.0
         }
       }
     },
     "calibration": {
       "total_collisions": 0,
-      "min_clearance_mm": 9.23,
+      "min_clearance_mm": 11.79,
       "closest_pair": {
         "section": "left-pod",
         "body_part": "left pod fwd blue chin",
         "wheel_part": "left original tyre",
         "motor_deg": -97.4,
         "wheel_spin_deg": 0.0,
-        "clearance_mm": 9.23
+        "clearance_mm": 11.79
       },
       "meets_zero_collision": true,
       "meets_recommended_margin": true,
       "per_section": {
         "front-bumper-shoulders": {
-          "min_clearance_mm": 14.75,
+          "min_clearance_mm": 15.98,
           "closest_body_part": "Original step source 1275 (#1275)",
           "closest_wheel_part": "left original tyre",
           "motor_deg": 97.4,
@@ -1048,36 +1028,36 @@
           "wheel_spin_deg": 45.0
         },
         "front-hood": {
-          "min_clearance_mm": 54.27,
+          "min_clearance_mm": 57.04,
           "closest_body_part": "Original step source 58 (#58)",
           "closest_wheel_part": "right original tyre",
           "motor_deg": -97.4,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 45.0
         },
         "left-pod": {
-          "min_clearance_mm": 9.23,
+          "min_clearance_mm": 11.79,
           "closest_body_part": "left pod fwd blue chin",
           "closest_wheel_part": "left original tyre",
           "motor_deg": -97.4,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 45.0
         },
         "right-pod": {
-          "min_clearance_mm": 9.23,
+          "min_clearance_mm": 11.79,
           "closest_body_part": "right pod fwd blue chin",
           "closest_wheel_part": "right original tyre",
           "motor_deg": 97.4,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 45.0
         },
         "cockpit": {
-          "min_clearance_mm": 29.16,
-          "closest_body_part": "left pedal floor plate",
-          "closest_wheel_part": "left original tyre",
-          "motor_deg": -97.4,
+          "min_clearance_mm": 23.59,
+          "closest_body_part": "right pedal floor plate",
+          "closest_wheel_part": "right original tyre",
+          "motor_deg": 97.4,
           "collisions": 0,
-          "wheel_spin_deg": 0.0
+          "wheel_spin_deg": 45.0
         }
       }
     }

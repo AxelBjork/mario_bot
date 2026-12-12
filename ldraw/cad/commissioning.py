@@ -104,7 +104,7 @@ def export_vehicle_commissioning(kart, val_report: dict, out_dir: Path) -> dict:
         "## Gate 1 — Standalone Steering Fixture Prerequisite (`steering-fixture/`)",
         "",
         f"- [ ] Construct and bench-test the standalone {fix['fixture_placements']}-piece steering fixture using `steering-fixture/steering-fixture-assembly.pdf` and `steering-fixture/fixture-commissioning.md`.",
-        f"- [ ] Confirm `+{fix['pinion_to_rack_tooth_overlap_mm']:.3f} mm` 8T:3743 engagement holds stall torque at `±{abs(fix['physical_hard_stop_motor_deg'][1]):.2f}°` shaft-keyed hard stops (`6536` arm vs `61332` lower-rail pins) without tooth skip or linkage toggle.",
+        f"- [ ] Confirm `+{fix['pinion_to_rack_tooth_overlap_mm']:.3f} mm` 8T:3743 engagement holds stall torque at `±{abs(fix['physical_hard_stop_motor_deg'][1]):.2f}°` shaft-keyed hard stops (`6536` arm vs `61332` pins on `32140` L-brackets at `Z=370`) without tooth skip or linkage toggle.",
         "- [ ] Record backlash and centering repeatability in `steering-fixture/fixture-commissioning-record.template.json`.",
         "",
         "## Gate 2 — State-Zero Disassembly & Full-Vehicle Mechanical Build (`72037-kart-assembly.pdf`)",

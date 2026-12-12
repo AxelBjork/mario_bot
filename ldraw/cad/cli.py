@@ -11,7 +11,7 @@ from ldraw.cad.audit import run_mechanical_audit
 from ldraw.cad.connectivity import run_connectivity_audit
 from ldraw.cad.generate import OUT_DIR, generate_all
 from ldraw.cad.glb import export_3d_bundle
-from ldraw.cad.kart_instructions import PDF_NAME, STEP_INDEX, build_assembly_pdf
+from ldraw.cad.kart_instructions import PDF_NAME, STEP_INDEX, STEPPED_MPD_NAME, build_assembly_pdf
 from ldraw.cad.model import Kart
 from ldraw.cad.package import archive_review
 from ldraw.cad.paths import LIBRARY, ROOT, SHADOW, source_tree_sha256
@@ -247,7 +247,7 @@ def cmd_instructions(args) -> int:
     print(f"Wrote {res['pdf_path']} ({res['pages']} pages, {res['steps']} steps)")
     if args.sync_committed:
         COMMITTED_DIR.mkdir(parents=True, exist_ok=True)
-        for fname in (PDF_NAME, STEP_INDEX):
+        for fname in (PDF_NAME, STEP_INDEX, STEPPED_MPD_NAME):
             shutil.copy2(out_dir / fname, COMMITTED_DIR / fname)
         print(f"Synced {PDF_NAME} and {STEP_INDEX} -> {COMMITTED_DIR}")
     return 0

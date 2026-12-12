@@ -1,26 +1,26 @@
 {
   "selected_variant": "hybrid",
-  "selection_rationale": "Alternative A significantly improves central nose massing and closes the open gap between the red hood, 88013 cradle, and black dashboard, but leaves the forward side-pod edge abrupt. Alternative B frames the rear of the front wheel opening cleanly with contoured red/white/blue side-pod aero noses and deliberate dark-grey mechanical accents, but leaves the central nose sides sparse. The selected hybrid combines the central nose and framed wheel openings, with 9.23 mm of modeled clearance at calibration lock.",
+  "selection_rationale": "Alternative A significantly improves central nose massing and closes the open gap between the red hood, 88013 cradle, and black dashboard, but leaves the forward side-pod edge abrupt. Alternative B frames the rear of the front wheel opening cleanly with contoured red/white/blue side-pod aero noses and deliberate dark-grey mechanical accents, but leaves the central nose sides sparse. The selected hybrid combines the central nose and framed wheel openings, with 11.79 mm of modeled clearance at calibration lock.",
   "variants": {
     "alt_a": {
       "variant": "alt_a",
       "title": "Alternative A - Sculpted Central Body & Raised Shoulders",
       "summary": "Develops substantial sculpted red central nose cheeks enclosing the 88013 steering motor sides, raised curved white inboard shoulder fairings strictly above and inboard of the front wheel bays (y <= -102 LDU, |x| <= 130 LDU), and a continuous red hood-to-dashboard cowl transition, while keeping minimal compact side-pod leading edges and stock bumper tips.",
-      "total_placements": 2030,
+      "total_placements": 2047,
       "front_bumper_shoulders_pcs": 215,
       "left_right_pod_pcs": 242,
-      "front_frame_pcs": 124,
-      "operating_swept_min_clearance_mm": 15.22,
+      "front_frame_pcs": 141,
+      "operating_swept_min_clearance_mm": 14.26,
       "operating_swept_collisions": 0,
-      "calibration_swept_min_clearance_mm": 14.75,
+      "calibration_swept_min_clearance_mm": 12.77,
       "calibration_swept_collisions": 0,
       "calibration_closest_pair": {
-        "section": "front-bumper-shoulders",
-        "body_part": "Original step source 1281 (#1281)",
-        "wheel_part": "right original tyre",
+        "section": "left-pod",
+        "body_part": "left pod fwd compact plate",
+        "wheel_part": "left original tyre",
         "motor_deg": -97.4,
         "wheel_spin_deg": 22.5,
-        "clearance_mm": 14.75
+        "clearance_mm": 12.77
       },
       "meets_recommended_2_5mm_margin": true,
       "selected": false,
@@ -33,13 +33,13 @@
       "variant": "alt_b",
       "title": "Alternative B - Framed Open-Wheel Design",
       "summary": "Retains deliberate dark-grey/black exposed steering and suspension framing accents inside the front wheel bays (crossbar framing beams and collars) while adding full-width contoured red/white/blue forward side-pod aero noses (z = 310..350 LDU) and rounded trailing bumper wing fillets to purposefully frame the open front wheel openings.",
-      "total_placements": 2021,
+      "total_placements": 2026,
       "front_bumper_shoulders_pcs": 178,
       "left_right_pod_pcs": 258,
-      "front_frame_pcs": 136,
-      "operating_swept_min_clearance_mm": 10.16,
+      "front_frame_pcs": 141,
+      "operating_swept_min_clearance_mm": 12.29,
       "operating_swept_collisions": 0,
-      "calibration_swept_min_clearance_mm": 9.23,
+      "calibration_swept_min_clearance_mm": 11.79,
       "calibration_swept_collisions": 0,
       "calibration_closest_pair": {
         "section": "left-pod",
@@ -47,7 +47,7 @@
         "wheel_part": "left original tyre",
         "motor_deg": -97.4,
         "wheel_spin_deg": 0.0,
-        "clearance_mm": 9.23
+        "clearance_mm": 11.79
       },
       "meets_recommended_2_5mm_margin": true,
       "selected": false,
@@ -60,13 +60,13 @@
       "variant": "hybrid",
       "title": "Selected M3 Hybrid - Sculpted Central Nose + Framed Open-Wheel Bays",
       "summary": "Combines Alternative A's sculpted red central cheeks, raised inboard white shoulders, and continuous red hood-to-dashboard cowl with Alternative B's deliberate dark-grey exposed crossbar suspension detailing, rounded bumper wing fillets, and full-width contoured red/white/blue forward side-pod leading edges. The bodywork leaves all four wheels open.",
-      "total_placements": 2058,
+      "total_placements": 2063,
       "front_bumper_shoulders_pcs": 215,
       "left_right_pod_pcs": 258,
-      "front_frame_pcs": 136,
-      "operating_swept_min_clearance_mm": 10.16,
+      "front_frame_pcs": 141,
+      "operating_swept_min_clearance_mm": 12.29,
       "operating_swept_collisions": 0,
-      "calibration_swept_min_clearance_mm": 9.23,
+      "calibration_swept_min_clearance_mm": 11.79,
       "calibration_swept_collisions": 0,
       "calibration_closest_pair": {
         "section": "left-pod",
@@ -74,7 +74,7 @@
         "wheel_part": "left original tyre",
         "motor_deg": -97.4,
         "wheel_spin_deg": 0.0,
-        "clearance_mm": 9.23
+        "clearance_mm": 11.79
       },
       "meets_recommended_2_5mm_margin": true,
       "selected": true,
@@ -84,11 +84,11 @@
       "floating_bricks": 0
     }
   },
-  "comparison_sheet": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/kart-front-styling-comparison.png",
+  "comparison_sheet": "/home/axelb/repos/mario_bot/build/kart/renders/kart-front-styling-comparison.png",
   "swept_envelope_renders": {
-    "swept-envelope-top.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-top.png",
-    "swept-envelope-side.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-side.png",
-    "swept-envelope-3q.png": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/swept-envelope-3q.png",
-    "sheet": "/home/axelb/repos/mario_bot/build/kart-mario-final/renders/kart-swept-envelope-sheet.png"
+    "swept-envelope-top.png": "/home/axelb/repos/mario_bot/build/kart/renders/swept-envelope-top.png",
+    "swept-envelope-side.png": "/home/axelb/repos/mario_bot/build/kart/renders/swept-envelope-side.png",
+    "swept-envelope-3q.png": "/home/axelb/repos/mario_bot/build/kart/renders/swept-envelope-3q.png",
+    "sheet": "/home/axelb/repos/mario_bot/build/kart/renders/kart-swept-envelope-sheet.png"
   }
 }

@@ -26,20 +26,22 @@ from ldraw.cad.chassis_checks import REQUEST
 from ldraw.cad.stock import KartLibrary, write_mpd
 
 
-# Exact V5 M3 front axle & guided linear rack parameters (canonical Kart frame, LDU; 1 LDU = 0.4 mm)
+# Exact V5 M3+ positive-trail front axle & guided linear rack parameters (canonical Kart frame, LDU; 1 LDU = 0.4 mm)
 WHEELBASE_LDU = 560.0       # 224.0 mm
 FRONT_TRACK_LDU = 460.0     # 184.0 mm
 KINGPIN_X_LDU = 180.0       # +-72.0 mm (20.0 mm scrub radius to wheel center x=+-230)
-KINGPIN_Z_LDU = 460.0       # Front kingpin axis Z
-WHEEL_Z_LDU = 480.0         # Front wheel spindle Z (20 LDU caster/offset matching track baseline)
+KINGPIN_Z_LDU = 500.0       # Front kingpin axis Z (+20 LDU = +8.0 mm AHEAD of wheel center -> +8.0 mm positive mechanical trail!)
+WHEEL_Z_LDU = 480.0         # Front wheel spindle Z (unchanged neutral wheel center & 224.0 mm wheelbase; reversed 42003 knuckles)
 ARM_INWARD_LDU = 20.0       # Ackermann steering arm inward offset (x = +-160 at neutral)
-ARM_REARWARD_LDU = 40.0     # Ackermann steering arm rearward offset (z = 420 at neutral)
-RACK_PIN_Z_LDU = 420.0      # Exact 3738 carrier vertical pinhole row Z (0.000 mm Z-drift!)
-RACK_TEETH_Z_LDU = 410.0    # 3743 1x4 gear rack & 10928 8T pinion Z (rear stud row of 3738 carrier)
+ARM_REARWARD_LDU = 40.0     # Ackermann steering arm rearward offset (z = 460 at neutral)
+RACK_PIN_Z_LDU = 460.0      # Exact 3738 carrier vertical pinhole row Z (0.000 mm Z-drift!)
+RACK_TEETH_Z_LDU = 450.0    # 3743 1x4 gear rack & 10928 8T pinion Z (rear stud row of 3738 carrier)
 RACK_PIN_X_LDU = 60.0       # Symmetric 3738 rack-end pivot pins at x = +-60 + s_rack (L_link = 100.0 LDU = 6M 32063.dat)
 PINION_PITCH_R_LDU = 10.0   # 8T reinforced spur pinion (10928.dat) pitch radius = 10.0 LDU = 4.0 mm
 RACK_STOP_LDU = 17.0        # Symmetric shaft-keyed mechanical hard stops at s = +-17.0 LDU (motor = +-97.40 deg -> eq = +-26.83 deg, mu_in = 20.66 deg, >2.0 LDU before 19.084 LDU toggle!)
 TOGGLE_LIMIT_LDU = math.sqrt((100.0 + math.hypot(ARM_INWARD_LDU, ARM_REARWARD_LDU)) ** 2 - ARM_REARWARD_LDU ** 2) - 120.0
+MECHANICAL_TRAIL_MM = round((KINGPIN_Z_LDU - WHEEL_Z_LDU) * 0.4, 2)  # +8.0 mm positive mechanical trail
+SCRUB_RADIUS_MM = round((230.0 - KINGPIN_X_LDU) * 0.4, 2)            # 20.0 mm lateral scrub radius
 
 AXLE_UP = axes(-Y, X, Z)
 AXLE_Z = rotation(Y, 90.0)
@@ -277,7 +279,7 @@ def evaluate_steering_options(kin: SteeringKinematics):
 
 
 def front_wheel_ends():
-    """Return the front kingpin crossbox and Ackermann wheel-end placements in local kingpin frame (origin = (0, 20, 460))."""
+    """Return the closed 4-layer front kingpin crossbox and reversed-knuckle (+8.0 mm positive trail) wheel-ends in local kingpin frame (origin = (0, 20, 500))."""
     frame, wheel_ends = [], []
     groups = {"frame": frame, "wheel-ends": wheel_ends}
 
@@ -287,17 +289,31 @@ def front_wheel_ends():
     def pin(name, p, *, part="61332", section="frame", motion=""):
         put(section, name, part, p, 0 if part == "61332" else 71, AXLE_DOWN, motion)
 
-    # Narrow transverse kingpin crossbox preserving full +-29 deg tyre sweep
-    for y in (-40, 0):
-        put("frame", f"crossbar {y}", "32278", (0, y, 0), r=BEAM_X)
+    # Closed 4-layer front kingpin crossbox at Z = 500 (local origin (0, 20, 500)):
+    #   - Main 15L crossbar at local y=0 (world Y=+20)
+    #   - Lower 9L tie bar at local y=+20 (world Y=+40, X=-80..+80) pinned at X=+-40 & locked through front rails at X=+-80
+    #   - Upper & lower 5L end bearings at local y=-20 & y=+20 (world Y=0 & Y=+40)
+    #   - Upper 3L crossbox caps at local y=-40 (world Y=-20, X=+-80..+-120) clamped cleanly with 5L lock axles at X=+-80!
+    put("frame", "crossbar 0", "32278", (0, 0, 0), r=BEAM_X)
+    put("frame", "crossbar lower tie", "40490", (0, 20, 0), 0, r=BEAM_X)
+    for x_p in (-40, 40):
+        pin(f"crossbar lower tie pin {x_p}", (x_p, 10, 0), part="61332")
+
     for side in (-1, 1):
         side_name = "left" if side < 0 else "right"
         for y in (-20, 20):
             put("frame", f"{side_name} end bearing {y}", "32316", (side * 140, y, 0), r=BEAM_X)
+        put("frame", f"{side_name} crossbox upper cap", "32523", (side * 100, -40, 0), r=BEAM_X)
         for x in (100, 140):
             pin(f"crossbox through-pin {side}/{x}", (side * x, 0, 0), part="42924")
-        # Positive vertical lock tying upper crossbar (-40) to upper end bearing (-20)
+        # Positive vertical locks tying upper cap (-40) -> upper bearing (-20) and crossbar (0) -> lower bearing (+20)
         pin(f"crossbox upper lock pin {side}", (side * 120, -30, 0), part="61332")
+        pin(f"crossbox lower lock pin {side}", (side * 120, 10, 0), part="61332")
+        # Vertical 5L lock axle + top/bottom half bushes clamping upper cap (-40), front longitudinal rail (-20),
+        # main 15L crossbar (0), and lower 9L tie (+20) solidly together at X=+-80 (zero single-pin cantilever!)
+        put("frame", f"front crossbox lock axle {side}", "32073", (side * 80, -10, 0), 0, AXLE_DOWN)
+        put("frame", f"front crossbox lock top collar {side}", "32123b", (side * 80, -55, 0), 71, SOCKET_DOWN)
+        put("frame", f"front crossbox lock bot collar {side}", "32123b", (side * 80, 35, 0), 71, SOCKET_DOWN)
 
     for side in (-1, 1):
         label = "left" if side < 0 else "right"
@@ -307,49 +323,42 @@ def front_wheel_ends():
         def wheel(name, part, x, y, z, color=72, r=I):
             put("wheel-ends", f"{label} {name}", part, (king_x + side * x, y, z), color, r, mot)
 
-        wheel("knuckle", "42003", 0, 0, 20, r=PIVOT_KNUCKLE)
+        # Reversed 42003 knuckle (rotated 180 deg around Y): kingpin at local z=0 (world Z=500),
+        # wheel spindle at local z=-20 (world Z=480) -> exact +8.0 mm positive mechanical trail!
+        wheel("knuckle", "42003", 0, 0, -20, r=rotation(Y, 180.0) @ PIVOT_KNUCKLE)
         # Exact 6L kingpin (3706.dat, 119 LDU): local y in [-79.5..+39.5] -> world y in [-59.5..+59.5]
-        # Flush with lower bush bottom (local +40 -> world +60, >= 11.8 mm ground clearance!) and upper bush top (local -80),
+        # Flush with lower bush bottom (world +60, >= 11.8 mm ground clearance!) and upper bush top (world -60),
         # engaging lower bush, lower bearing, knuckle, upper bearing, spacer, both 32056 keyed arms, and upper bush!
         wheel("kingpin", "3706", 0, -20, 0, 0, AXLE_DOWN)
         wheel("lower kingpin bush", "32123b", 0, 35, 0, 71, SOCKET_DOWN)
-        # Spacer bush between upper end bearing (local y=-20, top -30) and lower keyed arm (local y=-55, bottom -50):
         wheel("crank lower spacer -40", "3713", 0, -40, 0, 71, SOCKET_DOWN)
         wheel("upper kingpin bush", "32123b", 0, -75, 0, 71, SOCKET_DOWN)
 
-        # Front wheel-to-spindle stack with ZERO overlap & ZERO crossbar clash across all 33 poses (P0-7 fix):
-        # 5.5L axle with stop (32209.dat, local X[-55..+52.5], 2 LDU stop flange at X[-37..-35]):
-        # oriented with local -X pointing OUTBOARD (I on left -X, rot(Y,180) on right +X), centered at local x=+35 (|x|=215):
-        #   inboard tip at |x|=162.5 (inside 32123b inner collar [160..170], +13.5 LDU clear of crossbar 0 at full lock!) |
-        #   knuckle [170..190] | inner spacer 3713 [190..210] | 56908 rim [210..250] |
-        #   32209 stop flange flush outside rim [250..252] | outer thrust collar 32123b [252..262] |
-        #   4032a hubcap plate [262..270] (axle tip flush at 270.0!) | e6523148_print (35394) at 286 (exact 16 LDU seat!)
+        # Front wheel-to-spindle stack centered at local z=-20 (world Z=480, preserving 224.0 mm wheelbase & 184.0 mm track!)
         r_spindle = I if side < 0 else rotation(Y, 180.0)
-        wheel("spindle", "32209", 35, 0, 20, 72, r_spindle)
+        wheel("spindle", "32209", 35, 0, -20, 72, r_spindle)
         r_wheel = axes(-side * Z, Y, side * X)
-        wheel("spindle inner collar", "32123b", -15, 0, 20, 71, r_wheel)
-        wheel("spindle inner spacer", "3713", 20, 0, 20, 71, r_wheel)
-        wheel("original rim", "56908", 50, 0, 20, 0, r_wheel)
-        wheel("original tyre", "41897", 50, 0, 20, 256, r_wheel)
-        wheel("outer thrust collar", "32123b", 77, 0, 20, 71, r_wheel)
+        wheel("spindle inner collar", "32123b", -15, 0, -20, 71, r_wheel)
+        wheel("spindle inner spacer", "3713", 20, 0, -20, 71, r_wheel)
+        wheel("original rim", "56908", 50, 0, -20, 0, r_wheel)
+        wheel("original tyre", "41897", 50, 0, -20, 256, r_wheel)
+        wheel("outer thrust collar", "32123b", 77, 0, -20, 71, r_wheel)
         r_cap = axes(Y, -side * X, side * Z)
-        wheel("hubcap adapter", "4032a", 90, 0, 20, 71, r_cap)
-        wheel("original yellow hubcap", "e6523148_print", 106, 0, 20, 14, r_cap)
+        wheel("hubcap adapter", "4032a", 90, 0, -20, 71, r_cap)
+        wheel("original yellow hubcap", "e6523148_print", 106, 0, -20, 14, r_cap)
 
         # Double-stacked 32056 keyed Ackermann crank arms at local y = -65 & -55 (world y = -45 & -35)
-        # Keyed end on kingpin (0, y, 0); steering pivot hole at (side*160, y, -40) -> world (side*160, -45/-35, 420)
+        # Keyed end on kingpin (0, y, 0); steering pivot hole at (side*160, y, -40) -> world (side*160, -45/-35, 460)
         orientation = I if side < 0 else rotation(Z, 180)
         for y in (-65, -55):
             wheel(f"keyed arm {y}", "32056", 0, y, -40, 72, orientation)
-        # Exact 30 LDU 3/4 frictionless pivot pin (32002.dat, AXLE_DOWN at local y = -50 -> world y = -50..-20):
-        # 20 LDU through BOTH 32056 arms (-50..-30) + 10 LDU snap lip through thin 32063 tie-rod (-30..-20) -> 0.000 mm vertical slop!
         put("wheel-ends", f"{label} knuckle tie pin", "32002", (side * 160, -50, -40), 71, AXLE_DOWN, mot)
 
     return frame, wheel_ends
 
 
 def build_steering_subassembly_parts(kin: SteeringKinematics, front_shift: np.ndarray):
-    """Build all static front-frame parts, moving steering parts, and simplified decorative dashboard column."""
+    """Build all static front-frame parts, moving +8.0 mm positive-trail steering parts, and simplified decorative dashboard column."""
     frame_parts = []
     steering_parts = []
     column_parts = []
@@ -360,95 +369,91 @@ def build_steering_subassembly_parts(kin: SteeringKinematics, front_shift: np.nd
     def pin(target, name, p, r=AXLE_DOWN, part="61332", motion=""):
         add(target, name, part, p, 0 if part == "61332" else 71, r, motion)
 
-    # 1. Retained Ackermann front crossbox + wheel-ends
+    # 1. Closed 4-layer front crossbox (Z = 500) + reversed-knuckle (+8.0 mm positive trail) Ackermann wheel-ends
     frame, wheel_ends = front_wheel_ends()
     for p in frame:
         frame_parts.append(replace(p, p=p.p + front_shift))
     for p in wheel_ends:
         steering_parts.append(replace(p, p=p.p + front_shift))
 
-    # 2. Structural front longitudinal rails & double-axle front bumper carrier truss (100% stacked — ZERO co-planar beam overlaps!)
-    #    - 9L 40490 rails at x=+-80, y=0, z=400..560 sandwich cleanly through z=460 crossbox (between y=-20 & y=+20)
-    #      and terminate cleanly ahead of the intact stock front bumper (#121 at z>=610).
-    #    - 5M 32316 droppers at (x=+-80, y=+20, z=480..560) step down to dual 9L lower crossbeams (y=+40, z=520/560, 16.4 mm clearance),
-    #      carrying bilateral 7M 32524 bumper carrier rails at (x=+-40, y=+20, z=500..620) and dual 5L 32073 lock axles at z=600/620
-    #      that pass straight through stock bumper Technic bricks #115/#365 (3894.dat) for rigid anti-rotation attachment!
+    # 2. Structural front longitudinal rails & double-axle front bumper carrier truss (clear of Z = 500 crossbox)
     for side in (-1, 1):
         add(frame_parts, f"front longitudinal rail {side}", "40490", (side * 80.0, 0.0, 480.0), 0, I)
         add(frame_parts, f"front chassis spacer rail {side}", "32523", (side * 80.0, 20.0, 420.0), 0, I)
-        pin(frame_parts, f"front crossbox lock pin {side}", (side * 80.0, 0.0, 460.0), AXLE_DOWN, "42924")
-        # Bilateral rear-to-front rack-bed carrier struts at x=+-60, y=+20, z=400..440
-        add(frame_parts, f"rack bed support strut {side}", "32523", (side * 60.0, 20.0, 420.0), 0, I)
-        pin(frame_parts, f"rack bed strut pin {side}", (side * 60.0, 10.0, 420.0), AXLE_DOWN, "61332")
-        # Front bumper carrier truss (zero shared pinholes with cradle base pins at z=520/560!)
-        add(frame_parts, f"front nose dropper {side}", "32316", (side * 80.0, 20.0, 520.0), 0, I)
-        for z_top in (480.0, 500.0, 540.0):
-            pin(frame_parts, f"front nose dropper top pin {side}/{int(z_top)}", (side * 80.0, 10.0, z_top), AXLE_DOWN, "61332")
-        for z_bot in (520.0, 560.0):
-            pin(frame_parts, f"front nose dropper bot pin {side}/{int(z_bot)}", (side * 80.0, 30.0, z_bot), AXLE_DOWN, "61332")
+        # Bilateral rack-bed carrier struts at x=+-60, y=+20, z=440..480 (spanning chassis tie 440 to front rack tie 480!)
+        add(frame_parts, f"rack bed support strut {side}", "32523", (side * 60.0, 20.0, RACK_PIN_Z_LDU), 0, I)
+        pin(frame_parts, f"rack bed strut pin {side}", (side * 60.0, 10.0, RACK_PIN_Z_LDU), AXLE_DOWN, "61332")
+        # Front bumper carrier truss strictly forward of Z = 500 crossbox (3L droppers z=520..560, 5L carrier rails z=540..620)
+        add(frame_parts, f"front nose dropper {side}", "32523", (side * 80.0, 20.0, 540.0), 0, I)
+        pin(frame_parts, f"front nose dropper pin {side}/540", (side * 80.0, 20.0, 540.0), AXLE_DOWN, "42924")
+        pin(frame_parts, f"front nose dropper bot pin {side}/560", (side * 80.0, 30.0, 560.0), AXLE_DOWN, "61332")
+        for z_bot in (540.0, 560.0):
             r_15100 = rotation(Y, 180.0) if side > 0 else I
             add(frame_parts, f"front nose angle conn {side}/{int(z_bot)}", "15100", (side * 60.0, 20.0, z_bot), 0, r_15100)
             pin(frame_parts, f"front nose angle pin {side}/{int(z_bot)}", (side * 60.0, 30.0, z_bot), AXLE_DOWN, "61332")
-        add(frame_parts, f"front bumper carrier rail {side}", "32524", (side * 40.0, 20.0, 560.0), 0, BEAM_Z_HOLE_X)
+        add(frame_parts, f"front bumper carrier rail {side}", "32316", (side * 40.0, 20.0, 580.0), 0, BEAM_Z_HOLE_X)
 
-    for z_bot in (520.0, 560.0):
+    for z_bot in (540.0, 560.0):
         add(frame_parts, f"front nose lower crossbeam {int(z_bot)}", "40490", (0.0, 40.0, z_bot), 0, BEAM_X)
     for z_ax in (600.0, 620.0):
         add(frame_parts, f"front bumper lock axle {int(z_ax)}", "32073", (0.0, 20.0, z_ax), 0, I)
         for side in (-1, 1):
             add(frame_parts, f"front bumper lock spacer {side}/{int(z_ax)}", "32123b", (side * 25.0, 20.0, z_ax), 71, rotation(Y, 90.0))
 
-    # 3. Captured Linear Rack Slide Channel (P0-2 & P1-2 fix: ZERO fixed stop collisions at X=+-60, retained 32065 guide rails!)
-    #    - Bottom slide bed: 7M 32524 at (0, 0, 420) (top face y=-10 flush under 32523 slider bottom y=-10!)
-    #    - Rear thin 7M guide rail (32065.dat, y=-20..-10) at (0, -15, 400):
-    #      Positively retained on 4L 3705 vertical axles (y=-24.5..+54.5) via upper 32123b bushes (y=-25, flat top y=-30
-    #      supporting 3738) & lower 32123b collars (y=+55, matching 11.94 mm kingpin ground clearance plane y=+60).
-    #    - Front thin 7M guide rail (32065.dat, y=-20..-10) at (0, -15, 440):
-    #      Positively retained on 4L 87083 axles-with-stop (AXLE_UP at y=+20 -> 2 LDU stop head seats completely flush
-    #      inside 32065's 2 LDU counterbore y=-20..-18 with 0.000 mm protrusion into the 32063 tie-rod plane y=-30..-20!)
-    #      and locked underneath by lower 32123b collars (y=+55).
+    # 3. Captured Linear Rack Slide Channel at Z = 460 (shifted +2 studs forward with kingpins; 0.000 mm Z-drift!)
     add(frame_parts, "rack bottom slide bed", "32524", (0.0, 0.0, RACK_PIN_Z_LDU), 72, BEAM_X)
-    add(frame_parts, "rack guide rail rear", "32065", (0.0, -15.0, 400.0), 72, BEAM_X)
-    add(frame_parts, "rack guide rail front", "32065", (0.0, -15.0, 440.0), 72, BEAM_X)
+    add(frame_parts, "rack guide rail rear", "32065", (0.0, -15.0, 440.0), 72, BEAM_X)
+    add(frame_parts, "rack guide rail front", "32065", (0.0, -15.0, 480.0), 72, BEAM_X)
+    add(frame_parts, "rack guide front lower tie", "32524", (0.0, 40.0, 480.0), 0, BEAM_X)
     for side in (-1, 1):
-        # Rear guide rail (Z=400): 4L 3705 axle + top & bottom 32123b bushes (well clear of forward-swinging tie rods!)
-        add(frame_parts, f"rack guide rear spacer {side}", "3713", (side * 60.0, 0.0, 400.0), 71, SOCKET_DOWN)
-        add(frame_parts, f"rack guide rear lock axle {side}", "3705", (side * 60.0, 15.0, 400.0), 0, AXLE_DOWN)
-        add(frame_parts, f"rack guide rear top retainer {side}", "32123b", (side * 60.0, -25.0, 400.0), 71, SOCKET_DOWN)
-        add(frame_parts, f"rack guide rear bot retainer {side}", "32123b", (side * 60.0, 55.0, 400.0), 71, SOCKET_DOWN)
-        # Front guide rail (Z=440): flush-seated 4L 87083 axle-with-stop (stop head flush at y=-20..-18!) + bottom 32123b bush
-        add(frame_parts, f"rack guide front spacer {side}", "3713", (side * 60.0, 0.0, 440.0), 71, SOCKET_DOWN)
-        add(frame_parts, f"rack guide front lock axle {side}", "87083", (side * 60.0, 20.0, 440.0), 72, AXLE_UP)
-        add(frame_parts, f"rack guide front bot retainer {side}", "32123b", (side * 60.0, 55.0, 440.0), 71, SOCKET_DOWN)
+        # Rear guide rail (Z=440): 4L 3705 axle + top & bottom 32123b bushes tying through chassis cross tie 440
+        add(frame_parts, f"rack guide rear spacer {side}", "3713", (side * 60.0, 0.0, 440.0), 71, SOCKET_DOWN)
+        add(frame_parts, f"rack guide rear lock axle {side}", "3705", (side * 60.0, 15.0, 440.0), 0, AXLE_DOWN)
+        add(frame_parts, f"rack guide rear top retainer {side}", "32123b", (side * 60.0, -25.0, 440.0), 71, SOCKET_DOWN)
+        add(frame_parts, f"rack guide rear bot retainer {side}", "32123b", (side * 60.0, 55.0, 440.0), 71, SOCKET_DOWN)
+        # Front guide rail (Z=480): flush-seated 4L 87083 axle-with-stop + bottom 32123b bush tying through front lower tie 480
+        add(frame_parts, f"rack guide front spacer {side}", "3713", (side * 60.0, 0.0, 480.0), 71, SOCKET_DOWN)
+        add(frame_parts, f"rack guide front lock axle {side}", "87083", (side * 60.0, 20.0, 480.0), 72, AXLE_UP)
+        add(frame_parts, f"rack guide front bot retainer {side}", "32123b", (side * 60.0, 55.0, 480.0), 71, SOCKET_DOWN)
 
-    # 4. Monolithic 88013 Motor Cradle (P0-1 fix: pinned ONLY into REAL 22169 lower X-holes at Y=-40, Z=490 & 630!)
-    #    & Grounded Double-Bearing 6541 Pinion Housing (ZERO 8-LDU floating gap under L308/L309 or L411/L413!)
-    #    & Shaft-Keyed Hard-Stop Pins (P0-3 fix: react stall calibration torque into motor rail BEFORE 8T pinion & toggle!)
-    add(frame_parts, "pinion front bearing brick", "6541", (0.0, -70.0, 430.0), 0, I)
-    add(frame_parts, "pinion rear bearing brick", "6541", (0.0, -70.0, 390.0), 0, I)
+    # 4. Monolithic 88013 Motor Cradle (7L spine Z=470..590 clear of Z=450 rack; 9L lower rail Z=490..650 pinning all 4 real 22169 holes!)
+    #    & Open-Window Double-Bearing 6541 Pinion Housing (Z=470 & Z=430; +2.4 mm clearance above 10928 pinion at Z=450!)
+    #    & Donor 32140 L-Beam Shaft Hard-Stop Brackets at Z=370 (reacting stall torque into frame BEFORE linkage toggle!)
+    add(frame_parts, "pinion front bearing brick", "6541", (0.0, -70.0, 470.0), 0, I)
+    add(frame_parts, "pinion rear bearing brick", "6541", (0.0, -70.0, 430.0), 0, I)
     for side in (-1, 1):
-        # Upper Y=-60 cradle spine ties pinion bearing cheek (z=430) + cradle legs (z=510/570) + vertical couplers (z=490/590)
-        add(frame_parts, f"88013 cradle spine {side}", "32525", (side * 40.0, -60.0, 530.0), 0, BEAM_Z_HOLE_X)
-        # Lower Y=-40 motor rail (9L 40490, z=470..630) pins into ALL 4 REAL 22169 lower X-pinholes (Y=-40, Z=490 & 630)!
-        add(frame_parts, f"88013 motor lower rail {side}", "40490", (side * 40.0, -40.0, 550.0), 0, BEAM_Z_HOLE_X)
-        # 3L through-pin (42924) at Z=490 locks 22169 real lower X-hole (+-20) + 40490 (+-40) + vertical 43857 strap (+-60)!
+        add(frame_parts, f"88013 cradle spine {side}", "32524", (side * 40.0, -60.0, 530.0), 0, BEAM_Z_HOLE_X)
+        add(frame_parts, f"88013 motor lower rail {side}", "40490", (side * 40.0, -40.0, 570.0), 0, BEAM_Z_HOLE_X)
         r_3l = I if side < 0 else rotation(Y, 180.0)
         add(frame_parts, f"88013 mount pin {side}/490", "42924", (side * 40.0, -40.0, 490.0), 1, r_3l)
         pin(frame_parts, f"88013 mount pin {side}/630", (side * 30.0, -40.0, 630.0), I, "61332")
-        # Bilateral vertical 2L couplers (43857) tying Y=-40 motor rail rigidly to Y=-60 cradle spine at Z=490 & Z=590
         for z_cp in (490.0, 590.0):
             add(frame_parts, f"88013 rail vertical strap {side}/{int(z_cp)}", "43857", (side * 60.0, -50.0, z_cp), 72, BEAM_Y_HOLE_X)
             pin(frame_parts, f"88013 strap top pin {side}/{int(z_cp)}", (side * 50.0, -60.0, z_cp), I, "61332")
         pin(frame_parts, f"88013 strap bot pin {side}/590", (side * 50.0, -40.0, 590.0), I, "61332")
-        # Physical mechanical hard-stop pin (61332) pinned into open rear hole (Z=470) of 88013 motor lower rail:
-        # engages keyed 6536 shaft stop arm at exact motor = +-97.75 deg (dx = +-17.06 LDU, eq = +-26.96 deg, mu_in = 20.4 deg)!
-        pin(frame_parts, f"steering hard stop pin {side}", (side * 30.0, -40.0, 470.0), I, "61332")
 
+        # Pinion bearing cheeks at Z=470 (pinned to 7L cradle spine) & Z=430 (keyed to donor 32140 hard-stop bracket)
+        add(frame_parts, f"pinion bearing cheek {side}/470", "6541", (side * 20.0, -70.0, 470.0), 0, rotation(Y, 90.0))
+        pin(frame_parts, f"pinion bearing cheek pin {side}/470", (side * 30.0, -60.0, 470.0), I, "61332")
         add(frame_parts, f"pinion bearing cheek {side}/430", "6541", (side * 20.0, -70.0, 430.0), 0, rotation(Y, 90.0))
-        pin(frame_parts, f"pinion bearing cheek pin {side}/430", (side * 30.0, -60.0, 430.0), I, "61332")
-        add(frame_parts, f"pinion bearing cheek {side}/390", "3005", (side * 20.0, -70.0, 390.0), 0, I)
-        # Second-layer roof bridges (Y=-86..-78) tying rear tie (Z=390) to front tie (Z=430) & grounding column bricks L411/L413!
-        add(frame_parts, f"pinion roof side plate {side}", "3623", (side * 20.0, -86.0, 410.0), 0, rotation(Y, 90.0))
+
+        # Donor full-thickness 2x4 32140 L-beam hard-stop bracket at X=+-40, Y=-60 (Z=430 back to Z=370, bend down to Y=-40):
+        #   - Keyed to 6541 cheek 430 via 43093 axle-pin (round pin in 6541, keyed axle in 32140 end bore)
+        #   - Rigidly anchored to pinion roof at Z=410 via 15100 right-angle pin + 89678 stud-pin
+        #   - Holds stationary 61332 hard-stop pin at (side*30, -40, 370) engaging keyed 6536 shaft arm at exact +-97.75 deg!
+        r_15100_out = I if side > 0 else rotation(Y, 180.0)
+        add(frame_parts, f"steering hard stop top conn {side}", "15100", (side * 20.0, -60.0, 410.0), 0, r_15100_out)
+        add(frame_parts, f"steering hard stop top stud pin {side}", "89678", (side * 20.0, -70.0, 410.0), 72, axes(-Y, X, Z))
+        add(frame_parts, f"steering hard stop bracket {side}", "32140", (side * 40.0, -60.0, 430.0), 72, axes(Y, X, -Z))
+        r_axpin = I if side > 0 else rotation(Y, 180.0)
+        add(frame_parts, f"steering hard stop brk pin {side}/430", "43093", (side * 30.0, -60.0, 430.0), 1, r_axpin)
+        pin(frame_parts, f"steering hard stop pin {side}", (side * 30.0, -40.0, 370.0), I, "61332")
+
+        # Open-window 2-layer pinion roof rails (leaves Y=-78 open above Z=450 10928 pinion for +2.4 mm clearance!)
+        add(frame_parts, f"pinion roof side rail {side}", "3710", (side * 20.0, -78.0, 440.0), 0, rotation(Y, 90.0))
+        add(frame_parts, f"pinion roof column pad {side}", "3024", (side * 20.0, -86.0, 410.0), 0, I)
+
+        # Cradle legs (unchanged Z=510..570; Z=520 upgraded to 3L 42924 through-pin locking into 3L nose dropper!)
         for z_odd in (510.0, 570.0):
             add(frame_parts, f"cradle leg top brick {side}/{int(z_odd)}", "6541", (side * 60.0, -70.0, z_odd), 0, rotation(Y, 90.0))
             pin(frame_parts, f"cradle leg top pin {side}/{int(z_odd)}", (side * 50.0, -60.0, z_odd), I, "61332")
@@ -458,40 +463,38 @@ def build_steering_subassembly_parts(kin: SteeringKinematics, front_shift: np.nd
         r_15100 = I if side < 0 else rotation(Y, 180.0)
         for z_even in (520.0, 560.0):
             add(frame_parts, f"cradle base angle conn {side}/{int(z_even)}", "15100", (side * 80.0, -20.0, z_even), 0, r_15100)
-            pin(frame_parts, f"cradle base rail pin {side}/{int(z_even)}", (side * 80.0, -10.0, z_even), AXLE_DOWN, "61332")
-    # First-layer roof tie plates (Y=-78..-70) directly stud-locking BOTH 6541 pinion bearing bricks (ZERO 8-LDU air gap!)
-    add(frame_parts, "pinion roof rear tie plate", "3623", (0.0, -78.0, 390.0), 0, I)
-    add(frame_parts, "pinion roof front tie plate", "3021", (0.0, -78.0, 440.0), 0, I)
-    add(frame_parts, "column front anchor base plate", "3024", (0.0, -86.0, 450.0), 0, I)
+        pin(frame_parts, f"cradle base rail pin {side}/520", (side * 80.0, 0.0, 520.0), AXLE_DOWN, "42924")
+        pin(frame_parts, f"cradle base rail pin {side}/560", (side * 80.0, -10.0, 560.0), AXLE_DOWN, "61332")
 
-    # 5. Powered Steering Drivetrain: 88013 + 7L Primary Shaft + 8T Pinion + Keyed Hard-Stop Arm + Positive-Mesh 3743 Rack
+    # Open-window pinion roof center pads (Y=-78 at Z=430 & 470) & second-layer transverse 1x3 ties (Y=-86 at Z=430, 450, 470)
+    add(frame_parts, "pinion roof center pad rear", "3024", (0.0, -78.0, 430.0), 0, I)
+    add(frame_parts, "pinion roof center pad front", "3024", (0.0, -78.0, 470.0), 0, I)
+    for z_tie, lbl in ((430.0, "rear"), (450.0, "mid"), (470.0, "front")):
+        add(frame_parts, f"pinion roof tie {lbl}", "3623", (0.0, -86.0, z_tie), 0, I)
+
+    # 5. Powered Steering Drivetrain: 88013 + 7L Primary Shaft + 8T Pinion + Dual Spacers + Keyed Hard-Stop Arm + Positive-Mesh 3743 Rack
     add(steering_parts, "88013 centerline steering motor", "22169", kin.motor_origin, 72, I)
     # 7L axle (44294.dat, length 139 LDU) centered at z=429.5 -> spans z = 360.0 .. 499.0:
-    #   engages rear collar (375), rear 6541 (390), 10928 pinion (410), front 6541 (430), 3713 spacer (450),
-    #   keyed 6536 hard-stop arm (470), and 88013 rotary hub (490) with 0.0 mm end float!
+    #   engages keyed 6536 hard-stop arm (370), rear spacer 3713 (390), front spacer 3713 (410),
+    #   rear 6541 bearing (430), 10928 8T pinion (450), front 6541 bearing (470), and 88013 hub (490) with 0.0 mm end float!
     add(steering_parts, "steering primary shaft", "44294", (0.0, -60.0, 429.5), 0, AXLE_Z, "motor_shaft")
     add(steering_parts, "steering 8T reinforced pinion", "10928", (0.0, -60.0, RACK_TEETH_Z_LDU), 72, I, "motor_shaft")
-    add(steering_parts, "steering shaft front spacer", "3713", (0.0, -60.0, 450.0), 71, I, "motor_shaft")
-    add(steering_parts, "steering shaft hard stop arm", "6536", (0.0, -60.0, 470.0), 4, axes(Z, -Y, X), "motor_shaft")
-    add(steering_parts, "steering shaft rear collar", "32123b", (0.0, -60.0, 375.0), 71, I, "motor_shaft")
+    add(steering_parts, "steering shaft front spacer", "3713", (0.0, -60.0, 410.0), 71, I, "motor_shaft")
+    add(steering_parts, "steering shaft rear spacer", "3713", (0.0, -60.0, 390.0), 71, I, "motor_shaft")
+    add(steering_parts, "steering shaft hard stop arm", "6536", (0.0, -60.0, 370.0), 4, axes(Z, -Y, X), "motor_shaft")
 
-    # Moving Guided Linear Rack Assembly (pure +-X translation, captured vertically between Y=-46 hold-down & Y=-30 pads!):
-    #   - 3743.dat (1x4 gear rack, right-side up!) at (0, -46.0, 410.0) -> meshes at exact 14.0 LDU below 10928 pinion!
-    #   - 3069b smooth upper glide tiles on 3738 front stud row (Z=430, Y=-46..-38) gliding cleanly beneath 6541 pinion bearings (Y=-46)!
-    #   - 3738.dat (2x8 Technic plate) at (0, -38.0, 420.0) + 32523 slider at (0, -20.0, 420.0) pinned by 3x 4274
+    # Moving Guided Linear Rack Assembly (pure +-X translation at Z = 460; 3743 rack at Z = 450, glide tiles at Z = 470!)
     add(steering_parts, "guided linear gear rack 1x4", "3743", (0.0, -46.0, RACK_TEETH_Z_LDU), 0, I, "rack")
-    add(steering_parts, "rack upper glide tile -1", "3069b", (-20.0, -46.0, 430.0), 71, I, "rack")
-    add(steering_parts, "rack upper glide tile 1", "3069b", (20.0, -46.0, 430.0), 71, I, "rack")
+    add(steering_parts, "rack upper glide tile -1", "3069b", (-20.0, -46.0, 470.0), 71, I, "rack")
+    add(steering_parts, "rack upper glide tile 1", "3069b", (20.0, -46.0, 470.0), 71, I, "rack")
     add(steering_parts, "guided rack carrier plate 2x8", "3738", (0.0, -38.0, RACK_PIN_Z_LDU), 0, I, "rack")
     add(steering_parts, "guided rack slider beam 3M", "32523", (0.0, -20.0, RACK_PIN_Z_LDU), 71, BEAM_X, "rack")
     for x_p in (-20.0, 0.0, 20.0):
         add(steering_parts, f"rack slider lock pin {int(x_p)}", "4274", (x_p, -30.0, RACK_PIN_Z_LDU), 71, AXLE_UP, "rack")
 
-    # Dual symmetric articulated 6M (100.0 LDU) thin tie rods (32063.dat) at y = -25 (y=-30..-20)
+    # Dual symmetric articulated 6M (100.0 LDU) thin tie rods (32063.dat) at y = -25, z = 460
     add(steering_parts, "left articulated tie rod 6M", "32063", (-110.0, -25.0, RACK_PIN_Z_LDU), 71, BEAM_X, "left_rod")
     add(steering_parts, "right articulated tie rod 6M", "32063", (110.0, -25.0, RACK_PIN_Z_LDU), 71, BEAM_X, "right_rod")
-    # Captive low-profile inner tie-rod pivots (P0-2 fix: ZERO collision with frame, 0.000 mm vertical slop!):
-    # 2L axle (32062, Y[-49,-10]) capped top (Y=-43 above 3738) & bottom (Y=-15 below 32063, flush above Y=-10 slide bed!)
     for side, lbl in ((-1, "left"), (1, "right")):
         add(steering_parts, f"{lbl} rack pivot axle", "32062", (side * RACK_PIN_X_LDU, -29.5, RACK_PIN_Z_LDU), 0, AXLE_DOWN, "rack")
         add(steering_parts, f"{lbl} rack pivot top bush", "32123b", (side * RACK_PIN_X_LDU, -43.0, RACK_PIN_Z_LDU), 71, SOCKET_DOWN, "rack")
@@ -718,6 +721,10 @@ class SteeringFixture:
         sg = conn_neutral["verified_snap_graph"]
         summary = {
             "fixture_placements": len(self.flat(0.0)),
+            "kingpin_z_ldu": KINGPIN_Z_LDU,
+            "wheel_z_ldu": WHEEL_Z_LDU,
+            "mechanical_trail_mm": MECHANICAL_TRAIL_MM,
+            "scrub_radius_mm": SCRUB_RADIUS_MM,
             "tested_poses": len(table),
             "max_linkage_closure_error_mm": round(max_closure_err_ldu * 0.4, 6),
             "rack_z_drift_mm": 0.0,

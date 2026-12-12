@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-from ldraw.cad.kart_instructions import PDF_NAME
+from ldraw.cad.kart_instructions import PDF_NAME, STEPPED_MPD_NAME
 from ldraw.cad.kart_steps import MARIO_SECTIONS, build_plan
 from ldraw.cad.paths import source_tree_sha256
 from ldraw.cad.stock import build_stock_reference
@@ -241,6 +241,11 @@ class IntegratedKartTests(unittest.TestCase):
         self.assertEqual(idx["total_steps"], len(plan))
         self.assertEqual(idx["disassembly_pages"], 7)
         self.assertEqual(idx["non_mario_placements_covered"] + idx["stock_mario_placements"], len(self.kart.flat()))
+        mpd_path = MODEL_DIR / STEPPED_MPD_NAME
+        self.assertTrue(mpd_path.is_file())
+        mpd_text = mpd_path.read_text(encoding="utf-8")
+        self.assertIn("0 STEP", mpd_text)
+        self.assertIn("0 ROTSTEP ", mpd_text)
 
     def test_mass_and_rust_driving_comparison(self):
         self.assertFalse(self.mass["measured"])
@@ -249,6 +254,54 @@ class IntegratedKartTests(unittest.TestCase):
         kart_run = next(r for r in self.drive["runs"] if r["name"] == "Integrated kart shared")
         self.assertEqual(kart_run["track_following"]["status"], "completed")
         self.assertGreaterEqual(kart_run["track_following"]["metrics"]["completed_laps"], 1.0)
+
+    def test_positive_mechanical_trail_steering_geometry(self):
+        from ldraw.cad.steering import KINGPIN_Z_LDU, MECHANICAL_TRAIL_MM, WHEEL_Z_LDU
+        self.assertEqual(KINGPIN_Z_LDU, 500.0)
+        self.assertEqual(WHEEL_Z_LDU, 480.0)
+        self.assertEqual(MECHANICAL_TRAIL_MM, 8.0)
+        fix = self.val["standalone_steering_fixture"]
+        self.assertEqual(fix["mechanical_trail_mm"], 8.0)
+        self.assertGreater(fix["kingpin_z_ldu"], fix["wheel_z_ldu"])
+        sw = self.val["front_wheel_swept_clearance"]
+        self.assertGreaterEqual(sw["operating_min_distance_mm"], 12.0)
+        self.assertGreaterEqual(sw["calibration_min_distance_mm"], 11.5)
+
+    def test_display_and_commissioning_stand_and_combined_inventory(self):
+        stand_dir = MODEL_DIR / "stand"
+        val_p = stand_dir / "stand-validation.json"
+        rec_p = stand_dir / "combined-inventory-reconciliation.json"
+        self.assertTrue(val_p.is_file(), "Missing stand-validation.json")
+        self.assertTrue(rec_p.is_file(), "Missing combined-inventory-reconciliation.json")
+        self.assertTrue((stand_dir / "72037-kart-stand.mpd").is_file())
+        self.assertTrue((stand_dir / "72037-kart-stand-assembly.pdf").read_bytes().startswith(b"%PDF-"))
+        sval = json.loads(val_p.read_text(encoding="utf-8"))
+        self.assertTrue(sval["stand_cad_validation_passed"])
+        self.assertFalse(sval["physical_stability_and_motor_reaction_tested"])
+        sa = sval["stand_alone_audit"]
+        self.assertEqual(sa["interferences_all_tiers"], 0)
+        self.assertEqual(sa["physical_components"], 1)
+        self.assertEqual(sa["verified_snap_components"], 1)
+        self.assertEqual(sa["floating_parts"], 0)
+        ki = sval["kart_integration_audit"]
+        self.assertEqual(ki["unwanted_overlaps"], 0)
+        self.assertEqual(ki["prohibited_body_or_electronics_contacts"], 0)
+        self.assertGreaterEqual(ki["buwizz_hub_bottom_clearance_mm"], 3.0)
+        self.assertGreaterEqual(ki["front_tyre_table_clearance_mm"], 10.0)
+        self.assertGreaterEqual(ki["rear_tyre_table_clearance_mm"], 10.0)
+        self.assertEqual(ki["dynamic_steering_and_wheel_spin_clashes"], 0)
+        self.assertEqual(ki["vertical_lift_path_clashes"], 0)
+        self.assertTrue(sval["digital_stability_estimates"]["with_mario"]["cg_strictly_inside_footprint"])
+        self.assertTrue(sval["digital_stability_estimates"]["without_mario"]["cg_strictly_inside_footprint"])
+
+        crec = json.loads(rec_p.read_text(encoding="utf-8"))
+        self.assertEqual(crec["procurement_authority"]["ordered_pieces_available"], 570)
+        ic = crec["integrity_checks"]
+        self.assertTrue(ic["reconciliation_passed"])
+        self.assertTrue(ic["zero_unfulfilled_requirements"])
+        self.assertTrue(ic["zero_double_allocations"])
+        self.assertLessEqual(crec["allocations"]["combined_ordered_used"], 570)
+        self.assertGreater(crec["allocations"]["remaining_ordered_contingency_spares"], 0)
 
 
 if __name__ == "__main__":

@@ -10,21 +10,14 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>15100</ITEMID>
-    <MINQTY>14</MINQTY>
+    <MINQTY>16</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>2780</ITEMID>
-    <MINQTY>77</MINQTY>
-    <CONDITION>N</CONDITION>
-    <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
-  </ITEM>
-  <ITEM>
-    <ITEMTYPE>P</ITEMTYPE>
-    <ITEMID>3005</ITEMID>
-    <MINQTY>2</MINQTY>
+    <MINQTY>69</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -37,15 +30,8 @@
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
-    <ITEMID>32056</ITEMID>
-    <MINQTY>4</MINQTY>
-    <CONDITION>N</CONDITION>
-    <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
-  </ITEM>
-  <ITEM>
-    <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>32062</ITEMID>
-    <MINQTY>3</MINQTY>
+    <MINQTY>1</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -87,7 +73,7 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>32278</ITEMID>
-    <MINQTY>4</MINQTY>
+    <MINQTY>3</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -101,21 +87,21 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>32523</ITEMID>
-    <MINQTY>16</MINQTY>
+    <MINQTY>18</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>32524</ITEMID>
-    <MINQTY>5</MINQTY>
+    <MINQTY>6</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>32525</ITEMID>
-    <MINQTY>4</MINQTY>
+    <MINQTY>2</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -150,7 +136,7 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>3713</ITEMID>
-    <MINQTY>12</MINQTY>
+    <MINQTY>11</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -178,7 +164,7 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>40490</ITEMID>
-    <MINQTY>11</MINQTY>
+    <MINQTY>12</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -199,7 +185,7 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>4265c</ITEMID>
-    <MINQTY>45</MINQTY>
+    <MINQTY>44</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
@@ -220,21 +206,28 @@
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>6536</ITEMID>
-    <MINQTY>4</MINQTY>
+    <MINQTY>2</MINQTY>
+    <CONDITION>N</CONDITION>
+    <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
+  </ITEM>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>6541</ITEMID>
+    <MINQTY>2</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>6558</ITEMID>
-    <MINQTY>28</MINQTY>
+    <MINQTY>32</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>
   <ITEM>
     <ITEMTYPE>P</ITEMTYPE>
     <ITEMID>89678</ITEMID>
-    <MINQTY>26</MINQTY>
+    <MINQTY>28</MINQTY>
     <CONDITION>N</CONDITION>
     <REMARKS>PROVISIONAL M3.1 Mechanical (hidden - flexible color)</REMARKS>
   </ITEM>

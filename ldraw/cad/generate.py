@@ -24,7 +24,8 @@ from ldraw.cad.package import archive_review
 from ldraw.cad.paths import ROOT, source_tree_sha256
 from ldraw.cad.penetration import run_penetration_audit
 from ldraw.cad.regression_register import write_unresolved_contact_register
-from ldraw.cad.steering import SteeringFixture
+from ldraw.cad.stand import export_stand_package
+from ldraw.cad.steering import MECHANICAL_TRAIL_MM, SteeringFixture
 from ldraw.cad.stock import export_stock_reference
 from ldraw.cad.stock_audit import run_stock_reference_audit
 from ldraw.cad.styling_study import run_front_styling_study
@@ -296,6 +297,7 @@ def write_review(
         f"| Wheelbase | 224.0 mm | **{dim['wheelbase_mm']:.1f} mm** | Preserved |",
         f"| Front track | 184.0 mm | **{dim['front_track_mm']:.1f} mm** | Preserved |",
         f"| Rear track | 208.0 mm | **{dim['rear_track_mm']:.1f} mm** | Preserved |",
+        f"| Front mechanical trail | ≥ 0.0 mm (positive) | **+{MECHANICAL_TRAIL_MM:.1f} mm** (`Z_kp=500`, `Z_w=480 LDU`) | Adopted (+16 mm vs −8 mm baseline) |",
         f"| Equivalent steering range | ±25.0° | **±{dim['equivalent_steering_range_deg']:.2f}°** (at motor `{dim['motor_operating_deg'][0]:+.2f}°` / `{dim['motor_operating_deg'][1]:+.2f}°`) | Exact symmetric |",
         f"| Mechanical hard stops | > ±25° | **±{dim['hard_stop_equivalent_deg']:.2f}° eq** (`±{abs(dim['motor_hard_stop_deg'][1]):.2f}°` motor; **`+{dim['calibration_reserve_equivalent_deg']:.2f}°`** reserve) | Preserved |",
         f"| Ackermann @ +25° (L / R / err) | Approx. Ackermann | **{dim['ackermann_at_plus_25deg_left_right_deg'][0]:.2f}° / {dim['ackermann_at_plus_25deg_left_right_deg'][1]:.2f}°** (`{dim['ackermann_error_at_25deg_deg']:+.2f}°` err) | Preserved |",
@@ -497,6 +499,15 @@ def generate_all(out_dir: Path = OUT_DIR, *, export_3d: bool = False, deep_audit
     if render:
         pdf_res = build_assembly_pdf(kart, out_dir, wiring=val_report["wiring_and_service_access"])
         print(f"      Wrote {pdf_res['pdf_path']} ({pdf_res['pages']} pages, {pdf_res['steps']} steps)")
+
+    # 6b. Export Adapted 72037 Display & Commissioning Stand + Combined Inventory Reconciliation (vs docs/ordered-parts.xml)
+    print("[6b/9] Exporting dual-purpose display/commissioning stand, combined inventory ledger & stand PDF...")
+    _, stand_val, combined_rec, _, stand_pdf = export_stand_package(kart, out_dir / "stand")
+    print(
+        f"      Stand ({stand_val['stand_placements']} pcs): passed={stand_val['stand_cad_validation_passed']}, "
+        f"combined_inventory_passed={combined_rec['integrity_checks']['reconciliation_passed']} "
+        f"({combined_rec['allocations']['remaining_ordered_contingency_spares']} ordered spares left), PDF={stand_pdf.name}"
+    )
 
     # 7. Compute explicit mass properties & run Rust kart-sim with updated Option C steering_transfer
     print("[7/9] Computing explicit mass properties and running Rust kart-sim...")

@@ -10,17 +10,15 @@ element_id,lego_design,lego_color,unused_qty,original_donor_qty
 4504380,54200,Bright Blue,6,6
 4651236,85984,Bright Blue,6,24
 6020193,99780,Black,6,15
-302421,3024,Bright Red,5,14
 4211056,3666,Dark Stone Grey,5,8
 6100030,18654,Dark Stone Grey,5,5
 301026,3010,Black,4,4
+302123,3021,Bright Blue,4,19
 302301,3023,White,4,18
 306901,3069,White,4,6
 362223,3622,Bright Blue,4,6
 370021,3700,Bright Red,4,4
 379501,3795,White,4,4
-4113233,3710,Brick Yellow,4,4
-4206482,43093,Bright Blue,4,22
 4211386,3002,Medium Stone Grey,4,6
 4211404,3032,Medium Stone Grey,4,4
 4211429,3623,Medium Stone Grey,4,6
@@ -32,7 +30,6 @@ element_id,lego_design,lego_color,unused_qty,original_donor_qty
 6135494,24316,Reddish Brown,4,7
 6210270,35480,Black,4,8
 6228601,28192,Bright Blue,4,4
-6271814,59605,Dark Stone Grey,4,8
 6345637,73825,Bright Red,4,8
 6348065,44860,Bright Yellow,4,4
 6435047,79389,Bright Red,4,4
@@ -41,7 +38,6 @@ element_id,lego_design,lego_color,unused_qty,original_donor_qty
 6536991,7126,Bright Red,4,6
 6547151,31794,Bright Red,4,4
 6551599,1750,Bright Red,4,4
-302123,3021,Bright Blue,3,19
 4121921,3623,Brick Yellow,3,6
 416226,4162,Black,3,3
 4210998,3460,Dark Stone Grey,3,3
@@ -56,11 +52,14 @@ element_id,lego_design,lego_color,unused_qty,original_donor_qty
 243126,2431,Black,2,4
 302201,3022,White,2,4
 302401,3024,White,2,12
+302421,3024,Bright Red,2,14
 306823,3068,Bright Blue,2,4
 307001,3070,White,2,2
 366621,3666,Bright Red,2,4
 370026,3700,Black,2,2
+4113233,3710,Brick Yellow,2,4
 4114084,3022,Brick Yellow,2,6
+4206482,43093,Bright Blue,2,22
 4210719,3024,Dark Stone Grey,2,4
 4210848,3070,Dark Stone Grey,2,4
 4211002,3795,Dark Stone Grey,2,5
@@ -90,11 +89,9 @@ element_id,lego_design,lego_color,unused_qty,original_donor_qty
 6173119,29219,Black,2,2
 6196596,26603,Bright Blue,2,7
 6252037,37352,Bright Red,2,10
-6261373,40146,Bright Red,2,2
 6265742,53968,Medium Stone Grey,2,2
 6271539,57360,Medium Stone Grey,2,2
 6271820,42798,Bright Red,2,3
-6271830,42137,Dark Stone Grey,2,2
 6284577,35381,Bright Yellow,2,4
 6335563,25214,Silver Metallic,2,2
 6344752,66906,Black,2,2
