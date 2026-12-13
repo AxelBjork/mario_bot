@@ -1,46 +1,45 @@
 # Mario Bot design draft
 
-This draft predates the chosen Rust stack and phone-local driving loop. See [TECH_STACK.md](docs/TECH_STACK.md) for the current architecture and build requirements.
-
-The first milestone is to follow a simple path in simulation. The hardware milestone is low-speed path following on a flat surface with an operator who can stop the kart from the phone. The architecture below is a working proposal.
+The simulator exercises the shared Rust controller today. The hardware milestone is low-speed path following on a flat surface with an operator who can stop the kart from the phone. See [the technology stack](docs/TECH_STACK.md) for build requirements.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Desktop[Desktop]
-        Server[HTTPS app and WebSocket server]
-        Control[Pose and state estimation, planning, and control]
-        Simulation[Simulation, logging, replay, and model calibration]
-        Server <--> Control
-        Control <--> Simulation
+    subgraph Desktop
+        Server[HTTPS setup, calibration and floor mapping]
+        Simulation[Simulation and local logs]
+        Replay[Offline replay]
+        Bench[Linux BlueZ bench tool]
+        Simulation -->|session.json| Replay
     end
-
-    subgraph Phone[Android Chrome]
-        Camera[Camera preview and ArUco detection in WASM]
-        UI[Path editor, overlays, and manual controls]
-        Gateway[Command timeout, stop control, and Web Bluetooth]
-        Camera --> UI
-        UI --> Gateway
+    subgraph Phone[Android Chrome target]
+        Camera[Rear camera and AprilTags]
+        Control[Pose tracker and controller in Rust WASM]
+        UI[Operator controls and overlays]
+        Gateway[Web Bluetooth]
+        Camera --> Control
+        UI <-->|Arm, stop and state| Control
+        Control <--> Gateway
     end
-
-    Kart[BuWizz 3.0, independent rear drive, encoded steering]
-    Camera -->|WSS marker IDs and corners| Server
-    UI -->|WSS path edits| Server
-    Server -->|WSS pose and path updates| UI
-    Server -->|WSS drive commands| Gateway
-    Gateway -->|WSS telemetry| Server
-    Gateway <-->|BLE motor commands and telemetry| Kart
+    Server <-->|HTTPS setup and course| UI
+    Gateway <-->|Live BLE| Kart[BuWizz 3.0]
+    Bench <-->|Separate bench session| Kart
 ```
 
-Serve the app and WebSocket from a desktop origin that the phone trusts over HTTPS. Camera access and Web Bluetooth require a secure context, and the Bluetooth device chooser must be opened from a user gesture. Keep the phone page in the foreground during driving. [W3C Media Capture and Streams](https://www.w3.org/TR/mediacapture-streams/) · [Chrome Web Bluetooth documentation](https://developer.chrome.com/docs/capabilities/bluetooth)
+The phone runs the feedback loop locally. Serve the app from a trusted HTTPS origin. Camera access and Web Bluetooth require a secure context, and the Bluetooth chooser requires a user gesture. Keep the phone page in the foreground during driving. [W3C Media Capture and Streams](https://www.w3.org/TR/mediacapture-streams/) · [Chrome Web Bluetooth documentation](https://developer.chrome.com/docs/capabilities/bluetooth)
 
 ## Vision and control data
 
-- **Phone to desktop.** Send frame IDs, phone timestamps, frame dimensions, marker IDs, and ordered corners in source-image pixels. Keep the live video on the phone. Allow explicitly requested calibration or debug stills.
-- **Desktop estimation.** Use calibrated camera intrinsics and fixed markers with known positions to locate the phone relative to the track. Use a kart marker with a measured mounting offset to recover the kart pose in the same coordinate frame. For the first vision experiment, keep the phone fixed and evaluate how many anchors are needed for reliable tracking.
-- **Desktop to phone.** Send control mode, command sequence, and bounded drive and steering targets. Send path and pose updates separately so the overlay can display them without driving the kart.
-- **Timing.** Measure serialized bytes per frame, end-to-end latency, and dropped or delayed observations. Use the phone's monotonic clock for command freshness and define how commands refer to the observations or phone-issued leases that produced them before enabling motion.
+The desktop solves setup geometry from tagged board and floor views. The browser worker uses the calibrated course and keeps one parsed, validated course per worker. The [live phone app](docs/PHONE.md) connects camera capture, the WASM controller, session export and Web Bluetooth. Desktop Chromium tests use generated pixels and fake GATT. Android and physical trials remain open. The separate Linux bench tool has no autonomous path input.
+
+[Controller](crates/core/src/control.rs) takes an immutable track, command delay and timestamped measurements. It owns the pose tracker, planner and stop state. [The simulator runner](crates/sim/src/runner.rs) owns the plant, lap accounting, termination and trace. The camera trial queues delayed observations. Fast preview supplies plant truth directly. Only simulation and its offline replay declare the free space and reversal distances used for recovery.
+
+### Calibration and mapping
+
+Calibration and mapping share one blocking worker permit. A second request gets HTTP 503 while the solver is busy. Invalid geometry returns 422 and worker failures return 500. [Calibration](crates/server/src/geometry/calibration.rs) uses a homography per view. At least eight views need four distinct board IDs each. Views with all four projected outer tag centres within 3 px of an earlier view count once. Two views must differ in perspective by at least 0.01 per board pitch. These are synthetic-data heuristics. Lens distortion, motion blur and real board coverage still need testing. [Mapping](crates/server/src/geometry/mapping.rs) requires connected overlap, solver convergence and at most 3 px reprojection RMS.
+
+The [native smoke test](scripts/smoke-native.py) uses temporary HTTPS, ideal 1280 × 960 projections, 950 px focal lengths, 60 mm tags and 80 mm pitch. With 12 varied views the four intrinsic parameters were within 0.1 px of truth. Two overlapping views recovered 12 floor positions within 1 mm per axis and yaw within 0.001 rad. Repeated frames, translation-only views, duplicate board IDs and disconnected scans returned 422.
 
 ## Current state estimation and sensor usage
 
@@ -49,13 +48,13 @@ The estimators report the kart's rear-axle midpoint in the floor map as `x` and 
 | Runtime | Pose and speed inputs |
 | --- | --- |
 | Browser synthetic camera | Projected AprilTag corner observations. The estimator derives signed speed and yaw rate from successive visual poses. No encoder or accelerometer input. [Camera trial](crates/sim/src/camera.rs) |
-| CLI and HTTPS fast preview | The planner reads the plant’s absolute rear-axle pose and signed speed at every control step. The trace also emits diagnostic pose samples every 100 ms with seeded noise of 5 mm per position axis and 1° in yaw. [Simulation runner](crates/sim/src/lib.rs) |
-| Desktop session replay | Timestamped tag corners pass through the same pose tracker as the browser trial. Replay compares the recorded target with the target recomputed on those inputs. Steering reports can remain in session logs. Older course and session JSON still loads with the obsolete fields ignored. [Replay entry point](crates/server/src/main.rs) |
-| Target kart | Two BuWizz Power Functions (PF) rear motors supply no drive encoder feedback. The Powered Up 88013 steering motor has a rotation sensor. Using it as steering feedback requires a centre reference and the selected linkage's motor-angle-to-wheel-angle conversion. Live phone capture and BLE feedback are pending. [BuWizz API v3.22, device status](https://buwizz.com/BuWizz_3.0_API_3.22_web.pdf#page=6) · [LEGO 88013 specifications](https://www.lego.com/en-us/product/technic-large-motor-88013) · [Phone entry point](crates/phone/src/lib.rs) |
+| CLI and HTTPS fast preview | The planner reads the plant’s absolute rear-axle pose and signed speed at every control step. The trace also emits diagnostic pose samples every 100 ms with seeded noise of 5 mm per position axis and 1° in yaw. [Simulation runner](crates/sim/src/runner.rs) |
+| Desktop session replay | Timestamped poses or tag corners pass through the shared controller. The CLI emits the recorded and computed target and the controller state at each tick. [Replay entry point](crates/server/src/main.rs) |
+| Target kart | Two BuWizz Power Functions (PF) rear motors supply no drive encoder feedback. The Powered Up 88013 steering motor has a rotation sensor. Using it as steering feedback requires a centre reference and the selected linkage's motor-angle-to-wheel-angle conversion. The app checks PU3 position bounds and health. Steering sign, response and mechanical centre await measurement. [BuWizz API v3.22, device status](https://buwizz.com/BuWizz_3.0_API_3.22_web.pdf#page=6) · [LEGO 88013 specifications](https://www.lego.com/en-us/product/technic-large-motor-88013) · [Phone entry point](crates/phone/src/lib.rs) |
 
 ### Vision-only estimator
 
-The shared vision code fits the camera pose from fixed floor tags, projects the observed kart tag corners onto planes at their known heights, and fits a level rear-axle pose. `kart-core::PoseTracker` checks capture age, time order, and whether position and heading changes are plausible under the configured speed and steering limits. It projects the position change onto the mean heading to estimate signed speed and divides the wrapped heading change by the frame interval to estimate yaw rate. Both rates are bounded and smoothed with equal weight on the previous estimate and the latest measurement. Between frames, it extrapolates along a constant-speed, constant-yaw-rate arc for at most 100 ms from the last accepted pose. At 250 ms without a fresh accepted pose, the browser trial requests neutral and latches the stop for that run. Replay reports no computed target when the pose is stale. [Vision geometry](crates/core/src/vision.rs) · [Pose tracker](crates/core/src/control.rs)
+The shared vision code fits the camera pose from fixed floor tags, projects the observed kart tag corners onto planes at their known heights, and fits a level rear-axle pose. `kart_core::control::PoseTracker` checks capture age, time order, and whether position and heading changes are plausible under the configured speed and steering limits. It projects the position change onto the mean heading to estimate signed speed and divides the wrapped heading change by the frame interval to estimate yaw rate. Both rates are bounded and smoothed with equal weight on the previous estimate and the latest measurement. Between frames, it extrapolates along a constant-speed, constant-yaw-rate arc for at most 100 ms from the last accepted pose. At 250 ms since the last accepted capture or arming, the controller latches neutral. It checks the deadline before accepting another frame, even when no tick occurred during the gap. A new arm resets tracking and planning. [Vision geometry](crates/core/src/vision.rs) · [Pose tracker](crates/core/src/control/tracker.rs)
 
 ### Rear drive and steering control
 
@@ -69,9 +68,17 @@ The BuWizz 3.0 Pro status report documents a three-axis accelerometer and a nomi
 
 `TrajectoryPlanner` searches forward along the closed course for a pure-pursuit checkpoint whose curvature respects the steering limit. The hardware-free simulator also gives it a declared obstacle-free recovery envelope. When normal pursuit cannot turn onto a downstream segment, the planner can slow while rolling, plan a reversing maneuver, and verify its rejoin. A blocked or misaligned start can still require a stop before planning. The shared planner requires explicit clearance before it can leave the lane. Actual hardware steering and reverse behavior still need bench measurements.
 
+## Linux BuWizz bench
+
+The standalone [kart-ble](crates/ble/src/main.rs) process owns a single BlueZ connection for bench commissioning. It shares the [packet codec](crates/core/src/buwizz.rs) with the Rust workspace. Neither HTTPS server can command the motors. The temporary desktop test path operates independently of the phone driving loop.
+
+The [bench session](crates/ble/src/session.rs) can passively monitor status or run one bounded command with explicit arming. It uses PF5 and PF6 in hub order and assumes a type-46 motor on PU3. Steering uses the hub's position mode with the initial encoder close to zero. This assumes a signed little-endian interpretation of the 32-bit position counter. The sign, zero, mechanical transfer and watchdog behavior all need physical measurements. See the [bench guide and mock test conditions](docs/BUWIZZ.md).
+
 ## Stop behavior
 
-The phone owns arming and the final decision to send a motor command. Start disarmed and require explicit arming for manual or automatic mode. Manual control should stop when the operator releases the input. Automatic control should stop when observations or commands become stale. Stop and disarm on a user stop, a stale or lost server connection, a hidden page, or a BLE disconnect. Clear queued drive commands and require explicit re-arming after recovery.
+The [phone supervisor](web/motor.js) starts disarmed. It checks status and requires a fresh confirmation for each physical arm. Bench pulses stop on release or after 350 ms. Automatic output waits for two accepted post-arm poses. The controller runs at a requested 40 ms interval and uses a measured profile for forward-only PF duty and signed PU3 position. The mapping assumes linear response. Reverse recovery stays disabled.
+
+The writer serializes GATT operations and keeps only the newest pending drive. The 100 ms write and command deadlines, 200 ms status deadline and 250 ms pose deadline are software checks. Stop, focus loss, hiding the page and link loss discard pending drive and require a new arm. A timed-out write may still be in flight. The supervisor disconnects and reports that stopping is unconfirmed. See [commissioning and test conditions](docs/PHONE.md).
 
 ```mermaid
 stateDiagram-v2
@@ -88,7 +95,7 @@ The phone requests a stop over BLE while it can still write to the device. For s
 | Stage | Check | Evidence to record |
 | --- | --- | --- |
 | Synthetic vision | Detect ArUco markers in generated images and recover known poses. | Pose error under changes in scale, angle, and visibility. |
-| Phone and desktop | Open the app over HTTPS and exchange marker and mock command messages over WSS. | Camera access, detection throughput, message sizes, and latency on the phone. |
+| Phone and desktop | Open the app over HTTPS and run marker detection and mock control locally. | Camera access, detection throughput, message sizes, and latency on the phone. |
 | Mock motor output and simulation | Follow a straight segment and a curve with a simple controller. Inject stale commands and lost tracking. | Path error and a latched stop that blocks delayed commands until re-arming. |
 | Hardware bench | With wheels off the ground, check motor directions, steering feedback and limits, BLE reconnects, and watchdog expiry. | Measured stop time for a severed connection, hidden page, or stalled browser. |
 | Low-speed floor trial | Track a marked path and record a session for replay. | Repeatable path following and stops within the bounds established on the bench. |
@@ -156,7 +163,7 @@ Physical commissioning remains open. Test the standalone fixture for backlash, r
 
 | Decision | What will inform it |
 | --- | --- |
-| Desktop runtime, browser tooling, and ArUco WASM build | A minimal HTTPS/WSS setup and detection throughput on the target phone. |
+| Desktop runtime, browser tooling, and ArUco WASM build | A minimal HTTPS setup and detection throughput on the target phone. |
 | Camera placement, marker layout, and calibration method | Useful field of view, pose stability, visibility, and overlay accuracy. |
 | Protocol shape, update rates, and command expiry | Measured Wi-Fi latency and jitter, observation age, and stop behavior. |
 | Drivetrain layout and steering reference | Packaging, motor behavior, encoder zero, and linkage limits. |
@@ -304,17 +311,27 @@ The `plant.curved_braking` trial starts each mode from the same simulated state 
 
 ## Synthetic camera trials
 
-The browser steps the Rust simulator plant from visual poses. A fixed pinhole camera projects floor and kart tags into 960 × 720 image coordinates every 100 ms of simulated time. The editor accepts front-facing tags whose four corners are 3 px inside the frame and whose shortest edge is at least 12 px. The shared pose fit estimates the camera from floor corners, then intersects kart-corner rays at their mounting heights and fits a level rear-axle pose. The controller estimates speed and yaw rate from successive detections. Ground truth generates observations and scores the run.
+The browser steps the Rust simulator plant from visual poses. The default fast trial projects floor and kart tags with a fixed pinhole camera into 960 × 720 image coordinates every 100 ms of simulated time. The editor accepts front-facing tags whose four corners are 3 px inside the frame and whose shortest edge is at least 12 px. The shared pose fit estimates the camera from floor corners, then intersects kart-corner rays at their mounting heights and fits a level rear-axle pose. The controller estimates speed and yaw rate from successive detections. Ground truth generates observations and scores the run.
+
+The [video panel](docs/VIDEO.md) adds two pixel-driven sources. The Rust [operator model](crates/sim/src/camera/motion.rs) samples a camera transform at each simulated capture. The worker renders AprilTags on a white field or a perspective view of the V5 model, applies image effects, detects tags with OpenCV and feeds only fitted poses to the trial. A second view on the editor shows coverage. Rendering, detector delivery delay and plant control ticks have independent timing. A generated frame can wait for processing without advancing simulation time. Live sources keep one pending frame and drop superseded work.
+
+On port 8444 the [live recording controls](docs/VIDEO.md#save-recent-live-footage) sample the same camera video separately from detection. The page transfers at most one waiting frame to a dedicated worker. WebCodecs prefers hardware acceleration, falls back to browser encoding, and targets 15 fps at 2.5 Mbps with a keyframe each second. It tries H.264 and VP8. The worker keeps at most 120 seconds and 48 MiB of compressed packets, evicting whole keyframe groups. Packaging a seekable MP4 or WebM on demand needs additional temporary memory. There is no continuous upload.
+
+Every three seconds the page checks the 95th percentile of detection age and the fraction of skipped encoder submissions. Above 150 ms or 20% skipped it drops recording to 10 fps. Two consecutive slow detection windows or continued encoder pressure at 10 fps suspend recording for that session. These are engineering thresholds pending Android validation. The driving app on port 8443 does not load the recorder.
 
 A trial starts from rest at the start line or at the rear-axle pose selected on the timeline. It drives one lap within the simulation budget and uses the same simulated three-point recovery envelope as the fast simulator. At 250 ms without a fresh pose, it latches a neutral command and measures the remaining travel with the configured actuator delay and neutral mode. The timeline marks that event.
 
 When pursuit runs out of steering, recovery can use the rolling approach as its first forward leg. This applies to tight sampled curves from the track editor as well as sharp individual waypoints. The planner estimates the distance to the zero-speed crossing from a table generated by the current plant profile, including delay, duty ramp, and motor current response. It requests opposite drive before reaching the planned reversal point. Steering begins moving toward the next leg as speed falls. The command keeps its sign through the crossing until fresh motion confirms the new direction. The final forward leg checks the rejoin while rolling, then returns to normal pursuit with gradual acceleration.
 
-Moving the demo's rightmost editor anchor out by 0.45 m reproduced the pre-reversal stop. The previous projected-camera run spent 740 ms at zero speed before its first reverse request at default pace. The edited course now reaches its first reverse request while moving at default pace and at the slider maxima. In a projected-camera sweep of 168 single-anchor edits at default pace, 152 completed with the rolling entry compared with 150 before. Two edits that previously completed now stall after a rejoin or miss lap completion. [Edited-track regression](scripts/smoke-camera.mjs)
+Moving the demo's rightmost editor anchor out by 0.45 m reproduced the pre-reversal stop. The previous projected-camera run spent 740 ms at zero speed before its first reverse request at default pace. The edited course now reaches its first reverse request while moving at default pace and at the slider maxima. In a projected-camera sweep of 168 single-anchor edits at default pace, 152 completed with the rolling entry compared with 150 before. At that revision two edits that previously completed stalled after a rejoin or missed lap completion. [Edited-track regression](scripts/smoke-camera.mjs)
+
+The original sweep offsets were not archived. Two reproducible regressions moved zero-based anchor 5 by (+0.45, +0.45) m or anchor 7 by (+0.60, +0.60) m and remapped the start pose. Before the fix they stalled at 0.527 and 0.988 laps. The planner now preserves feasible forward pursuit and curvature on sampled bends and considers observed as well as filtered speed for braking. Simulation clips progress projection to the reachable interval across the finish line. Both edits now complete.
+
+On 2026-12-13 a new projected-camera sweep completed 320/320 edits compared with 293/320 before these fixes. For each of eight demo anchors the [test](scripts/smoke-camera.mjs) applies all eight nonzero combinations of −1, 0 and +1 per axis times 0.15, 0.30, 0.45, 0.50 and 0.60 m. Use `KART_SWEEP=1` to append these cases to four required regressions. Conditions were 1.50 m/s, 0.30 g, remapped start, simulated clear recovery area and footprint scoring disabled. Completion tests progress and control behavior. They provide no clearance guarantee for real tracks.
 
 The 0.42 m lane sharp-rectangle tests used both mirrored directions at the default settings (1.50 m/s and 0.30 g) and the slider maxima (1.58 m/s and 0.60 g). Each lap completed four rolling rejoins and eight reversals. The native median time within ±0.02 m/s per reversal fell from 370–380 ms to 60 ms across those fixtures. The projected-camera median was 80 ms at both settings. Both paths issued adjacent opposite-sign PWM requests without a neutral command. The speed graph marks the request tick. The plant still takes time to change direction, and the camera trial still latches neutral after a tracking timeout. Steering, grip, and braking response require measurement on the built kart. [Projected-camera regression](scripts/smoke-camera.mjs)
 
-The fixed overhead planner draws the four ground intersections of the camera frustum, highlights the currently visible floor tags, and shows the latest accepted pose. The six floor tags sit outside the default lane, including their white borders. They and the camera remain fixed when the track is edited.
+The fixed overhead planner draws the four ground intersections of the camera frustum, highlights the currently visible floor tags, and shows the latest accepted pose. The six floor tags sit outside the default lane, including their white borders. Track edits preserve the floor layout. The selected camera preset controls the view independently.
 
 Automated tests rasterize AprilTag pixels and run the actual detector. They also cover delayed and missing observations and detailed footprint clearance. The projected corner model assumes known intrinsics and mounting geometry, a planar floor, and ideal observations inside its visibility envelope. Phone processing times, motion blur, handheld camera handoffs, and physical stopping distances require separate tests.
 
@@ -322,42 +339,55 @@ The demo limits PWM to 75% (1.58 m/s steady speed) and requests up to 1.50 m/s b
 
 On the development host, the warmed Node/WASM smoke test took 629 ms for the rendered-pixel lap and 194 ms for projected corners with the same footprint scoring. The editor configuration took 22 ms with that scoring reserved for tests. These timings exclude worker startup.
 
-## Planned simulator telemetry and 3D map
+## Simulator telemetry and 3D map
 
-The simulator will show telemetry for the current run, write detailed logs to the HTTPS server's local filesystem, and render the track and kart together in a fixed 3D view. Implement the chart and logging first, then the 3D map. Both stages use simulated data and can be verified without a phone or kart.
+The simulator shows telemetry for the current run, writes detailed logs to the HTTPS host, and renders the track and kart together. Both the projected-camera trial and fast preview use simulated data.
 
 ### Current-run chart
 
-Extend the existing lap speed chart with a selector for speed, steering, PWM, motor current, acceleration, cross-track error, and pose age. Default to speed. Pair requested and actual speed or steering, requested and applied PWM, and left and right motor currents. Show signed forward and lateral acceleration on the acceleration chart. Offer pose age for camera-feedback runs, measured from the latest accepted capture. Use the existing playback clock for the chart cursor, map, and readouts. Keep reversal requests and tracking stops marked on the timeline.
+**Lap playback** starts with speed. The selector offers speed and steering against their targets, mean applied rear PWM against requested PWM, left and right currents, signed forward and lateral acceleration, distance to the centerline, and pose age. Pose age measures time since the capture of the latest accepted pose and is available for camera runs. The chart and map share the playback clock. Reversal requests and tracking stops are marked on the timeline.
 
-The current run is the result installed when a simulation finishes and its trace is ready for playback. Pausing and scrubbing change the time being inspected. **Run track** and **Run from here** compute a fresh result against the simulated plant. The chart can downsample for display and the dashboard can smooth forward g. Full-resolution raw values go into the server logs.
+The current run is the result installed when a simulation finishes and its trace is ready for playback. Pausing and scrubbing change the time being inspected. **Run track** and **Run from here** compute a fresh result against the simulated plant. The chart shows raw samples. The dashboard smooths forward g with a 250 ms time constant. Full-resolution raw values go into the server logs.
+
+### Controller replay
+
+Run `cargo run --locked -p kart-server -- replay runs/sim-server/<run-id>/session.json` for a projected or rendered camera run. Each output line contains `at_ms`, `recorded`, `computed` and `state`. The command runs offline. It recomputes commands from the original observations, so it cannot predict the trajectory a different controller would have driven.
+
+[Schema version 1](crates/core/src/control/session.rs) stores the full course and a profile with course ID, profile ID, command delay in seconds and optional simulated recovery settings. Each projected run uses its run ID to identify its course snapshot. All events use one monotonic millisecond clock. Process equal timestamps in array order. A session starts disarmed and must explicitly arm. Versionless logs implicitly arm once at startup and preserve a null computed target when tracking is unavailable. Unsupported versions and backwards event times are errors.
+
+| Event | Meaning |
+| --- | --- |
+| `arm`, `stop` | Reset and arm, or latch neutral with a reason. |
+| `vision`, `pose` | Capture time in `captured` and delivery time in `at`. Use ordered pixel corners or a fitted rear-axle pose in metres and radians with optional reprojection RMS in pixels. The projected-camera archive uses fitted poses, including rejected fixes. The first control tick at or after capture plus simulated delay is the delivery time. |
+| `tick` | Control time and optional recorded speed in m/s and steering angle in radians. A stopped version 1 controller emits a zero target. |
+| `feedback`, `write` | Steering encoder count and hub health, or raw drive and steering references with completion time, optional request time and optional error. Unhealthy feedback or a failed write latches a fault. Simulation does not invent hardware reports. |
 
 ### Server-side run logs
 
-Write each finished simulation into `runs/sim-server/<run-id>/` on the HTTPS host. Include completed, stalled, time-limit, and tracking-loss results when they contain samples. The browser continues to calculate projected-camera runs locally and posts the accepted result and structured observations to a same-origin logging endpoint in the background. Server-computed previews use the same CSV writer directly. The browser submits the cached demo trace only when it is used for playback. Loading scenario metadata, scrubbing, and looping playback create no additional log.
+The server writes each finished simulation into `runs/sim-server/<run-id>/` on the HTTPS host. Completed, stalled, time-limit, and tracking-loss traces are retained when they contain samples. The browser continues to calculate projected-camera runs locally and posts the accepted result and structured observations to a same-origin logging endpoint in the background. Server-computed previews use the same CSV writer directly. The browser sends a run ID for the cached demo only when it is used for playback. Loading scenario metadata, scrubbing, and looping playback create no additional log.
 
 | File | Contents |
 | --- | --- |
 | `samples.csv` | One row per control tick plus the final plant state. Include time, course progress, actual and estimated rear-axle pose, requested speed and steering, requested and applied PWM, motor current, wheel and motor angular speed, torque, acceleration, and cross-track error. Leave command fields empty on the final state row. |
 | `observations.csv` | One row per camera capture, including capture time, fitted pose when available, and whether and when that pose was accepted. |
+| `session.json` | Camera controller inputs, targets and profile for offline replay. |
+| `camera.json` | Pixel-driven trials only. Settings, per-frame operator inputs and view, detections, processing times and pose errors. |
 | `tags.csv` | One row per detected tag per capture with its ID and ordered image-space corner coordinates. |
 | `events.csv` | Recovery transitions, requested reversals, physical speed-zero crossings during reversals, tracking stop, and final outcome. Record the tick at which each event was observed. |
 | `metadata.json` | Log schema version, run ID and source, actual starting pose, sampled path and editor anchors when supplied, lane width, effective speed and cornering limits, physics, seed, sample cadence, and outcome. |
 
 Use elapsed simulation time in milliseconds to join records and encode units in CSV column names. A blank sample field represents unavailable data. The camera tables apply to projected-camera runs. The source distinguishes those runs from fast previews that use plant ground truth. Camera logging consists of structured observations and tag corners.
 
-Validate the posted payload against the simulator's trace bounds. Ignore superseded worker results, and deduplicate a submission retry using its run ID. Write files into a temporary directory, then rename it into place once the run is complete on disk. Report write or submission failures through diagnostic logs so playback can continue. Keep the saved files in the ignored local run directory for analysis with CSV tools. The web interface operates on its current trace.
+The browser discards superseded worker results. The server validates trace lengths, timing, physics, and camera captures before writing the files in a temporary directory. Renaming that directory publishes the completed log. Repeating a submission with the same run ID leaves the original intact. Write or submission failures appear in server diagnostics or the browser console and playback continues. The archive is ignored by Git and has no automatic retention limit.
 
 ### Fixed 3D map
 
-Render the floor, lane, draft path, AprilTags, camera footprint, driven trail, and V5 kart in one Three.js scene. Use a fixed orthographic camera tilted 20° from vertical. Project pointer positions onto the floor and keep keyboard-accessible anchor handles. Reuse the ghost path and **Run track** interaction so touch and mouse edits remain drafts until the operator applies them. The 3D viewing camera is independent of the simulated observation camera used by the vision worker. [Three.js WebGL renderer](https://threejs.org/docs/pages/WebGLRenderer.html) · [Three.js raycasting](https://threejs.org/docs/pages/Raycaster.html)
+An orthographic Three.js camera looks down at 20° from vertical, independently of the simulated observation camera. The floor texture includes the lane, ghost path, AprilTags and start line. The SVG overlay draws the dynamic camera footprint. The driven trail and V5 kart move over it. The SVG overlay uses the same orthographic projection for the pose reading and keyboard-accessible handles. Its inverse screen transform maps pointer movement back to the floor. The full SVG editor remains available during loading and takes over if WebGL or the asset fails. Touch and mouse edits stay in draft until **Run track**.
 
-Derive a browser-specific GLB from the existing V5 CAD export, batch static geometry by material, and compress the result. The inspected local `kart.glb` source export was about 27 MB with 2,088 mesh primitive placements. Make the editor usable before loading the 3D asset and use the SVG map while it loads, if it cannot load, or if WebGL is unavailable. [CAD export workflow](ldraw/README.md) · [glTF loader](https://threejs.org/docs/pages/GLTFLoader.html)
-
-Align the rendered model to the rear-axle midpoint and animate it from the current trace's pose and heading. The dashboard identifies the V5 visual model and the active simulation physics profile separately. The demo physics are prototype-derived, so planning and clearance use the effective simulation profile.
+The [asset builder](web/build-model.mjs) finds both rear tyre centers in the [CAD export](ldraw/README.md), places the ground origin at their midpoint, batches geometry by material, simplifies the meshes and applies Meshopt compression. The trace drives rear-axle position and heading. The kart is a static mesh with no individual steering or wheel animation. The dashboard identifies the V5 visual model and the physics profile separately. Planning and clearance still use the prototype-derived demo physics or the loaded custom profile.
 
 ### Verification
 
-- Check the default lap, tight edited bend, and camera blackout in the chart. Verify signed telemetry, cursor and map synchronization, reversal timing, tracking-stop timing, and raw values against the resulting CSV. Exercise both projected-camera and server-preview sources.
-- Test logs for a timed-out run, an obsolete worker result, a repeated submission, and a failed disk write. Verify that only complete logs appear under their final paths and that each saved run carries the settings and timestamps needed for independent analysis.
-- Check rear-axle alignment and heading, mouse and touch editing, keyboard anchor editing, scrub synchronization, and SVG fallback in Chromium. Record asset transfer size, draw calls, and playback frame time before enabling 3D by default.
+On the development host, the V5 browser asset measured 251,516 bytes with 81,579 triangles and 20 material batches. Headless Chromium with SwiftShader at 1360 × 940 transferred about 614 kB of scene JavaScript and 252 kB of GLB including response overhead. During default lap playback, a typical frame used 23 WebGL draw calls. Across 120 animation frame intervals after warmup, the median was 16.7 ms and the 95th percentile was 16.8 ms. These are desktop browser frame intervals. Physical phone performance is unmeasured.
+
+The [browser smoke test](scripts/smoke-camera-browser.mjs) checks the projected trace against the chart and CSV, a tracking stop outside coverage, a superseded worker result, mouse, keyboard and emulated touch edits, and a reversing preview. The [HTTPS smoke test](scripts/smoke-sim.py) covers raw samples, reversal timing, duplicate submissions and playback after a disk error. The writer test uses fixture outcomes to check time-limit and stall logging.

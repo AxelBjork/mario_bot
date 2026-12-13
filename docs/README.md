@@ -6,6 +6,9 @@ for architecture, open decisions, and experiment plans.
 
 ## Project guides
 
+- [Moving camera, live video and recording analysis](VIDEO.md)
+- [Phone setup, mock control and hardware commissioning](PHONE.md)
+- [Linux BuWizz bench tool](BUWIZZ.md)
 - [Project overview and quick start](../README.md)
 - [Design and experiments](../DESIGN.md)
 - [Technology stack and development environment](TECH_STACK.md)

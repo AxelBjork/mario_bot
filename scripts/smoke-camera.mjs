@@ -224,3 +224,27 @@ assert(lost.tracking_stop.settled);
 assert(lost.result.commands.filter(frame => frame.at_ms >= lost.tracking_stop.requested_at_ms)
     .every(frame => frame.command.speed === 0));
 console.log('An edited track started with visual feedback and stopped when it left the fixed camera view.');
+
+// Two former rolling-entry regressions and two mirrored failure modes.
+const edits = [[5, .45, .45], [7, .60, .60], [3, -.60, .60], [3, -.60, -.60]];
+if (process.env.KART_SWEEP) {
+    for (const distance of [.15, .30, .45, .5, .60]) {
+        for (let i = 0; i < course.anchors.length; i++) {
+            for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) {
+                if (x || y) edits.push([i, x * distance, y * distance]);
+            }
+        }
+    }
+}
+for (const [index, dx, dy] of edits) {
+    const anchors = course.anchors.map(([x, y], i) => i === index ? [x + dx, y + dy] : [x, y]);
+    const edit = { ...course, anchors, path: sampleLoop(anchors) };
+    const { result } = run({ ...setup, course: edit, skip_clearance: true, seed: { at_ms: 0, pose: start } },
+        null, 'observeProjected');
+    assert.equal(result.status, 'completed', JSON.stringify({index, dx, dy, status:result.status}));
+    // A verified rejoin can cross the finish by up to a quarter lap.
+    const rejoined = result.commands.at(-2)?.recovery_active && !result.commands.at(-1).recovery_active;
+    assert(result.metrics.completed_laps >= 1 && result.metrics.completed_laps < (rejoined ? 1.27 : 1.02),
+        JSON.stringify({index,dx,dy,rejoined,laps:result.metrics.completed_laps}));
+}
+console.log(edits.length + ' projected anchor edits completed.');

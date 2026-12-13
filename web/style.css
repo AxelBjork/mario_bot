@@ -1,5 +1,6 @@
 :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #151917; color: #edf4ee; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 main { max-width: 1180px; margin: auto; padding: 1.25rem; }
 header { border-bottom: 1px solid #3b4a41; margin-bottom: 1rem; }
 h1 { margin: 0; font-size: 2rem; }
@@ -23,3 +24,30 @@ input, textarea { background: #101511; color: #edf4ee; border: 1px solid #526a5c
 input { width: 7rem; }
 textarea { display: block; width: 100%; }
 @media (max-width: 750px) { .layout { grid-template-columns: 1fr; } main { padding: .65rem; } }
+body { margin: 0; }
+header, .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+header { position: sticky; top: 0; z-index: 3; background: #151917; padding: .5rem 0; }
+header p { font-size: .9rem; margin: .15rem 0; }
+button { min-height: 44px; }
+button:disabled { opacity: .48; cursor: default; }
+button.stop { min-width: 7rem; font-size: 1.24rem; min-height: 54px; }
+button.primary { background: #a1e4bb; color: #15291b; font-weight: 650; }
+.manual { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem; }
+.manual button { -webkit-touch-callout: none; }
+.manual button:active { background: #7e5427; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+textarea { font: .82rem/1.45 monospace; margin: .4rem 0; resize: vertical; }
+p { font-size: .93rem; overflow-wrap: anywhere; line-height: 1.4; }
+h3 { margin-top: 1.2rem; }
+#notice, #setup-status, #confirm-label { color: #ffd580; }
+#tracking, #target, #ble { font-variant-numeric: tabular-nums; }
+#status[data-live=true] { color: #ffd580; font-weight: 700; }
+.preview, #map-view { margin-top: .6rem; border-radius: .45rem; overflow: hidden; }
+#map-view { touch-action: pan-y; cursor: crosshair; }
+@media (max-width: 750px) {
+  h1 { font-size: 1.4rem; }
+  section, details { padding: .8rem; }
+  #map-view { max-height: 220px; }
+  .manual button { padding: .35rem; font-size: .85rem; }
+}

@@ -38,3 +38,5 @@ __pycache__/
 /web/sim-pkg/
 /web/vision.js
 /web/vision.wasm
+/web/sim-3d.js
+/web/clip-worker.js

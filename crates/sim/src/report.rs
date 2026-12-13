@@ -117,7 +117,7 @@ pub fn render_svg(course: &SimulationCourse, result: &SimulationResult) -> Strin
         "Steering (rad)",
         "#7f56d9",
         course.rig.max_steer,
-        |frame| (frame.command.steering, frame.plant.actual_steering_rad),
+        |frame| (frame.command.steering.0, frame.plant.actual_steering_rad),
     );
     writeln!(
         svg,

@@ -1,23 +1,55 @@
 mod geometry;
 use axum::{
-    extract::{DefaultBodyLimit, Path},
+    extract::{DefaultBodyLimit, Path, State},
     http::{header, StatusCode},
     response::IntoResponse,
     routing::{get, post},
     Json, Router,
 };
 use axum_server::tls_rustls::RustlsConfig;
-use kart_core::{
-    control::{Event, PoseTracker, Session, TrajectoryPlanner, POSE_DEADLINE_MS},
-    vision, Scan,
+use kart_core::control::Session;
+use std::{
+    env, fs,
+    io::{self, Write},
+    net::SocketAddr,
+    sync::Arc,
 };
-use std::{env, fs, net::SocketAddr};
+use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 
 type ApiError = (StatusCode, String);
 fn bad(error: String) -> ApiError {
     (StatusCode::UNPROCESSABLE_ENTITY, error)
 }
+// Calibration and bundle adjustment share a CPU and memory budget. Keep the
+// permit on the worker even if the HTTP client cancels its request.
+async fn solve<I: Send + 'static, O: Send + 'static>(
+    slots: Arc<Semaphore>,
+    input: I,
+    solver: fn(I) -> Result<O, String>,
+) -> Result<Json<O>, ApiError> {
+    let permit = slots.try_acquire_owned().map_err(|_| {
+        (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Geometry solver busy. Try again shortly.".into(),
+        )
+    })?;
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        solver(input)
+    })
+    .await
+    .map_err(|error| {
+        eprintln!("Geometry worker failed: {error}");
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Geometry worker failed".into(),
+        )
+    })?
+    .map(Json)
+    .map_err(bad)
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args().skip(1).collect::<Vec<_>>();
@@ -41,24 +73,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = Router::new()
         .route(
             "/api/calibrate",
-            post(|Json(data): Json<geometry::Calibration>| async move {
-                tokio::task::spawn_blocking(move || geometry::calibrate(data))
-                    .await
-                    .map_err(|e| bad(e.to_string()))?
-                    .map(Json)
-                    .map_err(bad)
+            post(|State(slots), Json(data)| async move {
+                solve(slots, data, geometry::calibrate).await
             }),
         )
         .route(
             "/api/map",
-            post(|Json(scan): Json<Scan>| async move {
-                tokio::task::spawn_blocking(move || geometry::map(scan))
-                    .await
-                    .map_err(|e| bad(e.to_string()))?
-                    .map(Json)
-                    .map_err(bad)
-            }),
+            post(|State(slots), Json(scan)| async move { solve(slots, scan, geometry::map).await }),
         )
+        .with_state(Arc::new(Semaphore::new(1)))
         .route(
             "/api/tag/{id}",
             get(|Path(id): Path<u16>| async move {
@@ -78,34 +101,39 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 fn replay(file: &str) -> Result<(), Box<dyn std::error::Error>> {
     let session: Session = serde_json::from_slice(&fs::read(file)?)?;
-    session.course.validate()?;
-    let mut tracker = PoseTracker::default();
-    let mut planner = TrajectoryPlanner::default();
-    for event in session.events {
-        match event {
-            Event::Vision { at, captured, tags }
-                if (0.0..POSE_DEADLINE_MS).contains(&(at - captured)) =>
-            {
-                if let Some(pose) = vision::locate(&session.course, &tags, geometry::fit) {
-                    tracker.observe(pose, captured, at, session.course.rig.drive);
-                }
-            }
-            Event::Tick { at, target } => {
-                let computed = tracker.estimate(at).map(|pose| {
-                    planner.command(session.course.track(), pose, Some(tracker.speed_mps()), at)
-                });
-                println!(
-                    "{}",
-                    serde_json::json!({"at_ms":at,"recorded":target,"computed":computed})
-                );
-            }
-            Event::Stop { at, reason } => {
-                tracker = PoseTracker::default();
-                planner = TrajectoryPlanner::default();
-                eprintln!("{at:.1}ms stop {reason}");
-            }
-            _ => {}
+    let mut stdout = io::BufWriter::new(io::stdout().lock());
+    let mut written = Ok(());
+    session.replay(geometry::fit, |tick| {
+        if written.is_ok() {
+            written = serde_json::to_writer(&mut stdout, &tick)
+                .map_err(io::Error::other)
+                .and_then(|_| writeln!(stdout));
         }
-    }
+    })?;
+    written?;
+    stdout.flush()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[tokio::test]
+    async fn busy_solver_does_not_queue_and_worker_panics_are_server_errors() {
+        let slots = Arc::new(Semaphore::new(1));
+        let permit = slots.clone().acquire_owned().await.unwrap();
+        assert_eq!(
+            solve(slots.clone(), (), Ok).await.unwrap_err().0,
+            StatusCode::SERVICE_UNAVAILABLE
+        );
+        drop(permit);
+        assert_eq!(
+            solve(slots.clone(), (), |_| -> Result<(), String> { panic!() })
+                .await
+                .unwrap_err()
+                .0,
+            StatusCode::INTERNAL_SERVER_ERROR
+        );
+        let _ = solve(slots, (), Ok).await.unwrap();
+    }
 }

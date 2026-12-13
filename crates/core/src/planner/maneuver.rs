@@ -96,7 +96,10 @@ impl Route {
 
 enum Stage {
     Driving,
-    Reversing { next: usize, steering: f64 },
+    Reversing {
+        next: usize,
+        steering: crate::control::SteeringRadians,
+    },
     Braking,
 }
 
@@ -121,18 +124,46 @@ pub(super) struct Motion {
     pub observed_speed_mps: f64,
 }
 
+#[derive(Clone, Copy)]
+pub(super) struct Entry {
+    pub start: Pose,
+    pub station: f64,
+    pub clearance_radius: f64,
+    pub require_full_turn: bool,
+    pub now_ms: f64,
+}
+
+pub(super) enum FirstLeg {
+    Forward,
+    Reverse { lead: Option<(f64, f64)> },
+}
+
+pub(super) struct ManeuverTick {
+    pub pose: Pose,
+    pub motion: Option<Motion>,
+    pub delay_s: f64,
+    pub reversal_distance_m: f64,
+    pub now_ms: f64,
+}
+
 impl Maneuver {
     pub(super) fn plan(
         path: &ClosedPath,
         model: &DriveModel,
-        start: Pose,
-        station: f64,
-        clearance_radius: f64,
-        require_full_turn: bool,
-        now_ms: f64,
-        lead: Option<(f64, f64)>,
-        reverse_first: bool,
+        entry: Entry,
+        first: FirstLeg,
     ) -> Option<Self> {
+        let Entry {
+            start,
+            station,
+            clearance_radius,
+            require_full_turn,
+            now_ms,
+        } = entry;
+        let (lead, reverse_first) = match first {
+            FirstLeg::Forward => (None, false),
+            FirstLeg::Reverse { lead } => (lead, true),
+        };
         // The envelope is the caller's declared obstacle-free disk. Leave
         // room for the rest of the vehicle around the rear-axle state.
         let radius = clearance_radius - (model.wheelbase + model.kart_width * 0.5);
@@ -175,12 +206,15 @@ impl Maneuver {
         &mut self,
         path: &ClosedPath,
         course: Track<'_>,
-        pose: Pose,
-        motion: Option<Motion>,
-        delay_s: f64,
-        reversal_distance_m: f64,
-        now_ms: f64,
+        tick: ManeuverTick,
     ) -> Step {
+        let ManeuverTick {
+            pose,
+            motion,
+            delay_s,
+            reversal_distance_m,
+            now_ms,
+        } = tick;
         let model = course.drive;
         if distance(self.origin, pose) > self.radius {
             return Step::Blocked;
@@ -210,7 +244,9 @@ impl Maneuver {
                 let blend = ((0.55 - observed) / 0.25).clamp(0.0, 1.0);
                 return Step::Moving(Target {
                     speed: upcoming.direction * REVERSAL_SPEED_MPS.min(model.speed),
-                    steering: steering + (next_angle - steering) * blend,
+                    steering: crate::control::SteeringRadians(
+                        steering.0 + (next_angle.0 - steering.0) * blend,
+                    ),
                 });
             }
         }
@@ -550,8 +586,14 @@ mod tests {
             };
             let path = ClosedPath::new(course).unwrap();
             let station = path.project(origin, None, 0.0).unwrap().station;
-            let turn = Maneuver::plan(&path, &model, origin, station, 1.25, true, 0.0, None, false)
-                .unwrap();
+            let entry = Entry {
+                start: origin,
+                station,
+                clearance_radius: 1.25,
+                require_full_turn: true,
+                now_ms: 0.,
+            };
+            let turn = Maneuver::plan(&path, &model, entry, FirstLeg::Forward).unwrap();
             let changes = turn
                 .route
                 .legs
@@ -574,10 +616,16 @@ mod tests {
             for leg in turn.route.legs {
                 assert!(leg.curvature.abs() <= steering_bound(&model));
             }
-            assert!(
-                Maneuver::plan(&path, &model, origin, station, 0.42, true, 0.0, None, false)
-                    .is_none()
-            );
+            assert!(Maneuver::plan(
+                &path,
+                &model,
+                Entry {
+                    clearance_radius: 0.42,
+                    ..entry
+                },
+                FirstLeg::Forward
+            )
+            .is_none());
         }
     }
 }

@@ -1,6 +1,6 @@
 //! Repeatable prototype comparisons using the same plant and controls.
 use crate::{
-    physics::{Actuation, Plant},
+    physics::{Actuation, Plant, PwmDuty, SteeringFraction},
     simulate, NeutralMode, PhysicsConfig, PoseSeed, SimulationCourse, SimulationOptions,
 };
 use kart_core::Pose;
@@ -127,8 +127,8 @@ fn maneuver(name: &str, duration: f64, input: Input, config: PhysicsConfig) -> V
         let steering =
             (requested_deg.to_radians() / config.steering.max_angle_rad).clamp(-1.0, 1.0);
         plant.advance(Actuation {
-            pwm,
-            steering,
+            pwm: PwmDuty::new(pwm),
+            steering: SteeringFraction::new(steering),
             neutral_mode: NeutralMode::ActiveBrake,
         });
         let sample = plant.sample();

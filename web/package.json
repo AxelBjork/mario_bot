@@ -1,0 +1,20 @@
+{
+  "name": "kart-simulator-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild sim-scene.js --bundle --format=esm --minify --outfile=sim-3d.js && esbuild clip-encoder.js --bundle --format=esm --minify --outfile=clip-worker.js",
+    "model": "node build-model.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.7",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0"
+  }
+}

@@ -16,4 +16,4 @@ serde.workspace = true
 serde_json.workspace = true
 wasm-bindgen = "=0.2.105"
 js-sys = "=0.3.82"
-web-sys = { version = "=0.3.82", features = ["Window","Navigator","Document","Storage","Event","EventTarget","PointerEvent","Element","DomRect","HtmlElement","HtmlInputElement","HtmlTextAreaElement","HtmlCanvasElement","CanvasRenderingContext2d","HtmlVideoElement","HtmlMediaElement","MediaDevices","MediaStream","MediaStreamConstraints","Worker","MessageEvent","ImageData","Performance","Response","RequestInit","Headers","Bluetooth","RequestDeviceOptions","BluetoothLeScanFilterInit","BluetoothDevice","BluetoothRemoteGattServer","BluetoothRemoteGattService","BluetoothRemoteGattCharacteristic","BluetoothCharacteristicProperties","console","ImageBitmap","WorkerOptions","WorkerType","VisibilityState","HtmlAnchorElement","Blob","Url"] }
+web-sys = { version = "=0.3.82", features = ["Window", "Document", "Element", "Node"] }

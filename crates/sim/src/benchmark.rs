@@ -2,7 +2,7 @@
 mod turns;
 
 use crate::{
-    physics::{Actuation, Plant},
+    physics::{Actuation, Plant, PwmDuty, SteeringFraction},
     simulate, NeutralMode, PhysicsConfig, PlantSample, PoseSeed, SimulationCourse,
     SimulationOptions,
 };
@@ -185,8 +185,8 @@ fn straight(physics: PhysicsConfig, direction: f64, neutral_mode: NeutralMode) -
     let mut time_to_1m = None;
     for tick in 1..=drive_ticks {
         plant.advance(Actuation {
-            pwm: direction * physics.drive.max_pwm,
-            steering: 0.0,
+            pwm: PwmDuty::new(direction * physics.drive.max_pwm),
+            steering: SteeringFraction::new(0.0),
             neutral_mode,
         });
         let sample = plant.sample();
@@ -201,8 +201,8 @@ fn straight(physics: PhysicsConfig, direction: f64, neutral_mode: NeutralMode) -
     let mut stop_time = None;
     for tick in 1..=budget(physics, 10.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: 0.0,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(0.0),
             neutral_mode,
         });
         if plant.sample().actual_speed_mps.abs() <= 0.001
@@ -242,8 +242,8 @@ fn curved_braking(physics: PhysicsConfig) -> Value {
     let mut entry = Plant::new(physics, Pose::default());
     for _ in 0..budget(physics, 8.0) {
         entry.advance(Actuation {
-            pwm: physics.drive.max_pwm,
-            steering,
+            pwm: PwmDuty::new(physics.drive.max_pwm),
+            steering: SteeringFraction::new(steering),
             neutral_mode: NeutralMode::Coast,
         });
     }
@@ -256,8 +256,8 @@ fn curved_braking(physics: PhysicsConfig) -> Value {
         let mut peak_motor_current_a: f64 = 0.0;
         for tick in 1..=budget(physics, 10.0) {
             plant.advance(Actuation {
-                pwm,
-                steering,
+                pwm: PwmDuty::new(pwm),
+                steering: SteeringFraction::new(steering),
                 neutral_mode,
             });
             let sample = plant.sample();
@@ -297,8 +297,8 @@ fn steering_step(physics: PhysicsConfig, direction: f64) -> Value {
     let target = direction * physics.steering.max_angle_rad;
     for tick in 1..=budget(physics, 5.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: direction,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(direction),
             neutral_mode: physics.drive.neutral_mode,
         });
         let fraction = plant.sample().actual_steering_rad / target;
@@ -325,8 +325,8 @@ fn full_lock(physics: PhysicsConfig, direction: f64) -> Value {
     let mut steering_ready_s = None;
     for tick in 1..=budget(physics, 5.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: direction,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(direction),
             neutral_mode,
         });
         if plant.sample().actual_steering_rad * direction >= 0.98 * physics.steering.max_angle_rad {
@@ -344,8 +344,8 @@ fn full_lock(physics: PhysicsConfig, direction: f64) -> Value {
     // of their nominal angle under the configured backlash.
     for tick in 1..=budget(physics, 25.0) {
         plant.advance(Actuation {
-            pwm: physics.drive.max_pwm,
-            steering: direction,
+            pwm: PwmDuty::new(physics.drive.max_pwm),
+            steering: SteeringFraction::new(direction),
             neutral_mode,
         });
         let yaw = plant.pose().yaw;

@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Verify the standalone simulator and its HTTPS API without hardware."""
 
+import csv
+import hashlib
+import http.client
 import json
 import math
+import os
 from pathlib import Path
 import select
 import ssl
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -20,6 +26,9 @@ def main():
     binary = Path(sys.argv[1]).resolve()
     with tempfile.TemporaryDirectory(prefix="mario-sim-smoke-") as directory:
         root = Path(directory)
+        repo = Path(__file__).resolve().parents[1]
+        if os.environ.get("MARIO_PLAYWRIGHT_MODULE"):
+            (root / "web").symlink_to(repo / "web", target_is_directory=True)
         subprocess.run([binary, "--output-dir", "output"], cwd=root, check=True)
         batch = json.loads((root / "output/result.json").read_text())
         ET.parse(root / "output/result.svg")
@@ -40,6 +49,7 @@ def main():
         with subprocess.Popen(
             [binary, "serve", "--address", "127.0.0.1:0", "--cert", "cert.pem", "--key", "key.pem"],
             cwd=root, stderr=subprocess.PIPE, text=True,
+            env={**os.environ, "MARIO_RECORDINGS_DIR": str(root / "videos")},
         ) as server:
             try:
                 if not select.select([server.stderr], [], [], 5)[0]:
@@ -48,7 +58,14 @@ def main():
                 prefix = "Kart simulator listening at "
                 if not startup.startswith(prefix):
                     raise RuntimeError(f"kart-sim failed to start: {startup}")
-                check_api(startup.removeprefix(prefix).rstrip("/"), tls, lap)
+                url = startup.removeprefix(prefix).rstrip("/")
+                logs = root / "runs/sim-server"
+                check_api(url, tls, lap, logs)
+                if os.environ.get("MARIO_PLAYWRIGHT_MODULE"):
+                    replay = binary.with_name("kart-server")
+                    subprocess.run(["node", "scripts/smoke-video.mjs", url, logs,
+                                    *([replay] if replay.exists() else [])],
+                                   cwd=repo, check=True, timeout=120)
             finally:
                 server.terminate()
                 try:
@@ -60,12 +77,12 @@ def main():
     print("Simulation CLI and HTTPS verified with certificate validation and an edited track.")
 
 
-def check_api(base, tls, lap):
-    def request(path, body=None, expected=200):
+def check_api(base, tls, lap, logs):
+    def request(path, body=None, expected=200, headers=None):
         if isinstance(body, dict):
             body = json.dumps(body).encode()
         req = urllib.request.Request(
-            base + path, data=body, headers={"content-type": "application/json"}
+            base + path, data=body, headers=headers or {"content-type": "application/json"}
         )
         try:
             response = urllib.request.urlopen(req, context=tls, timeout=5)
@@ -79,8 +96,86 @@ def check_api(base, tls, lap):
     assert b"Kart simulation" in request("/")
     assert b"/api/simulate" in request("/app.js")
     assert b"#map" in request("/app.css")
+    videos = logs.parents[1] / "videos"
+    upload = "/api/recordings"
+    headers = {"X-Save-Recording": "1", "Content-Type": "video/mp4"}
+    # A container signature and payload large enough to cross the JSON limit.
+    payload = bytes.fromhex("000000186674797069736f6d") + bytes(2 * 1024 * 1024)
+    request(upload, b"missing header", 403)
+    request(upload, b"invalid container", 415, headers)
+    # Send just a header and a short prefix to test the size limit and a disconnect.
+    host = urllib.parse.urlsplit(base).netloc
+    connection = http.client.HTTPSConnection(host, context=tls, timeout=5)
+    try:
+        connection.request("POST", upload, payload[:20], {**headers, "Content-Length": str(4 * 1024**3 + 1)})
+        assert connection.getresponse().status == 413
+    finally:
+        connection.close()
+    connection = http.client.HTTPSConnection(host, context=tls, timeout=5)
+    try:
+        connection.request("POST", upload, payload[:20], {**headers, "Content-Length": "100"})
+        for _ in range(100):
+            if list(videos.glob("*.part")):
+                break
+            time.sleep(.02)
+        assert list(videos.glob("*.part"))
+        request(upload, payload[:20], 429, headers)
+    finally:
+        connection.close()
+    for _ in range(100):
+        if not list(videos.glob("*.part")):
+            break
+        time.sleep(.02)
+    assert not list(videos.glob("*"))
+    receipt = json.loads(request(upload, payload, 201, headers))
+    name = hashlib.sha256(payload).hexdigest() + ".mp4"
+    assert receipt == {"name": name, "bytes": len(payload), "duplicate": False}
+    path = videos / name
+    assert path.read_bytes() == payload and path.stat().st_mode & 0o077 == 0
+    inode = path.stat().st_ino
+    assert json.loads(request(upload, payload, 200, headers))["duplicate"]
+    assert path.stat().st_ino == inode
+    request(upload, expected=405)
+    request(upload + "/" + name, expected=404)
+    path.write_bytes(b"existing file")
+    request(upload, payload, 500, headers)
+    assert path.read_bytes() == b"existing file" and list(videos.iterdir()) == [path]
+
+    usage = upload + "/live"
+    live_headers = {**headers, "X-Recording-Source": "live"}
+    assert json.loads(request(usage)) == {"used": 0, "limit": 1024**3}
+    live = json.loads(request(upload, payload, 201, live_headers))
+    assert live["name"].startswith("live/") and live["name"].endswith("_" + name)
+    assert (videos / live["name"]).read_bytes() == payload
+    assert json.loads(request(upload, payload, 200, live_headers))["duplicate"]
+    request(upload, b"invalid container", 415, live_headers)
+    request(upload, payload[:20], 400, {**headers, "X-Recording-Source": "../live"})
+    request(usage + "/" + Path(live["name"]).name, expected=404)
+    assert json.loads(request(usage))["used"] == len(payload)
+    assert path.read_bytes() == b"existing file"
+
     baseline = json.loads(request("/api/demo"))
     assert baseline["result"] == lap
+    assert not logs.exists(), "GET must not record a run"
+    request("/api/runs", {"run_id": "../badbadbadbadbadbad"}, 422)
+    run_id = "1234567890abcdef"
+    request("/api/runs", {"run_id": run_id}, 204)
+    recorded = logs / run_id
+    timestamp = recorded.stat().st_mtime_ns
+    request("/api/runs", {"run_id": run_id}, 204)
+    assert recorded.stat().st_mtime_ns == timestamp and list(logs.iterdir()) == [recorded]
+    assert {f.name for f in recorded.iterdir()} == {"metadata.json", "samples.csv", "events.csv"}
+    meta = json.loads((recorded / "metadata.json").read_text())
+    assert meta["run_id"] == run_id and meta["source"] == "fast_preview"
+    with (recorded / "samples.csv").open() as f:
+        samples = list(csv.DictReader(f))
+    assert len(samples) == lap["metrics"]["command_count"] + 1
+    assert float(samples[-1]["at_ms"]) == lap["elapsed_ms"]
+    assert samples[-1]["requested_pwm"] == samples[-1]["requested_speed_mps"] == ""
+    assert float(samples[-1]["actual_x_m"]) == lap["final_pose"]["x"]
+    assert all(float(row["longitudinal_accel_g"]) == tick["longitudinal_accel_g"]
+               for row, tick in zip(samples, lap["commands"]))
+    request("/runs/sim-server/" + run_id + "/samples.csv", expected=404)
     assert set(baseline["course"]) == {"rig", "path", "anchors", "lane_width", "physics"}
     assert baseline["course"]["physics"] == lap["physics"]
     assert math.isclose(math.degrees(lap["physics"]["steering"]["max_angle_rad"]), 25)
@@ -148,7 +243,14 @@ def check_api(base, tls, lap):
                  [-1.3, 1.3], [-1.3, 0], [-.65, 0]]
     for sign in [1, -1]:
         sharp = {"path": [[x, y * sign] for x, y in rectangle], "lane_width": .42}
+        before = set(logs.iterdir())
         recovered = json.loads(request("/api/simulate", sharp))
+        directory, = set(logs.iterdir()) - before
+        with (directory / "events.csv").open() as f:
+            events = list(csv.DictReader(f))
+        assert [e["event"] for e in events].count("reversal_request") == 8
+        assert [e["event"] for e in events].count("speed_zero_crossing") == 8
+        assert events[-1]["event"] == "completed"
         assert_completed_lap(recovered)
         assert recovered["metrics"]["recoveries_completed"] == 4
         reverse_time_m_s = sum(
@@ -163,6 +265,14 @@ def check_api(base, tls, lap):
     request("/api/simulate", b"{", 400)
     request("/api/simulate", b" " * (1024 * 1024 + 1), 413)
     assert json.loads(request("/api/demo"))["result"] == lap
+    assert not any(d.name.startswith(".") for d in logs.iterdir())
+    # Simulate a disk error. The preview must still be usable.
+    logs.rename(logs.with_name("saved"))
+    logs.touch()
+    assert json.loads(request("/api/simulate", edit)) == edited
+    request("/api/runs", {"run_id": run_id}, 500)
+    logs.unlink()
+    logs.with_name("saved").rename(logs)
 
 
 def assert_completed_lap(result, min_speed_mps=.40):

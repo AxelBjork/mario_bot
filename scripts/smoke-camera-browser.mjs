@@ -1,4 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -26,7 +29,60 @@ try {
     const page = await browser.newPage({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    const firstLog = page.waitForResponse('**/api/runs');
+    const submissions = [];
+    page.on('request', request => {
+        if (request.url().endsWith('/api/runs')) submissions.push(request);
+    });
     await page.goto(url);
+    const logged = await firstLog;
+    assert.equal(logged.status(), 204, await logged.text());
+    const { run_id, projected } = logged.request().postDataJSON();
+    const frame = projected.result.commands[57];
+    assert.equal(frame.at_ms, 1140);
+    if (process.env.MARIO_SIM_LOG_ROOT) {
+        const path = join(process.env.MARIO_SIM_LOG_ROOT, run_id);
+        const lines = async name => (await readFile(join(path, name), 'utf8')).trim().split('\n');
+        const sessionFile = join(path, 'session.json');
+        const session = JSON.parse(await readFile(sessionFile, 'utf8'));
+        assert.equal(session.schema_version, 1);
+        assert.equal(session.events[0].kind, 'arm');
+        assert.equal(session.events.at(-1).kind, 'stop');
+        assert.equal(session.events.filter(e => e.kind === 'tick').length, projected.result.commands.length);
+        if (process.env.MARIO_REPLAY_SERVER) {
+            const replay = execFileSync(process.env.MARIO_REPLAY_SERVER, ['replay', sessionFile], { encoding: 'utf8' });
+            const ticks = replay.trim().split('\n').map(line => JSON.parse(line));
+            assert.equal(ticks.length, projected.result.commands.length);
+            for (const [i, tick] of ticks.entries()) {
+                const expected = projected.result.commands[i];
+                assert.equal(tick.at_ms, expected.at_ms);
+                assert.deepEqual(tick.recorded, expected.command);
+                for (const key of ['speed', 'steering']) {
+                    assert(Math.abs(tick.computed[key] - tick.recorded[key]) < 1e-9, 'Replay diverged at tick ' + i);
+                }
+            }
+        }
+        const samples = await lines('samples.csv');
+        assert.equal(samples.length, projected.result.commands.length + 2);
+        const columns = samples[0].split(',');
+        const field = key => Number(samples[58].split(',')[columns.indexOf(key)]);
+        assert.equal(field('pose_age_ms'), 40);
+        assert(Math.abs(field('longitudinal_accel_g') - frame.longitudinal_accel_g) < 1e-12);
+        assert.equal((await lines('observations.csv')).length, projected.camera.frames.length + 1);
+        assert.equal((await lines('tags.csv')).length,
+            1 + projected.camera.frames.reduce((n, f) => n + f.tags.length, 0));
+        assert.equal(JSON.parse(await readFile(join(path, 'metadata.json'))).source, 'projected_camera');
+    }
+    const invalid = structuredClone(projected);
+    invalid.result.commands[1].at_ms = 0;
+    assert.equal((await page.request.post(new URL('/api/runs', url).href, {
+        data: { run_id, projected: invalid },
+    })).status(), 422);
+    const inconsistent = structuredClone(projected);
+    inconsistent.camera.frames[0].pose.x += 1;
+    assert.equal((await page.request.post(new URL('/api/runs', url).href, {
+        data: { run_id, projected: inconsistent },
+    })).status(), 422);
     const coverage = page.locator(selector);
     await coverage.waitFor();
     assert.match(await coverage.textContent(), /[1-9] floor tags · [1-9] kart tags/);
@@ -62,6 +118,29 @@ try {
     assert.equal(await toolbarPlayback.textContent().then(text => text.trim()), 'Play');
     await toolbarPlayback.click();
     assert.equal(await toolbarPlayback.textContent().then(text => text.trim()), 'Pause');
+    await scrub(page, frame.at_ms);
+    const metric = page.locator('#trace-metric');
+    const chart = page.locator('#trace-primary b');
+    assert.equal(await chart.textContent(), frame.actual_speed_mps.toFixed(2) + ' m/s');
+    for (const [name, expected] of [
+        ['steering', (frame.actual_steering_rad * 180 / Math.PI).toFixed(1) + '°'],
+        ['pwm', ((frame.left_pwm + frame.right_pwm) * 50).toFixed(1) + '%'],
+        ['current', frame.left_current_a.toFixed(2) + ' A'],
+        ['acceleration', frame.longitudinal_accel_g.toFixed(3) + ' g'],
+        ['error', (frame.cross_track_error_m * 1000).toFixed(1) + ' mm'],
+        ['age', '40 ms'],
+    ]) {
+        await metric.selectOption(name);
+        assert.equal(await chart.textContent(), expected);
+    }
+    await page.locator('.speed-trace').click();
+    assert(Math.abs(Number(await page.locator('#timeline').inputValue()) - projected.result.elapsed_ms / 2) <= 20);
+    await metric.selectOption('speed');
+    assert.equal(submissions.length, 1, 'Scrubbing and changing charts must not log a new lap');
+    if (process.env.MARIO_TEST_3D) {
+        await page.locator('#map.in-scene').waitFor();
+        assert.equal(await page.locator('.map-surface canvas:not(#media-map)').count(), 1);
+    }
     await speedLimit(page).press('End');
     assert.equal(await speedLimit(page).getAttribute('aria-valuetext'), '1.58 m/s');
     await speedLimit(page).press('ArrowRight');
@@ -163,6 +242,15 @@ try {
     await runTrack.click();
     await ready(page);
     assert(await page.locator('#tracking-stop').isVisible());
+    const lost = submissions.at(-1);
+    assert.equal((await lost.response()).status(), 204);
+    const loss = lost.postDataJSON();
+    assert.equal(loss.projected.result.status, 'tracking_lost');
+    if (process.env.MARIO_SIM_LOG_ROOT) {
+        const events = await readFile(join(process.env.MARIO_SIM_LOG_ROOT, loss.run_id, 'events.csv'), 'utf8');
+        assert(events.includes(loss.projected.camera.tracking_stop_ms.toFixed(1) + ',tracking_stop'));
+        assert(events.trim().endsWith(',tracking_lost'));
+    }
     await scrub(page, await page.locator('#timeline').getAttribute('max'));
     assert.equal(await page.locator('#status').textContent(), 'Tracking lost');
     assert.deepEqual(await floor(), anchors);
@@ -293,9 +381,12 @@ try {
 
     const fallback = await browser.newPage({ ignoreHTTPSErrors: true });
     await fallback.route('**/sim-pkg/kart_phone.js', route => route.abort());
+    await fallback.route('**/kart-v5.glb', route => route.abort());
     await fallback.goto(url);
     await fallback.locator('#camera-coverage[data-source="fallback"]').waitFor();
     assert.match(await fallback.locator('#camera-coverage').textContent(), /Fast preview/);
+    assert(await fallback.locator('#trace-metric option[value="age"]').isHidden());
+    assert.equal(await fallback.locator('#map-model').textContent(), 'SVG map');
     let releaseResult;
     const resultGate = new Promise(resolve => { releaseResult = resolve; });
     await fallback.route('**/api/simulate', async route => {
@@ -330,6 +421,28 @@ try {
     await scrub(fallback, 0);
     assert.equal(await fallback.locator('#actual-speed').textContent(), '0.00 m/s');
     await fallback.close();
+    // Deliver an already-computed worker response after a newer edit cancels it.
+    const stale = await browser.newPage({ ignoreHTTPSErrors: true });
+    await stale.addInitScript(() => {
+        window.Worker = class extends Worker {
+            set onmessage(handler) {
+                super.onmessage = event => {
+                    if (event.data.kind === 'result') window.releaseLap = () => handler(event);
+                    else handler(event);
+                };
+            }
+        };
+    });
+    let staleLogs = 0;
+    stale.on('request', request => { if (request.url().endsWith('/api/runs')) staleLogs++; });
+    await stale.goto(url);
+    await stale.waitForFunction(() => window.releaseLap !== undefined);
+    await setLimit(speedLimit(stale), '0.32');
+    await stale.evaluate(() => window.releaseLap());
+    await stale.waitForTimeout(100);
+    assert.equal(staleLogs, 0);
+    assert.equal(await stale.locator('#status').textContent(), 'Draft settings');
+    await stale.close();
     console.log('Chromium verified track and limit edits, restart, fallback, longitudinal g and reversal markers.');
 } finally {
     await browser.close();
