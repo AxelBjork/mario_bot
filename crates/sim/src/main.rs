@@ -1,4 +1,6 @@
 mod https;
+mod recordings;
+mod run_log;
 
 use kart_sim::{benchmark, render_svg, simulate, PoseSeed, SimulationCourse, SimulationOptions};
 use serde::de::DeserializeOwned;

@@ -1,0 +1,914 @@
+{
+  "rack_pivot_options": {
+    "A": {
+      "kart_pieces": 2063,
+      "kart_donor": 1600,
+      "kart_ordered": 459,
+      "kart_electronics": 4,
+      "remaining_donor": 310,
+      "remaining_ordered": 81,
+      "remaining_tan_32002": 2,
+      "remaining_4265c": 3,
+      "fits_with_stand": true
+    },
+    "B": {
+      "kart_pieces": 2059,
+      "kart_donor": 1598,
+      "kart_ordered": 457,
+      "kart_electronics": 4,
+      "remaining_donor": 312,
+      "remaining_ordered": 83,
+      "remaining_tan_32002": 0,
+      "remaining_4265c": 7,
+      "fits_with_stand": true
+    }
+  },
+  "procurement_authority": {
+    "donor_set": "1x LEGO 72037-1 (stock-inventory.csv)",
+    "donor_pieces_available": 1972,
+    "ordered_xml": "docs/ordered-parts.xml",
+    "ordered_pieces_available": 570,
+    "rc_electronics_available": 4,
+    "rc_electronics_items": [
+      "1x BuWizz 3.0 Pro",
+      "2x BuWizz Motor",
+      "1x LEGO 88013 Powered Up Large Motor"
+    ]
+  },
+  "allocations": {
+    "final_kart_total_pieces": 2063,
+    "final_kart_donor_pieces": 1600,
+    "final_kart_ordered_pieces": 459,
+    "final_kart_rc_electronics": 4,
+    "stand_total_pieces": 92,
+    "stand_donor_pieces": 62,
+    "stand_ordered_pieces": 30,
+    "combined_donor_used": 1662,
+    "combined_ordered_used": 489,
+    "remaining_donor_spares": 310,
+    "remaining_ordered_contingency_spares": 81
+  },
+  "delta_vs_baseline_kart": {
+    "baseline_kart_ordered_pieces": 468,
+    "final_kart_ordered_pieces": 459,
+    "kart_ordered_delta": -9,
+    "stand_ordered_consumption": 30,
+    "net_ordered_delta_kart_plus_stand_vs_baseline_kart": 21,
+    "baseline_remaining_ordered_spares": 102,
+    "final_remaining_ordered_spares_after_kart_and_stand": 81
+  },
+  "integrity_checks": {
+    "kart_double_allocations": 0,
+    "donor_conservation_exact": true,
+    "ordered_conservation_exact": true,
+    "kart_shortfalls": [],
+    "stand_shortfalls": [],
+    "zero_unfulfilled_requirements": true,
+    "zero_double_allocations": true,
+    "reconciliation_passed": true
+  },
+  "ordered_parts_ledger": [
+    {
+      "bricklink_id": "10928",
+      "bricklink_color_id": 85,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "11477",
+      "bricklink_color_id": 1,
+      "ordered_available": 7,
+      "allocated_to_final_kart": 6,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "11477",
+      "bricklink_color_id": 5,
+      "ordered_available": 12,
+      "allocated_to_final_kart": 11,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "11477",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "11477",
+      "bricklink_color_id": 11,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "15068",
+      "bricklink_color_id": 1,
+      "ordered_available": 11,
+      "allocated_to_final_kart": 10,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "15068",
+      "bricklink_color_id": 5,
+      "ordered_available": 13,
+      "allocated_to_final_kart": 12,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "15068",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "15068",
+      "bricklink_color_id": 11,
+      "ordered_available": 10,
+      "allocated_to_final_kart": 9,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "15100",
+      "bricklink_color_id": 11,
+      "ordered_available": 16,
+      "allocated_to_final_kart": 16,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "15573",
+      "bricklink_color_id": 11,
+      "ordered_available": 12,
+      "allocated_to_final_kart": 8,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 4
+    },
+    {
+      "bricklink_id": "2780",
+      "bricklink_color_id": 11,
+      "ordered_available": 95,
+      "allocated_to_final_kart": 69,
+      "allocated_to_stand": 10,
+      "remaining_contingency_spare": 16
+    },
+    {
+      "bricklink_id": "3001",
+      "bricklink_color_id": 7,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3002",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3004",
+      "bricklink_color_id": 11,
+      "ordered_available": 5,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3005",
+      "bricklink_color_id": 11,
+      "ordered_available": 11,
+      "allocated_to_final_kart": 7,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 4
+    },
+    {
+      "bricklink_id": "3008",
+      "bricklink_color_id": 5,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3010",
+      "bricklink_color_id": 1,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3020",
+      "bricklink_color_id": 1,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3020",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3020",
+      "bricklink_color_id": 11,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 2,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3021",
+      "bricklink_color_id": 5,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3021",
+      "bricklink_color_id": 11,
+      "ordered_available": 11,
+      "allocated_to_final_kart": 9,
+      "allocated_to_stand": 2,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3021",
+      "bricklink_color_id": 85,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3022",
+      "bricklink_color_id": 5,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3022",
+      "bricklink_color_id": 11,
+      "ordered_available": 10,
+      "allocated_to_final_kart": 8,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3023",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3031",
+      "bricklink_color_id": 5,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3032",
+      "bricklink_color_id": 1,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3034",
+      "bricklink_color_id": 5,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3036",
+      "bricklink_color_id": 11,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3069",
+      "bricklink_color_id": 11,
+      "ordered_available": 6,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 2,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3070",
+      "bricklink_color_id": 86,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "32002",
+      "bricklink_color_id": 2,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "32056",
+      "bricklink_color_id": 85,
+      "ordered_available": 5,
+      "allocated_to_final_kart": 0,
+      "allocated_to_stand": 4,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "32062",
+      "bricklink_color_id": 5,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 3
+    },
+    {
+      "bricklink_id": "32063",
+      "bricklink_color_id": 11,
+      "ordered_available": 5,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "32065",
+      "bricklink_color_id": 1,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "32065",
+      "bricklink_color_id": 11,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "32073",
+      "bricklink_color_id": 86,
+      "ordered_available": 6,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "32140",
+      "bricklink_color_id": 11,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "32192",
+      "bricklink_color_id": 85,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "32209",
+      "bricklink_color_id": 85,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "32278",
+      "bricklink_color_id": 11,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 3,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "32316",
+      "bricklink_color_id": 11,
+      "ordered_available": 8,
+      "allocated_to_final_kart": 6,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "32523",
+      "bricklink_color_id": 11,
+      "ordered_available": 18,
+      "allocated_to_final_kart": 18,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "32524",
+      "bricklink_color_id": 11,
+      "ordered_available": 7,
+      "allocated_to_final_kart": 6,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "32525",
+      "bricklink_color_id": 11,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3623",
+      "bricklink_color_id": 1,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3648",
+      "bricklink_color_id": 85,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "3705",
+      "bricklink_color_id": 5,
+      "ordered_available": 6,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3705",
+      "bricklink_color_id": 11,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3706",
+      "bricklink_color_id": 11,
+      "ordered_available": 6,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3707",
+      "bricklink_color_id": 5,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "3710",
+      "bricklink_color_id": 85,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3713",
+      "bricklink_color_id": 5,
+      "ordered_available": 16,
+      "allocated_to_final_kart": 11,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 5
+    },
+    {
+      "bricklink_id": "3738",
+      "bricklink_color_id": 3,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 0,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "3738",
+      "bricklink_color_id": 11,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "3743",
+      "bricklink_color_id": 11,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "3795",
+      "bricklink_color_id": 7,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "39793",
+      "bricklink_color_id": 85,
+      "ordered_available": 4,
+      "allocated_to_final_kart": 4,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "40490",
+      "bricklink_color_id": 11,
+      "ordered_available": 12,
+      "allocated_to_final_kart": 12,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "41239",
+      "bricklink_color_id": 11,
+      "ordered_available": 8,
+      "allocated_to_final_kart": 8,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "42003",
+      "bricklink_color_id": 85,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 1
+    },
+    {
+      "bricklink_id": "4265c",
+      "bricklink_color_id": 86,
+      "ordered_available": 55,
+      "allocated_to_final_kart": 44,
+      "allocated_to_stand": 8,
+      "remaining_contingency_spare": 3
+    },
+    {
+      "bricklink_id": "43857",
+      "bricklink_color_id": 85,
+      "ordered_available": 13,
+      "allocated_to_final_kart": 11,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "4519",
+      "bricklink_color_id": 11,
+      "ordered_available": 3,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 2,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "54200",
+      "bricklink_color_id": 11,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "60484",
+      "bricklink_color_id": 11,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "63864",
+      "bricklink_color_id": 1,
+      "ordered_available": 1,
+      "allocated_to_final_kart": 1,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "6536",
+      "bricklink_color_id": 11,
+      "ordered_available": 5,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 3
+    },
+    {
+      "bricklink_id": "6541",
+      "bricklink_color_id": 11,
+      "ordered_available": 9,
+      "allocated_to_final_kart": 9,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    },
+    {
+      "bricklink_id": "6558",
+      "bricklink_color_id": 7,
+      "ordered_available": 36,
+      "allocated_to_final_kart": 32,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 4
+    },
+    {
+      "bricklink_id": "89678",
+      "bricklink_color_id": 85,
+      "ordered_available": 30,
+      "allocated_to_final_kart": 28,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 2
+    },
+    {
+      "bricklink_id": "93273",
+      "bricklink_color_id": 5,
+      "ordered_available": 2,
+      "allocated_to_final_kart": 2,
+      "allocated_to_stand": 0,
+      "remaining_contingency_spare": 0
+    }
+  ],
+  "stand_bom": [
+    {
+      "ldraw_part": "2431.dat",
+      "bricklink_id": "2431",
+      "description": "1 \u00d7 4 flat tile",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "2431.dat",
+      "bricklink_id": "2431",
+      "description": "1 \u00d7 4 flat tile",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "26603.dat",
+      "bricklink_id": "26603",
+      "description": "2 \u00d7 3 flat tile",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 6
+    },
+    {
+      "ldraw_part": "2730.dat",
+      "bricklink_id": "2730",
+      "description": "Technic brick 1 \u00d7 10",
+      "color": "Dark Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "3010.dat",
+      "bricklink_id": "3010",
+      "description": "1 \u00d7 4 brick",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "3020.dat",
+      "bricklink_id": "3020",
+      "description": "2 \u00d7 4 plate",
+      "color": "Dark Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 1
+    },
+    {
+      "ldraw_part": "3032.dat",
+      "bricklink_id": "3032",
+      "description": "4 \u00d7 6 plate",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "3035.dat",
+      "bricklink_id": "3035",
+      "description": "4 \u00d7 8 plate",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 3
+    },
+    {
+      "ldraw_part": "30357.dat",
+      "bricklink_id": "30357",
+      "description": "3 \u00d7 3 quarter-circle plate",
+      "color": "Dark Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "3069b.dat",
+      "bricklink_id": "3069",
+      "description": "1 \u00d7 2 smooth tile",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "32531.dat",
+      "bricklink_id": "32531",
+      "description": "Technic brick frame 4 \u00d7 6",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "32532.dat",
+      "bricklink_id": "32532",
+      "description": "Technic brick frame 6 \u00d7 8",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 1
+    },
+    {
+      "ldraw_part": "3623.dat",
+      "bricklink_id": "3623",
+      "description": "1 \u00d7 3 plate",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 1
+    },
+    {
+      "ldraw_part": "3666.dat",
+      "bricklink_id": "3666",
+      "description": "1 \u00d7 6 plate",
+      "color": "Dark Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "37352.dat",
+      "bricklink_id": "37352",
+      "description": "1 \u00d7 2 curved slope brick",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 8
+    },
+    {
+      "ldraw_part": "3795.dat",
+      "bricklink_id": "3795",
+      "description": "2 \u00d7 6 plate",
+      "color": "Dark Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "4282.dat",
+      "bricklink_id": "4282",
+      "description": "2 \u00d7 16 plate",
+      "color": "Medium Stone Grey",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "43093.dat",
+      "bricklink_id": "43093",
+      "description": "Axle pin",
+      "color": "Bright Blue",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "63864.dat",
+      "bricklink_id": "63864",
+      "description": "1 \u00d7 3 flat tile",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "63864.dat",
+      "bricklink_id": "63864",
+      "description": "1 \u00d7 3 flat tile",
+      "color": "Bright Red",
+      "source": "donor_72037_unused_pool",
+      "qty": 1
+    },
+    {
+      "ldraw_part": "74611.dat",
+      "bricklink_id": "74611",
+      "description": "8 \u00d7 8 round plate",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 1
+    },
+    {
+      "ldraw_part": "77844.dat",
+      "bricklink_id": "77844",
+      "description": "1 \u00d7 3 \u00d7 3 corner plate",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "87079.dat",
+      "bricklink_id": "87079",
+      "description": "2 \u00d7 4 flat tile",
+      "color": "Black",
+      "source": "donor_72037_unused_pool",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "2780.dat",
+      "bricklink_id": "2780",
+      "description": "Black 2L friction pin",
+      "color": "Black",
+      "source": "ordered_parts_xml_spare",
+      "qty": 10
+    },
+    {
+      "ldraw_part": "3020.dat",
+      "bricklink_id": "3020",
+      "description": "2 \u00d7 4 plate",
+      "color": "Black",
+      "source": "ordered_parts_xml_spare",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "3021.dat",
+      "bricklink_id": "3021",
+      "description": "2 \u00d7 3 plate",
+      "color": "Black",
+      "source": "ordered_parts_xml_spare",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "3069b.dat",
+      "bricklink_id": "3069",
+      "description": "1 \u00d7 2 smooth tile",
+      "color": "Black",
+      "source": "ordered_parts_xml_spare",
+      "qty": 2
+    },
+    {
+      "ldraw_part": "32056.dat",
+      "bricklink_id": "32056",
+      "description": "Thin 3 \u00d7 3 elbow",
+      "color": "Dark Stone Grey",
+      "source": "ordered_parts_xml_spare",
+      "qty": 4
+    },
+    {
+      "ldraw_part": "32123b.dat",
+      "bricklink_id": "4265c",
+      "description": "Half bush",
+      "color": "Medium Stone Grey",
+      "source": "ordered_parts_xml_spare",
+      "qty": 8
+    },
+    {
+      "ldraw_part": "4519.dat",
+      "bricklink_id": "4519",
+      "description": "3L axle",
+      "color": "Black",
+      "source": "ordered_parts_xml_spare",
+      "qty": 2
+    }
+  ]
+}

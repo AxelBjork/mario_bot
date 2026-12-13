@@ -1,0 +1,136 @@
+{
+  "model": "Standalone Steering Fixture (Neutral 0 deg)",
+  "read_only": true,
+  "placements_checked": 213,
+  "total_pairs_evaluated": 22578,
+  "broad_phase_aabb_pairs": 244,
+  "narrow_phase_core_straddle_pairs": 188,
+  "narrow_phase_containment_pairs": 0,
+  "raw_geometric_intersections": 188,
+  "runtime_seconds": 1.43,
+  "shadow_library": {
+    "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
+    "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "short_revision": "9b1131f",
+    "revision_date": "2026-09-10 21:58:44 +0200",
+    "revision_subject": "Minor corrections",
+    "installed_path": "build/ldraw/shadow",
+    "installed": true,
+    "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
+    "ldraw_library_path": "build/ldraw/library/ldraw",
+    "coverage": {
+      "unique_parts_in_model": 47,
+      "parts_with_direct_shadow_file": 38,
+      "parts_missing_direct_shadow_file": 9,
+      "parts_with_verified_manual_metadata": 11,
+      "direct_shadow_coverage_pct": 80.9,
+      "missing_direct_shadow_parts": [
+        "10928.dat",
+        "22169.dat",
+        "3005.dat",
+        "3069b.dat",
+        "32123b.dat",
+        "3713.dat",
+        "41897.dat",
+        "56908.dat",
+        "e6523148_print.dat"
+      ]
+    },
+    "local_extensions": {
+      "manual_connection_metadata_parts": [
+        "10928.dat",
+        "14418.dat",
+        "15038.dat",
+        "15100.dat",
+        "18654.dat",
+        "22169.dat",
+        "22484.dat",
+        "2741.dat",
+        "32064a.dat",
+        "32123b.dat",
+        "35480.dat",
+        "3648b.dat",
+        "3713.dat",
+        "39793.dat",
+        "4032a.dat",
+        "43093.dat",
+        "44861.dat",
+        "48336.dat",
+        "53585.dat",
+        "56908.dat",
+        "60470b.dat",
+        "6536.dat",
+        "6541.dat",
+        "87761.dat",
+        "93571.dat",
+        "t1116c01.dat",
+        "t1190c01.dat"
+      ],
+      "custom_print_overlays": [
+        {
+          "overlay": "e6523148_print.dat",
+          "base_part": "35394.dat"
+        }
+      ],
+      "local_part_files": [
+        "e6523148_print.dat",
+        "e6523149_print.dat",
+        "e6523150_print.dat",
+        "e6523152_print.dat",
+        "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
+        "e6559604_print.dat"
+      ],
+      "note": "Parts without direct LDCad shadow files are NEVER silently excluded: stud/antistud geometry is extracted from LDraw primitives, Technic bores from LDraw hole primitives, and specialized electronics/gears/balls from verified MANUAL_CONNECTION_METADATA."
+    },
+    "dependencies": {
+      "python": "3.10.12",
+      "python_packages": {
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "moderngl": "5.13.0",
+        "python-fcl": "0.7.0.11",
+        "Rtree": "1.4.1"
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+    }
+  },
+  "contact_taxonomy": {
+    "raw_geometric_intersections": 188,
+    "confirmed_intentional_mating_contacts": 188,
+    "stock_relative_contacts_awaiting_verification": 0,
+    "confirmed_physical_interferences": 0,
+    "unresolved_contacts": 0
+  },
+  "classifier_limitations": [
+    "Monotone-clear directional penetration depth measures the shortest single-axis translation across 18 candidate axes (6 world + 12 local part axes) that clears FCL overlap; on diagonal overlaps this upper-bounds true Euclidean penetration depth.",
+    "Core-body meshes strip top LDraw stud primitives (stud*.dat) so legal stud-in-antistud seating is not miscounted as core interference; invalid stud orientations are audited separately in connectivity-audit.json.",
+    "Containment detection uses ray-parity sampling against triangulated LDraw core meshes, which assumes locally closed shell surfaces around the tested points; thin open-backed plates rely on surface-straddle checks.",
+    "Grazing contacts <= 0.4 mm are NOT automatically accepted as legal; every non-mating Kart-modified or cross-module contact is reported in confirmed_physical_interferences unless verified as an intentional mechanical mate.",
+    "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
+  ],
+  "counts_by_category": {
+    "legal_mate_coaxial_pin_axle": 186,
+    "legal_mate_tyre_rim": 2
+  },
+  "interference_tiers": {
+    "total": 0,
+    "severe_gt_1_5mm": 0,
+    "moderate_0_4_to_1_5mm": 0,
+    "grazing_le_0_4mm": 0
+  },
+  "clean_of_gt_0_4mm_interferences": true,
+  "clean_of_all_interferences": true,
+  "interference_by_section_pair_gt_0_4mm": [],
+  "interference_by_section_pair_all": [],
+  "stock_internal_unchanged_summary": {
+    "total": 0,
+    "severe_gt_1_5mm": 0,
+    "moderate_0_4_to_1_5mm": 0,
+    "grazing_le_0_4mm": 0,
+    "top_15": []
+  },
+  "interferences_all": []
+}

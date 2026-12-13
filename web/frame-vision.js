@@ -51,8 +51,14 @@ export function createFrameVision(cv, analyze) {
     }
 
     return {
+        pixels(frame) {
+            render(frame);
+            const bytes = new Uint8ClampedArray(cv.HEAPU8.buffer, rgba, imageBytes);
+            return new ImageData(bytes.slice(), frame.width, frame.height);
+        },
         observeImage({ data, width, height }, captured, course) {
-            cv.HEAPU8.set(data, imageBuffer(width, height));
+            const address = imageBuffer(width, height);
+            cv.HEAPU8.set(data, address);
             return observe(width, height, captured, course);
         },
         observeSynthetic(frame, course) {
@@ -70,4 +76,14 @@ export function createFrameVision(cv, analyze) {
             return JSON.parse(analyze(corners, at_ms, width, height, course, fit));
         },
     };
+}
+
+// Both browser entry points require the same minimum geometry for control.
+export function qualify(frame, course) {
+    const ids = frame.tags.map(tag => tag.id);
+    if (!course || frame.width !== course.camera.width || frame.height !== course.camera.height ||
+        new Set(ids).size !== ids.length || ids.filter(id => course.floor.tags[id]).length < 2) {
+        frame.pose = null;
+    }
+    return frame;
 }

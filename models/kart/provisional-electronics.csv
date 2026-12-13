@@ -1,0 +1,5 @@
+item,ldraw_part,qty,owner_order_status,action_required
+"LEGO Mario & Standard Kart 72037 (Donor Set, 1,972 pcs)",set-72037-1,1,Already ordered by owner,Receive and keep intact as Assembly State Zero for conversion
+BuWizz 3.0 Pro,t1116c01.dat,1,Already ordered by owner,"Bench-verify firmware, USB-C charging, BLE watchdog, and port mapping"
+BuWizz Motor (PF rear drive motors),t1190c01.dat,2,Already ordered by owner,Bench-verify slower output socket orientation on actual units
+LEGO Technic Large Motor 88013 (Powered Up steering actuator),22169.dat,1,To be sourced (not yet ordered),Source 1x genuine LEGO 88013 (BrickLink 22169c01 / LEGO 88013)

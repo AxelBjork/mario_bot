@@ -1,8 +1,0 @@
-# Verified Linux Python 3.10 environment used for the review archive.
-numpy==2.2.6
-Pillow==12.3.0
-moderngl==5.13.0
-glcontext==3.1.0
-python-fcl==0.7.0.11
-Cython==3.3.2
-PyMuPDF==1.28.2

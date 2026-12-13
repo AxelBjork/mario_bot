@@ -20,6 +20,7 @@ echo "Installing system build dependencies..."
 "${APT[@]}" update
 "${APT[@]}" install -y --no-install-recommends \
     bash build-essential ca-certificates clang cmake curl git libclang-dev \
+    dbus-daemon libdbus-1-dev python3-dbus python3-gi \
     libopencv-dev libopencv-contrib-dev ninja-build openssl pkg-config python3 \
     tar xz-utils
 

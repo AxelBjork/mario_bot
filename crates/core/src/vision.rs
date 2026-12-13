@@ -61,8 +61,8 @@ pub fn locate(
         let camera_kart = camera_floor * pose.iso();
         let (corners, pixels, _) = &kart[index];
         let mut squared = 0.0;
-        for (&point, &[u, v]) in corners.iter().zip(*pixels) {
-            let [x, y] = c.camera.project(transform(&camera_kart, point))?;
+        for (&point, &Pixel([u, v])) in corners.iter().zip(*pixels) {
+            let Pixel([x, y]) = c.camera.project(transform(&camera_kart, point))?;
             squared += (x - u).powi(2) + (y - v).powi(2);
         }
         Some((squared / 4.0).sqrt())
@@ -92,9 +92,9 @@ pub fn locate(
 fn intersect_height(
     camera: &Camera,
     floor_camera: &Isometry3<f64>,
-    [u, v]: Pixel,
+    Pixel([u, v]): Pixel,
     height: f64,
-) -> Option<Pixel> {
+) -> Option<WorldPoint> {
     let target_x = (u - camera.cx) / camera.fx;
     let target_y = (v - camera.cy) / camera.fy;
     let [k1, k2, p1, p2, k3] = camera.distortion;
@@ -118,7 +118,7 @@ fn intersect_height(
         x -= (yy * residual_x - xy * residual_y) / determinant;
         y -= (xx * residual_y - xy * residual_x) / determinant;
     }
-    let [projected_u, projected_v] = camera.project([x, y, 1.0])?;
+    let Pixel([projected_u, projected_v]) = camera.project([x, y, 1.0])?;
     let reprojection_error = (projected_u - u).hypot(projected_v - v);
     if !reprojection_error.is_finite() || reprojection_error > 0.1 {
         return None;
@@ -133,7 +133,7 @@ fn intersect_height(
     Some([intersection.x, intersection.y])
 }
 
-fn fit_planar(pairs: impl Iterator<Item = (Pixel, Pixel)> + Clone) -> Option<Pose> {
+fn fit_planar(pairs: impl Iterator<Item = (WorldPoint, WorldPoint)> + Clone) -> Option<Pose> {
     let (mut local, mut world, count) =
         pairs
             .clone()

@@ -1,4 +1,4 @@
-use crate::{AppResult, TlsOptions};
+use crate::{run_log, AppResult, TlsOptions};
 use axum::{
     body::Bytes,
     extract::{DefaultBodyLimit, Path, State},
@@ -8,10 +8,10 @@ use axum::{
     Json, Router,
 };
 use axum_server::tls_rustls::RustlsConfig;
-use kart_core::{DriveModel, FloorMap, Pixel, Pose};
+use kart_core::{FloorMap, Pose, WorldPoint};
 use kart_sim::{
-    remap_start, simulate, PhysicsConfig, PlannerLimitOptions, PlannerLimits, PoseSeed,
-    SimulationCourse, SimulationOptions, SimulationResult,
+    remap_start, simulate, PlannerLimitOptions, PlannerLimits, PoseSeed, SimulationCourse,
+    SimulationOptions, SimulationResult,
 };
 use serde::{Deserialize, Serialize};
 use std::{net::TcpListener, sync::Arc};
@@ -54,19 +54,25 @@ fn router(
     result: SimulationResult,
 ) -> Result<Router, serde_json::Error> {
     let demo = Bytes::from(serde_json::to_vec(&DemoPayload {
+        physics_profile: if Some(result.physics)
+            == serde_json::from_str::<SimulationCourse>(crate::DEFAULT_COURSE)?.physics
+        {
+            "Prototype"
+        } else {
+            "Custom"
+        },
         course: &course,
         result: &result,
-        planner_limit_options: PlannerLimitOptions::new(course.rig, result.physics.vehicle.gravity),
+        planner_limit_options: PlannerLimitOptions::new(course.rig, result.physics),
         floor: kart_sim::camera::floor_layout(&course.path, course.lane_width).ok(),
         camera_footprint: kart_sim::camera::Scene::new(&course, &course.path, None)
             .ok()
             .and_then(|scene| scene.ground_footprint()),
     })?);
     let state = Arc::new(ServerState {
-        rig: course.rig,
-        physics: course.physics,
         initial,
-        original_path: course.path,
+        original_course: course,
+        reference: result,
         options,
         demo,
         worker: Arc::new(Semaphore::new(1)),
@@ -122,7 +128,63 @@ fn router(
             get(|| generated("web/vision.wasm", "application/wasm")),
         )
         .route("/sim-pkg/{asset}", get(synthetic_package))
+        .route("/pkg/{asset}", get(synthetic_package))
+        .route(
+            "/camera.js",
+            get(|| async { javascript(include_str!("../../../web/camera.js")) }),
+        )
+        .route(
+            "/worker.js",
+            get(|| async { javascript(include_str!("../../../web/worker.js")) }),
+        )
+        .route(
+            "/video-worker.js",
+            get(|| async { javascript(include_str!("../../../web/video-worker.js")) }),
+        )
+        .route(
+            "/video-lab.js",
+            get(|| async { javascript(include_str!("../../../web/video-lab.js")) }),
+        )
+        .route(
+            "/video-media.js",
+            get(|| async { javascript(include_str!("../../../web/video-media.js")) }),
+        )
+        .route(
+            "/video-effects.js",
+            get(|| async { javascript(include_str!("../../../web/video-effects.js")) }),
+        )
         .layer(DefaultBodyLimit::max(1024 * 1024))
+        .route("/api/recordings", post(crate::recordings::upload))
+        .route("/api/recordings/live", get(crate::recordings::usage))
+        .route(
+            "/live-clips.js",
+            get(|| async { javascript(include_str!("../../../web/live-clips.js")) }),
+        )
+        .route(
+            "/clip-buffer.js",
+            get(|| async { javascript(include_str!("../../../web/clip-buffer.js")) }),
+        )
+        .route(
+            "/clip-worker.js",
+            get(|| generated("web/clip-worker.js", "text/javascript; charset=utf-8")),
+        )
+        // Up to 30,000 control ticks plus the corresponding camera frames.
+        .route(
+            "/api/runs",
+            post(record_run).layer(DefaultBodyLimit::max(64 * 1024 * 1024)),
+        )
+        .route(
+            "/sim-chart.js",
+            get(|| async { javascript(include_str!("../../../web/sim-chart.js")) }),
+        )
+        .route(
+            "/sim-3d.js",
+            get(|| generated("web/sim-3d.js", "text/javascript; charset=utf-8")),
+        )
+        .route(
+            "/kart-v5.glb",
+            get(|| generated("web/kart-v5.glb", "model/gltf-binary")),
+        )
         .with_state(state))
 }
 
@@ -136,11 +198,7 @@ fn javascript(content: &'static str) -> impl IntoResponse {
 async fn generated(path: &'static str, mime: &'static str) -> Response {
     match tokio::fs::read(path).await {
         Ok(bytes) => ([(header::CONTENT_TYPE, mime)], bytes).into_response(),
-        Err(_) => (
-            StatusCode::NOT_FOUND,
-            "Build camera assets with scripts/build-web.sh.",
-        )
-            .into_response(),
+        Err(_) => (StatusCode::NOT_FOUND, "Simulator asset unavailable.").into_response(),
     }
 }
 
@@ -161,10 +219,9 @@ async fn synthetic_package(Path(asset): Path<String>) -> Response {
 }
 
 struct ServerState {
-    rig: DriveModel,
-    physics: Option<PhysicsConfig>,
     initial: PoseSeed,
-    original_path: Vec<Pixel>,
+    original_course: SimulationCourse,
+    reference: SimulationResult,
     options: SimulationOptions,
     demo: Bytes,
     worker: Arc<Semaphore>,
@@ -172,16 +229,18 @@ struct ServerState {
 
 #[derive(Serialize)]
 struct DemoPayload<'a> {
+    physics_profile: &'static str,
     course: &'a SimulationCourse,
     result: &'a SimulationResult,
     planner_limit_options: PlannerLimitOptions,
     floor: Option<FloorMap>,
-    camera_footprint: Option<[Pixel; 4]>,
+    camera_footprint: Option<[WorldPoint; 4]>,
 }
 
 #[derive(Deserialize)]
 struct TrackEdit {
-    path: Vec<Pixel>,
+    anchors: Option<Vec<WorldPoint>>,
+    path: Vec<WorldPoint>,
     lane_width: f64,
     start: Option<Pose>,
     #[serde(default)]
@@ -199,12 +258,22 @@ async fn recalculate(
     State(state): State<Arc<ServerState>>,
     Json(edit): Json<TrackEdit>,
 ) -> Result<Response, (StatusCode, String)> {
+    if edit
+        .anchors
+        .as_ref()
+        .is_some_and(|a| !(3..=64).contains(&a.len()))
+    {
+        return Err((
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Invalid anchor count".into(),
+        ));
+    }
     let mut course = SimulationCourse {
-        rig: state.rig,
+        rig: state.original_course.rig,
         path: edit.path,
-        anchors: None,
+        anchors: edit.anchors,
         lane_width: edit.lane_width,
-        physics: state.physics,
+        physics: state.original_course.physics,
     };
     edit.planner_limits
         .apply(&mut course)
@@ -218,11 +287,23 @@ async fn recalculate(
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
         let initial = edit.start.map_or_else(
-            || remap_start(&state.original_path, &course.path, state.initial),
+            || remap_start(&state.original_course.path, &course.path, state.initial),
             |pose| PoseSeed { at_ms: 0.0, pose },
         );
         simulate(&course, initial, state.options)
-            .map(|result| Json(result).into_response())
+            .map(|result| {
+                let response = Json(&result).into_response();
+                if let Err(error) = run_log::save(
+                    run_log::ROOT.as_ref(),
+                    &run_log::new_id(),
+                    &course,
+                    &result,
+                    None,
+                ) {
+                    eprintln!("Fast preview log failed: {error}");
+                }
+                response
+            })
             .map_err(|error| (StatusCode::UNPROCESSABLE_ENTITY, error))
     })
     .await
@@ -233,4 +314,84 @@ async fn recalculate(
             "Simulation worker failed".into(),
         )
     })?
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Submission {
+    run_id: String,
+    // A cached preview needs only its new playback ID. Use the original
+    // server result, preserving the full u64 seed across the JS boundary.
+    projected: Option<ProjectedRun>,
+}
+
+#[derive(Deserialize)]
+struct ProjectedRun {
+    path: Vec<WorldPoint>,
+    anchors: Option<Vec<WorldPoint>>,
+    planner_limits: PlannerLimits,
+    result: SimulationResult,
+    camera: run_log::Observations,
+}
+
+async fn record_run(
+    State(state): State<Arc<ServerState>>,
+    Json(submission): Json<Submission>,
+) -> Result<StatusCode, (StatusCode, String)> {
+    let invalid = |reason: &str| (StatusCode::UNPROCESSABLE_ENTITY, reason.to_string());
+    let id = submission.run_id;
+    if !run_log::valid_id(&id) {
+        return Err(invalid("Invalid run ID"));
+    }
+    tokio::task::spawn_blocking(move || {
+        let root = run_log::ROOT.as_ref();
+        let write = if let Some(mut trace) = submission.projected {
+            if trace
+                .anchors
+                .as_ref()
+                .is_some_and(|a| !(3..=64).contains(&a.len()))
+            {
+                return Err(invalid("Invalid anchor count"));
+            }
+            let mut course = SimulationCourse {
+                path: trace.path,
+                anchors: trace.anchors,
+                ..state.original_course.clone()
+            };
+            trace
+                .planner_limits
+                .apply(&mut course)
+                .map_err(|e| invalid(&e))?;
+            trace
+                .result
+                .validate_camera_trace(&course)
+                .map_err(|e| invalid(&e))?;
+            trace.camera.validate(&trace.result).map_err(invalid)?;
+            let mut scene =
+                kart_sim::camera::Scene::new(&course, &state.original_course.path, None)
+                    .map_err(|e| invalid(&e))?;
+            if trace.camera.roof_tags() {
+                scene.mount_roof_tags();
+            }
+            run_log::save(
+                root,
+                &id,
+                &course,
+                &trace.result,
+                Some((&trace.camera, scene.course)),
+            )
+        } else {
+            run_log::save(root, &id, &state.original_course, &state.reference, None)
+        };
+        write.map_err(|error| {
+            eprintln!("Run {id} log failed: {error}");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Run logging failed".into(),
+            )
+        })?;
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
+    .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
 }

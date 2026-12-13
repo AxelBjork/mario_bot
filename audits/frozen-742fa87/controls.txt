@@ -1,0 +1,26 @@
+regenerated neutral placements matching MPD 2063
+stand aligned interferences 0 snap components 1 defects {}
+stand as exported interferences 0 snap components 1 defects {}
+current 921/923 interferences 0 snap components 1 defects {}
+current 1108/1113 interferences 0 snap components 1 defects {}
+current 1114/1065 interferences 0 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2}}
+current 1152/1153 interferences 0 snap components 1 defects {}
+current 435/443 interferences 0 snap components 1 defects {}
+current 157/158 interferences 0 snap components 1 defects {}
+current 426/328 interferences 0 snap components 1 defects {}
+double pin same bore interferences 0 snap components 1 defects {}
+two round pins one hole interferences 1 snap components 1 defects {}
+pivot displaced into guide interferences 0 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2, 'unsupported_shafts': 2}}
+detached bearing interferences 0 snap components 2 defects {'fixture': {'floating_parts': 2}}
+duplicate round pins interferences 0 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2}}
+round in keyed interferences 1 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2}}
+motor wrong height interferences 1 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2, 'axles_inserted_too_deeply': 1}}
+hub lowering interferences 1 snap components 2 defects {'fixture': {'coincident_but_unconnected': 2, 'incorrectly_oriented_pins': 1}}
+fully contained boxes True
+rack [  0. -46. 450.] y orientation 1.0 projection mm 1.772 pass True surface hit False
+rack [  0. -36. 450.] y orientation 1.0 projection mm -2.228 pass False surface hit False
+rack [  0. -46. 450.] y orientation -1.0 projection mm 2.572 pass True surface hit True
+rack [  0. -54. 450.] y orientation -1.0 projection mm 5.772 pass True surface hit True
+shaft shifted LDU [0. 0. 0.] True
+shaft shifted LDU [  0.   0. 100.] True
+shaft shifted LDU [1. 0. 0.] False

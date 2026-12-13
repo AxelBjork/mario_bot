@@ -16,12 +16,12 @@ async function calculate({ id, setup, pose }) {
         while (trialId === id) {
             const frame = JSON.parse(trial.frame());
             const observation = vision.observeProjected(frame, course);
-            frames.push({ at_ms: frame.at_ms, ids: observation.tags.map(tag => tag.id) });
+            frames.push({ at_ms: frame.at_ms, pose: observation.pose, tags: observation.tags });
             if (trial.advance(JSON.stringify(observation.pose))) {
                 const finished = JSON.parse(trial.finish());
                 trial = undefined;
                 self.postMessage({
-                    kind: 'result', id, ...finished, frames,
+                    kind: 'result', id, ...finished, frames, delay_ms: setup.faults?.delay_ms ?? 0,
                     wall_ms: performance.now() - started,
                 });
                 return;

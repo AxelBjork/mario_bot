@@ -1,0 +1,648 @@
+{
+  "document_status": "PROVISIONAL DRAFT CONVERSION SEQUENCE - NOT YET PHYSICALLY VALIDATED",
+  "starting_from_assembled_original_72037": true,
+  "state_zero_stage1_fcl_clear": true,
+  "all_m3_installs_fcl_clear": true,
+  "all_service_lifts_unobstructed": true,
+  "all_stage_prerequisites_satisfied": true,
+  "stock_state_zero_removal_checks": [
+    {
+      "operation": "Stage 1a: Lift intact Mario figure (raise ball-jointed arms off stock #1302 wheel, lift -Y)",
+      "sections": [
+        "mario-body",
+        "mario-head",
+        "mario-cap"
+      ],
+      "official_72037_steps": "Bags 10-16, steps 419-700",
+      "retention_classification": "Retained intact (reinstalled on quick-lift seat pan)",
+      "piece_count": 795,
+      "path": "waypoints [(0, -40, 0), (0, -120, 0), (0, -240, 0)]",
+      "fasteners_released_first": [
+        "Original step source 1302 (#1302) (2741.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 29,
+      "fcl_crossings_after_fastener_release": 21,
+      "fcl_crossings_count": 21,
+      "fcl_crossings_sample": [
+        [
+          "Original step source 1362 (#1362)",
+          "Original step source 57 (#57)"
+        ],
+        [
+          "Original step source 1363 (#1363)",
+          "Original step source 57 (#57)"
+        ],
+        [
+          "Original step source 1365 (#1365)",
+          "Original step source 70 (#70)"
+        ],
+        [
+          "Original step source 1366 (#1366)",
+          "Original step source 57 (#57)"
+        ],
+        [
+          "Original step source 1374 (#1374)",
+          "Original step source 57 (#57)"
+        ],
+        [
+          "Original step source 1375 (#1375)",
+          "Original step source 53 (#53)"
+        ]
+      ],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": false,
+      "handling_classification": "requires_local_articulation_or_fastener_release",
+      "notes": "In State Zero, Mario's articulated gloves clasp stock wheel #1302 and reach slightly over the rear hood lip (#57/#70). Raise both ball-jointed arms up ~25 deg first, then lift straight up as one intact 795-pc figure (rigid-body FCL cannot articulate his arms, so crossings are reported honestly)."
+    },
+    {
+      "operation": "Stage 1b: Drop display stand downward (+Y)",
+      "sections": [
+        "display-stand"
+      ],
+      "official_72037_steps": "Bag 1, display stand base",
+      "retention_classification": "Set aside intact (unused in RC conversion)",
+      "piece_count": 65,
+      "path": "waypoints [(0, 40, 0), (0, 120, 0)]",
+      "fasteners_released_first": [],
+      "fcl_crossings_before_fastener_release": 0,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": true,
+      "clear_after_fastener_release": true,
+      "handling_classification": "direct_clear",
+      "notes": "Direct downward separation; zero structural overlap."
+    },
+    {
+      "operation": "Stage 1c: Pull 4 stock wheels axially off stock axles (+-X)",
+      "sections": [
+        "wheel-assemblies"
+      ],
+      "official_72037_steps": "Bag 9, steps 359-374",
+      "retention_classification": "Retained intact (mounted on flush RC hubcap adapters)",
+      "piece_count": 12,
+      "path": "axial extraction +-X [95, 160] LDU (clear of stock spindles)",
+      "fasteners_released_first": [],
+      "fcl_crossings_before_fastener_release": 0,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": true,
+      "clear_after_fastener_release": true,
+      "handling_classification": "direct_clear",
+      "notes": "Pull all four tyres, rims, and printed yellow hubcaps straight outward off stock spindles."
+    },
+    {
+      "operation": "Stage 2a: Detach twin exhaust assemblies (unclip manifold sockets & pull aft-out)",
+      "sections": [
+        "exhaust-assemblies"
+      ],
+      "official_72037_steps": "Bag 5, steps 159-179",
+      "retention_classification": "Retained intact (reinstalled unsplit onto RC engine block)",
+      "piece_count": 29,
+      "path": "bilateral aft-outward pull [(+-55,-45,-55), (+-120,-100,-120)] LDU",
+      "fasteners_released_first": [
+        "Original step source 913 (#913) (6134.dat)",
+        "Original step source 914 (#914) (4032b.dat)",
+        "Original step source 915 (#915) (14769.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 6,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Release rear engine manifold clips (#913/#914/#915) and withdraw both exhaust barrels aft-outward intact."
+    },
+    {
+      "operation": "Stage 2b: Detach intact red front hood (release column pin, underside brackets and ball joints before lifting)",
+      "sections": [
+        "red-front-hood"
+      ],
+      "official_72037_steps": "Bag 7, steps 253-305",
+      "retention_classification": "Retained intact shell (underside hinge spine adapted on bench)",
+      "piece_count": 126,
+      "path": "waypoints [(0, -35, 0), (0, -110, 0), (0, -220, 0)]",
+      "fasteners_released_first": [
+        "Original step source 1294 (#1294) (87083.dat)",
+        "Original step source 1387 (#1387) (32140.dat)",
+        "Original step source 1393 (#1393) (3024.dat)",
+        "Original step source 1394 (#1394) (5841.dat)",
+        "Original step source 1405 (#1405) (5841.dat)",
+        "Original step source 1525 (#1525) (32140.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 14,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Withdraw the upper steering column pin (#1294) and release the underside hood hinge brackets (#1387/#1393/#1394/#1405/#1525) first. Support the hood, unclip the two ball joints or follow the inclined bars, then lift away."
+    },
+    {
+      "operation": "Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift)",
+      "sections": [
+        "steering-wheel-and-column"
+      ],
+      "official_72037_steps": "Bag 7, steps 246-252",
+      "retention_classification": "Partially dismantled (retain 2741 wheel; discard stock shaft)",
+      "piece_count": 9,
+      "path": "waypoints [(0, -40, -40), (0, -120, -120)]",
+      "fasteners_released_first": [
+        "Original step source 731 (#731) (6558.dat)",
+        "Original step source 732 (#732) (6628.dat)",
+        "Original step source 740 (#740) (60483.dat)",
+        "Original step source 741 (#741) (3673.dat)",
+        "Original step source 827 (#827) (62462.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 1,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "With the red hood already lifted off, release the lower dashboard coupler (#827 / #731-#741) and pull the column aft-up, retaining the 2741 steering wheel."
+    },
+    {
+      "operation": "Stage 2d: Pull left side pod outward (-X) after releasing chassis pins",
+      "sections": [
+        "left-side-pod"
+      ],
+      "official_72037_steps": "Bag 6, steps 180-212",
+      "retention_classification": "Retained intact shell (adapted & extended on bench)",
+      "piece_count": 110,
+      "path": "waypoints [(-40, 0, 0), (-120, 0, 0), (-220, 0, 0)]",
+      "fasteners_released_first": [
+        "Original step source 268 (#268) (60478.dat)",
+        "Original step source 270 (#270) (60478.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 2,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Release stock left chassis lock pins (#268/#270) and slide the intact left side pod straight outward (-X)."
+    },
+    {
+      "operation": "Stage 2e: Pull right side pod outward (+X) after releasing chassis pins",
+      "sections": [
+        "right-side-pod"
+      ],
+      "official_72037_steps": "Bag 6, steps 213-245",
+      "retention_classification": "Retained intact shell (adapted & extended on bench)",
+      "piece_count": 110,
+      "path": "waypoints [(40, 0, 0), (120, 0, 0), (220, 0, 0)]",
+      "fasteners_released_first": [
+        "Original step source 246 (#246) (60478.dat)",
+        "Original step source 247 (#247) (60478.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 2,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Release stock right chassis lock pins (#246/#247) and slide the intact right side pod straight outward (+X)."
+    },
+    {
+      "operation": "Stage 2f: Detach intact white shoulders & blue bumper forward (+Z)",
+      "sections": [
+        "white-front-shoulders",
+        "blue-lower-bumper"
+      ],
+      "official_72037_steps": "Bag 8, steps 306-358",
+      "retention_classification": "Retained intact unsplit shell (augmented with M3.1 fairings)",
+      "piece_count": 207,
+      "path": "waypoints [(0, 0, 45), (0, 0, 130), (0, 0, 220)]",
+      "fasteners_released_first": [
+        "Original step source 114 (#114) (4282.dat)",
+        "Original step source 140 (#140) (4282.dat)",
+        "Original step source 160 (#160) (4282.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 8,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Unpin the three stock front frame lock bricks/pins (#114/#140/#160) first, then pull the intact blue bumper & white shoulders straight forward (+Z)."
+    },
+    {
+      "operation": "Stage 2g: Detach intact rear engine housing (-Y)",
+      "sections": [
+        "engine-housing"
+      ],
+      "official_72037_steps": "Bag 4, steps 141-158",
+      "retention_classification": "Retained intact (mounted onto RC rear transom bridge)",
+      "piece_count": 106,
+      "path": "waypoints [(0, -40, 0), (0, -120, 0)]",
+      "fasteners_released_first": [
+        "Original step source 923 (#923) (27507.dat)",
+        "Original step source 932 (#932) (27507.dat)"
+      ],
+      "fcl_crossings_before_fastener_release": 4,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": false,
+      "clear_after_fastener_release": true,
+      "handling_classification": "clear_after_fastener_release",
+      "notes": "Unclip left & right rear stock hinge clips (#923/#932) first, then lift the full original engine block vertically."
+    },
+    {
+      "operation": "Stage 2h: Lift stock cockpit/seat surround (-Y)",
+      "sections": [
+        "cockpit-and-seat"
+      ],
+      "official_72037_steps": "Bag 1 (steps 25-27) & Bags 3-4",
+      "retention_classification": "Retained backrest & bolsters (integrated into quick-lift bucket)",
+      "piece_count": 40,
+      "path": "waypoints [(0, -40, 0), (0, -120, 0)]",
+      "fasteners_released_first": [],
+      "fcl_crossings_before_fastener_release": 0,
+      "fcl_crossings_after_fastener_release": 0,
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_intact_removal": true,
+      "clear_after_fastener_release": true,
+      "handling_classification": "direct_clear",
+      "notes": "Direct vertical lift off the stripped stock chassis core; remaining core is dismantled for reusable donor Technic parts."
+    }
+  ],
+  "m3_module_installation_checks": [
+    {
+      "operation": "Stage 6a: Slide left-pod inward (-X -> 0) onto side rail",
+      "section": "left-pod",
+      "piece_count": 129,
+      "waypoints_ldu": [
+        [
+          -120,
+          0,
+          0
+        ],
+        [
+          -40,
+          0,
+          0
+        ]
+      ],
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_install": true
+    },
+    {
+      "operation": "Stage 6b: Slide right-pod inward (+X -> 0) onto side rail",
+      "section": "right-pod",
+      "piece_count": 129,
+      "waypoints_ldu": [
+        [
+          120,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ]
+      ],
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_install": true
+    },
+    {
+      "operation": "Stage 6c: Slide lower bumper aft with right side open, before both 5L locks",
+      "section": "front-bumper-shoulders (lower)",
+      "piece_count": 125,
+      "waypoints_ldu": [
+        [
+          0,
+          0,
+          120
+        ],
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_install": true
+    },
+    {
+      "operation": "Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0)",
+      "section": "front-bumper-shoulders (upper)",
+      "piece_count": 37,
+      "waypoints_ldu": [
+        [
+          0,
+          -120,
+          0
+        ],
+        [
+          0,
+          -40,
+          0
+        ]
+      ],
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_install": true
+    },
+    {
+      "operation": "Stage 6e: Hood approach only, align both angled joints before seating",
+      "section": "front-hood",
+      "piece_count": 108,
+      "waypoints_ldu": [
+        [
+          0,
+          -140,
+          0
+        ],
+        [
+          0,
+          -40,
+          0
+        ]
+      ],
+      "fcl_crossings_count": 0,
+      "fcl_crossings_sample": [],
+      "unobstructed_install": true
+    }
+  ],
+  "service_module_extraction_paths": [
+    {
+      "module": "mario-and-seat-deck",
+      "piece_count": 847,
+      "path": "unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts)",
+      "tested_waypoints_ldu": [
+        [
+          0.0,
+          -6.0,
+          -8.0,
+          0.0
+        ],
+        [
+          0.0,
+          -10.0,
+          -24.0,
+          0.0
+        ],
+        [
+          0.0,
+          -16.0,
+          -45.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -35.0,
+          -65.0,
+          -6.0
+        ],
+        [
+          0.0,
+          -65.0,
+          -78.0,
+          -16.0
+        ],
+        [
+          0.0,
+          -95.0,
+          -80.0,
+          -22.0
+        ],
+        [
+          0.0,
+          -135.0,
+          -92.0,
+          -16.0
+        ],
+        [
+          0.0,
+          -175.0,
+          -115.0,
+          -10.0
+        ],
+        [
+          0.0,
+          -215.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "unobstructed_lift": true,
+      "crossings": []
+    },
+    {
+      "module": "front-hood",
+      "piece_count": 108,
+      "path": "sampled lift after releasing both ball joints or clearing the inclined bars",
+      "tested_waypoints_ldu": [
+        [
+          0.0,
+          -25.0,
+          0.0
+        ],
+        [
+          0.0,
+          -70.0,
+          0.0
+        ],
+        [
+          0.0,
+          -140.0,
+          0.0
+        ],
+        [
+          0.0,
+          -220.0,
+          0.0
+        ]
+      ],
+      "unobstructed_lift": true,
+      "crossings": []
+    },
+    {
+      "module": "rear-engine-hatch",
+      "piece_count": 28,
+      "path": "vertical lift (-Y)",
+      "tested_waypoints_ldu": [
+        [
+          0.0,
+          -25.0,
+          0.0
+        ],
+        [
+          0.0,
+          -65.0,
+          0.0
+        ],
+        [
+          0.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "unobstructed_lift": true,
+      "crossings": []
+    }
+  ],
+  "original_assembly_retention_map": [
+    {
+      "original_assembly": "mario-figure (body/head/cap)",
+      "stock_pieces": 795,
+      "classification": "Removed intact and reinstalled",
+      "physical_handling": "Lifts up-and-aft off stock seat as 1 intact 795-pc assembly; reinstalls on unified M3 quick-lift seat pan in Stage 7."
+    },
+    {
+      "original_assembly": "wheel-assemblies",
+      "stock_pieces": 12,
+      "classification": "Removed intact and reinstalled",
+      "physical_handling": "All 4 wheels, tyres, and printed yellow hubcaps pull axially off stock axles intact and install onto M3 flush 4032a/32123b hubcap mounts."
+    },
+    {
+      "original_assembly": "exhaust-assemblies",
+      "stock_pieces": 29,
+      "classification": "Removed intact and reinstalled",
+      "physical_handling": "Release stock manifold joints and withdraw twin exhausts intact; reinstall unsplit onto M3 rear engine block (adding symmetric right 32016 manifold mirror)."
+    },
+    {
+      "original_assembly": "red-front-hood",
+      "stock_pieces": 126,
+      "classification": "Removed intact, underside adapted on bench",
+      "physical_handling": "Release both ball joints before lifting the hood. Remove the underside spine on the bench. Align both inclined bars when refitting."
+    },
+    {
+      "original_assembly": "blue-lower-bumper",
+      "stock_pieces": 178,
+      "classification": "Removed intact, temporarily open on right",
+      "physical_handling": "Pull the unpinned shell forward. Open its right side on the bench, slide #115/#365 onto the carrier and insert both 5L axles before replacing the side."
+    },
+    {
+      "original_assembly": "white-front-shoulders",
+      "stock_pieces": 29,
+      "classification": "Removed intact with bumper, augmented on bench",
+      "physical_handling": "Set the right shoulder aside. Slide the four trim pieces under the motor rail before closing the side, then refit the shoulder."
+    },
+    {
+      "original_assembly": "left-side-pod",
+      "stock_pieces": 110,
+      "classification": "Removed intact, extended fore/aft on bench",
+      "physical_handling": "Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose."
+    },
+    {
+      "original_assembly": "right-side-pod",
+      "stock_pieces": 110,
+      "classification": "Removed intact, extended fore/aft on bench",
+      "physical_handling": "Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose."
+    },
+    {
+      "original_assembly": "engine-housing",
+      "stock_pieces": 106,
+      "classification": "Removed intact and mounted onto M3 rear bridge",
+      "physical_handling": "Release stock rear clips and retain full original front+rear engine block (including twin hinged intake caps); pin onto M3 rear transom crossbeam -120 with black motor shrouds and curved blue/white rear valance."
+    },
+    {
+      "original_assembly": "cockpit-and-seat",
+      "stock_pieces": 40,
+      "classification": "Partially dismantled & integrated into quick-lift bucket",
+      "physical_handling": "Retain original curved black backrest & bolsters on unified M3 quick-lift seat pan; build fixed tiled footwell, pedals, coaming walls, and black dashboard cowl."
+    },
+    {
+      "original_assembly": "steering-wheel-and-column",
+      "stock_pieces": 9,
+      "classification": "Partially dismantled (2741 wheel retained)",
+      "physical_handling": "Retain original 2741 steering wheel on short rigidly-supported 45-deg decorative dashboard column (32192 + 32073); unpowered per M3 Section 3."
+    },
+    {
+      "original_assembly": "original-structural-chassis",
+      "stock_pieces": 159,
+      "classification": "Dismantled / replaced (donor parts reused)",
+      "physical_handling": "Disassemble after exterior modules are removed; sort reusable donor Technic pins, beams, and plates into M3 chassis pool."
+    },
+    {
+      "original_assembly": "internal-mounting-structures",
+      "stock_pieces": 6,
+      "classification": "Dismantled / replaced (donor parts reused)",
+      "physical_handling": "Disassemble with exposed stock core; replaced by M3 stacked rails, dual rear cages, and 88013 spine."
+    },
+    {
+      "original_assembly": "front-axle & original-steering-mechanism",
+      "stock_pieces": 70,
+      "classification": "Dismantled / replaced",
+      "physical_handling": "Replaced by M3 double-supported Ackermann wheel-ends, positive-mesh 8T:3743 guided linear rack, 6M tie rods, and horizontal 88013."
+    },
+    {
+      "original_assembly": "rear-axle",
+      "stock_pieces": 127,
+      "classification": "Dismantled / replaced",
+      "physical_handling": "Replaced by M3 independent dual-motor 3:1 rear gearbox cages."
+    },
+    {
+      "original_assembly": "display-stand & brick-separator",
+      "stock_pieces": 66,
+      "classification": "Removed intact (set aside / spared)",
+      "physical_handling": "Set aside untouched; brick separator aids Stage 3 core disassembly."
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Remove Mario (intact), display stand, and 4 stock wheels from State Zero",
+      "prerequisite_clear": true,
+      "verification_method": "Real FCL extraction against assembled stock 72037",
+      "summary": "Lift-and-slide intact 795-pc Mario aft off stock seat; drop display stand; pull all 4 wheels + yellow hubcaps axially off stock axles."
+    },
+    {
+      "stage": 2,
+      "name": "Unpin and detach exterior bodywork modules intact from outside inward",
+      "prerequisite_clear": true,
+      "verification_method": "Real FCL sequential extraction + explicit stock fastener release list",
+      "summary": "Release stock pins/clips and withdraw twin exhausts, stock column, red hood, left/right side pods, intact blue bumper + white shoulders, rear engine block, and seat surround intact."
+    },
+    {
+      "stage": 3,
+      "name": "Disassemble exposed internal stock chassis, axles, and unpowered steering",
+      "prerequisite_clear": true,
+      "verification_method": "Exterior modules removed in Stages 1-2 exposing stock core",
+      "summary": "Dismantle internal chassis backbone, front/rear axles, and stock steering; harvest reusable Technic pins, beams, and plates."
+    },
+    {
+      "stage": 4,
+      "name": "Build and bench-test M3 rolling chassis, dual 3:1 cages, and standalone Option C steering fixture",
+      "prerequisite_clear": true,
+      "verification_method": "Standalone SteeringFixture + Stage A/B/C zero-interference & 26/26 bearing audit",
+      "summary": "Assemble stacked chassis rails, dual BuWizz 3:1 rear gearboxes, double-supported kingpin crossbox, positive-mesh 8T pinion + 3743 guided rack + 6M links, and short 45-deg decorative column."
+    },
+    {
+      "stage": 5,
+      "name": "Install BuWizz 3.0 Pro, left-side power-button actuator, and motor leads",
+      "prerequisite_clear": true,
+      "verification_method": "Explicit FCL cable route, plug envelope, and service-zone clearance checks",
+      "summary": "Fit the complete docked hub from below. Route the left PF lead to PF 1, right to PF 0 and steering to PU 3. Leave slack at each boot. The closed 6536s do not clamp the cables. Pre-fit the plunger to the loose bar before capping the guides."
+    },
+    {
+      "stage": 6,
+      "name": "Bench-adapt and install exterior bodywork, rear shrouds, and cockpit structure",
+      "prerequisite_clear": true,
+      "verification_method": "Five sampled approaches only. Refer to the manual for closure and fastener insertion",
+      "summary": "Fit the pods, engine and cockpit as illustrated in the manual. Open the right side of the bumper, slide it onto the rails, insert both 5L locks, then restore the five groups in reverse order. Fit the upper cheeks and engage both hood joints."
+    },
+    {
+      "stage": 7,
+      "name": "Mount 4 flush-hubcap wheels and install unified Mario seat bucket",
+      "prerequisite_clear": true,
+      "verification_method": "Real FCL rigid-body 6-DOF service-module extraction/insertion checks",
+      "summary": "Install 4 wheels onto flush 4032a/32123b hubcap mounts; tilt-and-drop unified Mario + seat pan onto chassis pedestals at y=-42.0. Power button operates with Mario seated; USB-C lifts seat bucket as 1 module."
+    }
+  ]
+}

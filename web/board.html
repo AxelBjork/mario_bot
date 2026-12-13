@@ -9,7 +9,7 @@ body { font: 16px system-ui; margin: 10mm; background: white; color: black; }
 img { display: block; width: 45mm; height: 45mm; }
 figure { margin: 0; }
 .sheet { display: grid; grid-template-columns: repeat(3, 45mm); gap: 14mm; }
-@media print { @page { size: A4 landscape; margin: 12mm; } body { margin: 0; } .sheet { break-before: page; } }
+@media print { @page { size: A4 landscape; margin: 12mm; } body { margin: 0; } h1, p { display: none; } figure { break-inside: avoid; } .sheet { break-before: page; } }
 </style>
 <h1>Calibration board</h1>
 <p>Print at 100% and measure the black square and centre-to-centre pitch.</p>

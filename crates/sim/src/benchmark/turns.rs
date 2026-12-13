@@ -3,7 +3,7 @@ use crate::{
     physics::{actuation_for_target, Plant},
     wrap_angle, PhysicsConfig,
 };
-use kart_core::{control::Target, Pixel, Pose};
+use kart_core::{control::Target, Pose, WorldPoint};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use steering_functions_dubins_rs::{Control, PathType, State, SteeringPath};
@@ -29,17 +29,17 @@ struct TurnCase {
     entry: Pose,
     rejoin: Pose,
     /// A convex, counterclockwise, obstacle-free boundary.
-    boundary: Vec<Pixel>,
+    boundary: Vec<WorldPoint>,
     #[serde(default)]
     required_clearance_m: f64,
 }
 
 struct Area {
-    edges: Vec<(Pixel, Pixel)>,
+    edges: Vec<(WorldPoint, WorldPoint)>,
 }
 
 impl Area {
-    fn new(vertices: &[Pixel]) -> Result<Self, &'static str> {
+    fn new(vertices: &[WorldPoint]) -> Result<Self, &'static str> {
         if !(3..=32).contains(&vertices.len())
             || vertices
                 .iter()
@@ -57,7 +57,7 @@ impl Area {
                 return Err("boundary edges must be at least 1 mm long");
             }
             let inward = [-dy / length, dx / length];
-            let signed = |p: &Pixel| (p[0] - a[0]) * inward[0] + (p[1] - a[1]) * inward[1];
+            let signed = |p: &WorldPoint| (p[0] - a[0]) * inward[0] + (p[1] - a[1]) * inward[1];
             if vertices.iter().any(|p| signed(p) < -1e-8)
                 || vertices.iter().all(|p| signed(p) <= 1e-8)
             {
@@ -513,12 +513,12 @@ fn rollout(
         let end = leg.end();
         let mut target = Target {
             speed: 0.0,
-            steering: 0.0,
+            steering: Default::default(),
         };
         match phase {
             Phase::Presteer => {
-                target.steering = (wheelbase * leg.first_curvature).atan();
-                if (sample.actual_steering_rad - target.steering).abs() <= 0.025 {
+                target.steering.0 = (wheelbase * leg.first_curvature).atan();
+                if (sample.actual_steering_rad - target.steering.0).abs() <= 0.025 {
                     phase = Phase::Driving;
                 }
             }
@@ -528,7 +528,7 @@ fn rollout(
                 if remaining <= 0.018 {
                     brake_since = now;
                     brake_steer = sample.actual_steering_rad;
-                    target.steering = brake_steer;
+                    target.steering.0 = brake_steer;
                     phase = Phase::Braking;
                 } else {
                     let predicted = advance_pose(
@@ -540,14 +540,14 @@ fn rollout(
                     let (dx, dy) = (aim.x - predicted.x, aim.y - predicted.y);
                     let lateral = -dx * predicted.yaw.sin() + dy * predicted.yaw.cos();
                     let curvature = 2.0 * lateral / (dx * dx + dy * dy).max(1e-6);
-                    target.steering = (wheelbase * curvature).atan().clamp(-max_steer, max_steer);
+                    target.steering.0 = (wheelbase * curvature).atan().clamp(-max_steer, max_steer);
                     let braking_room = (remaining - 0.015 - speed.abs() * (delay + 0.05)).max(0.0);
                     let approach = (2.0 * stop_decel * braking_room).sqrt().max(0.045);
                     target.speed = leg.direction * max_speed.min(approach);
                 }
             }
             Phase::Braking => {
-                target.steering = brake_steer;
+                target.steering.0 = brake_steer;
                 if now - brake_since >= delay && speed.abs() <= STOP_SPEED_MPS {
                     let goal = if leg_index + 1 == route.legs.len() {
                         case.rejoin
@@ -629,6 +629,6 @@ fn trace_point(
         actual_speed_mps,
         actual_steering_rad,
         next_target_speed_mps: target.speed,
-        next_target_steering_rad: target.steering,
+        next_target_steering_rad: target.steering.0,
     }
 }

@@ -1,0 +1,311 @@
+{
+  "specification": "LEGO 72037 RC \u2014 Electronics Access & External Power-Button Actuator Spec",
+  "coordinate_convention": "LDraw (+X right, +Y down, +Z forward; 1 LDU = 0.40 mm)",
+  "power_button_actuator": {
+    "concept": "2-post parallel-guided positive-drive left-cockpit push-bridge operating BuWizz 3.0 Pro dome with Mario seated (zero USB-C obstruction)",
+    "buwizz_button_center_ldu": [
+      -20.0,
+      -26.0,
+      260.0
+    ],
+    "buwizz_button_top_surface_y_ldu": -26.0,
+    "plunger_contact_face_xy_z_ldu": [
+      -20.0,
+      -26.5,
+      260.0
+    ],
+    "thumb_pad_top_surface_ldu": [
+      -120.0,
+      -76.0,
+      260.0
+    ],
+    "contact_and_travel_geometry": {
+      "nominal_rest_gap_above_dome_mm": 0.2,
+      "nominal_rest_gap_above_dome_ldu": 0.5,
+      "estimated_buwizz_dome_actuation_travel_mm": [
+        1.0,
+        1.2
+      ],
+      "positive_downward_hard_stop_travel_mm": 2.4,
+      "positive_downward_hard_stop_travel_ldu": 6.0,
+      "downward_stop_mechanism": "6L thin 32063 bridge bar underside (y=-46.0 LDU) bottoms squarely on dual chassis-grounded 32123b stop collars (y=-40.0 LDU) resting on stationary 32140 mount, limiting total press travel to 2.40 mm and preventing PCB over-travel crush.",
+      "positive_upward_retention_travel_mm": 1.2,
+      "positive_upward_retention_travel_ldu": 3.0,
+      "upward_retention_mechanism": "Dual top 32123b half-bush retainers pinned on the two stationary 4L 3705 vertical posts (y=-64.0 LDU, bottom face y=-59.0 LDU) arrest bridge bar top face (y=-56.0 LDU) within 1.20 mm so bridge cannot lift off posts when inverted.",
+      "positive_plunger_drive": "32062 plunger axle is keyed inside 32063's right cross-axle end hole (x=-20) AND positively trapped top (y=-61) and bottom (y=-41) by two 32123b collars so downward thumb pressure transmits 100% directly into the BuWizz dome.",
+      "anti_rotation_guide": "Stationary 32140 L-beam is dual-pinned to the left upper chassis rail (z=260 & 3L splice pin z=280) and carries TWO parallel 4L 3705 vertical guide posts (x=-80 & x=-40, 16 mm apart), geometrically locking bridge yaw while allowing smooth vertical slide through round interior pinholes.",
+      "return_mechanism": "Self-returning elastomeric silicone tactile switch inside BuWizz 3.0 Pro lifts the lightweight sliding bridge (~4 g) back to its 0.20 mm rest clearance upon release."
+    },
+    "mario_seated_fingertip_access_pass": true,
+    "mario_seated_obstructions": [],
+    "components": [
+      {
+        "placement": "power button guide mount",
+        "ldraw_part": "32140.dat",
+        "position_ldu": [
+          -40.0,
+          -20.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -30.0,
+          -10.0
+        ]
+      },
+      {
+        "placement": "power button mount pin 260",
+        "ldraw_part": "61332.dat",
+        "position_ldu": [
+          -100.0,
+          -10.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -30.0,
+          10.0
+        ]
+      },
+      {
+        "placement": "power button outer guide shaft",
+        "ldraw_part": "3705.dat",
+        "position_ldu": [
+          -80.0,
+          -30.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -69.5,
+          9.5
+        ]
+      },
+      {
+        "placement": "power button outer guide bot lock",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -80.0,
+          -5.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -10.0,
+          0.0
+        ]
+      },
+      {
+        "placement": "power button outer stop collar",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -80.0,
+          -35.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -40.0,
+          -30.0
+        ]
+      },
+      {
+        "placement": "power button outer guide retainer",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -80.0,
+          -64.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -69.0,
+          -59.0
+        ]
+      },
+      {
+        "placement": "power button inner guide shaft",
+        "ldraw_part": "3705.dat",
+        "position_ldu": [
+          -40.0,
+          -30.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -69.5,
+          9.5
+        ]
+      },
+      {
+        "placement": "power button inner guide bot lock",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -40.0,
+          -5.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -10.0,
+          0.0
+        ]
+      },
+      {
+        "placement": "power button inner stop collar",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -40.0,
+          -35.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -40.0,
+          -30.0
+        ]
+      },
+      {
+        "placement": "power button inner guide retainer",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -40.0,
+          -64.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -69.0,
+          -59.0
+        ]
+      },
+      {
+        "placement": "power button bridge bar",
+        "ldraw_part": "32063.dat",
+        "position_ldu": [
+          -70.0,
+          -51.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -56.0,
+          -46.0
+        ]
+      },
+      {
+        "placement": "power button thumb axle",
+        "ldraw_part": "32062.dat",
+        "position_ldu": [
+          -120.0,
+          -56.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -75.5,
+          -36.5
+        ]
+      },
+      {
+        "placement": "power button thumb pad",
+        "ldraw_part": "3713.dat",
+        "position_ldu": [
+          -120.0,
+          -66.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -76.0,
+          -56.0
+        ]
+      },
+      {
+        "placement": "power button thumb lock collar",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -120.0,
+          -41.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -46.0,
+          -36.0
+        ]
+      },
+      {
+        "placement": "power button plunger axle",
+        "ldraw_part": "32062.dat",
+        "position_ldu": [
+          -20.0,
+          -46.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -65.5,
+          -26.5
+        ]
+      },
+      {
+        "placement": "power button plunger cap",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -20.0,
+          -61.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -66.0,
+          -56.0
+        ]
+      },
+      {
+        "placement": "power button plunger drive collar",
+        "ldraw_part": "32123b.dat",
+        "position_ldu": [
+          -20.0,
+          -41.0,
+          260.0
+        ],
+        "y_bounds_ldu": [
+          -46.0,
+          -36.0
+        ]
+      }
+    ]
+  },
+  "usb_c_charging_access": {
+    "usb_c_port_center_ldu": [
+      10.0,
+      -22.0,
+      260.0
+    ],
+    "removal_requirement": "Single-module lift of unified mario-and-seat-deck (849 pcs, FCL unobstructed)",
+    "after_single_module_lift_obstructions": [],
+    "pass": true
+  },
+  "steering_motor_service_access": {
+    "removal_requirement": "Support the hood, release both ball joints or align with the inclined bars, then lift away the hood.",
+    "exposed_hardware": "LEGO 88013 centerline steering motor, 10928 8T pinion, 3743 linear rack, red hard-stop pins"
+  },
+  "wiring_summary": {
+    "pu_port_index": 3,
+    "min_bend_radius_mm": 4.0,
+    "route_crossings_total": 0,
+    "plug_crossings_total": 0,
+    "routes": [
+      {
+        "name": "left PF lead",
+        "plug": "PF motor plug 1",
+        "length_mm": 83.5,
+        "crossings": 0
+      },
+      {
+        "name": "right PF lead",
+        "plug": "PF motor plug 0",
+        "length_mm": 46.8,
+        "crossings": 0
+      },
+      {
+        "name": "steering PU lead",
+        "plug": "Powered Up plug shell and strain relief",
+        "length_mm": 226.5,
+        "crossings": 0
+      }
+    ]
+  },
+  "open_physical_tests": {
+    "physical_actuation_force_and_tactile_click_tested": false,
+    "physical_bridge_return_without_sticking_tested": false,
+    "physical_cable_flexibility_and_strain_relief_tested": false,
+    "physical_usb_c_plug_fit_tested": false
+  }
+}

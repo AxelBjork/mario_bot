@@ -10,6 +10,8 @@ Thumbs.db
 .env.*
 !.env.example
 /certs/
+/.codex-attachments/
+/docs/orderDetail.asp.html
 
 # Dependencies, caches, and build output
 node_modules/
@@ -23,9 +25,9 @@ __pycache__/
 *.log
 
 # Generated 72037 renders and printable assembly guides
-/models/72037-rc*/**/*.[pP][nN][gG]
-/models/72037-rc*/**/*.[pP][dD][fF]
-/models/72037-rc-v5-m2/traces/
+/models/**/*.[pP][nN][gG]
+/models/**/*.[pP][dD][fF]
+/models/**/traces/
 
 # Local recordings and experiment output
 /recordings/
@@ -36,3 +38,5 @@ __pycache__/
 /web/sim-pkg/
 /web/vision.js
 /web/vision.wasm
+/web/sim-3d.js
+/web/clip-worker.js

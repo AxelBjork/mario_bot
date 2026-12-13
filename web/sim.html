@@ -3,66 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e9">
-  <title>Kart simulation</title>
+  <meta name="theme-color" content="#1254de">
+  <title>Kart simulation · Mario Bot</title>
   <link rel="stylesheet" href="/app.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <main>
-    <header class="page-header">
-      <div class="page-mark" aria-hidden="true"><span></span></div>
-      <div class="page-title">
-        <p>Mario Bot</p>
-        <h1>Kart simulator</h1>
-      </div>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="flag" viewBox="0 0 24 24">
+      <path d="M3 22 7 3m0 1h15l-2.4 11h-15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M7 4h5l-.8 3.7h-5zm9.2 3.7L17 4h5l-.8 3.7zm0 0-.8 3.7h-5l.8-3.7zm-.8 3.7h5l-.8 3.6h-5zm-10 0h5L9.6 15h-5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.2"/><path d="M9 2h6m-3 0v3m6.5 2.5 2-2M12 14l3.5-4"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="gauge" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-3 5-6M5 10l1 1m6-6v2"/><circle cx="12" cy="15" r="1"/></symbol>
+    <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.6"/><path d="m3 10 6 1m6 0 6-1m-9 5v6"/></symbol>
+    <symbol id="force" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .8 6M4 4v6h6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3z"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></symbol>
+  </svg>
+  <header class="page-header">
+    <div class="masthead">
+      <h1>
+        <span class="sr-only">Mario Bot Kart Lab</span>
+        <svg class="wordmark" viewBox="0 0 341 72" aria-hidden="true">
+          <defs>
+            <linearGradient id="visor" x2="0.35" y2="1"><stop stop-color="#6df4ff"/><stop offset=".45" stop-color="#1472cc"/><stop offset="1" stop-color="#10224b"/></linearGradient>
+            <linearGradient id="shell" x2=".15" y2="1"><stop stop-color="#ff7560"/><stop offset=".48" stop-color="#ff333c"/><stop offset="1" stop-color="#b40436"/></linearGradient>
+            <path id="kart-type" fill-rule="evenodd" d="M0 0h13v16L26 0h16L23 21l17 23H24L13 28v16H0ZM35 44 49 0h20l12 44H67l-2-8H51l-2 8Zm19-18h9L59 9Zm29 18V0h29l8 7v16l-8 6 10 15h-16l-8-14h-2v14Zm13-25h10l1-1v-6l-1-1H96ZM121 0h38v12h-12v32h-14V12h-12Z"/>
+            <path id="lab-type" fill-rule="evenodd" d="M169 0h14v32h19l-4 12h-29Zm32 44 14-44h20l12 44h-14l-2-8h-14l-2 8Zm19-18h9l-4-17Zm29 18V0h30l7 6v11l-5 5 5 4v12l-7 6Zm13-27h10l1-1v-5l-1-1h-10Zm0 17h10l1-1v-5l-1-1h-10Z"/>
+          </defs>
+          <path fill="#fff" d="M1 30h32v4H8zm10 10h21v4H18z"/><path fill="#ffe238" d="M4 50h32v4H12z"/>
+          <g stroke="#0a214d" stroke-width="3.3" stroke-linejoin="round">
+            <path d="M28 52Q13 38 25 19C40-3 77 6 79 32l1 22-13 9-27-5Z" fill="url(#shell)" stroke="#fff" stroke-width="8"/>
+            <path d="M28 52Q13 38 25 19C40-3 77 6 79 32l1 22-13 9-27-5Z" fill="url(#shell)"/>
+            <path fill="#fff" stroke="none" d="M31 19Q45 7 62 14L50 30l-11 1 12-15Q42 14 31 19Zm-6 21 22 10 1 6-19-6z"/>
+            <path fill="url(#visor)" d="m46 29 31-4 3 6v13l-9 2-23-5-5-7Z"/>
+            <path d="m55 32 14-2-9 10-7-2Z" fill="#b3fcff" stroke="none"/>
+            <circle cx="42" cy="34" r="4.3" fill="#ffdb42"/>
+            <path d="m64 51 9 2m-13 1 8 2" stroke-width="2.3"/>
+          </g>
+          <g transform="translate(97 12) skewX(-12) scale(.84 1)" stroke-linejoin="round">
+            <g stroke="#061d50" stroke-width="8" transform="translate(0 4)"><use href="#kart-type"/><use href="#lab-type"/></g>
+            <g stroke="#061d50" stroke-width="6"><use href="#kart-type"/><use href="#lab-type"/></g>
+            <use href="#kart-type" fill="#fff"/><use href="#lab-type" fill="#ffe044"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="page-title"><strong>Mario Bot</strong><span>Kart simulator</span></div>
+      <label class="source-switch">Video source
+        <select id="video-source" disabled>
+          <option value="fast">Fast simulation</option>
+          <option value="scene">Synthetic 3D</option>
+          <option value="markers">Synthetic markers</option>
+          <option value="camera">Live camera</option>
+          <option value="file">Video file</option>
+        </select>
+      </label>
       <div id="status" class="status" data-kind="busy" role="status">Loading</div>
-    </header>
-
+    </div>
+  </header>
+  <main>
     <div class="workspace">
       <section class="map-card" aria-labelledby="map-title">
         <header class="map-toolbar">
-          <h2 id="map-title">Track editor</h2>
+          <h2 id="map-title"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Track editor</h2>
           <div class="map-actions">
-            <span id="camera-coverage" class="camera-coverage">Loading camera model</span>
-            <button id="track-reset" type="button" class="map-button" disabled>Reset track</button>
+            <span class="camera-coverage"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span id="camera-coverage">Loading camera model</span></span>
+            <div class="map-buttons">
+              <button id="track-reset" type="button" class="map-button" disabled><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset track</button>
+              <button id="playback-toggle" type="button" class="playback-toggle" disabled>
+                <span id="play-icon" aria-hidden="true"></span><span id="play-label">Play</span>
+              </button>
+            </div>
           </div>
         </header>
 
         <div class="map-stage">
           <dl class="map-instruments" aria-label="Driving telemetry">
             <div class="instrument instrument-speed">
-              <dt>Speed</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#gauge"/></svg>Speed</dt>
               <dd id="actual-speed">—</dd>
               <dd class="command-value">Target <span id="speed">—</span></dd>
               <dd id="speed-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
             </div>
             <div class="instrument instrument-steering">
-              <dt>Steering</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#wheel"/></svg>Steering</dt>
               <dd id="actual-steering">—</dd>
               <dd class="command-value">Target <span id="steering">—</span></dd>
               <dd id="steering-meter" class="reading-meter steering-meter" aria-hidden="true"><span></span></dd>
             </div>
             <div id="lateral-reading" class="instrument">
-              <dt>Lateral g</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#force"/></svg>Lateral g</dt>
               <dd id="lateral-accel">—</dd>
               <dd id="lateral-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
             </div>
+            <div class="instrument">
+              <dt><svg class="icon" aria-hidden="true"><use href="#force"/></svg>Forward g</dt>
+              <dd id="forward-accel">—</dd>
+              <dd id="forward-accel-meter" class="reading-meter steering-meter" aria-hidden="true"><span></span></dd>
+            </div>
             <div class="instrument instrument-progress">
-              <dt>Lap progress</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Lap progress</dt>
               <dd id="lap-progress">—</dd>
               <dd id="progress-meter" class="reading-meter" aria-hidden="true"><span></span></dd>
             </div>
           </dl>
           <div class="map-surface">
-            <svg id="map" viewBox="-1.25 -0.8 2.5 1.6" role="group" aria-labelledby="map-title" aria-describedby="map-hint">
+            <canvas id="media-map" width="960" height="720" hidden></canvas>
+            <svg id="map" preserveAspectRatio="none" viewBox="-1.25 -0.8 2.5 1.6" role="group" aria-labelledby="map-title" aria-describedby="map-hint">
               <defs>
                 <pattern id="grid-minor" width=".1" height=".1" patternUnits="userSpaceOnUse">
-                  <path d="M .1 0 H 0 V .1" fill="none" stroke="#2b3944" stroke-width=".004"/>
+                  <path d="M .1 0 H 0 V .1" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width=".004"/>
                 </pattern>
                 <pattern id="grid-major" width=".5" height=".5" patternUnits="userSpaceOnUse">
                   <rect width=".5" height=".5" fill="url(#grid-minor)"/>
-                  <path d="M .5 0 H 0 V .5" fill="none" stroke="#40515c" stroke-width=".006"/>
+                  <path d="M .5 0 H 0 V .5" fill="none" stroke="#207853" stroke-opacity=".38" stroke-width=".006"/>
                 </pattern>
                 <pattern id="start-checker" width=".033" height=".033" patternUnits="userSpaceOnUse">
                   <rect width=".033" height=".033" fill="#edf2eb"/>
@@ -77,6 +135,7 @@
               <path id="camera-footprint" class="camera-footprint" aria-hidden="true"/>
               <g id="floor-tags" aria-label="Fixed floor tags"/>
               <path id="track-edge" class="track-edge" aria-hidden="true"/>
+              <path id="track-curb" class="track-curb" aria-hidden="true"/>
               <path id="track-lane" class="track-lane" aria-hidden="true"/>
               <path id="track-center" class="track-center" aria-hidden="true"/>
               <g id="start-line" aria-hidden="true"><rect fill="url(#start-checker)"/></g>
@@ -109,76 +168,186 @@
         </div>
       </section>
 
+      <section id="video-panel" hidden aria-label="Video testing">
+        <header class="video-row">
+          <h2><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Camera</h2>
+          <label><input id="overlay-visible" type="checkbox" checked> Detections</label>
+          <button id="expand-feed">Fullscreen</button>
+        </header>
+        <div id="sensor-window">
+          <canvas id="sensor-image" width="960" height="720"></canvas>
+          <video id="media-input" playsinline muted hidden></video>
+          <canvas id="sensor-overlay"></canvas>
+          <span id="sensor-time">Ready</span>
+        </div>
+        <div id="video-report" role="status"></div>
+        <div id="synthetic-controls">
+          <div class="video-row">
+            <select id="motion-preset" aria-label="Camera motion">
+              <option value="handheld">Handheld</option><option value="follow">Follow kart</option>
+              <option value="fixed">Fixed</option><option value="walk">Walk around</option>
+              <option value="trackside">Trackside</option><option value="manual">Manual</option>
+            </select>
+            <button id="video-run">Run video</button>
+            <button id="video-pause" aria-label="Pause capture" disabled>Pause</button>
+            <button id="video-stop" disabled>Stop</button>
+          </div>
+          <p id="motion-hint"></p>
+          <details open><summary>Camera movement</summary>
+            <div class="sensor-fields" id="motion-fields"></div>
+          </details>
+          <details><summary>Timing and image effects</summary>
+            <fieldset id="video-options" class="sensor-fields">
+              <label>Mode<select id="video-mode"><option value="interactive">Interactive</option><option value="batch">Deterministic</option></select></label>
+              <label>Seed<input id="video-seed" type="number" min="0" max="4294967295" value="1"></label>
+              <label>Detection<select id="video-period"><option value="100">10 Hz</option><option value="40">25 Hz</option><option value="200">5 Hz</option></select></label>
+              <label>3D playback fps<select id="video-rate"><option>30</option><option>15</option><option>10</option></select></label>
+              <label>Blackout<select id="video-hide"><option value="">Off</option><option value="kart">Kart</option><option value="floor">Floor</option></select></label>
+            </fieldset>
+          </details>
+          <div class="video-row">
+            <button id="video-save" disabled>Save scenario</button>
+            <label class="file-button">Load scenario<input id="video-load" type="file" accept=".json"></label>
+          </div>
+        </div>
+        <p id="movie-status" role="status" hidden></p>
+        <div id="media-controls" hidden>
+          <label id="save-option" hidden><input type="checkbox" id="save-movie" checked> Save the original on this server (up to 4 GiB)</label>
+          <div class="video-row">
+            <select id="camera-device" aria-label="Camera"><option value="">Default rear camera</option></select>
+            <button id="camera-open">Start camera</button>
+            <label class="file-button" id="movie-picker"><span id="movie-action">Open &amp; save video</span><input id="movie" type="file" accept="video/*"></label>
+            <label class="file-button">Load course<input id="media-course" type="file" accept=".json"></label>
+            <button id="media-stop">Close</button>
+          </div>
+          <div id="clip-controls" hidden>
+            <div class="video-row">
+              <label><input id="clip-enabled" type="checkbox" checked> Keep last 2 minutes</label>
+              <span id="clip-state">On this device only</span>
+            </div>
+            <section id="clip-panel" aria-label="Recent recording" hidden>
+              <strong>Recent recording</strong>
+              <span id="clip-info"></span>
+              <div class="video-row">
+                <select id="clip-length" aria-label="Clip duration">
+                  <option value="30">Last 30 seconds</option>
+                  <option value="60">Last minute</option>
+                  <option value="120">Entire buffer</option>
+                </select>
+                <button id="clip-preview">Preview</button>
+              </div>
+              <video id="clip-player" controls playsinline muted hidden></video>
+              <div class="video-row">
+                <button id="clip-save">Save to server</button>
+                <button id="clip-discard">Discard</button>
+              </div>
+              <p><span id="clip-usage"></span>Oldest live clips are replaced at 1 GiB. Uploaded originals are kept.</p>
+              <p id="clip-error" role="alert"></p>
+            </section>
+          </div>
+          <div class="video-row" id="movie-controls" hidden>
+            <button id="movie-back">−1 frame</button><button id="movie-next">+1 frame</button>
+            <button id="movie-reset">Restart</button>
+            <button id="analyze-file">Analyze at 10 Hz</button>
+            <select id="movie-rate" aria-label="Video speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+          </div>
+          <label id="confirm-lens" hidden><input type="checkbox" id="same-lens"> I verified the same lens and crop for this mock test.</label>
+          <p id="media-hint"></p><p id="mock-target"></p>
+        </div>
+        <div id="sensor-stats"></div>
+        <canvas id="error-plot" width="640" height="92" hidden></canvas>
+        <small id="plot-key" hidden>Position error in mm · blue handoff · red rejected or missing fix</small>
+      </section>
+
       <aside class="run-column" aria-label="Lap and planner controls">
         <section class="lap-card" aria-labelledby="lap-title">
-          <h2 id="lap-title">Lap playback</h2>
+          <div class="lap-heading">
+            <h2 id="lap-title"><svg class="icon" aria-hidden="true"><use href="#timer"/></svg>Lap playback</h2>
+            <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+          </div>
           <div class="lap-clock">
-            <output id="elapsed" for="timeline" aria-live="off">0.0</output><span> s</span>
+            <output id="elapsed" for="timeline" aria-live="off">0.0</output><span> s</span><span id="lap-duration"></span>
           </div>
 
-          <div class="trace-heading"><span>Lap speed</span><span id="peak-speed">—</span></div>
+          <div class="trace-heading">
+            <select id="trace-metric" aria-label="Telemetry parameter" disabled>
+              <option value="speed">Speed</option>
+              <option value="steering">Steering</option>
+              <option value="pwm">PWM</option>
+              <option value="current">Motor current</option>
+              <option value="acceleration">Acceleration</option>
+              <option value="error">Cross-track error</option>
+              <option value="age">Pose age</option>
+            </select><span id="peak-speed">—</span></div>
           <div class="speed-trace" aria-hidden="true">
-            <svg viewBox="0 0 300 44" preserveAspectRatio="none">
-              <path class="trace-baseline" d="M 0 34 H 300"/>
-              <path id="speed-profile-area" class="trace-area"/>
+            <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+              <defs><linearGradient id="chart-ink" x2="0" y2="1">
+                <stop stop-color="#2373ff" stop-opacity=".24"/><stop offset="1" stop-color="#2373ff" stop-opacity=".02"/>
+              </linearGradient></defs>
+              <path id="trace-area" fill="url(#chart-ink)"/>
+              <path id="speed-profile-zero" class="trace-baseline" d="M 0 42 H 300"/>
+              <path id="trace-other" class="trace-line"/>
               <path id="speed-profile-line" class="trace-line"/>
+              <g id="reversal-markers" class="reversal-markers"/>
             </svg>
             <i id="trace-cursor"></i>
+          </div>
+          <div class="trace-key">
+            <span id="trace-primary"><span></span><b></b></span>
+            <span id="trace-secondary"><span></span><b></b></span>
           </div>
           <label for="timeline" class="sr-only">Lap playback position</label>
           <div class="timeline-track">
             <input id="timeline" class="timeline slider" type="range" min="0" max="0" step="1" value="0" disabled>
             <span id="tracking-stop" class="tracking-stop" aria-hidden="true" hidden></span>
           </div>
-          <div class="timeline-ends"><span>0 s</span><span id="timeline-end">—</span></div>
+          <div class="timeline-ends"><span>0 s</span><span id="reversal-legend" hidden>┆ Reversal request</span><span id="stop-legend" hidden>Tracking stop</span><span id="timeline-end">—</span></div>
 
-          <div class="playback-actions">
-            <button id="playback-toggle" type="button" class="playback-toggle" disabled>
-              <span id="play-icon" aria-hidden="true"></span><span id="play-label">Play</span>
-            </button>
-            <button id="replay" type="button" class="replay" aria-label="Replay from start" title="Replay from start" disabled>↺</button>
-          </div>
         </section>
 
         <section class="tuning-card" aria-labelledby="tuning-title">
           <header class="tuning-heading">
-            <h2 id="tuning-title">Planner limits</h2>
+            <h2 id="tuning-title"><svg class="icon" aria-hidden="true"><use href="#adjust"/></svg>Planner limits</h2>
             <button id="reset-limits" class="reset-limits" type="button" disabled>Reset limits</button>
           </header>
           <fieldset id="planner-limits" aria-labelledby="tuning-title" disabled>
             <div class="limit-field">
               <div class="limit-heading">
                 <label for="speed-limit">Speed limit <span class="sr-only">(m/s)</span></label>
-                <output id="speed-limit-value" for="speed-limit">—</output>
+                <output id="speed-limit-value" for="speed-limit" aria-live="off">—</output>
               </div>
-              <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="0.8" step="0.01" value="0.60" aria-describedby="speed-limit-range">
-              <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>0.80</span></div>
+              <input id="speed-limit" class="slider limit-slider" type="range" min="0.15" max="1.58" step="0.01" value="1.50" aria-describedby="speed-limit-range">
+              <div id="speed-limit-range" class="limit-range"><span>0.15</span><span>1.58</span></div>
             </div>
             <div class="limit-field">
               <div class="limit-heading">
                 <label for="cornering-limit">Cornering limit <span class="sr-only">(g)</span></label>
-                <output id="cornering-limit-value" for="cornering-limit">—</output>
+                <output id="cornering-limit-value" for="cornering-limit" aria-live="off">—</output>
               </div>
-              <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.1" step="0.001" value="0.043" aria-describedby="cornering-limit-range">
-              <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.100</span></div>
+              <input id="cornering-limit" class="slider limit-slider" type="range" min="0.015" max="0.6" step="0.001" value="0.300" aria-describedby="cornering-limit-range">
+              <div id="cornering-limit-range" class="limit-range"><span>0.015</span><span>0.600</span></div>
             </div>
           </fieldset>
-          <button id="restart-lap" type="button" class="restart-lap" disabled>Run from here</button>
-          <button id="run-track" type="button" class="restart-lap run-track" hidden>Run track</button>
+          <button id="restart-lap" type="button" class="restart-lap" disabled><svg class="icon" aria-hidden="true"><use href="#start"/></svg>Run from here</button>
           <button id="recalculate" type="button" class="restart-lap retry-button" hidden>Try again</button>
           <p id="run-message" class="run-message">Preparing the first lap.</p>
         </section>
       </aside>
 
-      <section class="diagnostics" aria-label="Motor and tracking diagnostics">
+      <section class="diagnostics" aria-labelledby="diagnostic-title">
+        <header class="diagnostic-heading">
+          <h2 id="diagnostic-title"><svg class="icon" aria-hidden="true"><use href="#pulse"/></svg>Telemetry</h2>
+          <div class="model-info"><span id="map-model">SVG map</span><span id="plant-profile"></span></div>
+        </header>
         <div class="diagnostics-motors">
           <table class="motor-readouts">
             <thead>
-              <tr><th scope="col">Rear motor</th><th scope="col">PWM</th><th scope="col">Current</th></tr>
+              <tr><th scope="col">Rear motor</th><th scope="col">Applied PWM</th><th scope="col">Motor current</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Left</th><td id="left-pwm">—</td><td id="left-current">—</td></tr>
               <tr><th scope="row">Right</th><td id="right-pwm">—</td><td id="right-current">—</td></tr>
+              <tr><th scope="row">Requested PWM</th><td id="requested-pwm" colspan="2">—</td></tr>
             </tbody>
           </table>
         </div>

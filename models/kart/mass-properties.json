@@ -1,0 +1,234 @@
+{
+  "method": "Explicit part-by-part LEGO/hardware mass priors and 26% ABS envelope fill, box inertias, and parallel-axis terms (identical methodology to Styling reference baseline).",
+  "measured": false,
+  "explicit_parts": 2063,
+  "estimated_mass_kg": 1.3663,
+  "assembly_mass_kg": {
+    "drive-left": 0.1679,
+    "drive-right": 0.1679,
+    "technic-chassis": 0.0291,
+    "hub-and-electronics": 0.1016,
+    "front-frame": 0.0461,
+    "front-steering": 0.1297,
+    "steering-wheel-linkage": 0.0078,
+    "front-bumper-shoulders": 0.0915,
+    "front-hood": 0.0555,
+    "left-pod": 0.0473,
+    "right-pod": 0.0473,
+    "cockpit": 0.0415,
+    "rear-engine": 0.0532,
+    "exhaust-assemblies": 0.0505,
+    "mario-body": 0.1763,
+    "mario-head": 0.0914,
+    "mario-cap": 0.062
+  },
+  "cg_x_down_y_forward_z_mm": [
+    0.29,
+    -35.52,
+    88.53
+  ],
+  "cg_height_mm": 70.8,
+  "cg_to_front_m": 0.1035,
+  "cg_to_rear_m": 0.1205,
+  "rear_fraction": 0.4619,
+  "left_fraction": 0.4985,
+  "axle_loads_n_front_rear": [
+    7.212,
+    6.191
+  ],
+  "wheel_loads_n_fl_fr_rl_rr": [
+    3.595,
+    3.617,
+    3.086,
+    3.105
+  ],
+  "yaw_pitch_roll_kg_m2": [
+    0.016292,
+    0.016491,
+    0.007514
+  ],
+  "estimated_lateral_tip_threshold_g": 1.374,
+  "uncertainty": [
+    {
+      "assumptions": "all low",
+      "mass_kg": 0.8702,
+      "cg_mm": [
+        0.37,
+        -30.86,
+        84.72
+      ]
+    },
+    {
+      "assumptions": "all high",
+      "mass_kg": 2.0105,
+      "cg_mm": [
+        0.25,
+        -38.48,
+        91.21
+      ]
+    }
+  ],
+  "footprint": {
+    "basis": "Exact integrated kart modeled LEGO and hardware meshes projected to track plane; convex union of [-25, 0, +25] deg poses.",
+    "polygon_forward_right_m": [
+      [
+        -0.05878,
+        0.04854
+      ],
+      [
+        -0.05861,
+        -0.04852
+      ],
+      [
+        -0.05855,
+        -0.04992
+      ],
+      [
+        -0.05841,
+        -0.05135
+      ],
+      [
+        -0.0582,
+        -0.05278
+      ],
+      [
+        -0.05792,
+        -0.05419
+      ],
+      [
+        -0.05758,
+        -0.05555
+      ],
+      [
+        -0.05718,
+        -0.05684
+      ],
+      [
+        -0.03401,
+        -0.1204
+      ],
+      [
+        -0.03163,
+        -0.1216
+      ],
+      [
+        -0.00687,
+        -0.124
+      ],
+      [
+        0.00687,
+        -0.124
+      ],
+      [
+        0.22682,
+        -0.11739
+      ],
+      [
+        0.23839,
+        -0.11676
+      ],
+      [
+        0.23957,
+        -0.1163
+      ],
+      [
+        0.24286,
+        -0.11501
+      ],
+      [
+        0.31563,
+        -0.06121
+      ],
+      [
+        0.31883,
+        -0.05765
+      ],
+      [
+        0.34338,
+        -0.02973
+      ],
+      [
+        0.34492,
+        -0.02714
+      ],
+      [
+        0.34552,
+        -0.024
+      ],
+      [
+        0.3456,
+        -0.0
+      ],
+      [
+        0.34552,
+        0.024
+      ],
+      [
+        0.31897,
+        0.05761
+      ],
+      [
+        0.31563,
+        0.06122
+      ],
+      [
+        0.24286,
+        0.11501
+      ],
+      [
+        0.23957,
+        0.1163
+      ],
+      [
+        0.23839,
+        0.11676
+      ],
+      [
+        0.22682,
+        0.11739
+      ],
+      [
+        0.00687,
+        0.124
+      ],
+      [
+        -0.00687,
+        0.124
+      ],
+      [
+        -0.03163,
+        0.1216
+      ],
+      [
+        -0.03401,
+        0.1204
+      ],
+      [
+        -0.05735,
+        0.05686
+      ],
+      [
+        -0.05775,
+        0.05558
+      ],
+      [
+        -0.05809,
+        0.05422
+      ],
+      [
+        -0.05837,
+        0.05281
+      ],
+      [
+        -0.05858,
+        0.05138
+      ],
+      [
+        -0.05872,
+        0.04995
+      ]
+    ],
+    "width_m": 0.248,
+    "length_m": 0.4044
+  }
+}

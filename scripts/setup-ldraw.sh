@@ -5,7 +5,9 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ldraw_root="${LDRAW_ROOT:-${repo_root}/build/ldraw}"
 archive="${ldraw_root}/complete.zip"
 library="${ldraw_root}/library/ldraw"
+shadow="${ldraw_root}/shadow"
 archive_url="https://library.ldraw.org/library/updates/complete.zip"
+shadow_repo_url="${LDRAW_SHADOW_URL:-https://github.com/RolandMelkert/LDCadShadowLibrary.git}"
 
 mkdir -p "${ldraw_root}"
 
@@ -31,7 +33,14 @@ if [[ "${LDRAW_REFRESH:-0}" == "1" ]] || \
     mv "${staging}/ldraw" "${library}"
 fi
 
+if [[ "${LDRAW_REFRESH:-0}" == "1" ]] || [[ ! -d "${shadow}/parts" ]] || [[ ! -d "${shadow}/p" ]]; then
+    printf 'Installing the LDCad LDraw snap shadow library...\n'
+    rm -rf "${shadow}"
+    git clone --depth 1 --quiet "${shadow_repo_url}" "${shadow}"
+fi
+
 printf 'LDraw library: %s\n' "${library}"
+printf 'LDCad shadow library: %s\n' "${shadow}"
 printf 'BuWizz 3.0 Pro: %s\n' "${library}/parts/t1116c01.dat"
 printf 'BuWizz Motor: %s\n' "${library}/parts/t1190c01.dat"
-printf 'Set LDRAW_REFRESH=1 to replace it with the latest official library.\n'
+printf 'Set LDRAW_REFRESH=1 to replace both with the latest upstream libraries.\n'

@@ -1,0 +1,377 @@
+========== stock.py ==========
+source_files_sha256 86 missing [] mismatches []
+artifact_files_sha256 104 missing ['72037-rc-final-steering-and-stand-review.zip'] mismatches []
+generated_asset_files_sha256 92 missing ['3d-models/cockpit.glb', '3d-models/kart.glb', '3d-models/steering-fixture.glb', '3d-models/stock-and-kart.glb', '3d-models/stock-and-kart.mpd', '3d-models/stock.glb', 'traces/kart-course.json', 'traces/styled_reference-course.json', 'traces/track_reference-course.json'] mismatches []
+72037-kart.mpd 1d4e85b69d499122969a1b8f45a4b37b0c05bf18ddbf12095eb535079d1f9160
+stand/72037-kart-stand.mpd 0e6ffc737ce43bd6236628a102ed0f77ece45ce5458cbf2ad38b7661774f0272
+72037-kart-instructions.mpd 2080abc6bdd825b7d17c38c11ebb7e45040d5f6fc9f23984543aa0e6978b7dc5
+steering-fixture/steering-fixture.mpd 647d27b867de79e7403a260a3307d22cb9c1791eaf573127acaffe8c0dd4fb32
+72037-kart-assembly.pdf 175 pages ed3abc12c17b89ff0c087251b206ff9c4b18311ff2c2a5ce3d1f14a6b2bce142
+step titles missing verbatim after whitespace normalization []
+stand/72037-kart-stand-assembly.pdf 14 pages 7956ee29f0ef8c391e9e4b75613989d744e93e315fb328bc543be5b68d8e6cd2
+steering-fixture/steering-fixture-assembly.pdf 15 pages 82a82ca7415934642bb7d83b47023c1429f96ee18763d0c4d587183ac7629af9
+kart, stepped, fixture, stand, donor 2063 2063 213 92 1972
+fixture outside kart ignoring pin color 0
+fixture outside kart including color ['fixture-frame:154/42924', 'fixture-frame:155/42924', 'fixture-frame:156/42924', 'fixture-frame:157/42924']
+Mario placements 795
+XML SHA256 4caa58f89ed8f6b92c4bc7faefd67076c0c6ae3dca7212496cdc8043666b953d
+XML rows, distinct ID/color pairs, pieces 76 75 570
+donor kart direct, repurposed, stand, spare 1470 130 62 310
+order kart exact, flex, stand, spare 147 312 30 81
+electronics {'t1190c01': 2, '22169': 1, 't1116c01': 1}
+32002 2 ordered 4 left 2
+4265c 86 ordered 55 left 3
+89678 85 ordered 30 left 2
+6558 7 ordered 36 left 4
+3705 11 ordered 1 left 0
+3705 5 ordered 6 left 2
+32056 85 ordered 5 left 1
+all balances agree by ID/color
+========== retained.py ==========
+voxel candidates 392 with donor pair in same relative pose 190
+remaining >=40 samples (rank only)
+744 stand-cradle-deck:90/3020 stand-alignment-stops:114/3623
+624 right-pod:1054/3002 right-pod:1056/3020
+608 left-pod:921/3002 left-pod:923/3020
+544 cockpit:1152/3021 cockpit:1153/15068
+520 front-steering:427/44294 front-steering:428/10928
+500 front-steering:415/32209 front-steering:418/56908
+491 front-steering:399/32209 front-steering:402/56908
+446 hub-and-electronics:208/39793 hub-and-electronics:210/61332
+433 drive-right:127/4032a drive-right:128/e6523149_print
+433 drive-left:73/4032a drive-left:74/e6523149_print
+412 cockpit:1108/3036 cockpit:1115/3021
+412 cockpit:1108/3036 cockpit:1113/3021
+400 drive-right:116/3706 drive-right:118/10928
+400 drive-left:62/3706 drive-left:64/10928
+348 cockpit:1066/7126 cockpit:1116/3022
+348 cockpit:1065/7126 cockpit:1114/3022
+122 steering-wheel-linkage:460/32192 steering-wheel-linkage:461/3705
+102 exhaust-assemblies:1325/57585 exhaust-assemblies:1344/32016
+82 rear-engine:1257/43093 exhaust-assemblies:1344/32016
+front-bumper-shoulders dominant donor shift (0.0, -20.5, 150.0) matching 178 of 178
+front-hood dominant donor shift (0.0, -20.5, 150.0) matching 107 of 107
+left-pod dominant donor shift (-60.0, -20.5, 40.0) matching 100 of 100
+right-pod dominant donor shift (60.0, -20.5, 40.0) matching 100 of 100
+rear-engine dominant donor shift (0.0, -40.5, -50.0) matching 106 of 106
+exhaust-assemblies dominant donor shift (0.0, -40.5, -50.0) matching 28 of 29
+cockpit dominant donor shift (0.0, -72.5, 20.0) matching 43 of 43
+exhaust radial offset LDU 1324 1251 0.0002
+exhaust radial offset LDU 1344 1257 0.62045
+========== fit.py ==========
+left-pod:921/3002 left-pod:923/3020 same in 544ed2d True samples 608
+right-pod:1054/3002 right-pod:1056/3020 same in 544ed2d True samples 624
+cockpit:1108/3036 cockpit:1113/3021 same in 544ed2d True samples 412
+cockpit:1108/3036 cockpit:1115/3021 same in 544ed2d True samples 412
+cockpit:1114/3022 cockpit:1065/7126 same in 544ed2d True samples 348
+cockpit:1116/3022 cockpit:1066/7126 same in 544ed2d True samples 348
+cockpit:1152/3021 cockpit:1153/15068 same in 544ed2d True samples 544
+stand-cradle-deck:90/3020 stand-alignment-stops:114/3623 same in 544ed2d False samples 744
+front-steering:435/3738 front-steering:443/32123b same in 544ed2d False samples 24
+front-steering:435/3738 front-steering:446/32123b same in 544ed2d False samples 24
+same rack stack 40 LDU aft in 544ed2d True
+local check [923, 924, 925, 926, 927] [10.  0.  0.] residual external samples []
+local check [1056, 1057, 1058, 1059, 1060] [-10.  -0.  -0.] residual external samples []
+local check [1113, 1114, 1115, 1116] [ -0.  -0. -10.] residual external samples []
+local check [1153] [ -0.  -0. -10.] residual external samples []
+local check [114, 115] [10.  0.  0.] residual external samples []
+original-labelled placements in kart 663
+cockpit 43
+exhaust-assemblies 29
+front-bumper-shoulders 178
+front-hood 107
+left-pod 100
+rear-engine 106
+right-pod 100
+obstruction 202 203 offset [ -0. -20.  -0.] samples 1940
+obstruction 213 214 offset [ -0. -20.  -0.] samples 1894
+obstruction 334 433 offset [-0. -8. -0.] samples 2144
+obstruction 364 434 offset [-0. -8. -0.] samples 2144
+obstruction 440 444 offset [ -0. -10.  -0.] samples 653
+obstruction 441 447 offset [ -0. -10.  -0.] samples 653
+prejoined from below, all surface candidates [(205, 134), (210, 133), (216, 140), (221, 139)]
+Mount bore centers from nested definitions
+25 connhol3.dat [-120.  -40.    0.]
+25 connhol3.dat [-120.  -40.   20.]
+25 connhol3.dat [-120.  -40.  100.]
+25 connhol3.dat [-120.  -40.  120.]
+25 connhol3.dat [-120.   40.    0.]
+25 connhol3.dat [-120.   40.   20.]
+25 connhol3.dat [-120.   40.  100.]
+25 connhol3.dat [-120.   40.  120.]
+79 connhol3.dat [120.  40.   0.]
+79 connhol3.dat [120.  40.  20.]
+79 connhol3.dat [120.  40. 100.]
+79 connhol3.dat [120.  40. 120.]
+79 connhol3.dat [120. -40.   0.]
+79 connhol3.dat [120. -40.  20.]
+79 connhol3.dat [120. -40. 100.]
+79 connhol3.dat [120. -40. 120.]
+199 connhol3.dat [ 40.  20. 340.]
+199 connhol3.dat [-20.  20. 340.]
+199 connhol3.dat [ 40.  20. 180.]
+199 connhol3.dat [-20.  20. 180.]
+426 connhol3.dat [-20. -40. 490.]
+426 connhol3.dat [ 20. -40. 490.]
+426 connhol3.dat [  0. -40. 490.]
+426 connhole.dat [ 20. -40. 630.]
+426 connhole.dat [-20. -40. 630.]
+426 47157.dat [  0. -60. 480.]
+394 connhole.dat [-180.   20.  480.]
+394 connhole.dat [-180.   20.  460.]
+394 bush0.dat [-180.   20.  500.]
+410 connhole.dat [180.  20. 480.]
+410 connhole.dat [180.  20. 460.]
+410 bush0.dat [180.  20. 500.]
+pin and axle pairs 253 fasteners tested
+collar in throat 28 26 pin offset [10.  0.  0.] hole apothem 5.885 samples 300
+collar in throat 34 32 pin offset [10.  0.  0.] hole apothem 5.885 samples 300
+collar in throat 327 329 pin offset [-10.  -0.  -0.] hole apothem 5.885 samples 300
+collar in throat 328 326 pin offset [-10.  -0.  -0.] hole apothem 5.885 samples 300
+collar in throat 341 339 pin offset [-10.  -0.  -0.] hole apothem 5.885 samples 300
+collar in throat 204 202 pin offset [ -0. -10.  -0.] hole apothem 5.885 samples 348
+collar in throat 209 208 pin offset [-10.  -0.  -0.] hole apothem 5.885 samples 535
+bumper axle at 40 LDU offset 299 522 samples 1076
+outer trim in approach at 100 LDU [522, 564, 565, 566, 567]
+bumper axle at 40 LDU offset 299 521 samples 1076
+outer trim in approach at 100 LDU [521, 532, 533, 534, 535, 545]
+bumper axle at 40 LDU offset 302 522 samples 1076
+outer trim in approach at 100 LDU [522, 564, 565, 566, 567, 570, 571, 576, 577]
+bumper axle at 40 LDU offset 302 521 samples 1076
+outer trim in approach at 100 LDU [521, 532, 533, 534, 535, 539, 540, 545, 550, 551]
+pinion above seat vs tie, samples 1394
+gear shaft approach candidates
+[323, 324, 426, 428, 429, 430, 431]
+trial pin .4 LDU pitch, samples with plate and rod -1 [0, 0]
+trial pin .4 LDU pitch, samples with plate and rod 1 [0, 0]
+========== motion.py ==========
+KINGPIN / ARM / RACK (XZ) [[180.0, 500.0], [160.0, 460.0], [60.0, 460.0]]
+toggle LDU 19.08369 operating s 16.095
+stop first surface degrees [97.60503, 97.60503]
+deg    s(LDU)   L     R      eq     mu_L   mu_R    flank_min  flank_max
+  0.000   0.000   0.000  -0.000   0.000  63.435  63.435  -0.528   0.528
+ 55.000   9.599  13.037  15.259  14.063  78.467  44.349   9.495  10.328
+ 92.220  16.095  21.424  29.883  25.001  87.461  24.761  15.938  16.924
+ 97.400  17.000  22.581  32.843  26.833  88.660  20.664  16.990  17.849
+ 97.605  17.035  22.627  32.972  26.909  88.708  20.485  17.030  17.887
+ 97.750  17.061  22.659  33.063  26.963  88.741  20.358  17.059  17.913
+rack free window width LDU min/max [0.6207 1.0566]
+minimum toggle margin including backlash LDU 1.1704
+front-steering:443/32123b Y -43.0 plate hit True
+front-steering:443/32123b Y -46.99 plate hit True
+front-steering:443/32123b Y -47.01 plate hit False
+raised bush vs rail -1 first s LDU 3.4492 eq deg 4.954
+min relief from rail at s=16.10 LDU 0.8011
+spare 32002 bounds [[-68.0, -50.0, 452.0], [-52.0, -20.0, 468.0]] min rail gap 1.702
+front-steering:446/32123b Y -43.0 plate hit True
+front-steering:446/32123b Y -46.99 plate hit True
+front-steering:446/32123b Y -47.01 plate hit False
+raised bush vs rail 1 first s LDU 3.4492 eq deg 4.954
+min relief from rail at s=16.10 LDU 0.8011
+spare 32002 bounds [[52.0, -50.0, 452.0], [68.0, -20.0, 468.0]] min rail gap 1.702
+front-steering:428/10928 other strikes through 97.6 deg []
+front-steering:431/6536 other strikes through 97.6 deg []
+rack/pinion radial tip overlap mm 1.772
+drive-left output centers [[-120.0, 0.0, 0.0], [-120.0, 0.0, -40.0]]
+cd mm 16.0
+pitch sweep hits 0 fixed output +7.5deg phase hits 181
+inner/outer rail, T, axle, collar, wheel, adapter abs X extents
+drive-left:42/41239 [150.0, 170.0]
+drive-left:43/41239 [190.0, 210.0]
+drive-left:44/60484 [210.0, 230.0]
+drive-left:62/3706 [120.5, 239.5]
+drive-left:63/32123b [140.0, 150.0]
+drive-left:65/32123b [230.0, 240.0]
+drive-left:66/3707 [139.0, 298.0]
+drive-left:67/32123b [140.0, 150.0]
+drive-left:69/32123b [230.0, 240.0]
+drive-left:70/32123b [280.0, 290.0]
+drive-left:71/15038 [218.0, 302.0]
+drive-left:73/4032a [290.0, 302.0]
+input collar to rim hits of 360 phases 192 max outward relief LDU, phase (0.39513158798217773, 250)
+drive-left:71/15038 72 spin poses vs fixed cage, kart and stand []
+drive-left:72/44771 72 spin poses vs fixed cage, kart and stand []
+drive-left:74/e6523149_print 72 spin poses vs fixed cage, kart and stand []
+drive-right output centers [[120.0, 0.0, 0.0], [120.0, 0.0, -40.0]]
+cd mm 16.0
+pitch sweep hits 0 fixed output +7.5deg phase hits 181
+inner/outer rail, T, axle, collar, wheel, adapter abs X extents
+drive-right:96/41239 [150.0, 170.0]
+drive-right:97/41239 [190.0, 210.0]
+drive-right:98/60484 [210.0, 230.0]
+drive-right:116/3706 [120.5, 239.5]
+drive-right:117/32123b [140.0, 150.0]
+drive-right:119/32123b [230.0, 240.0]
+drive-right:120/3707 [139.0, 298.0]
+drive-right:121/32123b [140.0, 150.0]
+drive-right:123/32123b [230.0, 240.0]
+drive-right:124/32123b [280.0, 290.0]
+drive-right:125/15038 [218.0, 302.0]
+drive-right:127/4032a [290.0, 302.0]
+input collar to rim hits of 360 phases 192 max outward relief LDU, phase (0.39513158798217773, 250)
+drive-right:125/15038 72 spin poses vs fixed cage, kart and stand []
+drive-right:126/44771 72 spin poses vs fixed cage, kart and stand []
+drive-right:128/e6523149_print 72 spin poses vs fixed cage, kart and stand []
+========== sweep.py ==========
+145 poses, three rim phases, repeated surface candidates [((395, 253), 145), ((395, 254), 145), ((409, 440), 145), ((411, 263), 145), ((411, 264), 145), ((425, 441), 145), ((442, 440), 145), ((445, 441), 145)]
+========== interfaces.py ==========
+feet bounds (-120.0, 90.0, 120.0, 370.0)
+technic-chassis:135/39793 flat mm² 64.97 XZ (-120.0, 191.0, -80.0, 249.0)
+technic-chassis:141/39793 flat mm² 64.97 XZ (80.0, 191.0, 120.0, 249.0)
+technic-chassis:155/32525 flat mm² 46.89 XZ (-109.0, 391.0, 109.0, 409.0)
+technic-chassis:157/32140 flat mm² 39.94 XZ (-120.0, 251.0, -91.0, 269.0)
+technic-chassis:160/32316 flat mm² 38.56 XZ (-120.0, 291.0, -80.0, 309.0)
+technic-chassis:164/32140 flat mm² 39.94 XZ (91.0, 251.0, 120.0, 269.0)
+technic-chassis:167/32316 flat mm² 38.56 XZ (80.0, 291.0, 120.0, 309.0)
+hub-and-electronics:208/39793 flat mm² 36.65 XZ (-109.0, 331.0, -80.0, 389.0)
+hub-and-electronics:214/15100 flat mm² 4.16 XZ (80.0, 171.0, 89.0, 189.0)
+hub-and-electronics:219/39793 flat mm² 64.97 XZ (80.0, 331.0, 120.0, 389.0)
+cradle bearing hull bounds (-120.0, 171.0, 120.0, 409.0)
+with_mario kart on cradle rear centerline and nearest edge mm 16.52 16.42
+with_mario without hub mount contacts rear centerline and nearest edge mm 12.08 12.08
+with_mario table rear centerline and nearest edge mm 52.48 48.0
+without_mario kart on cradle rear centerline and nearest edge mm 18.84 18.73
+without_mario without hub mount contacts rear centerline and nearest edge mm 14.4 14.4
+without_mario table rear centerline and nearest edge mm 54.8 48.0
+drive-left:25/t1190c01 nearest stand gap mm 2.0 stand line 85
+drive-left:72/44771 table gap mm 23.99
+drive-right:79/t1190c01 nearest stand gap mm 2.0 stand line 85
+drive-right:126/44771 table gap mm 23.99
+hub-and-electronics:199/t1116c01 nearest stand gap mm 4.8 stand line 86
+front-steering:403/41897 table gap mm 22.4
+front-steering:419/41897 table gap mm 22.4
+front-steering:426/22169 nearest stand gap mm 45.257 stand line 90
+PF 0 bounds [[-10.0, -42.0, 200.0], [40.0, -22.0, 240.0]] boot [ 40. -31. 220.] route end [10.0, -31.0, 220.0]
+PF 1 bounds [[-20.0, -42.0, 280.0], [30.0, -22.0, 320.0]] boot [-20. -31. 300.] route end [10.0, -31.0, 300.0]
+plug 0 [[-10.0, -42.0, 200.0], [40.0, -22.0, 240.0]]
+lift 0 contacts []
+lift 60 contacts [1108, 1112, 1350, 1351, 1353, 1354, 1362, 1365, 1591, 1598, 1599, 1637]
+plug 1 [[-20.0, -42.0, 280.0], [30.0, -22.0, 320.0]]
+lift 0 contacts []
+lift 60 contacts [1609]
+plug 2 [[13.8, -56.0, 330.0], [47.8, -22.0, 348.0]]
+lift 0 contacts []
+lift 60 contacts [1592, 1593, 1596, 1606, 1607, 1608, 1609]
+left PF lead length mm 59.92 distance to 6536 origins mm [52.32, 73.14, 67.72]
+right PF lead length mm 87.56 distance to 6536 origins mm [73.14, 52.21, 35.96]
+steering PU lead length mm 214.06 distance to 6536 origins mm [126.87, 117.18, 13.66]
+hood bar direction outward [ 0.        -0.8753997  0.4833998]
+rigid vertical 10 LDU lift vs bars [True, True, True]
+actuator tip bounds [[-26.0, -65.5, 254.0], [-14.0, -26.5, 266.0]]
+USB-C 42 x 90 x 38 LDU box, candidate parts by AABB [1108, 1112, 1591, 1599, 1609, 1637, 1638, 1639]
+========== studs.py ==========
+stand-cradle-deck:90/3020 stand-alignment-stops:114/3623 stud.dat [ 30.  58. 380.] 0.0
+stand-cradle-deck:90/3020 stand-alignment-stops:114/3623 stud.dat [ 10.  58. 380.] 3.923
+stand-cradle-deck:90/3020 stand-alignment-stops:114/3623 stud.dat [-10.  58. 380.] 3.923
+stand-cradle-deck:90/3020 stand-alignment-stops:114/3623 stud.dat [-30.  58. 380.] 0.0
+front-steering:435/3738 front-steering:446/32123b stud.dat [ 70. -38. 470.] 5.142
+front-steering:435/3738 front-steering:446/32123b stud.dat [ 50. -38. 470.] 5.142
+front-steering:435/3738 front-steering:443/32123b stud.dat [-50. -38. 470.] 5.142
+front-steering:435/3738 front-steering:443/32123b stud.dat [-70. -38. 470.] 5.142
+front-steering:435/3738 front-steering:446/32123b stud.dat [ 70. -38. 450.] 5.142
+front-steering:435/3738 front-steering:446/32123b stud.dat [ 50. -38. 450.] 5.142
+front-steering:435/3738 front-steering:443/32123b stud.dat [-50. -38. 450.] 5.142
+front-steering:435/3738 front-steering:443/32123b stud.dat [-70. -38. 450.] 5.142
+front-bumper-shoulders:518/2436b front-bumper-shoulders:487/3002 stud.dat [ 70.  22. 674.] 2.0
+front-bumper-shoulders:518/2436b front-bumper-shoulders:487/3002 stud.dat [ 90.  22. 674.] 2.0
+front-bumper-shoulders:525/14418 front-bumper-shoulders:563/3563 stud2.dat [-10.   2. 690.] 3.137
+front-bumper-shoulders:529/14418 front-bumper-shoulders:563/3563 stud2.dat [ 10.   2. 690.] 3.0
+front-bumper-shoulders:617/2436b front-bumper-shoulders:486/3002 stud.dat [-90.  22. 674.] 2.0
+front-bumper-shoulders:617/2436b front-bumper-shoulders:486/3002 stud.dat [-70.  22. 674.] 2.0
+front-bumper-shoulders:618/3710 front-bumper-shoulders:621/3573 stud.dat [-140.    -28.45  668.  ] 4.345
+front-bumper-shoulders:618/3710 front-bumper-shoulders:625/3573 stud.dat [-140.    -28.45  668.  ] 2.519
+front-bumper-shoulders:619/3710 front-bumper-shoulders:621/3573 stud.dat [-140.    -28.45  676.  ] 4.768
+front-bumper-shoulders:619/3710 front-bumper-shoulders:621/3573 stud.dat [-120.    -28.45  676.  ] 4.915
+front-bumper-shoulders:620/86876 front-bumper-shoulders:482/20482 stud2a.dat [-110.    -18.45  690.  ] 1.962
+front-bumper-shoulders:623/67329 front-bumper-shoulders:625/3573 stud2.dat [-140.    -28.45  660.  ] 1.43
+front-bumper-shoulders:632/3710 front-bumper-shoulders:630/3573 stud.dat [120.   -28.45 676.  ] 4.915
+front-bumper-shoulders:632/3710 front-bumper-shoulders:630/3573 stud.dat [140.   -28.45 676.  ] 4.768
+front-bumper-shoulders:633/86876 front-bumper-shoulders:475/20482 stud2a.dat [110.   -18.45 690.  ] 1.962
+front-bumper-shoulders:634/3710 front-bumper-shoulders:630/3573 stud.dat [140.   -28.45 668.  ] 4.345
+front-bumper-shoulders:634/3710 front-bumper-shoulders:637/3573 stud.dat [140.   -28.45 668.  ] 2.519
+front-bumper-shoulders:635/67329 front-bumper-shoulders:637/3573 stud2.dat [140.   -28.45 660.  ] 1.43
+front-bumper-shoulders:643/86876 front-bumper-shoulders:474/20482 stud2a.dat [ 70.   -18.45 690.  ] 1.962
+front-bumper-shoulders:645/86876 front-bumper-shoulders:484/20482 stud2a.dat [-70.   -18.45 690.  ] 1.962
+front-hood:689/3666 front-hood:759/42918 stud.dat [ -38.17 -150.21  576.98] 0.235
+front-hood:689/3666 front-hood:759/42918 stud.dat [ -35.4  -159.78  559.64] 1.314
+front-hood:689/3666 front-hood:759/42918 stud.dat [ -32.62 -169.36  542.3 ] 3.184
+front-hood:690/35480 front-hood:759/42918 stud2a.dat [ -24.7  -168.82  543.27] 2.247
+front-hood:691/73825 front-hood:759/42918 stud.dat [ -16.78 -168.28  544.25] 3.711
+front-hood:691/73825 front-hood:759/42918 stud2.dat [ -36.62 -176.46  529.44] 1.348
+front-hood:691/73825 front-hood:759/42918 stud2.dat [ -16.82 -175.12  531.87] 0.025
+front-hood:692/24201 front-hood:759/42918 stud2a.dat [  -8.85 -167.75  545.22] 3.975
+front-hood:719/3666 front-hood:766/42918 stud.dat [  34.51 -169.54  541.97] 2.322
+front-hood:719/3666 front-hood:766/42918 stud.dat [  37.1  -159.96  559.33] 1.333
+front-hood:720/35480 front-hood:766/42918 stud2a.dat [  26.57 -169.04  542.88] 3.341
+front-hood:721/73825 front-hood:766/42918 stud.dat [  18.64 -168.54  543.79] 3.587
+front-hood:721/73825 front-hood:766/42918 stud2.dat [  38.64 -176.63  529.14] 1.243
+front-hood:721/73825 front-hood:766/42918 stud2.dat [  18.81 -175.38  531.41] 0.004
+front-hood:722/24201 front-hood:766/42918 stud2a.dat [  21.24 -158.95  561.15] 5.089
+front-hood:722/24201 front-hood:766/42918 stud2a.dat [  10.71 -168.04  544.7 ] 2.033
+front-hood:760/3176 front-hood:759/42918 stud.dat [ -10.   -142.85  610.49] 5.319
+front-hood:760/3176 front-hood:759/42918 stud.dat [ -10.   -152.52  592.98] 5.305
+front-hood:760/3176 front-hood:766/42918 stud.dat [  10.   -142.85  610.49] 5.319
+front-hood:760/3176 front-hood:766/42918 stud.dat [  10.   -152.52  592.98] 5.305
+front-hood:761/3020 front-hood:759/42918 stud.dat [ -10.   -126.18  624.13] 5.153
+front-hood:761/3020 front-hood:759/42918 stud.dat [ -10.   -145.52  589.11] 5.543
+front-hood:761/3020 front-hood:766/42918 stud.dat [  10.   -126.18  624.13] 5.153
+front-hood:761/3020 front-hood:766/42918 stud.dat [  10.   -145.52  589.11] 5.543
+front-hood:767/77845 front-bumper-shoulders:616/22484 stud2a.dat [-10.   -16.48 723.48] 3.922
+front-hood:768/77845 front-bumper-shoulders:615/22484 stud2a.dat [ 10.   -16.48 723.48] 3.922
+front-hood:769/3020 front-hood:770/30526 stud.dat [-10.   -44.5  738.95] 5.0
+front-hood:769/3020 front-hood:770/30526 stud.dat [-10.   -54.16 721.44] 5.0
+front-hood:769/3020 front-hood:773/30526 stud.dat [ 10.   -44.5  738.95] 5.0
+front-hood:769/3020 front-hood:773/30526 stud.dat [ 10.   -54.16 721.44] 5.0
+front-hood:770/30526 front-hood:757/99780 stud.dat [ -9.   -66.38 751.03] 5.0
+front-hood:770/30526 front-hood:765/3032 stud.dat [ -9.   -76.05 733.52] 5.481
+front-hood:773/30526 front-hood:765/3032 stud.dat [  9.   -76.05 733.52] 5.481
+front-hood:773/30526 front-hood:778/99780 stud.dat [  9.   -66.38 751.03] 5.0
+front-hood:776/35480 front-hood:759/42918 stud2a.dat [ -10.   -133.18  627.99] 4.754
+front-hood:776/35480 front-hood:766/42918 stud2a.dat [  10.   -133.18  627.99] 4.754
+front-hood:777/65509 front-hood:786/7212p01 stud2.dat [ -20.   -120.35  700.87] 1.999
+front-hood:777/65509 front-hood:786/7212p01 stud2.dat [ -20.   -101.02  735.89] 1.999
+front-hood:780/65509 front-hood:786/7212p01 stud2.dat [  20.   -120.35  700.87] 1.999
+front-hood:780/65509 front-hood:786/7212p01 stud2.dat [  20.   -101.02  735.89] 1.999
+front-hood:788/35480 front-bumper-shoulders:616/22484 stud2a.dat [-10.    -9.48 719.61] 3.922
+front-hood:788/35480 front-bumper-shoulders:615/22484 stud2a.dat [ 10.    -9.48 719.61] 3.922
+left-pod:852/79389 left-pod:897/79491 stud2.dat [-264.   12.  280.] 2.166
+left-pod:853/5841 left-pod:897/79491 stud.dat [-272.   12.  280.] 2.0
+left-pod:873/3386 left-pod:826/2436b stud2a.dat [-250.    2.  300.] 2.0
+left-pod:873/3386 left-pod:897/79491 stud.dat [-256.   12.  300.] 2.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-160.  -22.  340.] 0.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-180.  -22.  340.] 2.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-200.  -22.  340.] 2.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-160.  -22.  320.] 0.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-180.  -22.  320.] 2.0
+left-pod:921/3002 left-pod:923/3020 stud.dat [-200.  -22.  320.] 2.0
+right-pod:969/79389 right-pod:1022/79491 stud2.dat [264.  12. 280.] 2.166
+right-pod:972/5841 right-pod:1022/79491 stud.dat [272.  12. 280.] 2.0
+right-pod:997/3386 right-pod:956/2436b stud2a.dat [250.   2. 300.] 2.0
+right-pod:997/3386 right-pod:1022/79491 stud.dat [256.  12. 300.] 2.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [200. -22. 340.] 2.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [180. -22. 340.] 2.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [160. -22. 340.] 0.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [200. -22. 320.] 2.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [180. -22. 320.] 2.0
+right-pod:1054/3002 right-pod:1056/3020 stud.dat [160. -22. 320.] 0.0
+cockpit:1108/3036 cockpit:1115/3021 stud.dat [ 70. -58. 200.] 0.0
+cockpit:1108/3036 cockpit:1113/3021 stud.dat [-70. -58. 200.] 0.0
+cockpit:1108/3036 cockpit:1115/3021 stud.dat [ 70. -58. 180.] 2.0
+cockpit:1108/3036 cockpit:1113/3021 stud.dat [-70. -58. 180.] 2.0
+cockpit:1108/3036 cockpit:1115/3021 stud.dat [ 70. -58. 160.] 0.0
+cockpit:1108/3036 cockpit:1113/3021 stud.dat [-70. -58. 160.] 0.0
+cockpit:1114/3022 cockpit:1065/7126 stud.dat [-110.  -74.  190.] 0.0
+cockpit:1114/3022 cockpit:1065/7126 stud.dat [-110.  -74.  170.] 0.0
+cockpit:1116/3022 cockpit:1066/7126 stud.dat [110. -74. 190.] 0.0
+cockpit:1116/3022 cockpit:1066/7126 stud.dat [110. -74. 170.] 0.0
+cockpit:1152/3021 cockpit:1153/15068 stud.dat [120. -42. 240.] 0.0
+cockpit:1152/3021 cockpit:1153/15068 stud.dat [120. -42. 260.] 3.923
+cockpit:1152/3021 cockpit:1153/15068 stud.dat [120. -42. 280.] 0.0
+rear-engine:1179/4304 rear-engine:1269/3573 stud.dat [  10. -114. -130.] 4.345
+rear-engine:1179/4304 rear-engine:1272/3573 stud.dat [ -10. -114. -130.] 4.345
+rear-engine:1183/3666 rear-engine:1269/3573 stud.dat [  10. -138.  -90.] 5.177
+rear-engine:1183/3666 rear-engine:1272/3573 stud.dat [ -10. -138.  -90.] 5.177
+rear-engine:1264/30526 rear-engine:1232/2420 stud.dat [-51. -99. -30.] 5.0
+rear-engine:1264/30526 rear-engine:1265/54200 stud.dat [-51. -99. -10.] 5.0
+rear-engine:1274/30526 rear-engine:1273/54200 stud.dat [ 51. -99. -10.] 5.0
+rear-engine:1274/30526 rear-engine:1229/2420 stud.dat [ 51. -99. -30.] 5.0

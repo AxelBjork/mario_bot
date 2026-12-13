@@ -1,0 +1,3 @@
+component,qty,bricklink_or_vendor_id,role_in_fixture,reused_in_full_vehicle
+LEGO Powered Up Technic Large Motor (88013 / 22169),1,22169c01 / 88013,Concealed centerline steering actuator,Yes
+BuWizz 3.0 Pro Hub (bench power & PU port commissioning),1,BuWizz 3.0 Pro (buwizz.com),Powered Up port drive & encoder angle commissioning (loose on bench),Yes

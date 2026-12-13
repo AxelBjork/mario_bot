@@ -1,0 +1,877 @@
+{
+  "model": "LEGO 72037 Integrated Kart (read-only BVH penetration & containment audit)",
+  "read_only": true,
+  "placements_checked": 2063,
+  "total_pairs_evaluated": 2126953,
+  "broad_phase_aabb_pairs": 5114,
+  "narrow_phase_core_straddle_pairs": 1968,
+  "narrow_phase_containment_pairs": 0,
+  "raw_geometric_intersections": 1968,
+  "runtime_seconds": 7.02,
+  "shadow_library": {
+    "repository_url": "https://github.com/RolandMelkert/LDCadShadowLibrary.git",
+    "exact_revision": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "short_revision": "9b1131f",
+    "revision_date": "2026-09-10 21:58:44 +0200",
+    "revision_subject": "Minor corrections",
+    "installed_path": "build/ldraw/shadow",
+    "installed": true,
+    "installation_procedure": "scripts/setup-ldraw.sh (clones LDCadShadowLibrary into build/ldraw/shadow alongside official LDraw complete.zip)",
+    "ldraw_library_path": "build/ldraw/library/ldraw",
+    "coverage": {
+      "unique_parts_in_model": 244,
+      "parts_with_direct_shadow_file": 157,
+      "parts_missing_direct_shadow_file": 87,
+      "parts_with_verified_manual_metadata": 25,
+      "direct_shadow_coverage_pct": 64.3,
+      "missing_direct_shadow_parts": [
+        "10928.dat",
+        "11153.dat",
+        "11477.dat",
+        "14769.dat",
+        "15038.dat",
+        "15068.dat",
+        "15535.dat",
+        "1745.dat",
+        "22169.dat",
+        "24201.dat",
+        "24246.dat",
+        "24309.dat",
+        "2431.dat",
+        "24593.dat",
+        "2654.dat",
+        "26603.dat",
+        "29119.dat",
+        "3001.dat",
+        "3002.dat",
+        "3005.dat",
+        "3008.dat",
+        "3010.dat",
+        "3023.dat",
+        "3039.dat",
+        "30526.dat",
+        "30552.dat",
+        "3068b.dat",
+        "3069b.dat",
+        "3176.dat",
+        "32123b.dat",
+        "32803.dat",
+        "3569.dat",
+        "35787.dat",
+        "3622.dat",
+        "3665.dat",
+        "3713.dat",
+        "3941.dat",
+        "39793.dat",
+        "4162.dat",
+        "41897.dat",
+        "4287.dat",
+        "42918.dat",
+        "44771.dat",
+        "5093.dat",
+        "5095.dat",
+        "5274.dat",
+        "54200.dat",
+        "5489.dat",
+        "5520.dat",
+        "56908.dat",
+        "5852.dat",
+        "5907.dat",
+        "60477.dat",
+        "60484.dat",
+        "63864.dat",
+        "63864pz5.dat",
+        "65509.dat",
+        "6636.dat",
+        "67095.dat",
+        "67329.dat",
+        "69729.dat",
+        "7126.dat",
+        "7211.dat",
+        "7212p01.dat",
+        "7256.dat",
+        "76797.dat",
+        "77844.dat",
+        "78443.dat",
+        "78444.dat",
+        "79180.dat",
+        "85984.dat",
+        "87079.dat",
+        "93273.dat",
+        "93571.dat",
+        "93606.dat",
+        "98138.dat",
+        "99563.dat",
+        "e6523148_print.dat",
+        "e6523149_print.dat",
+        "e6523150_print.dat",
+        "e6523152_print.dat",
+        "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
+        "e6559604_print.dat",
+        "t1116c01.dat",
+        "t1190c01.dat"
+      ]
+    },
+    "local_extensions": {
+      "manual_connection_metadata_parts": [
+        "10928.dat",
+        "14418.dat",
+        "15038.dat",
+        "15100.dat",
+        "18654.dat",
+        "22169.dat",
+        "22484.dat",
+        "2741.dat",
+        "32064a.dat",
+        "32123b.dat",
+        "35480.dat",
+        "3648b.dat",
+        "3713.dat",
+        "39793.dat",
+        "4032a.dat",
+        "43093.dat",
+        "44861.dat",
+        "48336.dat",
+        "53585.dat",
+        "56908.dat",
+        "60470b.dat",
+        "6536.dat",
+        "6541.dat",
+        "87761.dat",
+        "93571.dat",
+        "t1116c01.dat",
+        "t1190c01.dat"
+      ],
+      "custom_print_overlays": [
+        {
+          "overlay": "e6523148_print.dat",
+          "base_part": "35394.dat"
+        },
+        {
+          "overlay": "e6523149_print.dat",
+          "base_part": "44375b.dat"
+        },
+        {
+          "overlay": "e6523150_print.dat",
+          "base_part": "6957.dat"
+        },
+        {
+          "overlay": "e6523152_print.dat",
+          "base_part": "87079.dat"
+        },
+        {
+          "overlay": "e6523153_print.dat",
+          "base_part": "87079.dat"
+        },
+        {
+          "overlay": "e6523155_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
+          "overlay": "e6540217_print.dat",
+          "base_part": "5520.dat"
+        },
+        {
+          "overlay": "e6559604_print.dat",
+          "base_part": "24593.dat"
+        }
+      ],
+      "local_part_files": [
+        "e6523148_print.dat",
+        "e6523149_print.dat",
+        "e6523150_print.dat",
+        "e6523152_print.dat",
+        "e6523153_print.dat",
+        "e6523155_print.dat",
+        "e6540217_print.dat",
+        "e6559604_print.dat"
+      ],
+      "note": "Parts without direct LDCad shadow files are NEVER silently excluded: stud/antistud geometry is extracted from LDraw primitives, Technic bores from LDraw hole primitives, and specialized electronics/gears/balls from verified MANUAL_CONNECTION_METADATA."
+    },
+    "dependencies": {
+      "python": "3.10.12",
+      "python_packages": {
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "moderngl": "5.13.0",
+        "python-fcl": "0.7.0.11",
+        "Rtree": "1.4.1"
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+    }
+  },
+  "contact_taxonomy": {
+    "raw_geometric_intersections": 1968,
+    "confirmed_intentional_mating_contacts": 557,
+    "stock_relative_contacts_awaiting_verification": 1411,
+    "confirmed_physical_interferences": 0,
+    "unresolved_contacts": 0
+  },
+  "classifier_limitations": [
+    "Monotone-clear directional penetration depth measures the shortest single-axis translation across 18 candidate axes (6 world + 12 local part axes) that clears FCL overlap; on diagonal overlaps this upper-bounds true Euclidean penetration depth.",
+    "Core-body meshes strip top LDraw stud primitives (stud*.dat) so legal stud-in-antistud seating is not miscounted as core interference; invalid stud orientations are audited separately in connectivity-audit.json.",
+    "Containment detection uses ray-parity sampling against triangulated LDraw core meshes, which assumes locally closed shell surfaces around the tested points; thin open-backed plates rely on surface-straddle checks.",
+    "Grazing contacts <= 0.4 mm are NOT automatically accepted as legal; every non-mating Kart-modified or cross-module contact is reported in confirmed_physical_interferences unless verified as an intentional mechanical mate.",
+    "Unmodified stock-relative contacts are separated into stock_relative_contacts_awaiting_verification and audited independently in stock-reference-audit.json rather than assumed legal."
+  ],
+  "counts_by_category": {
+    "legal_mate_coaxial_pin_axle": 543,
+    "legal_mate_motor_face_chamfer": 4,
+    "legal_mate_tyre_rim": 4,
+    "legal_mate_flush_stud_tangent": 5,
+    "stock_internal_unchanged": 1411,
+    "legal_mate_ball_socket": 1
+  },
+  "interference_tiers": {
+    "total": 0,
+    "severe_gt_1_5mm": 0,
+    "moderate_0_4_to_1_5mm": 0,
+    "grazing_le_0_4mm": 0
+  },
+  "clean_of_gt_0_4mm_interferences": true,
+  "clean_of_all_interferences": true,
+  "interference_by_section_pair_gt_0_4mm": [],
+  "interference_by_section_pair_all": [],
+  "stock_internal_unchanged_summary": {
+    "total": 1411,
+    "severe_gt_1_5mm": 557,
+    "moderate_0_4_to_1_5mm": 167,
+    "grazing_le_0_4mm": 687,
+    "top_15": [
+      {
+        "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1702 (#1702)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 9.232,
+        "aabb_overlap_mm": [
+          8.0,
+          3.2,
+          8.0
+        ],
+        "straddle_triangles": 180,
+        "id_a": "mario-cap::Original step source 1697 (#1697)",
+        "part_a": "Original step source 1697 (#1697)",
+        "ldraw_a": "4162.dat",
+        "section_a": "mario-cap",
+        "id_b": "mario-cap::Original step source 1702 (#1702)",
+        "part_b": "Original step source 1702 (#1702)",
+        "ldraw_b": "67329.dat",
+        "section_b": "mario-cap",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          -0.0,
+          0.783,
+          0.622
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -60.00000000000002,
+            -441.0,
+            184.0001
+          ],
+          [
+            -40.000000000000014,
+            -433.0,
+            204.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "mario-cap::Original step source 1697 (#1697) || mario-cap::Original step source 1737 (#1737)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 9.232,
+        "aabb_overlap_mm": [
+          8.0,
+          3.2,
+          8.0
+        ],
+        "straddle_triangles": 186,
+        "id_a": "mario-cap::Original step source 1697 (#1697)",
+        "part_a": "Original step source 1697 (#1697)",
+        "ldraw_a": "4162.dat",
+        "section_a": "mario-cap",
+        "id_b": "mario-cap::Original step source 1737 (#1737)",
+        "part_b": "Original step source 1737 (#1737)",
+        "ldraw_b": "67329.dat",
+        "section_b": "mario-cap",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          -0.0,
+          0.783,
+          0.622
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            39.99999999999998,
+            -441.0,
+            184.0001
+          ],
+          [
+            59.999999999999986,
+            -433.0,
+            204.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "mario-cap::Original step source 1707 (#1707) || mario-cap::Original step source 1765 (#1765)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 8.001,
+        "aabb_overlap_mm": [
+          9.6,
+          17.5,
+          10.91
+        ],
+        "straddle_triangles": 4,
+        "id_a": "mario-cap::Original step source 1707 (#1707)",
+        "part_a": "Original step source 1707 (#1707)",
+        "ldraw_a": "3573.dat",
+        "section_a": "mario-cap",
+        "id_b": "mario-cap::Original step source 1765 (#1765)",
+        "part_b": "Original step source 1765 (#1765)",
+        "ldraw_b": "99207.dat",
+        "section_b": "mario-cap",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -100.00000000000001,
+            -429.25684795633924,
+            138.84596592448582
+          ],
+          [
+            -76.00000000000001,
+            -385.5011453392298,
+            166.12482025001668
+          ]
+        ]
+      },
+      {
+        "pair_id": "mario-cap::Original step source 1708 (#1708) || mario-cap::Original step source 1765 (#1765)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 8.001,
+        "aabb_overlap_mm": [
+          9.6,
+          11.24,
+          15.89
+        ],
+        "straddle_triangles": 3,
+        "id_a": "mario-cap::Original step source 1708 (#1708)",
+        "part_a": "Original step source 1708 (#1708)",
+        "ldraw_a": "3573.dat",
+        "section_a": "mario-cap",
+        "id_b": "mario-cap::Original step source 1765 (#1765)",
+        "part_b": "Original step source 1765 (#1765)",
+        "ldraw_b": "99207.dat",
+        "section_b": "mario-cap",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          -0.0,
+          -0.622,
+          0.783
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -100.00000000000001,
+            -429.25684795633924,
+            126.39631051050736
+          ],
+          [
+            -76.00000000000001,
+            -401.1539339749074,
+            166.12482025001668
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 132 (#132) || front-bumper-shoulders::Original step source 130 (#130)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          8.0
+        ],
+        "straddle_triangles": 20,
+        "id_a": "front-bumper-shoulders::Original step source 132 (#132)",
+        "part_a": "Original step source 132 (#132)",
+        "ldraw_a": "99780.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 130 (#130)",
+        "part_b": "Original step source 130 (#130)",
+        "ldraw_b": "2436b.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -120.00000000000006,
+            22.000000000000014,
+            664.0001
+          ],
+          [
+            -80.00000000000006,
+            42.000000000000014,
+            684.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 162 (#162) || front-bumper-shoulders::Original step source 192 (#192)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          8.0
+        ],
+        "straddle_triangles": 20,
+        "id_a": "front-bumper-shoulders::Original step source 162 (#162)",
+        "part_a": "Original step source 162 (#162)",
+        "ldraw_a": "99780.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 192 (#192)",
+        "part_b": "Original step source 192 (#192)",
+        "ldraw_b": "2436b.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            39.999999999999936,
+            22.000000000000014,
+            664.0001
+          ],
+          [
+            79.99999999999994,
+            42.000000000000014,
+            684.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 182 (#182) || front-bumper-shoulders::Original step source 130 (#130)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          8.0
+        ],
+        "straddle_triangles": 21,
+        "id_a": "front-bumper-shoulders::Original step source 182 (#182)",
+        "part_a": "Original step source 182 (#182)",
+        "ldraw_a": "99780.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 130 (#130)",
+        "part_b": "Original step source 130 (#130)",
+        "ldraw_b": "2436b.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -80.00000000000006,
+            22.000000000000014,
+            664.0001
+          ],
+          [
+            -40.00000000000007,
+            42.000000000000014,
+            684.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 192 (#192) || front-bumper-shoulders::Original step source 194 (#194)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          8.0
+        ],
+        "straddle_triangles": 21,
+        "id_a": "front-bumper-shoulders::Original step source 192 (#192)",
+        "part_a": "Original step source 192 (#192)",
+        "ldraw_a": "2436b.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 194 (#194)",
+        "part_b": "Original step source 194 (#194)",
+        "ldraw_b": "99780.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            79.99999999999994,
+            22.000000000000014,
+            664.0001
+          ],
+          [
+            119.99999999999993,
+            42.000000000000014,
+            684.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 705 (#705) || front-bumper-shoulders::Original step source 710 (#710)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          8.0,
+          9.6,
+          24.0
+        ],
+        "straddle_triangles": 3,
+        "id_a": "front-bumper-shoulders::Original step source 705 (#705)",
+        "part_a": "Original step source 705 (#705)",
+        "ldraw_a": "93274.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 710 (#710)",
+        "part_b": "Original step source 710 (#710)",
+        "ldraw_b": "3010.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            99.99999999999994,
+            10.0,
+            620.0001
+          ],
+          [
+            119.99999999999994,
+            34.0,
+            680.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 749 (#749) || front-bumper-shoulders::Original step source 757 (#757)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          8.0,
+          9.6,
+          24.0
+        ],
+        "straddle_triangles": 3,
+        "id_a": "front-bumper-shoulders::Original step source 749 (#749)",
+        "part_a": "Original step source 749 (#749)",
+        "ldraw_a": "3010.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 757 (#757)",
+        "part_b": "Original step source 757 (#757)",
+        "ldraw_b": "93274.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -120.00000000000006,
+            10.0,
+            620.0001
+          ],
+          [
+            -100.00000000000006,
+            34.0,
+            680.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1309 (#1309) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          3.2
+        ],
+        "straddle_triangles": 71,
+        "id_a": "front-bumper-shoulders::Original step source 1309 (#1309)",
+        "part_a": "Original step source 1309 (#1309)",
+        "ldraw_a": "3710.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -150.00000000000006,
+            -38.44999999999999,
+            660.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            668.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1310 (#1310) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          3.2
+        ],
+        "straddle_triangles": 64,
+        "id_a": "front-bumper-shoulders::Original step source 1310 (#1310)",
+        "part_a": "Original step source 1310 (#1310)",
+        "ldraw_a": "3710.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -150.00000000000006,
+            -38.44999999999999,
+            668.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            676.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1311 (#1311) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          8.0,
+          8.0,
+          9.6
+        ],
+        "straddle_triangles": 72,
+        "id_a": "front-bumper-shoulders::Original step source 1311 (#1311)",
+        "part_a": "Original step source 1311 (#1311)",
+        "ldraw_a": "86876.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -130.00000000000006,
+            -38.44999999999999,
+            676.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            700.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1311 (#1311) || front-bumper-shoulders::Original step source 1312 (#1312)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          9.6
+        ],
+        "straddle_triangles": 162,
+        "id_a": "front-bumper-shoulders::Original step source 1311 (#1311)",
+        "part_a": "Original step source 1311 (#1311)",
+        "ldraw_a": "86876.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1312 (#1312)",
+        "part_b": "Original step source 1312 (#1312)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -130.00000000000006,
+            -38.44999999999999,
+            676.0001
+          ],
+          [
+            -90.00000000000007,
+            -18.44999999999999,
+            700.0001
+          ]
+        ]
+      },
+      {
+        "pair_id": "front-bumper-shoulders::Original step source 1312 (#1312) || front-bumper-shoulders::Original step source 1316 (#1316)",
+        "geometry_check": "surface_straddle",
+        "taxonomy": "stock_relative_contacts_awaiting_verification",
+        "category": "stock_internal_unchanged",
+        "classification_reason": "unmodified_stock_relative_requires_stock_audit",
+        "penetration_mm": 7.902,
+        "aabb_overlap_mm": [
+          16.0,
+          8.0,
+          16.0
+        ],
+        "straddle_triangles": 78,
+        "id_a": "front-bumper-shoulders::Original step source 1312 (#1312)",
+        "part_a": "Original step source 1312 (#1312)",
+        "ldraw_a": "3573.dat",
+        "section_a": "front-bumper-shoulders",
+        "id_b": "front-bumper-shoulders::Original step source 1316 (#1316)",
+        "part_b": "Original step source 1316 (#1316)",
+        "ldraw_b": "3573.dat",
+        "section_b": "front-bumper-shoulders",
+        "coaxial_shadow_snap": false,
+        "coaxial_verification": null,
+        "involves_ball_or_clip": false,
+        "sep_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "core_overlap_bounds_ldu": [
+          [
+            -150.00000000000006,
+            -38.44999999999999,
+            660.0001
+          ],
+          [
+            -110.00000000000006,
+            -18.44999999999999,
+            700.0001
+          ]
+        ]
+      }
+    ]
+  },
+  "interferences_all": []
+}

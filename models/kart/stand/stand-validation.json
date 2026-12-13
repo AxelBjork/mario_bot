@@ -1,0 +1,100 @@
+{
+  "stand_name": "Adapted LEGO 72037 Horizontal Display & Commissioning Stand",
+  "stand_placements": 92,
+  "sections": {
+    "stand-plinth": 33,
+    "stand-technic-spine": 29,
+    "stand-cradle-deck": 25,
+    "stand-alignment-stops": 5
+  },
+  "table_footprint_mm": {
+    "width_x_mm": 96.0,
+    "length_z_mm": 112.0,
+    "x_bounds_ldu": [
+      -120.0,
+      120.0
+    ],
+    "z_bounds_ldu": [
+      90.0,
+      370.0
+    ],
+    "table_y_ldu": 146.0
+  },
+  "stand_alone_audit": {
+    "interferences_all_tiers": 0,
+    "containment_pairs": 0,
+    "physical_components": 1,
+    "floating_parts": 0,
+    "verified_snap_components": 1,
+    "incorrectly_oriented_pins": 0,
+    "axles_outside_bores": 0
+  },
+  "kart_integration_audit": {
+    "unwanted_overlaps": 0,
+    "structural_support_contact_pairs": 31,
+    "prohibited_body_or_electronics_contacts": 0,
+    "supported_chassis_parts": [
+      "90-degree rear chassis joint -1",
+      "90-degree rear chassis joint 1",
+      "chassis front stack pin -1/400",
+      "chassis front stack pin 1/400",
+      "controller rail anchor -1/360",
+      "controller rail anchor 1/360",
+      "forward cross tie pin -1/400",
+      "forward cross tie pin 1/400",
+      "hub rear fork pin 1",
+      "hub rear integrated pin 1",
+      "hub right-angle dock -1/340",
+      "hub right-angle dock 1/340",
+      "lower chassis joint pin -1/220",
+      "lower chassis joint pin 1/220",
+      "pinned middle cross tie 400",
+      "pod outrigger -1/260",
+      "pod outrigger -1/300",
+      "pod outrigger 1/260",
+      "pod outrigger 1/300",
+      "pod outrigger inner pin -1/300",
+      "pod outrigger inner pin 1/300",
+      "rear chassis tie -1/240",
+      "rear chassis tie 1/240"
+    ],
+    "rear_backup_cage_rail_clearance_mm": 0.4,
+    "buwizz_hub_bottom_clearance_mm": 4.8,
+    "drive_left_motor_bottom_clearance_mm": 2.0,
+    "drive_right_motor_bottom_clearance_mm": 2.0,
+    "front_tyre_table_clearance_mm": 22.4,
+    "rear_tyre_table_clearance_mm": 23.99,
+    "dynamic_steering_and_wheel_spin_clashes": 0,
+    "vertical_lift_path_clashes": 0,
+    "vehicle_modifications_required": false
+  },
+  "digital_stability_estimates": {
+    "with_mario": {
+      "estimated_mass_kg": 1.3663,
+      "cg_z_ldu": 221.2,
+      "cg_height_above_table_mm": 94.0,
+      "rear_margin_mm": 52.5,
+      "front_margin_mm": 59.5,
+      "lateral_margin_mm": 48.0,
+      "rear_tip_angle_deg": 29.2,
+      "front_tip_angle_deg": 32.3,
+      "lateral_tip_angle_deg": 27.1,
+      "cg_strictly_inside_footprint": true
+    },
+    "without_mario": {
+      "estimated_mass_kg": 1.0366,
+      "cg_z_ldu": 227.0,
+      "cg_height_above_table_mm": 70.2,
+      "rear_margin_mm": 54.8,
+      "front_margin_mm": 57.2,
+      "lateral_margin_mm": 48.0,
+      "rear_tip_angle_deg": 38.0,
+      "front_tip_angle_deg": 39.2,
+      "lateral_tip_angle_deg": 34.4,
+      "cg_strictly_inside_footprint": true
+    }
+  },
+  "stability_limitations": "Static estimates use the table footprint and estimated kart CG with centred loading. The kart can rock or slip on the narrower saddle before the base tips. Check table grip and motor reaction forces on the bench. Restrain the chassis for short, low-power unloaded tests.",
+  "physical_stability_and_motor_reaction_tested": false,
+  "stand_cad_validation_passed": true
+}

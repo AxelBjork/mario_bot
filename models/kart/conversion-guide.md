@@ -1,0 +1,92 @@
+# LEGO 72037 RC V5 Milestone 3 - Draft Illustrated Conversion Guide
+
+> [!WARNING]
+> **PROVISIONAL DRAFT PROCEDURE - NOT PHYSICALLY COMMISSIONED.** This conversion sequence is derived
+> from actual CAD geometry and real FCL collision checks starting from an assembled original LEGO 72037
+> (State Zero). Physical disassembly effort, pin friction, cable flexibility, and bench calibration have
+> **not** yet been verified on real hardware.
+
+![Draft conversion storyboard](renders/conversion-stages-sheet.png)
+
+## 1. Original 72037 Assembly Retention Map (1,972 Stock Pieces)
+
+| Original 72037 Assembly | Stock Pcs | Conversion Classification | Physical Handling Notes |
+| --- | ---: | --- | --- |
+| `mario-figure (body/head/cap)` | 795 | Removed intact and reinstalled | Lifts up-and-aft off stock seat as 1 intact 795-pc assembly; reinstalls on unified M3 quick-lift seat pan in Stage 7. |
+| `wheel-assemblies` | 12 | Removed intact and reinstalled | All 4 wheels, tyres, and printed yellow hubcaps pull axially off stock axles intact and install onto M3 flush 4032a/32123b hubcap mounts. |
+| `exhaust-assemblies` | 29 | Removed intact and reinstalled | Release stock manifold joints and withdraw twin exhausts intact; reinstall unsplit onto M3 rear engine block (adding symmetric right 32016 manifold mirror). |
+| `red-front-hood` | 126 | Removed intact, underside adapted on bench | Release both ball joints before lifting the hood. Remove the underside spine on the bench. Align both inclined bars when refitting. |
+| `blue-lower-bumper` | 178 | Removed intact, temporarily open on right | Pull the unpinned shell forward. Open its right side on the bench, slide #115/#365 onto the carrier and insert both 5L axles before replacing the side. |
+| `white-front-shoulders` | 29 | Removed intact with bumper, augmented on bench | Set the right shoulder aside. Slide the four trim pieces under the motor rail before closing the side, then refit the shoulder. |
+| `left-side-pod` | 110 | Removed intact, extended fore/aft on bench | Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose. |
+| `right-side-pod` | 110 | Removed intact, extended fore/aft on bench | Pull intact pod off stock chassis pins; remove conflicting internal stock clips; bolt to M3 outboard pod rail and add sculpted red/white/blue rear motor shroud & forward aero nose. |
+| `engine-housing` | 106 | Removed intact and mounted onto M3 rear bridge | Release stock rear clips and retain full original front+rear engine block (including twin hinged intake caps); pin onto M3 rear transom crossbeam -120 with black motor shrouds and curved blue/white rear valance. |
+| `cockpit-and-seat` | 40 | Partially dismantled & integrated into quick-lift bucket | Retain original curved black backrest & bolsters on unified M3 quick-lift seat pan; build fixed tiled footwell, pedals, coaming walls, and black dashboard cowl. |
+| `steering-wheel-and-column` | 9 | Partially dismantled (2741 wheel retained) | Retain original 2741 steering wheel on short rigidly-supported 45-deg decorative dashboard column (32192 + 32073); unpowered per M3 Section 3. |
+| `original-structural-chassis` | 159 | Dismantled / replaced (donor parts reused) | Disassemble after exterior modules are removed; sort reusable donor Technic pins, beams, and plates into M3 chassis pool. |
+| `internal-mounting-structures` | 6 | Dismantled / replaced (donor parts reused) | Disassemble with exposed stock core; replaced by M3 stacked rails, dual rear cages, and 88013 spine. |
+| `front-axle & original-steering-mechanism` | 70 | Dismantled / replaced | Replaced by M3 double-supported Ackermann wheel-ends, positive-mesh 8T:3743 guided linear rack, 6M tie rods, and horizontal 88013. |
+| `rear-axle` | 127 | Dismantled / replaced | Replaced by M3 independent dual-motor 3:1 rear gearbox cages. |
+| `display-stand & brick-separator` | 66 | Removed intact (set aside / spared) | Set aside untouched; brick separator aids Stage 3 core disassembly. |
+
+## 2. FCL-Verified Conversion Sequence (From State Zero)
+
+### Stage 1: Remove Mario (intact), display stand, and 4 stock wheels from State Zero (`FCL-VERIFIED`)
+- **Verification**: Real FCL extraction against assembled stock 72037
+- **Procedure**: Lift-and-slide intact 795-pc Mario aft off stock seat; drop display stand; pull all 4 wheels + yellow hubcaps axially off stock axles.
+
+### Stage 2: Unpin and detach exterior bodywork modules intact from outside inward (`FCL-VERIFIED`)
+- **Verification**: Real FCL sequential extraction + explicit stock fastener release list
+- **Procedure**: Release stock pins/clips and withdraw twin exhausts, stock column, red hood, left/right side pods, intact blue bumper + white shoulders, rear engine block, and seat surround intact.
+
+### Stage 3: Disassemble exposed internal stock chassis, axles, and unpowered steering (`FCL-VERIFIED`)
+- **Verification**: Exterior modules removed in Stages 1-2 exposing stock core
+- **Procedure**: Dismantle internal chassis backbone, front/rear axles, and stock steering; harvest reusable Technic pins, beams, and plates.
+
+### Stage 4: Build and bench-test M3 rolling chassis, dual 3:1 cages, and standalone Option C steering fixture (`FCL-VERIFIED`)
+- **Verification**: Standalone SteeringFixture + Stage A/B/C zero-interference & 26/26 bearing audit
+- **Procedure**: Assemble stacked chassis rails, dual BuWizz 3:1 rear gearboxes, double-supported kingpin crossbox, positive-mesh 8T pinion + 3743 guided rack + 6M links, and short 45-deg decorative column.
+
+### Stage 5: Install BuWizz 3.0 Pro, left-side power-button actuator, and motor leads (`FCL-VERIFIED`)
+- **Verification**: Explicit FCL cable route, plug envelope, and service-zone clearance checks
+- **Procedure**: Fit the complete docked hub from below. Route the left PF lead to PF 1, right to PF 0 and steering to PU 3. Leave slack at each boot. The closed 6536s do not clamp the cables. Pre-fit the plunger to the loose bar before capping the guides.
+
+### Stage 6: Bench-adapt and install exterior bodywork, rear shrouds, and cockpit structure (`FCL-VERIFIED`)
+- **Verification**: Five sampled approaches only. Refer to the manual for closure and fastener insertion
+- **Procedure**: Fit the pods, engine and cockpit as illustrated in the manual. Open the right side of the bumper, slide it onto the rails, insert both 5L locks, then restore the five groups in reverse order. Fit the upper cheeks and engage both hood joints.
+
+### Stage 7: Mount 4 flush-hubcap wheels and install unified Mario seat bucket (`FCL-VERIFIED`)
+- **Verification**: Real FCL rigid-body 6-DOF service-module extraction/insertion checks
+- **Procedure**: Install 4 wheels onto flush 4032a/32123b hubcap mounts; tilt-and-drop unified Mario + seat pan onto chassis pedestals at y=-42.0. Power button operates with Mario seated; USB-C lifts seat bucket as 1 module.
+
+## 3. State-Zero Sequential FCL Removal Checks (Assembled Original 72037)
+
+Where an exterior module is pinned or clipped into the stock chassis in LEGO 72037, the real FCL contact
+count against those stock fasteners is reported honestly as `release_stock_fasteners_first` rather than masked.
+
+| Removal Operation | Official Steps | Pcs | Raw FCL | Fasteners Released First | Post-Release FCL | Classification |
+| --- | --- | ---: | ---: | --- | ---: | --- |
+| Stage 1a: Lift intact Mario figure (raise ball-jointed arms off stock #1302 wheel, lift -Y) | Bags 10-16, steps 419-700 | 795 | 29 | 1 part(s) | 21 | `requires_local_articulation_or_fastener_release` |
+| Stage 1b: Drop display stand downward (+Y) | Bag 1, display stand base | 65 | 0 | none | 0 | `direct_clear` |
+| Stage 1c: Pull 4 stock wheels axially off stock axles (+-X) | Bag 9, steps 359-374 | 12 | 0 | none | 0 | `direct_clear` |
+| Stage 2a: Detach twin exhaust assemblies (unclip manifold sockets & pull aft-out) | Bag 5, steps 159-179 | 29 | 6 | 3 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2b: Detach intact red front hood (release column pin, underside brackets and ball joints before lifting) | Bag 7, steps 253-305 | 126 | 14 | 6 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2c: Detach stock steering wheel & column (release lower coupler #827 after hood lift) | Bag 7, steps 246-252 | 9 | 1 | 5 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2d: Pull left side pod outward (-X) after releasing chassis pins | Bag 6, steps 180-212 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2e: Pull right side pod outward (+X) after releasing chassis pins | Bag 6, steps 213-245 | 110 | 2 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2f: Detach intact white shoulders & blue bumper forward (+Z) | Bag 8, steps 306-358 | 207 | 8 | 3 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2g: Detach intact rear engine housing (-Y) | Bag 4, steps 141-158 | 106 | 4 | 2 part(s) | 0 | `clear_after_fastener_release` |
+| Stage 2h: Lift stock cockpit/seat surround (-Y) | Bag 1 (steps 25-27) & Bags 3-4 | 40 | 0 | none | 0 | `direct_clear` |
+
+## 4. M3 Installation & Service-Module Extraction Verification (All Real FCL)
+
+| Operation / Service Module | Pcs | Trajectory | FCL Crossings | Status |
+| --- | ---: | --- | ---: | --- |
+| Stage 6a: Slide left-pod inward (-X -> 0) onto side rail | 129 | `[[-120, 0, 0], [-40, 0, 0]]` | 0 | CLEAR |
+| Stage 6b: Slide right-pod inward (+X -> 0) onto side rail | 129 | `[[120, 0, 0], [40, 0, 0]]` | 0 | CLEAR |
+| Stage 6c: Slide lower bumper aft with right side open, before both 5L locks | 125 | `[[0, 0, 120], [0, 0, 40]]` | 0 | CLEAR |
+| Stage 6d: Drop upper nose cheek arches & raised shoulders vertically (-Y -> 0) | 37 | `[[0, -120, 0], [0, -40, 0]]` | 0 | CLEAR |
+| Stage 6e: Hood approach only, align both angled joints before seating | 108 | `[[0, -140, 0], [0, -40, 0]]` | 0 | CLEAR |
+| Service lift: `mario-and-seat-deck` | 847 | unified seat-bucket lift-and-tilt extraction (clear of decorative wheel & rear exhausts) | 0 | CLEAR |
+| Service lift: `front-hood` | 108 | sampled lift after releasing both ball joints or clearing the inclined bars | 0 | CLEAR |
+| Service lift: `rear-engine-hatch` | 28 | vertical lift (-Y) | 0 | CLEAR |

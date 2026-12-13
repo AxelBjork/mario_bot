@@ -3,14 +3,30 @@
 pub mod buwizz;
 pub mod control;
 mod planner;
+mod track;
+pub use track::{closed_segments, TrackSegment};
 pub mod vision;
 use nalgebra::{Isometry3, Translation3, UnitQuaternion, Vector3};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-pub type Pixel = [f64; 2];
+/// Planar coordinates in metres.
+pub type WorldPoint = [f64; 2];
+
+/// Unmirrored image coordinates. Keep the C++ double[2] layout and JSON arrays.
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
+#[repr(transparent)]
+#[serde(transparent)]
+pub struct Pixel(pub [f64; 2]);
+impl std::ops::Deref for Pixel {
+    type Target = [f64; 2];
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
 pub type Point = [f64; 3];
-#[derive(Clone, Copy, Default, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Pose {
     pub x: f64,
     pub y: f64,
@@ -55,10 +71,10 @@ impl Camera {
         let r2 = x * x + y * y;
         let [k1, k2, p1, p2, k3] = self.distortion;
         let scale = 1. + r2 * (k1 + r2 * (k2 + r2 * k3));
-        Some([
+        Some(Pixel([
             self.fx * (x * scale + 2. * p1 * x * y + p2 * (r2 + 2. * x * x)) + self.cx,
             self.fy * (y * scale + p1 * (r2 + 2. * y * y) + 2. * p2 * x * y) + self.cy,
-        ])
+        ]))
     }
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -133,7 +149,7 @@ impl Rig {
 
 #[derive(Clone, Copy)]
 pub struct Track<'a> {
-    pub path: &'a [Pixel],
+    pub path: &'a [WorldPoint],
     pub lane_width: f64,
     pub drive: &'a DriveModel,
 }
@@ -168,7 +184,7 @@ pub struct Course {
     pub camera: Camera,
     pub floor: FloorMap,
     pub rig: Rig,
-    pub path: Vec<Pixel>,
+    pub path: Vec<WorldPoint>,
     pub lane_width: f64,
 }
 impl Course {

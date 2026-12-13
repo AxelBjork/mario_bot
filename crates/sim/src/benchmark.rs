@@ -2,7 +2,7 @@
 mod turns;
 
 use crate::{
-    physics::{Actuation, Plant},
+    physics::{Actuation, Plant, PwmDuty, SteeringFraction},
     simulate, NeutralMode, PhysicsConfig, PlantSample, PoseSeed, SimulationCourse,
     SimulationOptions,
 };
@@ -80,6 +80,7 @@ pub fn benchmark(
             "full_pwm_reverse": straight(physics, -1.0, physics.drive.neutral_mode),
             "full_pwm_forward_then_coast": forward_coast,
             "full_pwm_forward_then_brake": forward_brake,
+            "curved_braking": curved_braking(physics),
             "steering_left": steering_step(physics, 1.0),
             "steering_right": steering_step(physics, -1.0),
             "full_lock_forward_left": full_lock(physics, 1.0),
@@ -184,8 +185,8 @@ fn straight(physics: PhysicsConfig, direction: f64, neutral_mode: NeutralMode) -
     let mut time_to_1m = None;
     for tick in 1..=drive_ticks {
         plant.advance(Actuation {
-            pwm: direction * physics.drive.max_pwm,
-            steering: 0.0,
+            pwm: PwmDuty::new(direction * physics.drive.max_pwm),
+            steering: SteeringFraction::new(0.0),
             neutral_mode,
         });
         let sample = plant.sample();
@@ -200,8 +201,8 @@ fn straight(physics: PhysicsConfig, direction: f64, neutral_mode: NeutralMode) -
     let mut stop_time = None;
     for tick in 1..=budget(physics, 10.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: 0.0,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(0.0),
             neutral_mode,
         });
         if plant.sample().actual_speed_mps.abs() <= 0.001
@@ -235,6 +236,59 @@ fn straight(physics: PhysicsConfig, direction: f64, neutral_mode: NeutralMode) -
     })
 }
 
+fn curved_braking(physics: PhysicsConfig) -> Value {
+    let dt = physics.simulation.control_dt_s;
+    let steering = 0.5;
+    let mut entry = Plant::new(physics, Pose::default());
+    for _ in 0..budget(physics, 8.0) {
+        entry.advance(Actuation {
+            pwm: PwmDuty::new(physics.drive.max_pwm),
+            steering: SteeringFraction::new(steering),
+            neutral_mode: NeutralMode::Coast,
+        });
+    }
+    let entry_sample = entry.sample();
+    let target_speed_mps = entry_sample.actual_speed_mps * 0.5;
+    let trial = |pwm, neutral_mode| {
+        let mut plant = entry.clone();
+        let mut time_to_target_s = None;
+        let mut peak_deceleration_g: f64 = 0.0;
+        let mut peak_motor_current_a: f64 = 0.0;
+        for tick in 1..=budget(physics, 10.0) {
+            plant.advance(Actuation {
+                pwm: PwmDuty::new(pwm),
+                steering: SteeringFraction::new(steering),
+                neutral_mode,
+            });
+            let sample = plant.sample();
+            peak_deceleration_g = peak_deceleration_g.max(-sample.longitudinal_accel_g);
+            peak_motor_current_a = peak_motor_current_a
+                .max(sample.left_current_a.abs())
+                .max(sample.right_current_a.abs());
+            if sample.actual_speed_mps <= target_speed_mps {
+                time_to_target_s = Some(tick as f64 * dt);
+                break;
+            }
+        }
+        json!({
+            "requested_pwm": pwm,
+            "time_to_target_s": time_to_target_s,
+            "distance_to_target_m": time_to_target_s.map(|_| plant.distance_m - entry.distance_m),
+            "peak_deceleration_g": peak_deceleration_g,
+            "peak_motor_current_a": peak_motor_current_a,
+        })
+    };
+    json!({
+        "entry_speed_mps": entry_sample.actual_speed_mps,
+        "entry_lateral_g": entry_sample.lateral_accel_g,
+        "target_speed_mps": target_speed_mps,
+        "steering_fraction": steering,
+        "coast": trial(0.0, NeutralMode::Coast),
+        "active_brake": trial(0.0, NeutralMode::ActiveBrake),
+        "opposing_pwm": trial(-physics.drive.max_pwm, NeutralMode::Coast),
+    })
+}
+
 fn steering_step(physics: PhysicsConfig, direction: f64) -> Value {
     let mut plant = Plant::new(physics, Pose::default());
     let dt = physics.simulation.control_dt_s;
@@ -243,8 +297,8 @@ fn steering_step(physics: PhysicsConfig, direction: f64) -> Value {
     let target = direction * physics.steering.max_angle_rad;
     for tick in 1..=budget(physics, 5.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: direction,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(direction),
             neutral_mode: physics.drive.neutral_mode,
         });
         let fraction = plant.sample().actual_steering_rad / target;
@@ -271,8 +325,8 @@ fn full_lock(physics: PhysicsConfig, direction: f64) -> Value {
     let mut steering_ready_s = None;
     for tick in 1..=budget(physics, 5.0) {
         plant.advance(Actuation {
-            pwm: 0.0,
-            steering: direction,
+            pwm: PwmDuty::new(0.0),
+            steering: SteeringFraction::new(direction),
             neutral_mode,
         });
         if plant.sample().actual_steering_rad * direction >= 0.98 * physics.steering.max_angle_rad {
@@ -290,8 +344,8 @@ fn full_lock(physics: PhysicsConfig, direction: f64) -> Value {
     // of their nominal angle under the configured backlash.
     for tick in 1..=budget(physics, 25.0) {
         plant.advance(Actuation {
-            pwm: physics.drive.max_pwm,
-            steering: direction,
+            pwm: PwmDuty::new(physics.drive.max_pwm),
+            steering: SteeringFraction::new(direction),
             neutral_mode,
         });
         let yaw = plant.pose().yaw;
@@ -343,6 +397,15 @@ mod tests {
         assert!(
             plant["full_lock_forward_left"]["full_circle_time_from_drive_command_s"].is_number()
         );
+        let braking = &plant["curved_braking"];
+        assert!(braking["entry_lateral_g"].as_f64().unwrap() > 0.0);
+        for mode in ["coast", "active_brake", "opposing_pwm"] {
+            let trial = &braking[mode];
+            assert!(
+                trial["time_to_target_s"].as_f64().unwrap() > physics.simulation.command_delay_s
+            );
+            assert!(trial["distance_to_target_m"].as_f64().unwrap() > 0.0);
+        }
         let roomy = &report["turns"][0];
         assert_eq!(roomy["fastest"], "forward_only");
         assert!(roomy["with_reverse"]["best"]["elapsed_s"].is_number());

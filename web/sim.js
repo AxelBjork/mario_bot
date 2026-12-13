@@ -1,3 +1,5 @@
+import { videoLab } from './video-lab.js';
+import { installChart, updateChart } from './sim-chart.js';
 import { sampleLoop } from './sim-track.js';
 
 const byId = id => document.getElementById(id);
@@ -9,15 +11,20 @@ const replay = byId('replay');
 const resetTrack = byId('track-reset');
 const retry = byId('recalculate');
 const restartLap = byId('restart-lap');
-const runTrack = byId('run-track');
 const limitsPanel = byId('planner-limits');
 const resetLimits = byId('reset-limits');
 const limitFields = [
-  { key: 'speed_mps', input: byId('speed-limit'), rangeLabel: byId('speed-limit-range'), decimals: 2 },
-  { key: 'corner_accel_g', input: byId('cornering-limit'), rangeLabel: byId('cornering-limit-range'), decimals: 3 },
-];
+  { key: 'speed_mps', name: 'speed-limit', decimals: 2, unit: 'm/s' },
+  { key: 'corner_accel_g', name: 'cornering-limit', decimals: 3, unit: 'g' },
+].map(field => ({
+  ...field,
+  input: byId(field.name),
+  reading: byId(field.name + '-value'),
+  rangeLabel: byId(field.name + '-range'),
+}));
 const coverage = byId('camera-coverage');
 const svgNamespace = 'http://www.w3.org/2000/svg';
+const forwardAccelTimeConstantMs = 250;
 
 let initialPath;
 let initialAnchors;
@@ -45,6 +52,30 @@ let playing = false;
 let elapsed = 0;
 let playbackStart;
 let animationId;
+let scene;
+const tilt = Math.PI / 9;
+
+async function loadScene() {
+  function fallbackMap() {
+    scene = undefined;
+    map.classList.remove('in-scene');
+    map.parentNode.querySelector('canvas:not(#media-map)')?.remove();
+    byId('map-model').textContent = 'SVG map';
+  }
+  try {
+    const { createScene } = await import('/sim-3d.js');
+    scene = await createScene(map, floor, tilt, fallbackMap);
+    if (run) {
+      const { pose, index, finished } = playbackFrame(run.result);
+      scene.move(run.result, pose, index + Number(finished));
+    }
+    map.classList.add('in-scene');
+    byId('map-model').textContent = 'V5 kart · 3D';
+  } catch (error) {
+    fallbackMap();
+    console.warn('Using SVG map', error);
+  }
+}
 
 function setAttributes(element, attributes) {
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
@@ -94,19 +125,23 @@ function fitMap() {
     (Math.max(...ys) - Math.min(...ys) + 0.45) / height,
   );
   const spanX = width * metresPerPixel;
-  const spanY = height * metresPerPixel;
+  // The orthographic tilt compresses only the north/south axis. The SVG
+  // screen CTM is thus also the inverse projection for floor hit testing.
+  const spanY = height * metresPerPixel / Math.cos(tilt);
   const x = centerX - spanX / 2;
   const y = centerY - spanY / 2;
   map.setAttribute('viewBox', [x, y, spanX, spanY].join(' '));
   setAttributes(byId('map-grid'), { x, y, width: spanX, height: spanY });
   byId('map-axes').setAttribute('d', 'M ' + x + ' 0 H ' + (x + spanX) + ' M 0 ' + y + ' V ' + (y + spanY));
 
+  scene?.resize();
   const scaleDistance = niceScale(68 * metresPerPixel);
   byId('scale-label').textContent = Number(scaleDistance.toPrecision(2)) + ' m';
   byId('scale-bar').style.width = (scaleDistance / metresPerPixel) + 'px';
+  const hitRadius = matchMedia('(pointer: coarse)').matches ? 17 : 12;
   for (const control of controls) {
-    control.hit.setAttribute('r', 12 * metresPerPixel);
-    control.dot.setAttribute('r', 3.2 * metresPerPixel);
+    control.hit.setAttribute('r', hitRadius * metresPerPixel);
+    control.dot.setAttribute('r', 4.5 * metresPerPixel);
   }
   byId('detections').firstElementChild?.setAttribute('r', 3.3 * metresPerPixel);
 }
@@ -140,14 +175,16 @@ function buildPoints() {
 }
 
 function renderTrack() {
-  const activePath = run?.path ?? initialPath;
+  const activePath = job?.video ? draftPath : run?.path ?? initialPath;
   const outline = pathData(activePath) + ' Z';
   const draft = pathData(draftPath) + ' Z';
-  for (const layer of ['track-edge', 'track-lane', 'track-center']) {
+  for (const layer of ['track-edge', 'track-curb', 'track-lane', 'track-center']) {
     byId(layer).setAttribute('d', outline);
   }
   byId('track-hit').setAttribute('d', draft);
-  byId('track-edge').setAttribute('stroke-width', course.lane_width + 0.021);
+  for (const layer of ['track-edge', 'track-curb']) {
+    byId(layer).setAttribute('stroke-width', course.lane_width + 0.066);
+  }
   byId('track-lane').setAttribute('stroke-width', course.lane_width);
   byId('track-hit').setAttribute('stroke-width', course.lane_width);
 
@@ -167,6 +204,7 @@ function renderTrack() {
   byId('ghost-center').setAttribute('d', draft);
   byId('trajectory').setAttribute('visibility', run ? 'visible' : 'hidden');
   resetTrack.disabled = draftPath === initialPath;
+  scene?.paint();
 }
 
 function poseTransform({ x, y, yaw }) {
@@ -240,14 +278,27 @@ function prepareRun({ path, limits }, result, trial) {
     if (frame.detection_pose) latestDetection = frame.detection_pose;
     return latestDetection;
   });
-  return { path, limits, result, trial, detections, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
+
+  // Filter in lap time so seeking and playback show the same reading.
+  const weight = 1 - Math.exp(-result.step_ms / forwardAccelTimeConstantMs);
+  let filteredAccel;
+  const smoothAccel = sample => {
+    const raw = sample?.longitudinal_accel_g;
+    filteredAccel = Number.isFinite(filteredAccel) && Number.isFinite(raw)
+      ? filteredAccel + weight * (raw - filteredAccel)
+      : raw;
+    return filteredAccel;
+  };
+  const forwardAccel = result.commands.map(smoothAccel);
+  forwardAccel.push(smoothAccel(result.final_state));
+  return { path, limits, result, trial, detections, forwardAccel, pathLength: perimeter(path), trail, trailPoints, sampleInterval };
 }
 
 function formatReading(value, decimals, units) {
   return Number.isFinite(value) ? value.toFixed(decimals) + units : '—';
 }
 
-function renderMotion(result, frame, next, fraction, finished) {
+function renderMotion(result, frame, next, fraction, finished, forward) {
   const values = field => {
     const current = finished ? result.final_state?.[field] : frame?.[field];
     const end = next?.[field] ?? result.final_state?.[field];
@@ -256,8 +307,9 @@ function renderMotion(result, frame, next, fraction, finished) {
       : current;
   };
   const degrees = 180 / Math.PI;
+  const speed = values('actual_speed_mps');
   const steering = values('actual_steering_rad') * degrees;
-  byId('actual-speed').textContent = formatReading(values('actual_speed_mps'), 2, ' m/s');
+  byId('actual-speed').textContent = formatReading(speed, 2, ' m/s');
   byId('actual-steering').textContent = formatReading(steering, 1, '°');
   byId('speed').textContent = formatReading(finished ? undefined : frame.command.speed, 2, ' m/s');
   byId('steering').textContent = formatReading(finished ? undefined : frame.command.steering * degrees, 1, '°');
@@ -265,15 +317,30 @@ function renderMotion(result, frame, next, fraction, finished) {
   byId('right-pwm').textContent = formatReading(values('right_pwm') * 100, 1, '%');
   byId('left-current').textContent = formatReading(values('left_current_a'), 2, ' A');
   byId('right-current').textContent = formatReading(values('right_current_a'), 2, ' A');
+  byId('requested-pwm').textContent = formatReading(finished ? undefined : frame.requested_pwm * 100, 1, '%');
+  byId('forward-accel').textContent = formatReading(forward, 3, ' g');
+  const gravity = result.physics?.vehicle?.gravity ?? 9.81;
+  byId('forward-accel').title = formatReading(forward * gravity, 2, ' m/s²');
+  setMeter(byId('forward-accel-meter'), 0.5 + forward);
   const lateral = Math.abs(values('lateral_accel_g'));
   byId('lateral-accel').textContent = formatReading(lateral, 3, ' g');
   const warning = result.physics?.simulation?.lateral_acceleration_warning_g ?? 0.4;
   byId('lateral-reading').dataset.warn = lateral > warning;
+  const speedLimit = run.limits.speed_mps ?? course.rig.speed;
+  const corneringLimit = run.limits.corner_accel_g ?? course.rig.corner_accel_mps2 / gravity;
+  setMeter(byId('speed-meter'), Math.abs(speed) / speedLimit);
+  setMeter(byId('steering-meter'), 0.5 + 0.5 * steering / (course.rig.max_steer * degrees));
+  setMeter(byId('lateral-meter'), lateral / corneringLimit);
 
   const angle = Number.isFinite(steering) ? -steering : 0;
   for (const tire of frontTires) {
     tire.node.setAttribute('transform', 'rotate(' + angle + ' ' + tire.x + ' ' + tire.y + ')');
   }
+}
+
+function setMeter(element, ratio) {
+  const percent = Math.max(0, Math.min(100, ratio * 100)) || 0;
+  element.style.setProperty('--reading', percent.toFixed(2) + '%');
 }
 
 function playbackFrame(result) {
@@ -293,10 +360,11 @@ function playbackFrame(result) {
 
 function renderRun() {
   if (run?.path !== draftPath) return;
-  const { result, trial, detections, pathLength, trail, sampleInterval, trailPoints } = run;
+  const { result, trial, detections, forwardAccel, pathLength, trail, sampleInterval, trailPoints } = run;
   const { pose, finished, index, frame, next, fraction, mix } = playbackFrame(result);
   const { x, y } = pose;
   byId('kart').setAttribute('transform', poseTransform(pose));
+  scene?.move(result, pose, index + Number(finished));
 
   if (finished) {
     byId('driven-trail').setAttribute('d', trail);
@@ -313,15 +381,21 @@ function renderRun() {
   dot.setAttribute('visibility', detection ? 'visible' : 'hidden');
   if (detection) setAttributes(dot, { cx: detection.x, cy: -detection.y });
 
+  updateChart(elapsed);
   timeline.value = Math.round(elapsed);
+  setMeter(timeline, elapsed / result.elapsed_ms);
+  setMeter(byId('trace-cursor'), elapsed / result.elapsed_ms);
   byId('elapsed').textContent = (elapsed / 1000).toFixed(1);
   timeline.setAttribute('aria-valuetext', (elapsed / 1000).toFixed(1) + ' seconds');
   const laps = finished
     ? result.metrics.completed_laps
     : mix(frame.course_progress_m / pathLength, next ? next.course_progress_m / pathLength : result.metrics.completed_laps);
   byId('lap-progress').textContent = Math.min(100, Math.max(0, laps * 100)).toFixed(0) + '%';
-  renderMotion(result, frame, next, fraction, finished);
+  setMeter(byId('progress-meter'), laps);
+  const forward = mix(forwardAccel[index], forwardAccel[index + 1]);
+  renderMotion(result, frame, next, fraction, finished, forward);
   const capture = trial?.frames[Math.min(trial.frames.length - 1, Math.floor(elapsed / result.detection_period_ms))];
+  if (trial?.video) video.display(elapsed);
   if (capture !== shownCapture) {
     showCoverage(capture);
     shownCapture = capture;
@@ -329,36 +403,43 @@ function renderRun() {
 }
 
 function showCoverage(capture) {
-  const ids = new Set(capture?.ids);
+  const ids = new Set(capture?.tags.map(tag => tag.id));
+  if (capture?.sample) {
+    const corners = capture.sample.footprint;
+    byId('camera-footprint').setAttribute('d',corners ? pathData(corners)+' Z' : '');
+  }
   let visible = 0;
+  let changed = false;
   for (const [id, tag] of floorTags) {
     const seen = ids.has(id);
+    if (tag.dataset.visible !== String(seen)) changed = true;
     tag.dataset.visible = String(seen);
     visible += Number(seen);
   }
+  if (changed && !job?.video) scene?.paint();
   coverage.textContent = capture
     ? visible + ' floor tags · ' + (ids.size - visible) + ' kart tags'
     : fallback ? 'Fast preview · camera model unavailable' : 'Waiting for camera observations';
 }
 
 function matchesDraft() {
-  return run && run.path === draftPath && draftLimits &&
+  return run && !video.external() && (run.trial?.video?.source ?? "fast") === video.mode() && run.path === draftPath &&
     limitFields.every(({ key }) => run.limits[key] === draftLimits[key]);
 }
 
 function renderPlaybackControls() {
-  const valid = !drag && !job && matchesDraft();
-  const needsRun = course && !matchesDraft();
+  const ready = Boolean(course && !drag && !job);
+  const needsRun = Boolean(course && !matchesDraft());
+  const valid = ready && !needsRun;
   timeline.disabled = !valid;
   replay.disabled = !valid;
-  playback.disabled = !valid;
+  playback.disabled = !ready;
   restartLap.disabled = !valid;
-  restartLap.hidden = Boolean(needsRun);
-  runTrack.hidden = !needsRun || (!run && Boolean(job));
-  runTrack.disabled = Boolean(job || drag || !draftLimits);
-  resetLimits.disabled = Boolean(draftLimits && Object.keys(draftLimits).length === 0);
+  restartLap.hidden = needsRun;
+  resetLimits.disabled = Object.keys(draftLimits).length === 0;
   playback.dataset.playing = playing;
-  byId('play-label').textContent = playing ? 'Pause' : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
+  byId('play-label').textContent = playing ? 'Pause' : needsRun ? 'Run track'
+    : valid && elapsed >= run.result.elapsed_ms ? 'Replay lap' : 'Play';
 }
 
 function stopPlayback() {
@@ -393,7 +474,7 @@ function pause() {
   if (elapsed >= run.result.elapsed_ms) indicateEnd();
   else if (elapsed >= run.trial?.tracking_stop?.requested_at_ms) {
     status('Tracking lost', trackingMessage(), 'error');
-  } else status('Paused', 'Resume or scrub through the run.');
+  } else status('Paused', 'Resume or scrub through the run.', 'paused');
 }
 
 function tick(timestamp) {
@@ -406,9 +487,15 @@ function tick(timestamp) {
   }
   renderRun();
   if (elapsed >= run.result.elapsed_ms) {
-    stopPlayback();
-    indicateEnd();
-    return;
+    if (run.result.status !== 'completed') {
+      stopPlayback();
+      indicateEnd();
+      return;
+    }
+    // Loop a completed lap: replay the same computed trace from the start.
+    elapsed = 0;
+    playbackStart = timestamp;
+    status('Playing', 'Lap complete in ' + (run.result.elapsed_ms / 1000).toFixed(2) + ' s. Looping.');
   }
   animationId = requestAnimationFrame(tick);
 }
@@ -428,13 +515,32 @@ function renderRunMetadata() {
   const { result } = run;
   timeline.max = result.elapsed_ms;
   timeline.step = result.step_ms;
+  byId('lap-duration').textContent = (result.status === 'completed' ? 'Lap' : 'Run') +
+    ' time · ' + (result.elapsed_ms / 1000).toFixed(2) + ' s';
   byId('timeline-end').textContent = (result.elapsed_ms / 1000).toFixed(1) + ' s';
   byId('cross-track').textContent = (result.metrics.cross_track_rmse_m * 1000).toFixed(1) + ' mm';
   byId('command-count').textContent = result.metrics.command_count.toLocaleString();
+  installChart(run);
   const marker = byId('tracking-stop');
   const stop = run.trial?.tracking_stop;
-  marker.hidden = !stop;
+  marker.hidden = byId('stop-legend').hidden = !stop;
   if (stop) marker.style.left = (stop.requested_at_ms / result.elapsed_ms * 100) + '%';
+}
+
+async function logRun(request, result, trial) {
+  // Native recalculations are logged directly in the HTTPS server.
+  if (!trial && result !== referenceResult) return;
+  const projected = trial && {
+    path: request.path, anchors: request.anchors, planner_limits: request.limits, result,
+    camera: { video: trial.video, frames:trial.frames.map(({at_ms,tags,pose,sample,motion,errors,dropped,processing_ms}) =>
+      ({at_ms,tags,pose,view:sample?.view,motion,errors,dropped,processing_ms})), delay_ms: trial.delay_ms, tracking_stop_ms: trial.tracking_stop?.requested_at_ms },
+  };
+  const body = JSON.stringify({ run_id: crypto.randomUUID(), projected });
+  const send = () => fetch('/api/runs', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body,
+  });
+  const response = await send().catch(send);
+  if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + await response.text());
 }
 
 function installRun(request, result, trial) {
@@ -446,7 +552,7 @@ function installRun(request, result, trial) {
   run = prepareRun(request, result, trial);
   shownCapture = undefined;
   showCoverage(undefined);
-  coverage.dataset.source = trial ? 'projected' : 'fallback';
+  coverage.dataset.source = trial?.video?.source ?? (trial ? 'projected' : 'fallback');
   if (trial) coverage.dataset.computeMs = String(Math.round(trial.wall_ms));
   elapsed = 0;
   retry.hidden = true;
@@ -457,6 +563,7 @@ function installRun(request, result, trial) {
     pause();
     renderRun();
   } else play(true);
+  logRun(request, result, trial).catch(error => console.warn('Run log unavailable', error));
 }
 
 function previewPath(path, anchors) {
@@ -470,29 +577,42 @@ function initializeLimits(options) {
   for (const field of limitFields) {
     const { input, rangeLabel, decimals } = field;
     const { min, max, default: value } = options[field.key];
-    const rounded = value.toFixed(decimals);
-    field.defaultText = Number(rounded) >= min && Number(rounded) <= max ? rounded : String(value);
+    const rounded = Number(value.toFixed(decimals));
+    field.defaultValue = rounded >= min && rounded <= max ? rounded : value;
     input.min = min;
     input.max = max;
-    input.value = field.defaultText;
-    rangeLabel.textContent = min + '–' + max;
-    input.removeAttribute('aria-invalid');
+    input.step = [min, max, field.defaultValue].every(n => Number(n.toFixed(decimals)) === n)
+      ? String(10 ** -decimals) : 'any';
+    input.value = field.defaultValue;
+    rangeLabel.firstElementChild.textContent = formatLimit(min, field);
+    rangeLabel.lastElementChild.textContent = formatLimit(max, field);
+    renderLimit(field);
   }
   draftLimits = {};
   limitsPanel.disabled = false;
 }
 
+function formatLimit(value, { input, decimals }) {
+  return value.toFixed(input.step === 'any' ? decimals + 2 : decimals);
+}
+
+function renderLimit(field) {
+  const { input, reading, unit } = field;
+  const value = input.valueAsNumber;
+  const text = formatLimit(value, field) + ' ' + unit;
+  reading.textContent = text;
+  input.setAttribute('aria-valuetext', text);
+  setMeter(input, (value - Number(input.min)) / (Number(input.max) - Number(input.min)));
+  return value;
+}
+
 function previewLimits() {
   const limits = {};
-  let valid = true;
-  for (const { key, input, defaultText } of limitFields) {
-    const value = input.valueAsNumber;
-    const acceptable = Number.isFinite(value) && input.validity.valid;
-    input.setAttribute('aria-invalid', String(!acceptable));
-    valid &&= acceptable;
-    if (acceptable && value !== Number(defaultText)) limits[key] = value;
+  for (const field of limitFields) {
+    const value = renderLimit(field);
+    if (value !== field.defaultValue) limits[field.key] = value;
   }
-  draftLimits = valid ? limits : null;
+  draftLimits = limits;
   previewEdits();
 }
 
@@ -504,22 +624,36 @@ function previewEdits() {
     return;
   }
   stopPlayback();
-  if (!draftLimits) status('Check limits', 'Enter a value in each shown range.', 'error');
-  else status(run?.path === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track to use these edits.');
+  status((run?.path ?? initialPath) === draftPath ? 'Draft settings' : 'Draft track', 'Choose Run track above the map.', 'draft');
 }
 
 function cancelJob() {
-  if (job?.sent && workerReady) worker.postMessage({ kind: 'cancel', id: job.id });
+  if (job?.video) {
+    video.cancel();
+    limitsPanel.disabled=false;
+    run=undefined;
+    renderTrack();
+  }
+  else if (job?.sent && workerReady) worker.postMessage({ kind: 'cancel', id: job.id });
   job = undefined;
 }
 
 function recalculate(start = null) {
-  if (drag || !draftLimits) return;
+  if (drag) return;
   cancelJob();
-  job = { id: ++nextJobId, path: draftPath, limits: draftLimits, start };
+  job = { id: ++nextJobId, path: draftPath, anchors: course.anchors && draftAnchors, limits: draftLimits, start };
   stopPlayback();
   retry.hidden = true;
   status('Calculating', start ? 'Starting from the selected pose.' : 'Finding commands for one lap.', 'busy');
+  if (video.synthetic()) {
+    job.video=true;
+    job.started=performance.now();
+    renderTrack();
+    limitsPanel.disabled = resetLimits.disabled = resetTrack.disabled = true;
+    byId('trajectory').setAttribute('visibility','visible');
+    video.start(job,setupFor(job),start);
+    return;
+  }
   if (!worker && !fallback) startWorker();
   sendJob();
 }
@@ -527,6 +661,7 @@ function recalculate(start = null) {
 function finishJob(request, result, trial) {
   if (job !== request) return;
   job = undefined;
+  limitsPanel.disabled=false;
   try {
     installRun(request, result, trial);
   } catch (error) {
@@ -535,6 +670,8 @@ function finishJob(request, result, trial) {
 }
 
 function showError(message, start) {
+  limitsPanel.disabled=false;
+  if(job?.video) run=undefined;
   job = undefined;
   retryStart = start;
   status('Calculation failed', message, 'error');
@@ -570,8 +707,13 @@ function startWorker() {
   };
 }
 
+function setupFor({path,limits}) {
+  return {course:{...course,path},planner_limits:limits,anchor_path:initialPath,
+    seed:referenceResult.initial_detection,skip_clearance:true};
+}
+
 function sendJob() {
-  if (!job) return;
+  if (!job || job.video) return;
   if (fallback) {
     if (!fallbackBusy) calculateFallback(job);
   } else if (workerReady && !job.sent) {
@@ -579,13 +721,7 @@ function sendJob() {
     job.sent = true;
     worker.postMessage({
       kind: 'run', id, pose,
-      setup: {
-        course: { ...course, path },
-        planner_limits: limits,
-        anchor_path: initialPath,
-        seed: referenceResult.initial_detection,
-        skip_clearance: true,
-      },
+      setup:setupFor({path,limits}),
     });
   }
 }
@@ -601,7 +737,7 @@ async function calculateFallback(request) {
     const response = await fetch('/api/simulate', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ path, lane_width: course.lane_width, start, planner_limits: limits }),
+      body: JSON.stringify({ path, anchors: request.anchors, lane_width: course.lane_width, start, planner_limits: limits }),
     });
     if (!response.ok) throw new Error((await response.text()) || 'The lap could not be calculated.');
     finishJob(request, await response.json());
@@ -773,8 +909,23 @@ resetTrack.addEventListener('click', () => {
 retry.addEventListener('click', () => course ? recalculate(retryStart) : load());
 for (const { input } of limitFields) input.addEventListener('input', previewLimits);
 resetLimits.addEventListener('click', () => {
-  for (const { input, defaultText } of limitFields) input.value = defaultText;
+  for (const { input, defaultValue } of limitFields) input.value = defaultValue;
   previewLimits();
+});
+const trace = document.querySelector('.speed-trace');
+function seekTrace(event) {
+  if (timeline.disabled) return;
+  const bounds = trace.getBoundingClientRect();
+  timeline.value = (event.clientX - bounds.left) / bounds.width * timeline.max;
+  timeline.dispatchEvent(new Event('input'));
+}
+trace.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || timeline.disabled) return;
+  trace.setPointerCapture(event.pointerId);
+  seekTrace(event);
+});
+trace.addEventListener('pointermove', event => {
+  if (trace.hasPointerCapture(event.pointerId)) seekTrace(event);
 });
 timeline.addEventListener('input', () => {
   if (!matchesDraft()) return;
@@ -782,15 +933,63 @@ timeline.addEventListener('input', () => {
   pause();
   renderRun();
 });
-playback.addEventListener('click', () => playing ? pause() : play());
+playback.addEventListener('click', () => {
+  if (!course || drag || job) return;
+  if (!matchesDraft()) recalculate();
+  else if (playing) pause();
+  else play();
+});
 replay.addEventListener('click', () => play(true));
 restartLap.addEventListener('click', () => {
   if (matchesDraft() && !job) recalculate(playbackFrame(run.result).pose);
 });
-runTrack.addEventListener('click', () => {
-  if (course && !job && !matchesDraft()) recalculate();
-});
 new ResizeObserver(fitMap).observe(map);
+
+const video = videoLab({
+  run:recalculate, finish:finishJob, fail:showError,
+  reference:()=>({course,seed:referenceResult.initial_detection}),
+  change(external, saved) {
+    cancelJob();
+    stopPlayback();
+    byId('camera-footprint').setAttribute('d',footprint ? pathData(footprint)+' Z' : '');
+    byId('map-title').lastChild.textContent = external ? 'Observed course' : 'Track editor';
+    if (external) {
+      status('Video · mock only');
+      return;
+    }
+    if (saved) {
+      draftPath=saved.path;
+      draftAnchors=saved.anchors ?? draftPath;
+      buildPoints();
+      for (const {key,input} of limitFields) input.value=saved.limits[key] ?? input.defaultValue;
+      previewLimits();
+    }
+    renderTrack();
+    fitMap();
+    recalculate(saved?.start ?? null);
+  },
+  stop() {
+    cancelJob();
+    run=undefined;
+    stopPlayback();
+    renderTrack();
+    status('Stopped','Run the video to start again.','paused');
+  },
+  preview(f) {
+    status('Video trial', 'Reading simulated camera pixels.', 'busy');
+    byId('kart').setAttribute('transform',poseTransform(f.sample.truth));
+    const dot=byId('detections').firstElementChild;
+    dot.setAttribute('visibility', f.pose ? 'visible':'hidden');
+    if (f.pose) setAttributes(dot,{cx:f.pose.x,cy:-f.pose.y});
+    showCoverage(f);
+  },
+  seek(ms) {
+    if (!matchesDraft() || job) return;
+    elapsed=Math.min(ms,run.result.elapsed_ms);
+    pause();
+    renderRun();
+  },
+});
 
 async function load() {
   status('Loading', 'Preparing the first lap.', 'busy');
@@ -800,9 +999,14 @@ async function load() {
     if (!response.ok) throw new Error('The simulator returned HTTP ' + response.status + '.');
     const data = await response.json();
     course = data.course;
+    byId('video-source').disabled=false;
     floor = data.floor;
     footprint = data.camera_footprint;
     referenceResult = data.result;
+    const physics = data.result.physics;
+    byId('plant-profile').textContent = data.physics_profile + ' physics · ' +
+      Math.round(physics.vehicle.wheelbase_m * 1000) + ' mm wheelbase · ±' +
+      (physics.steering.max_angle_rad * 180 / Math.PI).toFixed(0) + '°';
     initialPath = course.path;
     draftPath = initialPath;
     initializeLimits(data.planner_limit_options);
@@ -817,6 +1021,7 @@ async function load() {
     fitMap();
     renderTrack();
     recalculate();
+    loadScene();
   } catch (error) {
     course = undefined;
     limitsPanel.disabled = true;

@@ -1,0 +1,45 @@
+procurement_stage,category,bricklink_id,ldraw_part,qty,color_requirement,nominal_cad_color,bricklink_color_id,sections
+PROVISIONAL_M3_1,additional_mechanical,2780,61332.dat,69,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,42,Flexible (hidden structural/drivetrain),Medium Stone Grey,,drive-left; drive-right; front-frame; front-steering; hub-and-electronics; steering-wheel-linkage
+PROVISIONAL_M3_1,additional_mechanical,89678,89678.dat,28,Flexible (hidden structural/drivetrain),Dark Stone Grey,,cockpit; front-frame; left-pod; rear-engine; right-pod
+PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,16,Flexible (hidden structural/drivetrain),Bright Blue,,drive-right; front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,6558,42924.dat,16,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,15100,15100.dat,14,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,43857,43857.dat,11,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,10,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,10,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-frame; front-steering
+PROVISIONAL_M3_1,additional_mechanical,41239,41239.dat,8,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,7,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,40490,40490.dat,7,Flexible (hidden structural/drivetrain),Black,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,32524,32524.dat,5,Flexible (hidden structural/drivetrain),Black,,front-frame; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,40490,40490.dat,5,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,32073,32073.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,32316,32316.dat,4,Flexible (hidden structural/drivetrain),Black,,technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,3705,3705.dat,4,Flexible (hidden structural/drivetrain),Black,,front-frame; hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,3706,3706.dat,4,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right; front-steering
+PROVISIONAL_M3_1,additional_mechanical,39793,39793.dat,4,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics; technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,10928,10928.dat,3,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-steering
+PROVISIONAL_M3_1,additional_mechanical,32278,32278.dat,3,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right; front-frame
+PROVISIONAL_M3_1,additional_mechanical,15100,15100.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32002,32002.dat,2,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32063,32063.dat,2,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32065,32065.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,32140,32140.dat,2,Flexible (hidden structural/drivetrain),Black,,technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,32209,32209.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32316,32316.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,32525,32525.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,technic-chassis
+PROVISIONAL_M3_1,additional_mechanical,3648,3648b.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,drive-left; drive-right
+PROVISIONAL_M3_1,additional_mechanical,3707,3707.dat,2,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right
+PROVISIONAL_M3_1,additional_mechanical,42003,42003.dat,2,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,4265c,32123b.dat,2,Flexible (hidden structural/drivetrain),Bright Red,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,60484,60484.dat,2,Flexible (hidden structural/drivetrain),Black,,drive-left; drive-right
+PROVISIONAL_M3_1,additional_mechanical,6536,6536.dat,2,Flexible (hidden structural/drivetrain),Black,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,6541,6541.dat,2,Flexible (hidden structural/drivetrain),Black,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,32062,32062.dat,1,Flexible (hidden structural/drivetrain),Black,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32063,32063.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32140,32140.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,32523,32523.dat,1,Flexible (hidden structural/drivetrain),Medium Stone Grey,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,32524,32524.dat,1,Flexible (hidden structural/drivetrain),Dark Stone Grey,,front-frame
+PROVISIONAL_M3_1,additional_mechanical,3713,3713.dat,1,Flexible (hidden structural/drivetrain),Bright Yellow,,hub-and-electronics
+PROVISIONAL_M3_1,additional_mechanical,3738,3738.dat,1,Flexible (hidden structural/drivetrain),Black,,front-steering
+PROVISIONAL_M3_1,additional_mechanical,3743,3743.dat,1,Flexible (hidden structural/drivetrain),Black,,front-steering

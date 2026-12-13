@@ -1,0 +1,50 @@
+{
+  "fixture_placements": 213,
+  "kingpin_z_ldu": 500.0,
+  "wheel_z_ldu": 480.0,
+  "mechanical_trail_mm": 8.0,
+  "scrub_radius_mm": 20.0,
+  "tested_poses": 33,
+  "max_linkage_closure_error_mm": 0.0,
+  "rack_z_drift_mm": 0.0,
+  "pinion_to_rack_tooth_overlap_mm": 1.772,
+  "pinion_to_rack_positive_mesh_passed": true,
+  "rack_vs_pinion_mesh_clashes": 0,
+  "physical_hard_stop_motor_deg": [
+    -97.75,
+    97.75
+  ],
+  "physical_hard_stop_rack_ldu": 17.061,
+  "kinematic_toggle_limit_ldu": 19.084,
+  "toggle_margin_at_physical_stop_ldu": 2.023,
+  "inner_transmission_angle_at_stop_deg": 159.34,
+  "physical_hard_stop_verified_before_toggle": true,
+  "neutral_interferences_all_tiers": 0,
+  "neutral_phys_components": 1,
+  "neutral_snap_components": 1,
+  "neutral_floating_parts": 0,
+  "dynamic_pose_interferences": {
+    "op_left_-25eq": {
+      "motor_deg": -92.22,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "op_right_+25eq": {
+      "motor_deg": 92.22,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "stop_left": {
+      "motor_deg": -97.4,
+      "interference_count": 0,
+      "interferences": []
+    },
+    "stop_right": {
+      "motor_deg": 97.4,
+      "interference_count": 0,
+      "interferences": []
+    }
+  },
+  "all_dynamic_poses_clear": true,
+  "standalone_fixture_passed": true
+}

@@ -1,0 +1,52 @@
+{
+  "selected_option": "Option C (M3 Reconstructed) \u2014 Double-Bearing 8T Pinion + 14.0 LDU Positive-Mesh Guided 3743 Rack + 6M Articulated Links",
+  "backlash_assumptions": {
+    "spur_to_rack_nominal_deg": 2.0,
+    "pin_joint_clearance_equivalent_deg": 1.0,
+    "estimated_total_wheel_deadband_deg": 3.0,
+    "physical_bench_measurement_required": true
+  },
+  "options": [
+    {
+      "id": "Option A",
+      "name": "Centerline bellcrank with independent articulated links (stock 72037 derivative)",
+      "gear_stages_to_wheels": 2,
+      "requires_90deg_bevel": true,
+      "rack_mesh_drift_mm": 0.0,
+      "symmetry": "Symmetric",
+      "packaging_under_hood": "Moderate \u2014 requires vertical bellcrank bearing stack + bevel housing in center tunnel",
+      "selected": false
+    },
+    {
+      "id": "Option B",
+      "name": "Concealed centerline motor driving one kingpin (retaining DirectLink 4-bar)",
+      "gear_stages_to_wheels": 3,
+      "requires_90deg_bevel": true,
+      "rack_mesh_drift_mm": 0.0,
+      "symmetry": "Asymmetric (-29.09 deg left vs +21.87 deg right for +-25 deg equivalent)",
+      "packaging_under_hood": "Complex \u2014 transverse drive shaft crowds front wheel envelope",
+      "selected": false
+    },
+    {
+      "id": "Option C",
+      "name": "Double-bearing 8T 10928 pinion + right-side-up 3743 rack at exact 14.0 LDU brick mesh + 3738/32523 guided channel + dual 6M 32063 links",
+      "gear_stages_to_wheels": 1,
+      "requires_90deg_bevel": false,
+      "rack_mesh_drift_mm": 0.0,
+      "radial_tooth_overlap_mm": 1.772,
+      "symmetry": "Exact 100% left/right symmetric (motor +-92.22 deg -> eq +-25.00 deg)",
+      "equivalent_range_deg": 25.0,
+      "mechanical_stop_equivalent_deg": 26.83,
+      "calibration_reserve_equivalent_deg": 1.83,
+      "ackermann_at_25deg_outer_inner_deg": [
+        21.42,
+        29.88
+      ],
+      "ackermann_error_at_25deg_deg": -0.19,
+      "mechanical_advantage_at_neutral": 4.0,
+      "decorative_column": "Independent short 45-deg dashboard column (32192.dat + 32073.dat + 2741.dat); zero auxiliary gear train or U-joint",
+      "packaging_under_hood": "Clean monolithic 88013 + 6541 bearing spine on exact LEGO grid; zero interference",
+      "selected": true
+    }
+  ]
+}

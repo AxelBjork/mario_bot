@@ -1,0 +1,438 @@
+{
+  "register": "LEGO 72037 RC V5 Milestone 3 Unresolved-Contact & Regression Register",
+  "zero_unresolved_interferences": true,
+  "fully_physically_connected": true,
+  "mechanical_audit_passed": true,
+  "stage_progression": [
+    {
+      "stage_id": "m2_baseline",
+      "label": "M2 Baseline (Unmodified Pre-M3 Archive)",
+      "placements": 1936,
+      "pairs_evaluated": 1873080,
+      "raw_intersections": 3008,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 671,
+      "moderate_0_4_to_1_5mm": 269,
+      "grazing_le_0_4mm": 124,
+      "total_interferences": 1064,
+      "section_clusters": 41,
+      "physical_components": 22,
+      "floating_parts": 14,
+      "bad_pins": 116,
+      "bad_axles": 12,
+      "bad_dofs": 6,
+      "bearings": "24/28",
+      "gears": "3/4",
+      "notes": "Archived penetration and connection audit before the later chassis and bodywork revisions."
+    },
+    {
+      "stage_id": "stage_ab",
+      "label": "Stage A+B (Stacked Chassis, BuWizz Cradle & Dual 3:1 Rear Gearboxes)",
+      "placements": 207,
+      "pairs_evaluated": 21321,
+      "raw_intersections": 264,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 0,
+      "moderate_0_4_to_1_5mm": 0,
+      "grazing_le_0_4mm": 0,
+      "total_interferences": 0,
+      "section_clusters": 0,
+      "physical_components": 1,
+      "floating_parts": 0,
+      "bad_pins": 0,
+      "bad_axles": 0,
+      "bad_dofs": 0,
+      "bearings": "16/16",
+      "gears": "2/2",
+      "notes": "Eliminated all rear motor/rail clashes, co-planar beams, and overlapping pins via legal stacked Technic construction."
+    },
+    {
+      "stage_id": "stage_c_fixture",
+      "label": "Stage C Standalone Powered Steering Fixture (Option C + 45-deg Column)",
+      "placements": 148,
+      "pairs_evaluated": 10878,
+      "raw_intersections": 140,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 0,
+      "moderate_0_4_to_1_5mm": 0,
+      "grazing_le_0_4mm": 0,
+      "total_interferences": 0,
+      "section_clusters": 0,
+      "physical_components": 1,
+      "floating_parts": 0,
+      "bad_pins": 0,
+      "bad_axles": 0,
+      "bad_dofs": 0,
+      "bearings": "10/10",
+      "gears": "1/1",
+      "notes": "Removed decorative reversing gears/U-joint; achieved +1.772 mm positive 8T:3743 tooth overlap, 0 dynamic clashes across +-29.13 deg."
+    },
+    {
+      "stage_id": "stage_abc",
+      "label": "Stage A+B+C Integrated Rolling Chassis",
+      "placements": 343,
+      "pairs_evaluated": 58653,
+      "raw_intersections": 393,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 0,
+      "moderate_0_4_to_1_5mm": 0,
+      "grazing_le_0_4mm": 0,
+      "total_interferences": 0,
+      "section_clusters": 0,
+      "physical_components": 1,
+      "floating_parts": 0,
+      "bad_pins": 0,
+      "bad_axles": 0,
+      "bad_dofs": 0,
+      "bearings": "26/26",
+      "gears": "3/3",
+      "notes": "Complete rolling chassis + electronics + dual 3:1 drives + Option C steering + nose bumper carrier verified at 0 interferences."
+    },
+    {
+      "stage_id": "m3_baseline",
+      "label": "M3 Integrated Vehicle (Prior to M3.1 Prototype Release Corrections)",
+      "placements": 1996,
+      "pairs_evaluated": 1991010,
+      "raw_intersections": 2652,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 0,
+      "moderate_0_4_to_1_5mm": 0,
+      "grazing_le_0_4mm": 0,
+      "total_interferences": 0,
+      "section_clusters": 0,
+      "physical_components": 1,
+      "floating_parts": 0,
+      "bad_pins": 0,
+      "bad_axles": 0,
+      "bad_dofs": 0,
+      "bearings": "26/26",
+      "gears": "3/3",
+      "notes": "Zero static interferences; 51 snap components & unattached decorative wing tips closed in M3.1."
+    },
+    {
+      "stage_id": "m3_1_prototype_release",
+      "label": "M3.1 Prototype Release (Complete Verified Vehicle)",
+      "placements": 2063,
+      "pairs_evaluated": 2126953,
+      "raw_intersections": 1968,
+      "containment_pairs": 0,
+      "severe_gt_1_5mm": 0,
+      "moderate_0_4_to_1_5mm": 0,
+      "grazing_le_0_4mm": 0,
+      "total_interferences": 0,
+      "section_clusters": 0,
+      "physical_components": 1,
+      "floating_parts": 0,
+      "bad_pins": 0,
+      "bad_axles": 0,
+      "bad_dofs": 0,
+      "bearings": "26/26",
+      "gears": "3/3",
+      "notes": "0 Category D defects, 7/7 verified body-to-chassis interfaces, 0/116 non-Mario stock overlaps requiring interface review."
+    }
+  ],
+  "m3_final_contact_accounting": {
+    "total_raw_geometric_intersections": 1968,
+    "confirmed_intentional_mating_contacts": 557,
+    "stock_relative_contacts_audited_separately": 1411,
+    "stock_reference_audit_dispositions": {
+      "source_reconstruction_defect": 568,
+      "intentional_mating_geometry": 193,
+      "library_mesh_artifact": 650
+    },
+    "stock_reference_unresolved_interferences": 0,
+    "confirmed_physical_interferences": 0,
+    "unresolved_contacts_remaining": 0,
+    "every_raw_contact_explained": true
+  },
+  "m2_baseline_cluster_resolution": [
+    {
+      "section_pair": "front-hood <-> front-hood",
+      "m2_baseline_count": 191,
+      "m2_max_penetration_mm": 4.785,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-bumper-shoulders <-> front-bumper-shoulders",
+      "m2_baseline_count": 155,
+      "m2_max_penetration_mm": 7.301,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "left-pod <-> left-pod",
+      "m2_baseline_count": 94,
+      "m2_max_penetration_mm": 7.802,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "right-pod <-> right-pod",
+      "m2_baseline_count": 94,
+      "m2_max_penetration_mm": 7.802,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-bumper-shoulders <-> front-frame",
+      "m2_baseline_count": 79,
+      "m2_max_penetration_mm": 8.901,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-left <-> left-pod",
+      "m2_baseline_count": 51,
+      "m2_max_penetration_mm": 8.402,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-right <-> right-pod",
+      "m2_baseline_count": 51,
+      "m2_max_penetration_mm": 8.402,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "rear-engine <-> technic-chassis",
+      "m2_baseline_count": 49,
+      "m2_max_penetration_mm": 4.0,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "technic-chassis <-> technic-chassis",
+      "m2_baseline_count": 26,
+      "m2_max_penetration_mm": 7.902,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> cockpit",
+      "m2_baseline_count": 25,
+      "m2_max_penetration_mm": 7.902,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> steering-wheel-linkage",
+      "m2_baseline_count": 24,
+      "m2_max_penetration_mm": 6.3,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-frame <-> front-frame",
+      "m2_baseline_count": 21,
+      "m2_max_penetration_mm": 7.902,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "rear-engine <-> rear-engine",
+      "m2_baseline_count": 20,
+      "m2_max_penetration_mm": 9.501,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "left-pod <-> technic-chassis",
+      "m2_baseline_count": 19,
+      "m2_max_penetration_mm": 3.5,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "right-pod <-> technic-chassis",
+      "m2_baseline_count": 19,
+      "m2_max_penetration_mm": 3.5,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-steering <-> front-steering",
+      "m2_baseline_count": 13,
+      "m2_max_penetration_mm": 14.0,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "exhaust-assemblies <-> rear-engine",
+      "m2_baseline_count": 13,
+      "m2_max_penetration_mm": 4.241,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-left <-> technic-chassis",
+      "m2_baseline_count": 11,
+      "m2_max_penetration_mm": 9.202,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-right <-> technic-chassis",
+      "m2_baseline_count": 11,
+      "m2_max_penetration_mm": 9.2,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-right <-> rear-engine",
+      "m2_baseline_count": 11,
+      "m2_max_penetration_mm": 5.121,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-left <-> rear-engine",
+      "m2_baseline_count": 11,
+      "m2_max_penetration_mm": 4.402,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "steering-wheel-linkage <-> steering-wheel-linkage",
+      "m2_baseline_count": 10,
+      "m2_max_penetration_mm": 5.511,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> hub-and-electronics",
+      "m2_baseline_count": 8,
+      "m2_max_penetration_mm": 5.9,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> right-pod",
+      "m2_baseline_count": 7,
+      "m2_max_penetration_mm": 3.224,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> left-pod",
+      "m2_baseline_count": 6,
+      "m2_max_penetration_mm": 3.219,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> front-frame",
+      "m2_baseline_count": 6,
+      "m2_max_penetration_mm": 1.84,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> drive-left",
+      "m2_baseline_count": 4,
+      "m2_max_penetration_mm": 4.3,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> drive-right",
+      "m2_baseline_count": 4,
+      "m2_max_penetration_mm": 4.3,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> technic-chassis",
+      "m2_baseline_count": 4,
+      "m2_max_penetration_mm": 3.5,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "hub-and-electronics <-> left-pod",
+      "m2_baseline_count": 4,
+      "m2_max_penetration_mm": 2.856,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "hub-and-electronics <-> hub-and-electronics",
+      "m2_baseline_count": 3,
+      "m2_max_penetration_mm": 6.701,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-frame <-> front-steering",
+      "m2_baseline_count": 3,
+      "m2_max_penetration_mm": 6.3,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-frame <-> steering-wheel-linkage",
+      "m2_baseline_count": 3,
+      "m2_max_penetration_mm": 6.3,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "hub-and-electronics <-> technic-chassis",
+      "m2_baseline_count": 3,
+      "m2_max_penetration_mm": 2.856,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "front-frame <-> technic-chassis",
+      "m2_baseline_count": 2,
+      "m2_max_penetration_mm": 7.1,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "hub-and-electronics <-> right-pod",
+      "m2_baseline_count": 2,
+      "m2_max_penetration_mm": 2.856,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> front-steering",
+      "m2_baseline_count": 2,
+      "m2_max_penetration_mm": 1.5,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "mario-body <-> steering-wheel-linkage",
+      "m2_baseline_count": 2,
+      "m2_max_penetration_mm": 1.404,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-left <-> drive-left",
+      "m2_baseline_count": 1,
+      "m2_max_penetration_mm": 4.002,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "drive-right <-> drive-right",
+      "m2_baseline_count": 1,
+      "m2_max_penetration_mm": 4.002,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "section_pair": "cockpit <-> rear-engine",
+      "m2_baseline_count": 1,
+      "m2_max_penetration_mm": 0.39,
+      "m3_final_count": 0,
+      "status": "RESOLVED"
+    }
+  ],
+  "unresolved_contacts": []
+}
